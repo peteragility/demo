@@ -16503,21 +16503,21 @@
             },
             {
               "label": "Priority",
-              "in": 8.0,
-              "out": 40.0,
-              "cache_read": 0.8,
+              "in": 10.0,
+              "out": 60.0,
+              "cache_read": 1.0,
               "id": "variant-1",
-              "pricing_checked_at": "2026-10-04",
+              "pricing_checked_at": "2026-12-02",
               "comparison_scope": "global",
               "service_tier": "priority",
               "valid_through": "2026-11-21",
               "model_match": "confirmed",
-              "cache_write": 10,
+              "cache_write": 12.5,
               "long_context": {
-                "in": 16,
-                "out": 60,
-                "cache_read": 1.6,
-                "cache_write": 20
+                "in": 20.0,
+                "out": 90.0,
+                "cache_read": 2.0,
+                "cache_write": 25.0
               },
               "endpoint": "Default"
             },
@@ -16542,20 +16542,20 @@
               "endpoint": "Regional processing ⌖"
             },
             {
-              "in": 8.8,
-              "out": 44.0,
-              "cache_read": 0.88,
-              "cache_write": 11.0,
+              "in": 11.0,
+              "out": 66.0,
+              "cache_read": 1.1,
+              "cache_write": 13.75,
               "long_context": {
-                "in": 17.6,
-                "out": 66.0,
-                "cache_read": 1.76,
-                "cache_write": 22.0
+                "in": 22.0,
+                "out": 99.0,
+                "cache_read": 2.2,
+                "cache_write": 27.5
               },
               "label": "Regional processing ⌖ Priority",
               "comparison_scope": "regional",
               "service_tier": "priority",
-              "pricing_checked_at": "2026-10-04",
+              "pricing_checked_at": "2026-12-02",
               "derived": "Priority × 1.1 (Databricks regional-processing uplift)",
               "valid_through": "2026-11-21",
               "endpoint": "Regional processing ⌖",
@@ -32952,11 +32952,19 @@
       }
     }
   },
-  "reviewed_at": "2026-11-06",
+  "reviewed_at": "2026-12-02",
   "changes": [
     "2026-11-06: Databricks now prices Kimi K3.1 Pro at $2 / $10 per its DBU table, added by the daily check.",
     "2026-10-26: Databricks now prices Gemini 4 Argon at $2.5 / $12.5 per its DBU table, added by the daily check.",
     "2026-10-28: Claude Sonnet 5.5 on Databricks FMAPI: cache read $0.20 → $0.10, applied by the daily check from its official source.",
+    "2026-12-02: GPT-5.6 Sol on Databricks FMAPI (Priority, long context): cache write $20.00 → $25.00, applied by the daily check from its official source.",
+    "2026-12-02: GPT-5.6 Sol on Databricks FMAPI (Priority, long context): cache read $1.60 → $2.00, applied by the daily check from its official source.",
+    "2026-12-02: GPT-5.6 Sol on Databricks FMAPI (Priority, long context): output $60.00 → $90.00, applied by the daily check from its official source.",
+    "2026-12-02: GPT-5.6 Sol on Databricks FMAPI (Priority, long context): input $16.00 → $20.00, applied by the daily check from its official source.",
+    "2026-12-02: GPT-5.6 Sol on Databricks FMAPI (Priority): cache write $10.00 → $12.50, applied by the daily check from its official source.",
+    "2026-12-02: GPT-5.6 Sol on Databricks FMAPI (Priority): cache read $0.80 → $1.00, applied by the daily check from its official source.",
+    "2026-12-02: GPT-5.6 Sol on Databricks FMAPI (Priority): output $40.00 → $60.00, applied by the daily check from its official source.",
+    "2026-12-02: GPT-5.6 Sol on Databricks FMAPI (Priority): input $8.00 → $10.00, applied by the daily check from its official source.",
     "2026-10-24: DeepSeek V4.1 Flash on Databricks FMAPI: cache read $0.03 → $0.007, applied by the daily check from its official source.",
     "2026-11-14: Added Gemini 4 Hydrogen (arena #10) from the Gemini API and Vertex pricing tables at list rates ($1.50 / $7.50 Standard, $2.70 / $13.50 Priority, $0.75 / $3.75 Batch, cache reads 5% of input; US / EU multi-region +10%; no promotion published). Databricks' catalog lists databricks-gemini-4-hydrogen pay-per-token with text input only; neither DBU table prices it (availability only). Databricks retires Gemini 3.6 Flash pay-per-token on 19 Nov 2026, redirecting calls to Gemini 3.8 Flash at identical prices. OpenAI moved its data-residency region and endpoint tables to a dedicated data-residency guide, which is now monitored directly; regional processing keeps its gpt-6-luna subset in Australia / India / Japan and the +10% residency uplift is unchanged. DeepSeek's speech, file-parsing/OCR and renamed web search tables are scoped out as separate per-request products.",
     "2026-11-13: Added Claude Fable 5.2 (arena #1) at $8 / $40 with $0.20 cache reads (2.5%), $10 / $16 cache writes, Batch $4 / $20 and Fast $16 / $80, from its own sources on every selling platform: the Claude API, Databricks (⌖ DBU table, Unity Gateway), Bedrock Global CRIS, Azure Foundry (CCU, East US / Switzerland North) and Vertex global, with US / EU residency +10% everywhere. Added Mistral Large 4 (arena #47) at $0.70 / $2.10 with $0.07 cached input from the maker API; Azure sells mistral-large-4-latest directly but publishes no per-token prices (availability only). Databricks lists databricks-gemini-4-carbon pay-per-token through Unity Gateway with no DBU rates (availability only).",
