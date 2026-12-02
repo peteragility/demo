@@ -1,20 +1,20 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-01",
+  "checkedAt": "2026-12-02",
   "pages": {
     "databricks-sizing/": {
-      "checkedAt": "2026-12-01",
-      "lastSuccess": "2026-12-01",
+      "checkedAt": "2026-12-02",
+      "lastSuccess": "2026-12-02",
       "errors": 0,
       "review": 2,
       "sources": 4,
       "status": "review"
     },
     "sandbox-compare/": {
-      "checkedAt": "2026-12-01",
-      "lastSuccess": "2026-12-01",
+      "checkedAt": "2026-12-02",
+      "lastSuccess": "2026-12-02",
       "errors": 0,
-      "review": 2,
+      "review": 3,
       "sources": 10,
       "status": "review"
     }
@@ -36,6 +36,21 @@
       "error": null,
       "changes": [
         "Added record: cb783101561cc4ef80e094a2fd08320fda01fef1b191b81036f7fb96c29d488b: us-east1 (US East - South Carolina)"
+      ]
+    },
+    {
+      "id": "sandbox-e2b",
+      "url": "https://e2b.dev/",
+      "page": "sandbox-compare/",
+      "error": null,
+      "changes": [
+        "Removed record: 54d99d51891dcc8b831764378767068b02e523197aac7430c80656d47f2ae95b",
+        "Removed record: ce95bbea535c42d0fdf0ae97d342e6a804ec18ce2da971a539dc5c4d45b4b65d",
+        "Added record: 050c421cb414eccdebe0d92f0ef09617d4c970d66d5f311ed34c2959ad455a6b: with $100 in credits (+usage costs)",
+        "Added record: 2f09cb6ffc924514c5a472f5026958a6c91b384d335a393f16dcd6bd6516d1bc: +500 sandboxes per pack, up to 1,100.",
+        "Added record: 31e19c7065ba4457638b32129f65bbbaae41314270a05772d350e2e9601b016a: Extra concurrency +500 sandboxes per pack, up to 1,100. Hobby — Unavailable Pro $500/month Enterprise Included Extra concurrency +500 sandboxes per pa",
+        "Added record: 91a44a624ff60572a35e3a9925de760ac9b5ab891a389448ccb0ae217da9c6f4: Up to 8 vCPUs and 8 GiB RAM per sandbox",
+        "Added record: d90ce6a4d8c95d9b121ef20fa125fc61bffdf9e90e86d1f7db26a58f37e4af11"
       ]
     },
     {
