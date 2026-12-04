@@ -134,12 +134,14 @@
   "schema": 1,
   "checked_at": "2026-12-05",
   "last_successful_read": "2026-12-05",
-  "source": "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Fleaderboard-dataset&config=webdev&split=latest",
+  "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/webdev/latest-00000-of-00001.parquet",
   "board_id": "webdev",
   "published_at": "2026-12-02"
  },
  "databricks_coverage": [],
- "review": [],
+ "review": [
+  "Gemini 4 Argon · gcloud"
+ ],
  "issue_url": "https://github.com/peteragility/demo/issues?q=is%3Aopen+label%3Allm-pricing-review",
  "cells": {
   "amazon/ergo-1.0|alicloud": {
@@ -637,7 +639,11 @@
    "verified": "2026-12-05"
   },
   "google/gemini-4-argon|gcloud": {
-   "verified": "2026-12-05"
+   "verified": "2026-12-05",
+   "changed_at": "2026-12-05",
+   "sources": [
+    "vertex-pricing"
+   ]
   },
   "google/gemini-4-argon|official": {
    "verified": "2026-12-05"
