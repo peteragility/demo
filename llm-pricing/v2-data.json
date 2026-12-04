@@ -4203,7 +4203,12 @@
               "in": 2.5,
               "out": 7.5,
               "cache_read": 0.625,
-              "tier": "Standard pay-per-token"
+              "tier": "Standard pay-per-token",
+              "long_context": {
+                "in": 5,
+                "out": 15,
+                "cache_read": 1.25
+              }
             },
             "label": "Databricks 20% promotion"
           },
@@ -4222,17 +4227,34 @@
                   "in": 2.75,
                   "out": 8.25,
                   "cache_read": 0.6875,
-                  "tier": "Regional processing +10%"
+                  "tier": "Regional processing +10%",
+                  "long_context": {
+                    "in": 5.5,
+                    "out": 16.5,
+                    "cache_read": 1.375
+                  }
                 },
                 "label": "Databricks 20% promotion"
               },
               "id": "variant-0",
               "model_match": "confirmed",
+              "long_context": {
+                "in": 4.4,
+                "out": 13.2,
+                "cache_read": 1.1
+              },
               "endpoint": "Regional processing ⌖"
             }
           ],
           "model_id_checked_at": "2026-10-06",
           "url": "https://www.databricks.com/product/pricing/proprietary-foundation-model-serving",
+          "context_threshold": 200000,
+          "context_threshold_inclusive": true,
+          "long_context": {
+            "in": 4,
+            "out": 12,
+            "cache_read": 1
+          },
           "endpoint": "Default",
           "endpoints": {
             "checked_at": "2026-10-31",
@@ -7252,21 +7274,30 @@
           "tier": "Standard pay-per-token",
           "src": "dbx_oss",
           "status": "priced",
-          "model_id": "databricks-deepseek-v4-1-flash",
+          "model_id": "databricks-deepseek-v4-1-flash-1017",
           "model_match": "confirmed",
           "comparison_scope": "global",
           "service_tier": "standard",
-          "pricing_checked_at": "2026-10-24",
-          "availability_checked_at": "2026-10-21",
+          "pricing_checked_at": "2026-12-04",
+          "availability_checked_at": "2026-12-04",
           "model_id_source": "dbx_models",
-          "model_id_checked_at": "2026-10-09",
+          "model_id_checked_at": "2026-12-04",
           "dbu_rate_basis": 0.07,
-          "retires_on": "2026-11-19",
-          "replacement": [
-            "DeepSeek V4.1 Flash (1017)"
-          ],
-          "retirement_src": "dbx_retirement",
           "url": "https://www.databricks.com/product/pricing/foundation-model-serving",
+          "variants": [
+            {
+              "in": 0.525,
+              "out": 2.1,
+              "cache_read": 0.01225,
+              "label": "Priority · 1017 checkpoint",
+              "comparison_scope": "global",
+              "service_tier": "priority",
+              "pricing_checked_at": "2026-12-04",
+              "model_match": "confirmed",
+              "endpoint": "Default",
+              "id": "variant-0"
+            }
+          ],
           "endpoint": "Default",
           "endpoints": {
             "checked_at": "2026-10-31",
@@ -7328,24 +7359,10 @@
               ]
             ],
             "ids": [
-              "databricks-deepseek-v4-1-flash",
-              "databricks-deepseek-v4-1-flash-1017 (separate checkpoint; priced in the DBU table)"
+              "databricks-deepseek-v4-1-flash-1017"
             ],
             "cache_write": "input-rate"
-          },
-          "variants": [
-            {
-              "in": 0.525,
-              "out": 2.1,
-              "cache_read": 0.01225,
-              "label": "Priority · 1017 checkpoint",
-              "comparison_scope": "global",
-              "service_tier": "priority",
-              "pricing_checked_at": "2026-11-13",
-              "model_match": "confirmed",
-              "endpoint": "Default"
-            }
-          ]
+          }
         },
         "official": {
           "in": 0.3,
@@ -8067,17 +8084,7 @@
           }
         }
       },
-      "model_key": "deepseek/deepseek-v4.1-flash",
-      "notices": [
-        {
-          "text": "Retires on Databricks 19 Nov 2026 · use DeepSeek V4.1 Flash (1017)",
-          "until": "2026-11-18"
-        },
-        {
-          "text": "Retired on Databricks 19 Nov 2026 · use DeepSeek V4.1 Flash (1017)",
-          "from": "2026-11-19"
-        }
-      ]
+      "model_key": "deepseek/deepseek-v4.1-flash"
     },
     "deepseek/deepseek-v4-flash": {
       "name": "DeepSeek V4 Flash (0731)",
@@ -16482,64 +16489,49 @@
       "unit": "USD/1M",
       "platforms": {
         "databricks": {
-          "in": 4.0,
-          "out": 20.0,
-          "cache_read": 0.4,
-          "cache_write": 5.0,
-          "tier": "Standard · short context",
+          "in": 5.0,
+          "out": 30.0,
+          "cache_read": 0.5,
+          "cache_write": 6.25,
+          "tier": "Standard pay-per-token",
           "variants": [
             {
-              "label": "Long context",
-              "in": 8.0,
-              "out": 30.0,
-              "cache_read": 0.8,
-              "id": "variant-0",
-              "pricing_checked_at": "2026-10-09",
-              "comparison_scope": "global",
-              "service_tier": "standard",
-              "context_only": true,
-              "model_match": "confirmed",
-              "endpoint": "Default"
-            },
-            {
-              "label": "Priority",
               "in": 10.0,
               "out": 60.0,
               "cache_read": 1.0,
-              "id": "variant-1",
-              "pricing_checked_at": "2026-12-02",
+              "cache_write": 12.5,
+              "label": "Priority",
               "comparison_scope": "global",
               "service_tier": "priority",
-              "valid_through": "2026-11-21",
-              "model_match": "confirmed",
-              "cache_write": 12.5,
+              "pricing_checked_at": "2026-12-04",
               "long_context": {
                 "in": 20.0,
                 "out": 90.0,
                 "cache_read": 2.0,
                 "cache_write": 25.0
               },
-              "endpoint": "Default"
+              "endpoint": "Default",
+              "id": "variant-0",
+              "model_match": "confirmed"
             },
             {
+              "in": 5.5,
+              "out": 33.0,
+              "cache_read": 0.55,
+              "cache_write": 6.875,
               "label": "Regional processing ⌖ +10%",
-              "in": 4.4,
-              "out": 22.0,
-              "cache_read": 0.44,
-              "id": "variant-2",
-              "pricing_checked_at": "2026-10-09",
               "comparison_scope": "regional",
               "service_tier": "standard",
-              "valid_through": "2026-11-21",
-              "model_match": "confirmed",
-              "cache_write": 5.5,
+              "pricing_checked_at": "2026-12-04",
               "long_context": {
-                "in": 8.8,
-                "out": 33.0,
-                "cache_read": 0.88,
-                "cache_write": 11.0
+                "in": 11.0,
+                "out": 49.5,
+                "cache_read": 1.1,
+                "cache_write": 13.75
               },
-              "endpoint": "Regional processing ⌖"
+              "endpoint": "Regional processing ⌖",
+              "id": "variant-1",
+              "model_match": "confirmed"
             },
             {
               "in": 11.0,
@@ -16555,11 +16547,10 @@
               "label": "Regional processing ⌖ Priority",
               "comparison_scope": "regional",
               "service_tier": "priority",
-              "pricing_checked_at": "2026-12-02",
+              "pricing_checked_at": "2026-12-04",
               "derived": "Priority × 1.1 (Databricks regional-processing uplift)",
-              "valid_through": "2026-11-21",
               "endpoint": "Regional processing ⌖",
-              "id": "variant-3",
+              "id": "variant-2",
               "model_match": "confirmed"
             }
           ],
@@ -16569,34 +16560,17 @@
           "model_match": "confirmed",
           "comparison_scope": "global",
           "service_tier": "standard",
-          "pricing_checked_at": "2026-10-09",
-          "availability_checked_at": "2026-09-28",
+          "pricing_checked_at": "2026-12-04",
+          "availability_checked_at": "2026-12-04",
           "model_id_source": "dbx_models",
           "model_id_checked_at": "2026-10-09",
           "dbu_rate_basis": 0.07,
           "context_threshold": 272000,
           "long_context": {
-            "in": 8,
-            "out": 30,
-            "cache_read": 0.8,
-            "cache_write": 10
-          },
-          "promotion": {
-            "ends_on": "2026-11-21",
-            "after": {
-              "in": 5,
-              "out": 30,
-              "cache_read": 0.5,
-              "cache_write": 6.25,
-              "long_context": {
-                "in": 10,
-                "out": 45,
-                "cache_read": 1,
-                "cache_write": 12.5
-              },
-              "tier": "Standard · short context"
-            },
-            "label": "GPT-5.6 Sol promotion"
+            "in": 10.0,
+            "out": 45.0,
+            "cache_read": 1.0,
+            "cache_write": 12.5
           },
           "url": "https://www.databricks.com/product/pricing/proprietary-foundation-model-serving",
           "endpoint": "Default",
@@ -16672,167 +16646,160 @@
           }
         },
         "official": {
-          "in": 4.0,
-          "out": 20.0,
-          "cache_read": 0.4,
-          "cache_write": 5.0,
-          "tier": "Standard · short context",
+          "in": 5.0,
+          "out": 30.0,
+          "cache_read": 0.5,
+          "cache_write": 6.25,
+          "tier": "Standard · ≤272K input",
           "variants": [
             {
-              "in": 2.0,
-              "out": 10.0,
-              "cache_read": 0.2,
-              "cache_write": 2.5,
+              "in": 2.5,
+              "out": 15.0,
+              "cache_read": 0.25,
+              "cache_write": 3.125,
               "label": "Global (api.openai.com) · Batch",
               "comparison_scope": "global",
               "service_tier": "batch",
-              "pricing_checked_at": "2026-10-21",
+              "pricing_checked_at": "2026-12-04",
+              "cache_write_12h": 6.25,
               "endpoint": "Global (api.openai.com)",
               "long_context": {
-                "in": 4.0,
-                "out": 15.0,
-                "cache_read": 0.4,
-                "cache_write": 5.0,
-                "cache_write_12h": 10.0
+                "in": 5.0,
+                "out": 22.5,
+                "cache_read": 0.5,
+                "cache_write": 6.25,
+                "cache_write_12h": 12.5
               },
               "id": "variant-0",
-              "model_match": "confirmed",
-              "valid_through": "2026-11-30",
-              "cache_write_12h": 5.0
+              "model_match": "confirmed"
             },
             {
-              "in": 2.0,
-              "out": 10.0,
-              "cache_read": 0.2,
-              "cache_write": 2.5,
+              "in": 2.5,
+              "out": 15.0,
+              "cache_read": 0.25,
+              "cache_write": 3.125,
               "label": "Global (api.openai.com) · Flex",
               "comparison_scope": "global",
               "service_tier": "flex",
-              "pricing_checked_at": "2026-10-21",
+              "pricing_checked_at": "2026-12-04",
+              "cache_write_12h": 6.25,
               "endpoint": "Global (api.openai.com)",
               "long_context": {
-                "in": 4.0,
-                "out": 15.0,
-                "cache_read": 0.4,
-                "cache_write": 5.0,
-                "cache_write_12h": 10.0
+                "in": 5.0,
+                "out": 22.5,
+                "cache_read": 0.5,
+                "cache_write": 6.25,
+                "cache_write_12h": 12.5
               },
               "id": "variant-1",
-              "model_match": "confirmed",
-              "valid_through": "2026-11-30",
-              "cache_write_12h": 5.0
+              "model_match": "confirmed"
             },
             {
-              "in": 8.0,
-              "out": 40.0,
-              "cache_read": 0.8,
-              "cache_write": 10.0,
+              "in": 10.0,
+              "out": 60.0,
+              "cache_read": 1.0,
+              "cache_write": 12.5,
               "label": "Global (api.openai.com) · Fast",
               "comparison_scope": "global",
               "service_tier": "priority",
-              "pricing_checked_at": "2026-10-21",
+              "pricing_checked_at": "2026-12-04",
+              "cache_write_12h": 25.0,
               "endpoint": "Global (api.openai.com)",
               "tier_label": "Fast",
               "long_context": {
-                "in": 16.0,
-                "out": 60.0,
-                "cache_read": 1.6,
-                "cache_write": 20.0,
-                "cache_write_12h": 40.0
+                "in": 20.0,
+                "out": 90.0,
+                "cache_read": 2.0,
+                "cache_write": 25.0,
+                "cache_write_12h": 50.0
               },
               "id": "variant-2",
-              "model_match": "confirmed",
-              "valid_through": "2026-11-30",
-              "cache_write_12h": 20.0
+              "model_match": "confirmed"
             },
             {
-              "in": 4.4,
-              "out": 22.0,
-              "cache_read": 0.44,
-              "cache_write": 5.5,
+              "in": 5.5,
+              "out": 33.0,
+              "cache_read": 0.55,
+              "cache_write": 6.875,
               "label": "Regional processing (US / EU) · Standard",
               "comparison_scope": "geographic",
               "service_tier": "standard",
-              "pricing_checked_at": "2026-10-21",
+              "pricing_checked_at": "2026-12-04",
+              "cache_write_12h": 13.75,
               "endpoint": "Regional processing (US / EU)",
               "long_context": {
-                "in": 8.8,
-                "out": 33.0,
-                "cache_read": 0.88,
-                "cache_write": 11.0,
-                "cache_write_12h": 22.0
+                "in": 11.0,
+                "out": 49.5,
+                "cache_read": 1.1,
+                "cache_write": 13.75,
+                "cache_write_12h": 27.5
               },
               "id": "variant-3",
-              "model_match": "confirmed",
-              "valid_through": "2026-11-30",
-              "cache_write_12h": 11.0
+              "model_match": "confirmed"
             },
             {
-              "in": 2.2,
-              "out": 11.0,
-              "cache_read": 0.22,
-              "cache_write": 2.75,
+              "in": 2.75,
+              "out": 16.5,
+              "cache_read": 0.275,
+              "cache_write": 3.4375,
               "label": "Regional processing (US / EU) · Batch",
               "comparison_scope": "geographic",
               "service_tier": "batch",
-              "pricing_checked_at": "2026-10-21",
+              "pricing_checked_at": "2026-12-04",
+              "cache_write_12h": 6.875,
               "endpoint": "Regional processing (US / EU)",
               "long_context": {
-                "in": 4.4,
-                "out": 16.5,
-                "cache_read": 0.44,
-                "cache_write": 5.5,
-                "cache_write_12h": 11.0
+                "in": 5.5,
+                "out": 24.75,
+                "cache_read": 0.55,
+                "cache_write": 6.875,
+                "cache_write_12h": 13.75
               },
               "id": "variant-4",
-              "model_match": "confirmed",
-              "valid_through": "2026-11-30",
-              "cache_write_12h": 5.5
+              "model_match": "confirmed"
             },
             {
-              "in": 8.8,
-              "out": 44.0,
-              "cache_read": 0.88,
-              "cache_write": 11.0,
+              "in": 11.0,
+              "out": 66.0,
+              "cache_read": 1.1,
+              "cache_write": 13.75,
               "label": "Regional processing (US / EU) · Fast",
               "comparison_scope": "geographic",
               "service_tier": "priority",
-              "pricing_checked_at": "2026-10-21",
+              "pricing_checked_at": "2026-12-04",
+              "cache_write_12h": 27.5,
               "endpoint": "Regional processing (US / EU)",
               "tier_label": "Fast",
               "long_context": {
-                "in": 17.6,
-                "out": 66.0,
-                "cache_read": 1.76,
-                "cache_write": 22.0,
-                "cache_write_12h": 44.0
+                "in": 22.0,
+                "out": 99.0,
+                "cache_read": 2.2,
+                "cache_write": 27.5,
+                "cache_write_12h": 55.0
               },
               "id": "variant-5",
-              "model_match": "confirmed",
-              "valid_through": "2026-11-30",
-              "cache_write_12h": 22.0
+              "model_match": "confirmed"
             },
             {
-              "in": 4.4,
-              "out": 22.0,
-              "cache_read": 0.44,
-              "cache_write": 5.5,
+              "in": 5.5,
+              "out": 33.0,
+              "cache_read": 0.55,
+              "cache_write": 6.875,
               "label": "Data residency, storage only · Standard",
               "comparison_scope": "global",
               "service_tier": "standard",
-              "pricing_checked_at": "2026-10-21",
+              "pricing_checked_at": "2026-12-04",
+              "cache_write_12h": 13.75,
               "endpoint": "Data residency, storage only",
               "long_context": {
-                "in": 8.8,
-                "out": 33.0,
-                "cache_read": 0.88,
-                "cache_write": 11.0,
-                "cache_write_12h": 22.0
+                "in": 11.0,
+                "out": 49.5,
+                "cache_read": 1.1,
+                "cache_write": 13.75,
+                "cache_write_12h": 27.5
               },
               "id": "variant-6",
-              "model_match": "confirmed",
-              "valid_through": "2026-11-30",
-              "cache_write_12h": 11.0
+              "model_match": "confirmed"
             }
           ],
           "src": "openai",
@@ -16841,23 +16808,24 @@
           "model_match": "confirmed",
           "comparison_scope": "global",
           "service_tier": "standard",
-          "pricing_checked_at": "2026-10-21",
-          "availability_checked_at": "2026-10-04",
+          "pricing_checked_at": "2026-12-04",
+          "availability_checked_at": "2026-12-04",
           "model_id_source": "openai",
           "model_id_checked_at": "2026-10-09",
           "context_threshold": 272000,
           "long_context": {
-            "in": 8.0,
-            "out": 30.0,
-            "cache_read": 0.8,
-            "cache_write": 10.0,
-            "cache_write_12h": 20.0
+            "in": 10.0,
+            "out": 45.0,
+            "cache_read": 1.0,
+            "cache_write": 12.5,
+            "cache_write_12h": 25.0
           },
           "cache_storage": 0,
           "url": "https://developers.openai.com/api/docs/pricing",
+          "cache_write_12h": 12.5,
           "endpoint": "Global (api.openai.com)",
           "endpoints": {
-            "checked_at": "2026-10-04",
+            "checked_at": "2026-12-04",
             "src": [
               "api_west_openai_countries",
               "api_west_openai_pricing",
@@ -16906,7 +16874,7 @@
             "notes": [
               [
                 "Promotion",
-                "$4/$20 is promotional pricing 'available until November 30, 2026'; the later price is not published."
+                "Promotional $4/$20 rates ended 30 Nov 2026; Standard list rates ($5/$30) apply from 1 Dec 2026."
               ],
               [
                 "Tiers",
@@ -16927,9 +16895,7 @@
             ],
             "cache_write": "priced",
             "cache_write_ttl": "30m"
-          },
-          "valid_through": "2026-11-30",
-          "cache_write_12h": 10.0
+          }
         },
         "bedrock": {
           "in": 4.0,
@@ -17262,13 +17228,7 @@
           "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
         }
       },
-      "model_key": "openai/gpt-5.6-sol",
-      "notices": [
-        {
-          "text": "Promo through 21 Nov 2026, then $5 / $30",
-          "until": "2026-11-21"
-        }
-      ]
+      "model_key": "openai/gpt-5.6-sol"
     },
     "openai/gpt-5.6-terra": {
       "name": "GPT-5.6 Terra",
@@ -21839,8 +21799,8 @@
           "model_id": null,
           "note": null,
           "status": "priced",
-          "pricing_checked_at": "2026-10-04",
-          "availability_checked_at": "2026-10-04",
+          "pricing_checked_at": "2026-12-04",
+          "availability_checked_at": "2026-12-04",
           "comparison_scope": "global",
           "service_tier": "standard",
           "model_match": "confirmed",
@@ -21854,25 +21814,9 @@
               "label": "Claude API · global · Batch",
               "comparison_scope": "global",
               "service_tier": "batch",
-              "pricing_checked_at": "2026-10-04",
+              "pricing_checked_at": "2026-12-04",
               "endpoint": "Claude API · global",
               "id": "variant-0",
-              "model_match": "confirmed"
-            },
-            {
-              "in": 10.0,
-              "out": 50.0,
-              "cache_read": 1.0,
-              "cache_write": 12.5,
-              "cache_write_1h": 20.0,
-              "label": "Claude API · global · Fast",
-              "comparison_scope": "global",
-              "service_tier": "priority",
-              "pricing_checked_at": "2026-10-04",
-              "endpoint": "Claude API · global",
-              "tier_label": "Fast",
-              "valid_through": "2026-11-30",
-              "id": "variant-1",
               "model_match": "confirmed"
             },
             {
@@ -21884,9 +21828,9 @@
               "label": "US-only inference · Standard",
               "comparison_scope": "geographic",
               "service_tier": "standard",
-              "pricing_checked_at": "2026-10-04",
+              "pricing_checked_at": "2026-12-04",
               "endpoint": "US-only inference",
-              "id": "variant-2",
+              "id": "variant-1",
               "model_match": "confirmed"
             },
             {
@@ -21898,32 +21842,16 @@
               "label": "US-only inference · Batch",
               "comparison_scope": "geographic",
               "service_tier": "batch",
-              "pricing_checked_at": "2026-10-04",
+              "pricing_checked_at": "2026-12-04",
               "endpoint": "US-only inference",
-              "id": "variant-3",
-              "model_match": "confirmed"
-            },
-            {
-              "in": 11.0,
-              "out": 55.0,
-              "cache_read": 1.1,
-              "cache_write": 13.75,
-              "cache_write_1h": 22.0,
-              "label": "US-only inference · Fast",
-              "comparison_scope": "geographic",
-              "service_tier": "priority",
-              "pricing_checked_at": "2026-10-04",
-              "endpoint": "US-only inference",
-              "tier_label": "Fast",
-              "valid_through": "2026-11-30",
-              "id": "variant-4",
+              "id": "variant-2",
               "model_match": "confirmed"
             }
           ],
           "url": "https://platform.claude.com/docs/en/about-claude/pricing",
           "endpoint": "Claude API · global",
           "endpoints": {
-            "checked_at": "2026-10-04",
+            "checked_at": "2026-12-04",
             "src": [
               "api_west_anthropic_countries",
               "api_west_anthropic_fast",
@@ -21967,7 +21895,7 @@
             "notes": [
               [
                 "Tiers",
-                "Fast mode (research preview, access by request) costs $10/$50; not available with Batch or Priority Tier. Fast mode is deprecated and will be removed on 30 November 2026; requests with speed \"fast\" will then error. Migrate to Opus 5.5."
+                "Fast mode for Claude Opus 4.8 was removed on 30 November 2026. Batch API costs 50% of Standard."
               ],
               [
                 "Caching",
@@ -28045,33 +27973,30 @@
           "url": "https://ai.google.dev/gemini-api/docs/pricing"
         },
         "bedrock": {
-          "status": "unverified",
-          "note": "No verified Gemini 4 Argon offer in the reviewed platform sources.",
+          "status": "unavailable",
           "src": "aws",
-          "model_id": null,
-          "available": null,
+          "note": "Bedrock does not offer Google Gemini models.",
           "pricing_checked_at": null,
-          "availability_checked_at": "2026-10-14",
+          "availability_checked_at": "2026-12-04",
+          "model_id": null,
           "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json"
         },
         "azure_foundry": {
-          "status": "unverified",
-          "note": "No verified Gemini 4 Argon offer in the reviewed platform sources.",
+          "status": "unavailable",
           "src": "azure",
-          "model_id": null,
-          "available": null,
+          "note": "Azure Foundry does not offer Google Gemini models.",
           "pricing_checked_at": null,
-          "availability_checked_at": "2026-10-14",
+          "availability_checked_at": "2026-12-04",
+          "model_id": null,
           "url": "https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20%27Foundry%20Models%27"
         },
         "fireworks": {
-          "status": "unverified",
-          "note": "No verified Gemini 4 Argon offer in the reviewed platform sources.",
+          "status": "unavailable",
           "src": "fireworks_nexus",
-          "model_id": null,
-          "available": null,
+          "note": "Fireworks sells open models only; no Google Gemini offer.",
           "pricing_checked_at": null,
-          "availability_checked_at": "2026-10-14",
+          "availability_checked_at": "2026-12-04",
+          "model_id": null,
           "url": "https://docs.fireworks.ai/nexus/provider-keys"
         },
         "gcloud": {
@@ -28293,13 +28218,12 @@
           "url": "https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing"
         },
         "alicloud": {
-          "status": "unverified",
-          "note": "No verified Gemini 4 Argon offer in the reviewed platform sources.",
+          "status": "unavailable",
           "src": "ali",
-          "model_id": null,
-          "available": null,
+          "note": "Alibaba Model Studio does not offer Google Gemini models.",
           "pricing_checked_at": null,
-          "availability_checked_at": "2026-10-14",
+          "availability_checked_at": "2026-12-04",
+          "model_id": null,
           "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
         }
       }
@@ -28763,15 +28687,135 @@
           "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-1-terra.html"
         },
         "azure_foundry": {
-          "status": "unverified",
-          "note": "The regional catalog lists version 2026-10-26; exact token prices remain unverified.",
-          "src": "az_learn_regions",
+          "in": 1.0,
+          "out": 5.0,
+          "cache_read": 0.05,
+          "cache_write": 1.25,
+          "src": "az_retail",
+          "tier": "Global Standard",
           "model_id": "gpt-6.1-terra",
-          "available": true,
-          "pricing_checked_at": null,
-          "availability_checked_at": "2026-10-29",
-          "model_id_checked_at": "2026-10-29",
-          "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability"
+          "note": null,
+          "status": "priced",
+          "pricing_checked_at": "2026-12-04",
+          "availability_checked_at": "2026-12-04",
+          "comparison_scope": "global",
+          "service_tier": "standard",
+          "model_match": "confirmed",
+          "cache_write_12h": 2.5,
+          "long_context": {
+            "in": 2.0,
+            "out": 7.5,
+            "cache_read": 0.1,
+            "cache_write": 2.5,
+            "cache_write_12h": 5.0
+          },
+          "context_threshold": 272000,
+          "context_threshold_inclusive": false,
+          "url": "https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20%27Foundry%20Models%27",
+          "endpoint": "Global Standard",
+          "variants": [
+            {
+              "in": 1.1,
+              "out": 5.5,
+              "cache_read": 0.055,
+              "cache_write": 1.375,
+              "label": "Data Zone US · Standard",
+              "comparison_scope": "geographic",
+              "service_tier": "standard",
+              "pricing_checked_at": "2026-12-04",
+              "cache_write_12h": 2.75,
+              "endpoint": "Data Zone US",
+              "long_context": {
+                "in": 2.2,
+                "out": 8.25,
+                "cache_read": 0.11,
+                "cache_write": 2.75,
+                "cache_write_12h": 5.5
+              },
+              "id": "variant-0",
+              "model_match": "confirmed"
+            },
+            {
+              "in": 1.2,
+              "out": 6.0,
+              "cache_read": 0.06,
+              "cache_write": 1.5,
+              "label": "Data Zone EU / APAC · Standard",
+              "comparison_scope": "geographic",
+              "service_tier": "standard",
+              "pricing_checked_at": "2026-12-04",
+              "endpoint": "Data Zone EU / APAC",
+              "long_context": {
+                "in": 2.4,
+                "out": 9.0,
+                "cache_read": 0.12,
+                "cache_write": 3.0
+              },
+              "id": "variant-1",
+              "model_match": "confirmed"
+            }
+          ],
+          "endpoints": {
+            "checked_at": "2026-12-04",
+            "src": [
+              "az_retail",
+              "az_learn_regions"
+            ],
+            "regions": [
+              [
+                "Americas",
+                "global",
+                "Global Standard",
+                "Azure regions listed in the Models Sold Directly catalog (e.g. East US, East US 2, Central US, South Central US, West US, West US 3, Canada, Brazil)"
+              ],
+              [
+                "Americas",
+                "geo",
+                "Data Zone US",
+                "US Data Zone (+10% vs Global Standard)"
+              ],
+              [
+                "Europe",
+                "geo",
+                "Data Zone EU",
+                "EU Data Zone (+20% vs Global Standard)"
+              ],
+              [
+                "APAC",
+                "geo",
+                "Data Zone APAC",
+                "APAC Data Zone (+20% vs Global Standard)"
+              ]
+            ],
+            "hk": [
+              "none",
+              "No Hong Kong (East Asia) deployment; nearest is Southeast Asia (Singapore)"
+            ],
+            "tw": [
+              "none",
+              "No Azure region in Taiwan"
+            ],
+            "notes": [
+              [
+                "Billing",
+                "Verified from Azure Retail Prices API (product Azure OpenAI GPT6, SKU prefix '61 terra')."
+              ],
+              [
+                "Residency",
+                "Data Zone costs +10% in the US zone and +20% in EU/APAC zones versus Global Standard."
+              ],
+              [
+                "Caching",
+                "Cached input is 5% of input; 30m cache writes cost 1.25x input and 12h writes cost 2.5x input."
+              ]
+            ],
+            "ids": [
+              "gpt-6.1-terra (model; version 2026-10-26)",
+              "Deployment SKUs: GlobalStandard, DataZoneStandard"
+            ],
+            "cache_write": "priced"
+          },
+          "model_id_checked_at": "2026-10-09"
         },
         "gcloud": {
           "status": "unavailable",
@@ -29005,37 +29049,61 @@
           "url": "https://docs.fireworks.ai/serverless/pricing"
         },
         "databricks": {
-          "in": 2.0,
-          "out": 10.0,
+          "in": 2,
+          "out": 10,
           "cache_read": 0.2,
-          "src": "dbx_models",
+          "src": "dbx_oss",
           "tier": "Standard pay-per-token",
           "model_id": "databricks-kimi-k3-1-pro",
           "note": null,
           "status": "priced",
-          "pricing_checked_at": "2026-11-06",
-          "availability_checked_at": "2026-11-06",
+          "pricing_checked_at": "2026-12-04",
+          "availability_checked_at": "2026-12-04",
           "comparison_scope": "global",
           "service_tier": "standard",
           "model_match": "confirmed",
           "model_id_source": "dbx_models",
           "dbu_rate_basis": 0.07,
-          "model_id_checked_at": "2026-11-06",
-          "url": "https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models",
           "variants": [
             {
+              "in": 3.5,
+              "out": 17.5,
+              "cache_read": 0.35,
+              "label": "Priority",
+              "comparison_scope": "global",
+              "service_tier": "priority",
+              "pricing_checked_at": "2026-12-04",
+              "endpoint": "Default",
+              "id": "variant-0",
+              "model_match": "confirmed"
+            },
+            {
+              "in": 2.2,
+              "out": 11,
+              "cache_read": 0.22,
               "label": "Regional processing ⌖ +10%",
               "comparison_scope": "regional",
               "service_tier": "standard",
-              "pricing_checked_at": "2026-11-06",
-              "in": 2.2,
-              "out": 11.0,
-              "cache_read": 0.22,
+              "pricing_checked_at": "2026-12-04",
               "endpoint": "Regional processing ⌖",
-              "id": "variant-0",
+              "id": "variant-1",
+              "model_match": "confirmed"
+            },
+            {
+              "in": 3.85,
+              "out": 19.25,
+              "cache_read": 0.385,
+              "label": "Regional processing ⌖ Priority",
+              "comparison_scope": "regional",
+              "service_tier": "priority",
+              "pricing_checked_at": "2026-12-04",
+              "derived": "Priority × 1.1 (Databricks regional-processing uplift)",
+              "endpoint": "Regional processing ⌖",
+              "id": "variant-2",
               "model_match": "confirmed"
             }
           ],
+          "model_id_checked_at": "2026-12-04",
           "endpoint": "Default",
           "endpoints": {
             "checked_at": "2026-11-05",
@@ -29074,7 +29142,8 @@
               "databricks-kimi-k3-1-pro"
             ],
             "cache_write": "input-rate"
-          }
+          },
+          "url": "https://www.databricks.com/product/pricing/foundation-model-serving"
         },
         "bedrock": {
           "in": 4,
@@ -29360,16 +29429,141 @@
       ],
       "platforms": {
         "databricks": {
-          "status": "unverified",
-          "note": "Available through Unity Gateway pay-per-token (system.ai.gemini-4-carbon); no Gemini 4 Carbon rates are published in the checked Databricks DBU tables.",
+          "in": 5,
+          "out": 25,
+          "cache_read": 0.25,
           "src": "dbx_prop",
+          "tier": "Standard pay-per-token",
           "model_id": "databricks-gemini-4-carbon",
-          "available": true,
-          "pricing_checked_at": null,
-          "availability_checked_at": "2026-11-13",
-          "model_id_source": "dbx_models",
-          "model_id_checked_at": "2026-11-13",
+          "note": null,
+          "status": "priced",
+          "pricing_checked_at": "2026-12-04",
+          "availability_checked_at": "2026-12-04",
+          "comparison_scope": "global",
+          "service_tier": "standard",
           "model_match": "confirmed",
+          "model_id_source": "dbx_models",
+          "dbu_rate_basis": 0.07,
+          "variants": [
+            {
+              "in": 9,
+              "out": 45,
+              "cache_read": 0.45,
+              "label": "Priority",
+              "comparison_scope": "global",
+              "service_tier": "priority",
+              "pricing_checked_at": "2026-12-04",
+              "endpoint": "Default",
+              "id": "variant-0",
+              "model_match": "confirmed"
+            },
+            {
+              "in": 5.5,
+              "out": 27.5,
+              "cache_read": 0.275,
+              "label": "Regional processing ⌖ +10%",
+              "comparison_scope": "regional",
+              "service_tier": "standard",
+              "pricing_checked_at": "2026-12-04",
+              "endpoint": "Regional processing ⌖",
+              "id": "variant-1",
+              "model_match": "confirmed"
+            },
+            {
+              "in": 9.9,
+              "out": 49.5,
+              "cache_read": 0.495,
+              "label": "Regional processing ⌖ Priority",
+              "comparison_scope": "regional",
+              "service_tier": "priority",
+              "pricing_checked_at": "2026-12-04",
+              "derived": "Priority × 1.1 (Databricks regional-processing uplift)",
+              "endpoint": "Regional processing ⌖",
+              "id": "variant-2",
+              "model_match": "confirmed"
+            }
+          ],
+          "model_id_checked_at": "2026-12-04",
+          "endpoint": "Default",
+          "endpoints": {
+            "checked_at": "2026-12-05",
+            "src": [
+              "dbx_region",
+              "dbx_region_azure",
+              "dbx_region_gcp"
+            ],
+            "regions": [
+              [
+                "Americas",
+                "in-region",
+                "In-region",
+                "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+              ],
+              [
+                "Americas",
+                "global",
+                "Cross-geo",
+                "Azure Canada Central, Brazil South"
+              ],
+              [
+                "Europe",
+                "in-region",
+                "In-region",
+                "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North · GCP London, Frankfurt"
+              ],
+              [
+                "Europe",
+                "global",
+                "Cross-geo",
+                "Azure UK South"
+              ],
+              [
+                "APAC",
+                "global",
+                "Cross-geo",
+                "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East · GCP Mumbai, Singapore"
+              ]
+            ],
+            "hk": [
+              "routed",
+              "Azure East Asia (Hong Kong) through cross-geo routing"
+            ],
+            "tw": [
+              "none",
+              "No Taiwan region in Databricks' model-serving tables"
+            ],
+            "notes": [
+              [
+                "Gateway",
+                "Available through Unity Gateway only; use system.ai.gemini-4-carbon in requests (direct queries to databricks-gemini-4-carbon are not supported)."
+              ],
+              [
+                "Caching",
+                "Cache reads cost $0.25 (Standard) / $0.45 (Priority) per 1M tokens; no cache-write fee is published."
+              ],
+              [
+                "Residency",
+                "Cross-geo regions need cross-geography routing enabled; Databricks serves them based on GPU availability."
+              ],
+              [
+                "Regional processing",
+                "With regional processing (data residency) enabled, ⌖ models are charged 10% more."
+              ],
+              [
+                "Azure",
+                "Azure Databricks provides access through ADI Services, provided by Databricks (†)."
+              ],
+              [
+                "Billing",
+                "DBU list rate $0.07 per DBU; committed-use discounts lower it."
+              ]
+            ],
+            "ids": [
+              "system.ai.gemini-4-carbon (Unity Gateway model service name; use it in requests)",
+              "databricks-gemini-4-carbon (catalog endpoint; direct queries are not supported)"
+            ],
+            "cache_write": "input-rate"
+          },
           "url": "https://www.databricks.com/product/pricing/proprietary-foundation-model-serving"
         },
         "official": {
@@ -29517,33 +29711,30 @@
           "url": "https://ai.google.dev/gemini-api/docs/pricing"
         },
         "bedrock": {
-          "status": "unverified",
-          "note": "No verified Gemini 4 Carbon offer in the reviewed platform sources.",
+          "status": "unavailable",
           "src": "aws",
-          "model_id": null,
-          "available": null,
+          "note": "Bedrock does not offer Google Gemini models.",
           "pricing_checked_at": null,
-          "availability_checked_at": "2026-11-11",
+          "availability_checked_at": "2026-12-04",
+          "model_id": null,
           "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json"
         },
         "azure_foundry": {
-          "status": "unverified",
-          "note": "No verified Gemini 4 Carbon offer in the reviewed platform sources.",
+          "status": "unavailable",
           "src": "azure",
-          "model_id": null,
-          "available": null,
+          "note": "Azure Foundry does not offer Google Gemini models.",
           "pricing_checked_at": null,
-          "availability_checked_at": "2026-11-11",
+          "availability_checked_at": "2026-12-04",
+          "model_id": null,
           "url": "https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20%27Foundry%20Models%27"
         },
         "fireworks": {
-          "status": "unverified",
-          "note": "No verified Gemini 4 Carbon offer in the reviewed platform sources.",
+          "status": "unavailable",
           "src": "fireworks_nexus",
-          "model_id": null,
-          "available": null,
+          "note": "Fireworks sells open models only; no Google Gemini offer.",
           "pricing_checked_at": null,
-          "availability_checked_at": "2026-11-11",
+          "availability_checked_at": "2026-12-04",
+          "model_id": null,
           "url": "https://docs.fireworks.ai/nexus/provider-keys"
         },
         "gcloud": {
@@ -29748,13 +29939,12 @@
           "url": "https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing"
         },
         "alicloud": {
-          "status": "unverified",
-          "note": "No verified Gemini 4 Carbon offer in the reviewed platform sources.",
+          "status": "unavailable",
           "src": "ali",
-          "model_id": null,
-          "available": null,
+          "note": "Alibaba Model Studio does not offer Google Gemini models.",
           "pricing_checked_at": null,
-          "availability_checked_at": "2026-11-11",
+          "availability_checked_at": "2026-12-04",
+          "model_id": null,
           "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
         }
       }
@@ -29772,16 +29962,64 @@
       ],
       "platforms": {
         "databricks": {
-          "status": "unverified",
-          "note": "Available through Unity Gateway pay-per-token (system.ai.gemini-4-hydrogen, text input only); no Gemini 4 Hydrogen rates are published in the checked Databricks DBU tables.",
+          "in": 1.875,
+          "out": 9.375,
+          "cache_read": 0.09375,
           "src": "dbx_prop",
-          "model_id": "databricks-gemini-4-hydrogen",
-          "available": true,
-          "pricing_checked_at": null,
-          "availability_checked_at": "2026-11-14",
-          "model_id_source": "dbx_models",
-          "model_id_checked_at": "2026-11-14",
+          "tier": "Standard pay-per-token",
+          "model_id": "system.ai.gemini-4-hydrogen",
+          "note": null,
+          "status": "priced",
+          "pricing_checked_at": "2026-12-04",
+          "availability_checked_at": "2026-12-04",
+          "comparison_scope": "global",
+          "service_tier": "standard",
           "model_match": "confirmed",
+          "model_id_source": "dbx_models",
+          "dbu_rate_basis": 0.07,
+          "variants": [
+            {
+              "in": 3.375,
+              "out": 16.875,
+              "cache_read": 0.16875,
+              "cache_write": 4.21875,
+              "label": "Priority",
+              "comparison_scope": "global",
+              "service_tier": "priority",
+              "pricing_checked_at": "2026-12-04",
+              "endpoint": "Default",
+              "id": "variant-0",
+              "model_match": "confirmed"
+            },
+            {
+              "in": 2.0625,
+              "out": 10.3125,
+              "cache_read": 0.103125,
+              "label": "Regional processing ⌖ +10%",
+              "comparison_scope": "regional",
+              "service_tier": "standard",
+              "pricing_checked_at": "2026-12-04",
+              "endpoint": "Regional processing ⌖",
+              "id": "variant-1",
+              "model_match": "confirmed"
+            },
+            {
+              "in": 3.7125,
+              "out": 18.5625,
+              "cache_read": 0.185625,
+              "cache_write": 4.640625,
+              "label": "Regional processing ⌖ Priority",
+              "comparison_scope": "regional",
+              "service_tier": "priority",
+              "pricing_checked_at": "2026-12-04",
+              "derived": "Priority × 1.1 (Databricks regional-processing uplift)",
+              "endpoint": "Regional processing ⌖",
+              "id": "variant-2",
+              "model_match": "confirmed"
+            }
+          ],
+          "model_id_checked_at": "2026-12-04",
+          "endpoint": "Default",
           "endpoints": {
             "checked_at": "2026-10-09",
             "src": [
@@ -29800,6 +30038,18 @@
             ],
             "notes": [
               [
+                "Gateway",
+                "Query through Unity Gateway using model service name system.ai.gemini-4-hydrogen (global endpoint; cross-geography routing required; text input only on Databricks)."
+              ],
+              [
+                "Caching",
+                "Standard cache-write pricing ($2.34375 / 33.482 DBU) is effective 12 Jan 2027 per the Databricks *** footnote, so Standard shows no cache-write charge before then; Priority table lists 60.268 DBU ($4.21875)."
+              ],
+              [
+                "Regional processing",
+                "With regional processing (data residency) enabled, ⌖ models are charged 10% more."
+              ],
+              [
                 "Regions",
                 "The endpoint is in the supported-models catalog but not yet in Databricks' region tables."
               ],
@@ -29809,7 +30059,7 @@
               ]
             ],
             "ids": [
-              "databricks-gemini-4-hydrogen"
+              "system.ai.gemini-4-hydrogen"
             ],
             "cache_write": "not-listed"
           },
@@ -29916,33 +30166,30 @@
           "url": "https://ai.google.dev/gemini-api/docs/pricing"
         },
         "bedrock": {
-          "status": "unverified",
-          "note": "No verified Gemini 4 Hydrogen offer in the reviewed platform sources.",
+          "status": "unavailable",
           "src": "aws",
-          "model_id": null,
-          "available": null,
+          "note": "Bedrock does not offer Google Gemini models.",
           "pricing_checked_at": null,
-          "availability_checked_at": "2026-11-14",
+          "availability_checked_at": "2026-12-04",
+          "model_id": null,
           "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json"
         },
         "azure_foundry": {
-          "status": "unverified",
-          "note": "No verified Gemini 4 Hydrogen offer in the reviewed platform sources.",
+          "status": "unavailable",
           "src": "azure",
-          "model_id": null,
-          "available": null,
+          "note": "Azure Foundry does not offer Google Gemini models.",
           "pricing_checked_at": null,
-          "availability_checked_at": "2026-11-14",
+          "availability_checked_at": "2026-12-04",
+          "model_id": null,
           "url": "https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20%27Foundry%20Models%27"
         },
         "fireworks": {
-          "status": "unverified",
-          "note": "No verified Gemini 4 Hydrogen offer in the reviewed platform sources.",
+          "status": "unavailable",
           "src": "fireworks_nexus",
-          "model_id": null,
-          "available": null,
+          "note": "Fireworks sells open models only; no Google Gemini offer.",
           "pricing_checked_at": null,
-          "availability_checked_at": "2026-11-14",
+          "availability_checked_at": "2026-12-04",
+          "model_id": null,
           "url": "https://docs.fireworks.ai/nexus/provider-keys"
         },
         "gcloud": {
@@ -30083,13 +30330,12 @@
           "url": "https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing"
         },
         "alicloud": {
-          "status": "unverified",
-          "note": "No verified Gemini 4 Hydrogen offer in the reviewed platform sources.",
+          "status": "unavailable",
           "src": "ali",
-          "model_id": null,
-          "available": null,
+          "note": "Alibaba Model Studio does not offer Google Gemini models.",
           "pricing_checked_at": null,
-          "availability_checked_at": "2026-11-14",
+          "availability_checked_at": "2026-12-04",
+          "model_id": null,
           "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
         }
       }
@@ -30552,7 +30798,8 @@
               ]
             ],
             "ids": [
-              "databricks-claude-fable-5-2"
+              "system.ai.claude-fable-5-2 (Unity Gateway model service name; use it in requests)",
+              "databricks-claude-fable-5-2 (catalog endpoint; direct queries are not supported)"
             ],
             "cache_write": "priced"
           },
@@ -31502,13 +31749,75 @@
           "url": "https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing"
         },
         "fireworks": {
-          "status": "unavailable",
+          "in": 1.5,
+          "out": 4.5,
+          "cache_read": 0.075,
           "src": "fireworks",
-          "note": "Fireworks serverless lists qwen3p8-max, not qwen4-max.",
-          "pricing_checked_at": null,
-          "availability_checked_at": "2026-11-18",
-          "model_id": null,
-          "url": "https://docs.fireworks.ai/serverless/pricing"
+          "tier": "Serverless Standard",
+          "model_id": "accounts/fireworks/models/qwen4-max",
+          "note": null,
+          "status": "priced",
+          "pricing_checked_at": "2026-12-04",
+          "availability_checked_at": "2026-12-04",
+          "comparison_scope": "unverified",
+          "service_tier": "standard",
+          "model_match": "confirmed",
+          "url": "https://docs.fireworks.ai/serverless/pricing",
+          "endpoint": "Serverless",
+          "variants": [
+            {
+              "in": 1.875,
+              "out": 5.625,
+              "cache_read": 0.09375,
+              "label": "Serverless · Priority",
+              "comparison_scope": "unverified",
+              "service_tier": "priority",
+              "pricing_checked_at": "2026-12-04",
+              "endpoint": "Serverless",
+              "id": "variant-0",
+              "model_match": "confirmed"
+            }
+          ],
+          "endpoints": {
+            "checked_at": "2026-12-04",
+            "src": [
+              "fw_fw_pricing",
+              "fw_fw_residency"
+            ],
+            "regions": [
+              [
+                "Global",
+                "unknown",
+                "Serverless",
+                "Location of the default endpoint is not published"
+              ],
+              [
+                "Europe",
+                "none",
+                "On request",
+                "EU-only serverless through Fireworks sales"
+              ]
+            ],
+            "hk": [
+              "none",
+              "No Hong Kong endpoint; the default endpoint's location is not published"
+            ],
+            "tw": [
+              "none",
+              "No Taiwan endpoint; the default endpoint's location is not published"
+            ],
+            "notes": [
+              [
+                "Pricing",
+                "Serverless Standard $1.50 / $4.50 with $0.075 cached input; Priority +25% ($1.875 / $5.625 / $0.09375)."
+              ]
+            ],
+            "ids": [
+              "accounts/fireworks/models/qwen4-max (serverless)"
+            ],
+            "cache_write": "input-rate"
+          },
+          "model_id_checked_at": "2026-10-09"
         }
       },
       "model_key": "qwen/qwen4-max"
@@ -32042,15 +32351,156 @@
           "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json"
         },
         "azure_foundry": {
-          "status": "unverified",
-          "note": "Azure's sold-directly list has this model (version 2026-11-17); the checked Azure retail meters publish no GPT-6.2 rates yet.",
-          "src": "az_learn_regions",
+          "in": 8.0,
+          "out": 40.0,
+          "cache_read": 0.4,
+          "cache_write": 10.0,
+          "src": "az_retail",
+          "tier": "Global Standard",
           "model_id": "gpt-6.2-astra",
-          "available": true,
-          "pricing_checked_at": null,
-          "availability_checked_at": "2026-11-20",
-          "model_id_checked_at": "2026-11-20",
-          "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability"
+          "note": null,
+          "status": "priced",
+          "pricing_checked_at": "2026-12-04",
+          "availability_checked_at": "2026-12-04",
+          "comparison_scope": "global",
+          "service_tier": "standard",
+          "model_match": "confirmed",
+          "cache_write_12h": 20.0,
+          "long_context": {
+            "in": 16.0,
+            "out": 60.0,
+            "cache_read": 0.8,
+            "cache_write": 20.0,
+            "cache_write_12h": 40.0
+          },
+          "context_threshold": 272000,
+          "context_threshold_inclusive": false,
+          "url": "https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20%27Foundry%20Models%27",
+          "endpoint": "Global Standard",
+          "variants": [
+            {
+              "in": 8.8,
+              "out": 44.0,
+              "cache_read": 0.44,
+              "cache_write": 11.0,
+              "label": "Data Zone US · Standard",
+              "comparison_scope": "geographic",
+              "service_tier": "standard",
+              "pricing_checked_at": "2026-12-04",
+              "cache_write_12h": 22.0,
+              "endpoint": "Data Zone US",
+              "long_context": {
+                "in": 17.6,
+                "out": 66.0,
+                "cache_read": 0.88,
+                "cache_write": 22.0,
+                "cache_write_12h": 44.0
+              },
+              "id": "variant-0",
+              "model_match": "confirmed"
+            },
+            {
+              "in": 9.6,
+              "out": 48.0,
+              "cache_read": 0.48,
+              "cache_write": 12.0,
+              "label": "Data Zone EU / APAC · Standard",
+              "comparison_scope": "geographic",
+              "service_tier": "standard",
+              "pricing_checked_at": "2026-12-04",
+              "endpoint": "Data Zone EU / APAC",
+              "long_context": {
+                "in": 19.2,
+                "out": 72.0,
+                "cache_read": 0.96,
+                "cache_write": 24.0
+              },
+              "id": "variant-1",
+              "model_match": "confirmed"
+            },
+            {
+              "in": 4.0,
+              "out": 20.0,
+              "cache_read": 0.2,
+              "cache_write": 5.0,
+              "label": "Global · Flex",
+              "comparison_scope": "global",
+              "service_tier": "flex",
+              "pricing_checked_at": "2026-12-04",
+              "cache_write_12h": 10.0,
+              "endpoint": "Global Standard",
+              "long_context": {
+                "in": 8.0,
+                "out": 30.0,
+                "cache_read": 0.4,
+                "cache_write": 10.0,
+                "cache_write_12h": 20.0
+              },
+              "id": "variant-2",
+              "model_match": "confirmed"
+            }
+          ],
+          "endpoints": {
+            "checked_at": "2026-12-04",
+            "src": [
+              "az_retail",
+              "az_learn_regions"
+            ],
+            "regions": [
+              [
+                "Americas",
+                "global",
+                "Global Standard",
+                "Azure regions listed in the Models Sold Directly catalog (e.g. East US, East US 2, Central US, South Central US, West US, West US 3, Canada, Brazil)"
+              ],
+              [
+                "Americas",
+                "geo",
+                "Data Zone US",
+                "US Data Zone (+10% vs Global Standard)"
+              ],
+              [
+                "Europe",
+                "geo",
+                "Data Zone EU",
+                "EU Data Zone (+20% vs Global Standard)"
+              ],
+              [
+                "APAC",
+                "geo",
+                "Data Zone APAC",
+                "APAC Data Zone (+20% vs Global Standard)"
+              ]
+            ],
+            "hk": [
+              "none",
+              "No Hong Kong (East Asia) deployment; nearest is Southeast Asia (Singapore)"
+            ],
+            "tw": [
+              "none",
+              "No Azure region in Taiwan"
+            ],
+            "notes": [
+              [
+                "Billing",
+                "Verified from Azure Retail Prices API (product Azure OpenAI GPT6, SKU prefix '6.2-astra')."
+              ],
+              [
+                "Residency",
+                "Data Zone costs +10% in the US zone and +20% in EU/APAC zones versus Global Standard."
+              ],
+              [
+                "Caching",
+                "Cached input is 5% of input; 30m cache writes cost 1.25x input and 12h writes cost 2.5x input."
+              ]
+            ],
+            "ids": [
+              "gpt-6.2-astra (model; version 2026-11-17)",
+              "Deployment SKUs: GlobalStandard, DataZoneStandard, GlobalFlex"
+            ],
+            "cache_write": "priced"
+          },
+          "model_id_checked_at": "2026-10-09"
         },
         "gcloud": {
           "status": "unavailable",
@@ -32611,15 +33061,156 @@
           "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json"
         },
         "azure_foundry": {
-          "status": "unverified",
-          "note": "Azure's sold-directly list has this model (version 2026-11-17); the checked Azure retail meters publish no GPT-6.2 rates yet.",
-          "src": "az_learn_regions",
+          "in": 2.0,
+          "out": 10.0,
+          "cache_read": 0.1,
+          "cache_write": 2.5,
+          "src": "az_retail",
+          "tier": "Global Standard",
           "model_id": "gpt-6.2-sol",
-          "available": true,
-          "pricing_checked_at": null,
-          "availability_checked_at": "2026-11-20",
-          "model_id_checked_at": "2026-11-20",
-          "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability"
+          "note": null,
+          "status": "priced",
+          "pricing_checked_at": "2026-12-04",
+          "availability_checked_at": "2026-12-04",
+          "comparison_scope": "global",
+          "service_tier": "standard",
+          "model_match": "confirmed",
+          "cache_write_12h": 5.0,
+          "long_context": {
+            "in": 4.0,
+            "out": 15.0,
+            "cache_read": 0.2,
+            "cache_write": 5.0,
+            "cache_write_12h": 10.0
+          },
+          "context_threshold": 272000,
+          "context_threshold_inclusive": false,
+          "url": "https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20%27Foundry%20Models%27",
+          "endpoint": "Global Standard",
+          "variants": [
+            {
+              "in": 2.2,
+              "out": 11.0,
+              "cache_read": 0.11,
+              "cache_write": 2.75,
+              "label": "Data Zone US · Standard",
+              "comparison_scope": "geographic",
+              "service_tier": "standard",
+              "pricing_checked_at": "2026-12-04",
+              "cache_write_12h": 5.5,
+              "endpoint": "Data Zone US",
+              "long_context": {
+                "in": 4.4,
+                "out": 16.5,
+                "cache_read": 0.22,
+                "cache_write": 5.5,
+                "cache_write_12h": 11.0
+              },
+              "id": "variant-0",
+              "model_match": "confirmed"
+            },
+            {
+              "in": 2.4,
+              "out": 12.0,
+              "cache_read": 0.12,
+              "cache_write": 3.0,
+              "label": "Data Zone EU / APAC · Standard",
+              "comparison_scope": "geographic",
+              "service_tier": "standard",
+              "pricing_checked_at": "2026-12-04",
+              "endpoint": "Data Zone EU / APAC",
+              "long_context": {
+                "in": 4.8,
+                "out": 18.0,
+                "cache_read": 0.24,
+                "cache_write": 6.0
+              },
+              "id": "variant-1",
+              "model_match": "confirmed"
+            },
+            {
+              "in": 1.0,
+              "out": 5.0,
+              "cache_read": 0.05,
+              "cache_write": 1.25,
+              "label": "Global · Flex",
+              "comparison_scope": "global",
+              "service_tier": "flex",
+              "pricing_checked_at": "2026-12-04",
+              "cache_write_12h": 2.5,
+              "endpoint": "Global Standard",
+              "long_context": {
+                "in": 2.0,
+                "out": 7.5,
+                "cache_read": 0.1,
+                "cache_write": 2.5,
+                "cache_write_12h": 5.0
+              },
+              "id": "variant-2",
+              "model_match": "confirmed"
+            }
+          ],
+          "endpoints": {
+            "checked_at": "2026-12-04",
+            "src": [
+              "az_retail",
+              "az_learn_regions"
+            ],
+            "regions": [
+              [
+                "Americas",
+                "global",
+                "Global Standard",
+                "Azure regions listed in the Models Sold Directly catalog (e.g. East US, East US 2, Central US, South Central US, West US, West US 3, Canada, Brazil)"
+              ],
+              [
+                "Americas",
+                "geo",
+                "Data Zone US",
+                "US Data Zone (+10% vs Global Standard)"
+              ],
+              [
+                "Europe",
+                "geo",
+                "Data Zone EU",
+                "EU Data Zone (+20% vs Global Standard)"
+              ],
+              [
+                "APAC",
+                "geo",
+                "Data Zone APAC",
+                "APAC Data Zone (+20% vs Global Standard)"
+              ]
+            ],
+            "hk": [
+              "none",
+              "No Hong Kong (East Asia) deployment; nearest is Southeast Asia (Singapore)"
+            ],
+            "tw": [
+              "none",
+              "No Azure region in Taiwan"
+            ],
+            "notes": [
+              [
+                "Billing",
+                "Verified from Azure Retail Prices API (product Azure OpenAI GPT6, SKU prefix '6.2-sol')."
+              ],
+              [
+                "Residency",
+                "Data Zone costs +10% in the US zone and +20% in EU/APAC zones versus Global Standard."
+              ],
+              [
+                "Caching",
+                "Cached input is 5% of input; 30m cache writes cost 1.25x input and 12h writes cost 2.5x input."
+              ]
+            ],
+            "ids": [
+              "gpt-6.2-sol (model; version 2026-11-17)",
+              "Deployment SKUs: GlobalStandard, DataZoneStandard, GlobalFlex"
+            ],
+            "cache_write": "priced"
+          },
+          "model_id_checked_at": "2026-10-09"
         },
         "gcloud": {
           "status": "unavailable",
@@ -32664,13 +33255,144 @@
       ],
       "platforms": {
         "databricks": {
-          "status": "unavailable",
-          "src": "dbx_models",
-          "note": "Not in the Databricks supported-models catalog.",
-          "pricing_checked_at": null,
-          "availability_checked_at": "2026-10-09",
-          "model_id": null,
-          "url": "https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models"
+          "in": 3.75,
+          "out": 18.75,
+          "cache_read": 0.1875,
+          "src": "dbx_prop",
+          "tier": "Standard pay-per-token",
+          "model_id": "databricks-gemini-4-neon",
+          "note": null,
+          "status": "priced",
+          "pricing_checked_at": "2026-12-04",
+          "availability_checked_at": "2026-12-04",
+          "comparison_scope": "global",
+          "service_tier": "standard",
+          "model_match": "confirmed",
+          "model_id_source": "dbx_models",
+          "dbu_rate_basis": 0.07,
+          "variants": [
+            {
+              "in": 6.75,
+              "out": 33.75,
+              "cache_read": 0.3375,
+              "cache_write": 8.4375,
+              "label": "Priority",
+              "comparison_scope": "global",
+              "service_tier": "priority",
+              "pricing_checked_at": "2026-12-04",
+              "endpoint": "Default",
+              "id": "variant-0",
+              "model_match": "confirmed"
+            },
+            {
+              "in": 4.125,
+              "out": 20.625,
+              "cache_read": 0.20625,
+              "label": "Regional processing ⌖ +10%",
+              "comparison_scope": "regional",
+              "service_tier": "standard",
+              "pricing_checked_at": "2026-12-04",
+              "endpoint": "Regional processing ⌖",
+              "id": "variant-1",
+              "model_match": "confirmed"
+            },
+            {
+              "in": 7.425,
+              "out": 37.125,
+              "cache_read": 0.37125,
+              "cache_write": 9.28125,
+              "label": "Regional processing ⌖ Priority",
+              "comparison_scope": "regional",
+              "service_tier": "priority",
+              "pricing_checked_at": "2026-12-04",
+              "derived": "Priority × 1.1 (Databricks regional-processing uplift)",
+              "endpoint": "Regional processing ⌖",
+              "id": "variant-2",
+              "model_match": "confirmed"
+            }
+          ],
+          "model_id_checked_at": "2026-12-04",
+          "endpoint": "Default",
+          "endpoints": {
+            "checked_at": "2026-12-05",
+            "src": [
+              "dbx_region",
+              "dbx_region_azure",
+              "dbx_region_gcp"
+            ],
+            "regions": [
+              [
+                "Americas",
+                "in-region",
+                "In-region",
+                "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+              ],
+              [
+                "Americas",
+                "global",
+                "Cross-geo",
+                "Azure Canada Central, Brazil South"
+              ],
+              [
+                "Europe",
+                "in-region",
+                "In-region",
+                "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North · GCP London, Frankfurt"
+              ],
+              [
+                "Europe",
+                "global",
+                "Cross-geo",
+                "Azure UK South"
+              ],
+              [
+                "APAC",
+                "global",
+                "Cross-geo",
+                "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East · GCP Mumbai, Singapore"
+              ]
+            ],
+            "hk": [
+              "routed",
+              "Azure East Asia (Hong Kong) through cross-geo routing"
+            ],
+            "tw": [
+              "none",
+              "No Taiwan region in Databricks' model-serving tables"
+            ],
+            "notes": [
+              [
+                "Gateway",
+                "Available through Unity Gateway only; use system.ai.gemini-4-neon in requests (direct queries to databricks-gemini-4-neon are not supported)."
+              ],
+              [
+                "Caching",
+                "Standard cache-write pricing ($4.6875 / 66.964 DBU) is effective 12 Jan 2027 per the Databricks *** footnote, so Standard shows no cache-write charge before then; Priority table lists 120.536 DBU ($8.4375)."
+              ],
+              [
+                "Residency",
+                "Cross-geo regions need cross-geography routing enabled; Databricks serves them based on GPU availability."
+              ],
+              [
+                "Regional processing",
+                "With regional processing (data residency) enabled, ⌖ models are charged 10% more."
+              ],
+              [
+                "Azure",
+                "Azure Databricks provides access through ADI Services, provided by Databricks (†)."
+              ],
+              [
+                "Billing",
+                "DBU list rate $0.07 per DBU; committed-use discounts lower it."
+              ]
+            ],
+            "ids": [
+              "system.ai.gemini-4-neon (Unity Gateway model service name; use it in requests)",
+              "databricks-gemini-4-neon (catalog endpoint; direct queries are not supported)"
+            ],
+            "cache_write": "not-listed"
+          },
+          "url": "https://www.databricks.com/product/pricing/proprietary-foundation-model-serving"
         },
         "official": {
           "in": 3,
@@ -32773,33 +33495,30 @@
           "url": "https://ai.google.dev/gemini-api/docs/pricing"
         },
         "bedrock": {
-          "status": "unverified",
-          "note": "No verified Gemini 4 Neon offer in the reviewed platform sources.",
+          "status": "unavailable",
           "src": "aws",
-          "model_id": null,
-          "available": null,
+          "note": "Bedrock does not offer Google Gemini models.",
           "pricing_checked_at": null,
-          "availability_checked_at": "2026-11-20",
+          "availability_checked_at": "2026-12-04",
+          "model_id": null,
           "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json"
         },
         "azure_foundry": {
-          "status": "unverified",
-          "note": "No verified Gemini 4 Neon offer in the reviewed platform sources.",
+          "status": "unavailable",
           "src": "azure",
-          "model_id": null,
-          "available": null,
+          "note": "Azure Foundry does not offer Google Gemini models.",
           "pricing_checked_at": null,
-          "availability_checked_at": "2026-11-20",
+          "availability_checked_at": "2026-12-04",
+          "model_id": null,
           "url": "https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20%27Foundry%20Models%27"
         },
         "fireworks": {
-          "status": "unverified",
-          "note": "No verified Gemini 4 Neon offer in the reviewed platform sources.",
+          "status": "unavailable",
           "src": "fireworks_nexus",
-          "model_id": null,
-          "available": null,
+          "note": "Fireworks sells open models only; no Google Gemini offer.",
           "pricing_checked_at": null,
-          "availability_checked_at": "2026-11-20",
+          "availability_checked_at": "2026-12-04",
+          "model_id": null,
           "url": "https://docs.fireworks.ai/nexus/provider-keys"
         },
         "gcloud": {
@@ -32940,32 +33659,22 @@
           "url": "https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing"
         },
         "alicloud": {
-          "status": "unverified",
-          "note": "No verified Gemini 4 Neon offer in the reviewed platform sources.",
+          "status": "unavailable",
           "src": "ali",
-          "model_id": null,
-          "available": null,
+          "note": "Alibaba Model Studio does not offer Google Gemini models.",
           "pricing_checked_at": null,
-          "availability_checked_at": "2026-11-20",
+          "availability_checked_at": "2026-12-04",
+          "model_id": null,
           "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
         }
       }
     }
   },
-  "reviewed_at": "2026-12-02",
+  "reviewed_at": "2026-10-28",
   "changes": [
-    "2026-11-06: Databricks now prices Kimi K3.1 Pro at $2 / $10 per its DBU table, added by the daily check.",
     "2026-10-26: Databricks now prices Gemini 4 Argon at $2.5 / $12.5 per its DBU table, added by the daily check.",
     "2026-10-28: Claude Sonnet 5.5 on Databricks FMAPI: cache read $0.20 → $0.10, applied by the daily check from its official source.",
-    "2026-12-02: GPT-5.6 Sol on Databricks FMAPI (Priority, long context): cache write $20.00 → $25.00, applied by the daily check from its official source.",
-    "2026-12-02: GPT-5.6 Sol on Databricks FMAPI (Priority, long context): cache read $1.60 → $2.00, applied by the daily check from its official source.",
-    "2026-12-02: GPT-5.6 Sol on Databricks FMAPI (Priority, long context): output $60.00 → $90.00, applied by the daily check from its official source.",
-    "2026-12-02: GPT-5.6 Sol on Databricks FMAPI (Priority, long context): input $16.00 → $20.00, applied by the daily check from its official source.",
-    "2026-12-02: GPT-5.6 Sol on Databricks FMAPI (Priority): cache write $10.00 → $12.50, applied by the daily check from its official source.",
-    "2026-12-02: GPT-5.6 Sol on Databricks FMAPI (Priority): cache read $0.80 → $1.00, applied by the daily check from its official source.",
-    "2026-12-02: GPT-5.6 Sol on Databricks FMAPI (Priority): output $40.00 → $60.00, applied by the daily check from its official source.",
-    "2026-12-02: GPT-5.6 Sol on Databricks FMAPI (Priority): input $8.00 → $10.00, applied by the daily check from its official source.",
-    "2026-10-24: DeepSeek V4.1 Flash on Databricks FMAPI: cache read $0.03 → $0.007, applied by the daily check from its official source.",
+    "2026-12-04: Fixed Databricks DBU parser for Gemini and Grok tables (broken since 20 Nov when table headers dropped the empty sub-column) and normalized Unity Gateway system.ai.* region lookups. Priced Gemini 4 Carbon ($5 / $25), Gemini 4 Hydrogen ($1.875 / $9.375) and Gemini 4 Neon ($3.75 / $18.75) on Databricks with Priority and ⌖ regional tiers; moved DeepSeek V4.1 Flash on Databricks to the live 1017 checkpoint ($0.30 / $1.20 Std, $0.525 / $2.10 Priority); added Kimi K3.1 Pro Priority ($3.50 / $17.50) and Grok 4.7 long-context tiers on Databricks. Priced GPT-6.2 Astra ($8 / $40), GPT-6.2 Sol ($2 / $10) and GPT-6.1 Terra ($1 / $5) on Azure Foundry from Retail Prices API meters, added Qwen4 Max on Fireworks ($1.50 / $4.50 Std, $1.875 / $5.625 Priority), updated GPT-5.6 Sol to its post-promo list rates ($5 / $30) on OpenAI and Databricks, removed deprecated Claude Opus 4.8 Fast mode, and marked Gemini 4 unavailable on Bedrock, Azure, Fireworks and Alibaba.",
     "2026-11-14: Added Gemini 4 Hydrogen (arena #10) from the Gemini API and Vertex pricing tables at list rates ($1.50 / $7.50 Standard, $2.70 / $13.50 Priority, $0.75 / $3.75 Batch, cache reads 5% of input; US / EU multi-region +10%; no promotion published). Databricks' catalog lists databricks-gemini-4-hydrogen pay-per-token with text input only; neither DBU table prices it (availability only). Databricks retires Gemini 3.6 Flash pay-per-token on 19 Nov 2026, redirecting calls to Gemini 3.8 Flash at identical prices. OpenAI moved its data-residency region and endpoint tables to a dedicated data-residency guide, which is now monitored directly; regional processing keeps its gpt-6-luna subset in Australia / India / Japan and the +10% residency uplift is unchanged. DeepSeek's speech, file-parsing/OCR and renamed web search tables are scoped out as separate per-request products.",
     "2026-11-13: Added Claude Fable 5.2 (arena #1) at $8 / $40 with $0.20 cache reads (2.5%), $10 / $16 cache writes, Batch $4 / $20 and Fast $16 / $80, from its own sources on every selling platform: the Claude API, Databricks (⌖ DBU table, Unity Gateway), Bedrock Global CRIS, Azure Foundry (CCU, East US / Switzerland North) and Vertex global, with US / EU residency +10% everywhere. Added Mistral Large 4 (arena #47) at $0.70 / $2.10 with $0.07 cached input from the maker API; Azure sells mistral-large-4-latest directly but publishes no per-token prices (availability only). Databricks lists databricks-gemini-4-carbon pay-per-token through Unity Gateway with no DBU rates (availability only).",
     "2026-11-11: Added Gemini 4 Carbon (arena #3) from the Gemini API and Vertex pricing tables at Argon's tier rates ($2 / $10 Standard, $3.60 / $18 Priority, $1 / $5 Batch, US / EU multi-region +10%; introductory rates through 30 Nov 2026, list rates double from 1 Dec). Added Meta's Muse Spark 1.3 ($1.25 / $4.25), Muse Wonder 1.0 ($4 / $20) and Muse Ember 1.0 ($0.10 / $0.50 to 200K input, $0.30 / $1.50 above) from Vertex partner pricing; no other compared platform sells them. Azure's Fireworks catalog added FW-Kimi-K3.1-Pro and FW-DeepSeek-V4.1-Flash-1017 pay-per-token without published prices (availability recorded, no rates copied); FW-MiniMax-M3 pay-per-token retires 24 Nov 2026. Databricks deprecates GLM 5.2 with retirement on 4 Feb 2027 (use GLM 5.3). GPT-6 Luna adds Australia / India / Japan regional processing. Anthropic's Fable 5.2 / Mythos 5.2 launch changes no tracked rate.",

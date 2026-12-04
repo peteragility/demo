@@ -1514,5 +1514,58 @@ class SourceReviewTests(unittest.TestCase):
         self.assertIn("#36 claude-opus-4-7-high", text)
 
 
+    def test_dbx_price_rows_handles_two_cell_headers_for_gemini_and_grok(self):
+        # Since Nov 2026 Databricks' Gemini and Grok tables span Model across 2 columns so rows[0] has 2 cells
+        # instead of 3, while data rows still have 6 (or 5) cells. All model rows must parse and sub-rows must
+        # attach to the parent model rather than becoming fake model keys.
+        filler = "".join(f"<tr><td>Model {n}</td><td></td><td>10</td><td>20</td><td>1</td><td>-</td></tr>" for n in range(10))
+        html = (
+            "<table><tr><th>Model</th><th>Pay Per Token (DBU Per 1M Tokens)</th></tr>"
+            "<tr><td>Input</td><td>Output</td><td>Cache read</td><td>Cache write</td></tr>"
+            "<tr><td>Gemini 4 Argon, 4 Carbon ⌖</td><td></td><td>71.429</td><td>357.143</td><td>3.571</td><td>-</td></tr>"
+            "<tr><td>Gemini 4 Neon ⌖</td><td></td><td>53.571</td><td>267.857</td><td>2.679</td><td>66.964***</td></tr>"
+            "<tr><td>Gemini 3.1 Pro*</td><td>Short context</td><td>35.714</td><td>214.286</td><td>3.571</td><td>-</td></tr>"
+            "<tr><td>Long context</td><td>71.429</td><td>321.429</td><td>7.143</td><td>-</td></tr>"
+            + filler + "</table>"
+            "<table><tr><th>Model</th><th>Pay Per Token (DBU Per 1M Tokens)</th></tr>"
+            "<tr><td>Input</td><td>Output</td><td>Cache read</td></tr>"
+            "<tr><td>Grok 4.7* ⌖</td><td>Short context</td><td>35.714</td><td>107.143</td><td>8.929</td></tr>"
+            "<tr><td>Long context</td><td>71.429</td><td>214.286</td><td>17.857</td></tr></table>"
+        )
+        rows = review.official.dbx_price_rows(html, 0.07)
+        self.assertNotIn("long context", rows)
+        self.assertAlmostEqual(rows["gemini 4 carbon"]["standard"][""]["in"], 5.0, places=3)
+        self.assertAlmostEqual(rows["gemini 4 neon"]["standard"][""]["in"], 3.75, places=3)
+        self.assertNotIn("cache_write", rows["gemini 4 neon"]["standard"][""])
+        self.assertAlmostEqual(rows["gemini 3.1 pro"]["standard"]["long context"]["in"], 5.0, places=3)
+        self.assertAlmostEqual(rows["grok 4.7"]["standard"]["long context"]["out"], 15.0, places=3)
+
+    def test_missing_dbu_model_is_never_silenced_as_quiet(self):
+        self.assertFalse(review.dbx_availability("not found in the Databricks DBU tables"))
+        self.assertTrue(review.dbx_availability("now priced in the DBU table: $5 / $25"))
+
+    def test_unity_gateway_service_names_match_regions_and_catalog(self):
+        self.assertEqual(review.official.dbx_endpoint("system.ai.gemini-4-carbon"), "databricks-gemini-4-carbon")
+        self.assertEqual(review.official.dbx_endpoint("system.ai.databricks-gemini-4-argon"), "databricks-gemini-4-argon")
+        self.assertIn("system.ai.gemini-4-carbon", review.official.dbx_endpoint_aliases("databricks-gemini-4-carbon"))
+        catalog_html = "<main><p>Model service name: system.ai.gemini-4-hydrogen</p></main>"
+        self.assertEqual(review.html_records(catalog_html, "catalog"), ["endpoint: databricks-gemini-4-hydrogen"])
+
+    def test_model_regex_matches_azure_openai_skus_and_spaced_qwen_names(self):
+        fams = {"gpt", "qwen"}
+        astra_rx = review.model_regex({"name": "GPT-6.2 Astra"}, fams)
+        terra_rx = review.model_regex({"name": "GPT-6.1 Terra"}, fams)
+        gpt54_rx = review.model_regex({"name": "GPT-5.4"}, fams)
+        rec_astra = review.packed({"armRegionName": "eastus", "productName": "Azure OpenAI GPT6", "skuName": "6.2-astra ShCo Inp Std Gl", "retailPrice": 8.0})
+        rec_terra = review.packed({"armRegionName": "eastus", "productName": "Azure OpenAI GPT6", "skuName": "61 terra ShortCo Inp Std Gl", "retailPrice": 1.0})
+        rec_54_pro = review.packed({"armRegionName": "eastus", "productName": "Azure OpenAI GPT5", "skuName": "5.4 Pro Inp Std Gl", "retailPrice": 15.0})
+        self.assertTrue(astra_rx.search(review.official.norm(rec_astra)))
+        self.assertTrue(terra_rx.search(review.official.norm(rec_terra)))
+        self.assertFalse(gpt54_rx.search(review.official.norm(rec_54_pro)))
+        qwen4_rx = review.model_regex({"name": "Qwen4 Max"}, fams)
+        self.assertTrue(qwen4_rx.search(review.official.norm('table: {"cells":["Qwen 4 Max","$1.50 / $0.075 / $4.50"]}')))
+        self.assertTrue(qwen4_rx.search(review.official.norm('qwen4-max')))
+
+
 if __name__ == "__main__":
     unittest.main()

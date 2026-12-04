@@ -3438,152 +3438,200 @@
  },
  "openai/gpt-5.6-sol": {
   "databricks": {
-   "checked_at": "2026-10-04",
+   "checked_at": "2026-12-04",
    "base": {
+    "in": 5.0,
+    "out": 30.0,
+    "cache_read": 0.5,
+    "cache_write": 6.25,
+    "tier": "Standard pay-per-token",
     "long_context": {
-     "in": 8,
-     "out": 30,
-     "cache_read": 0.8,
-     "cache_write": 10
+     "in": 10.0,
+     "out": 45.0,
+     "cache_read": 1.0,
+     "cache_write": 12.5
     }
    },
-   "patch": {
-    "Priority": {
-     "cache_write": 10,
+   "reverified": true,
+   "variants": [
+    {
+     "label": "Priority",
+     "in": 10.0,
+     "out": 60.0,
+     "cache_read": 1.0,
+     "cache_write": 12.5,
+     "scope": "global",
+     "service": "priority",
      "long_context": {
-      "in": 16,
-      "out": 60,
-      "cache_read": 1.6,
-      "cache_write": 20
+      "in": 20.0,
+      "out": 90.0,
+      "cache_read": 2.0,
+      "cache_write": 25.0
+     }
+    },
+    {
+     "label": "Regional processing ⌖ +10%",
+     "in": 5.5,
+     "out": 33.0,
+     "cache_read": 0.55,
+     "cache_write": 6.875,
+     "scope": "regional",
+     "service": "standard",
+     "long_context": {
+      "in": 11.0,
+      "out": 49.5,
+      "cache_read": 1.1,
+      "cache_write": 13.75
      }
     }
-   }
+   ]
   },
   "official": {
-   "checked_at": "2026-10-04",
+   "checked_at": "2026-12-04",
    "reverified": true,
    "base": {
+    "in": 5.0,
+    "out": 30.0,
+    "cache_read": 0.5,
+    "cache_write": 6.25,
+    "cache_write_12h": 12.5,
+    "tier": "Standard · ≤272K input",
     "endpoint": "Global (api.openai.com)",
     "long_context": {
-     "in": 8.0,
-     "out": 30.0,
-     "cache_read": 0.8,
-     "cache_write": 10.0
+     "in": 10.0,
+     "out": 45.0,
+     "cache_read": 1.0,
+     "cache_write": 12.5,
+     "cache_write_12h": 25.0
     }
    },
    "variants": [
     {
      "label": "Global (api.openai.com) · Batch",
-     "in": 2.0,
-     "out": 10.0,
-     "cache_read": 0.2,
-     "cache_write": 2.5,
+     "in": 2.5,
+     "out": 15.0,
+     "cache_read": 0.25,
+     "cache_write": 3.125,
+     "cache_write_12h": 6.25,
      "scope": "global",
      "service": "batch",
      "endpoint": "Global (api.openai.com)",
      "long_context": {
-      "in": 4.0,
-      "out": 15.0,
-      "cache_read": 0.4,
-      "cache_write": 5.0
+      "in": 5.0,
+      "out": 22.5,
+      "cache_read": 0.5,
+      "cache_write": 6.25,
+      "cache_write_12h": 12.5
      }
     },
     {
      "label": "Global (api.openai.com) · Flex",
-     "in": 2.0,
-     "out": 10.0,
-     "cache_read": 0.2,
-     "cache_write": 2.5,
+     "in": 2.5,
+     "out": 15.0,
+     "cache_read": 0.25,
+     "cache_write": 3.125,
+     "cache_write_12h": 6.25,
      "scope": "global",
      "service": "flex",
      "endpoint": "Global (api.openai.com)",
      "long_context": {
-      "in": 4.0,
-      "out": 15.0,
-      "cache_read": 0.4,
-      "cache_write": 5.0
+      "in": 5.0,
+      "out": 22.5,
+      "cache_read": 0.5,
+      "cache_write": 6.25,
+      "cache_write_12h": 12.5
      }
     },
     {
      "label": "Global (api.openai.com) · Fast",
-     "in": 8.0,
-     "out": 40.0,
-     "cache_read": 0.8,
-     "cache_write": 10.0,
+     "in": 10.0,
+     "out": 60.0,
+     "cache_read": 1.0,
+     "cache_write": 12.5,
+     "cache_write_12h": 25.0,
      "scope": "global",
      "service": "priority",
      "endpoint": "Global (api.openai.com)",
      "tier_label": "Fast",
      "long_context": {
-      "in": 16.0,
-      "out": 60.0,
-      "cache_read": 1.6,
-      "cache_write": 20.0
+      "in": 20.0,
+      "out": 90.0,
+      "cache_read": 2.0,
+      "cache_write": 25.0,
+      "cache_write_12h": 50.0
      }
     },
     {
      "label": "Regional processing (US / EU) · Standard",
-     "in": 4.4,
-     "out": 22.0,
-     "cache_read": 0.44,
-     "cache_write": 5.5,
+     "in": 5.5,
+     "out": 33.0,
+     "cache_read": 0.55,
+     "cache_write": 6.875,
+     "cache_write_12h": 13.75,
      "scope": "geographic",
      "service": "standard",
      "endpoint": "Regional processing (US / EU)",
      "long_context": {
-      "in": 8.8,
-      "out": 33.0,
-      "cache_read": 0.88,
-      "cache_write": 11.0
+      "in": 11.0,
+      "out": 49.5,
+      "cache_read": 1.1,
+      "cache_write": 13.75,
+      "cache_write_12h": 27.5
      }
     },
     {
      "label": "Regional processing (US / EU) · Batch",
-     "in": 2.2,
-     "out": 11.0,
-     "cache_read": 0.22,
-     "cache_write": 2.75,
+     "in": 2.75,
+     "out": 16.5,
+     "cache_read": 0.275,
+     "cache_write": 3.4375,
+     "cache_write_12h": 6.875,
      "scope": "geographic",
      "service": "batch",
      "endpoint": "Regional processing (US / EU)",
      "long_context": {
-      "in": 4.4,
-      "out": 16.5,
-      "cache_read": 0.44,
-      "cache_write": 5.5
+      "in": 5.5,
+      "out": 24.75,
+      "cache_read": 0.55,
+      "cache_write": 6.875,
+      "cache_write_12h": 13.75
      }
     },
     {
      "label": "Regional processing (US / EU) · Fast",
-     "in": 8.8,
-     "out": 44.0,
-     "cache_read": 0.88,
-     "cache_write": 11.0,
+     "in": 11.0,
+     "out": 66.0,
+     "cache_read": 1.1,
+     "cache_write": 13.75,
+     "cache_write_12h": 27.5,
      "scope": "geographic",
      "service": "priority",
      "endpoint": "Regional processing (US / EU)",
      "tier_label": "Fast",
      "long_context": {
-      "in": 17.6,
-      "out": 66.0,
-      "cache_read": 1.76,
-      "cache_write": 22.0
+      "in": 22.0,
+      "out": 99.0,
+      "cache_read": 2.2,
+      "cache_write": 27.5,
+      "cache_write_12h": 55.0
      }
     },
     {
      "label": "Data residency, storage only · Standard",
-     "in": 4.4,
-     "out": 22.0,
-     "cache_read": 0.44,
-     "cache_write": 5.5,
+     "in": 5.5,
+     "out": 33.0,
+     "cache_read": 0.55,
+     "cache_write": 6.875,
+     "cache_write_12h": 13.75,
      "scope": "global",
      "service": "standard",
      "endpoint": "Data residency, storage only",
      "long_context": {
-      "in": 8.8,
-      "out": 33.0,
-      "cache_read": 0.88,
-      "cache_write": 11.0
+      "in": 11.0,
+      "out": 49.5,
+      "cache_read": 1.1,
+      "cache_write": 13.75,
+      "cache_write_12h": 27.5
      }
     }
    ],
@@ -3636,7 +3684,7 @@
    "notes": [
     [
      "Promotion",
-     "$4/$20 is promotional pricing 'available until November 30, 2026'; the later price is not published."
+     "Promotional $4/$20 rates ended 30 Nov 2026; Standard list rates ($5/$30) apply from 1 Dec 2026."
     ],
     [
      "Tiers",
@@ -6148,7 +6196,7 @@
    ]
   },
   "official": {
-   "checked_at": "2026-10-04",
+   "checked_at": "2026-12-04",
    "reverified": true,
    "base": {
     "endpoint": "Claude API · global"
@@ -6164,18 +6212,6 @@
      "scope": "global",
      "service": "batch",
      "endpoint": "Claude API · global"
-    },
-    {
-     "label": "Claude API · global · Fast",
-     "in": 10.0,
-     "out": 50.0,
-     "cache_read": 1.0,
-     "cache_write": 12.5,
-     "cache_write_1h": 20.0,
-     "scope": "global",
-     "service": "priority",
-     "endpoint": "Claude API · global",
-     "tier_label": "Fast"
     },
     {
      "label": "US-only inference · Standard",
@@ -6198,18 +6234,6 @@
      "scope": "geographic",
      "service": "batch",
      "endpoint": "US-only inference"
-    },
-    {
-     "label": "US-only inference · Fast",
-     "in": 11.0,
-     "out": 55.0,
-     "cache_read": 1.1,
-     "cache_write": 13.75,
-     "cache_write_1h": 22.0,
-     "scope": "geographic",
-     "service": "priority",
-     "endpoint": "US-only inference",
-     "tier_label": "Fast"
     }
    ],
    "src": [
@@ -6256,7 +6280,7 @@
    "notes": [
     [
      "Tiers",
-     "Fast mode (research preview, access by request) costs $10/$50; not available with Batch or Priority Tier. Fast mode is deprecated and will be removed on 30 November 2026; requests with speed \"fast\" will then error. Migrate to Opus 5.5."
+     "Fast mode for Claude Opus 4.8 was removed on 30 November 2026. Batch API costs 50% of Standard."
     ],
     [
      "Caching",
@@ -6269,15 +6293,7 @@
    ],
    "ids": [
     "claude-opus-4-8 (Claude API model ID; alias is the same)"
-   ],
-   "patch": {
-    "Claude API · global · Fast": {
-     "valid_through": "2026-11-30"
-    },
-    "US-only inference · Fast": {
-     "valid_through": "2026-11-30"
-    }
-   }
+   ]
   },
   "bedrock": {
    "checked_at": "2026-10-04",
@@ -12434,6 +12450,69 @@
    "ids": [
     "qwen4-max (model ID)"
    ]
+  },
+  "fireworks": {
+   "checked_at": "2026-12-04",
+   "reverified": true,
+   "offer": {
+    "in": 1.5,
+    "out": 4.5,
+    "cache_read": 0.075,
+    "src": "fireworks",
+    "tier": "Serverless Standard",
+    "scope": "unverified",
+    "model_id": "accounts/fireworks/models/qwen4-max"
+   },
+   "base": {
+    "endpoint": "Serverless"
+   },
+   "variants": [
+    {
+     "label": "Serverless · Priority",
+     "in": 1.875,
+     "out": 5.625,
+     "cache_read": 0.09375,
+     "scope": "unverified",
+     "service": "priority",
+     "endpoint": "Serverless"
+    }
+   ],
+   "src": [
+    "fw_fw_pricing",
+    "fw_fw_residency"
+   ],
+   "regions": [
+    [
+     "Global",
+     "unknown",
+     "Serverless",
+     "Location of the default endpoint is not published"
+    ],
+    [
+     "Europe",
+     "none",
+     "On request",
+     "EU-only serverless through Fireworks sales"
+    ]
+   ],
+   "hk": [
+    "none",
+    "No Hong Kong endpoint; the default endpoint's location is not published"
+   ],
+   "tw": [
+    "none",
+    "No Taiwan endpoint; the default endpoint's location is not published"
+   ],
+   "cache_write": "input-rate",
+   "notes": [
+    [
+     "Pricing",
+     "Serverless Standard $1.50 / $4.50 with $0.075 cached input; Priority +25% ($1.875 / $5.625 / $0.09375)."
+    ]
+   ],
+   "ids": [
+    "accounts/fireworks/models/qwen4-max (serverless)"
+   ]
   }
  },
  "qwen/qwen3.8-27b": {
@@ -15925,6 +16004,127 @@
      "Short context is ≤272K input; above it, the exact published long-context rates apply."
     ]
    ]
+  },
+  "azure_foundry": {
+   "checked_at": "2026-12-04",
+   "reverified": true,
+   "offer": {
+    "in": 1.0,
+    "out": 5.0,
+    "cache_read": 0.05,
+    "cache_write": 1.25,
+    "cache_write_12h": 2.5,
+    "src": "az_retail",
+    "tier": "Global Standard",
+    "scope": "global",
+    "model_id": "gpt-6.1-terra",
+    "long_context": {
+     "in": 2.0,
+     "out": 7.5,
+     "cache_read": 0.1,
+     "cache_write": 2.5,
+     "cache_write_12h": 5.0
+    },
+    "context_threshold": 272000,
+    "context_threshold_inclusive": false
+   },
+   "base": {
+    "endpoint": "Global Standard"
+   },
+   "variants": [
+    {
+     "label": "Data Zone US · Standard",
+     "in": 1.1,
+     "out": 5.5,
+     "cache_read": 0.055,
+     "cache_write": 1.375,
+     "cache_write_12h": 2.75,
+     "scope": "geographic",
+     "service": "standard",
+     "endpoint": "Data Zone US",
+     "long_context": {
+      "in": 2.2,
+      "out": 8.25,
+      "cache_read": 0.11,
+      "cache_write": 2.75,
+      "cache_write_12h": 5.5
+     }
+    },
+    {
+     "label": "Data Zone EU / APAC · Standard",
+     "in": 1.2,
+     "out": 6.0,
+     "cache_read": 0.06,
+     "cache_write": 1.5,
+     "scope": "geographic",
+     "service": "standard",
+     "endpoint": "Data Zone EU / APAC",
+     "long_context": {
+      "in": 2.4,
+      "out": 9.0,
+      "cache_read": 0.12,
+      "cache_write": 3.0
+     }
+    }
+   ],
+   "src": [
+    "az_retail",
+    "az_learn_regions"
+   ],
+   "regions": [
+    [
+     "Americas",
+     "global",
+     "Global Standard",
+     "Azure regions listed in the Models Sold Directly catalog (e.g. East US, East US 2, Central US, South Central US, West US, West US 3, Canada, Brazil)"
+    ],
+    [
+     "Americas",
+     "geo",
+     "Data Zone US",
+     "US Data Zone (+10% vs Global Standard)"
+    ],
+    [
+     "Europe",
+     "geo",
+     "Data Zone EU",
+     "EU Data Zone (+20% vs Global Standard)"
+    ],
+    [
+     "APAC",
+     "geo",
+     "Data Zone APAC",
+     "APAC Data Zone (+20% vs Global Standard)"
+    ]
+   ],
+   "hk": [
+    "none",
+    "No Hong Kong (East Asia) deployment; nearest is Southeast Asia (Singapore)"
+   ],
+   "tw": [
+    "none",
+    "No Azure region in Taiwan"
+   ],
+   "cache_write": "priced",
+   "cache_write_ttl": "30m",
+   "notes": [
+    [
+     "Billing",
+     "Verified from Azure Retail Prices API (product Azure OpenAI GPT6, SKU prefix '61 terra')."
+    ],
+    [
+     "Residency",
+     "Data Zone costs +10% in the US zone and +20% in EU/APAC zones versus Global Standard."
+    ],
+    [
+     "Caching",
+     "Cached input is 5% of input; 30m cache writes cost 1.25x input and 12h writes cost 2.5x input."
+    ]
+   ],
+   "ids": [
+    "gpt-6.1-terra (model; version 2026-10-26)",
+    "Deployment SKUs: GlobalStandard, DataZoneStandard"
+   ]
   }
  },
  "openai/gpt-6.2-astra": {
@@ -16057,6 +16257,145 @@
      "Endpoints",
      "Pay-per-token through Unity Gateway (system.ai.gpt-6-2-astra)."
     ]
+   ]
+  },
+  "azure_foundry": {
+   "checked_at": "2026-12-04",
+   "reverified": true,
+   "offer": {
+    "in": 8.0,
+    "out": 40.0,
+    "cache_read": 0.4,
+    "cache_write": 10.0,
+    "cache_write_12h": 20.0,
+    "src": "az_retail",
+    "tier": "Global Standard",
+    "scope": "global",
+    "model_id": "gpt-6.2-astra",
+    "long_context": {
+     "in": 16.0,
+     "out": 60.0,
+     "cache_read": 0.8,
+     "cache_write": 20.0,
+     "cache_write_12h": 40.0
+    },
+    "context_threshold": 272000,
+    "context_threshold_inclusive": false
+   },
+   "base": {
+    "endpoint": "Global Standard"
+   },
+   "variants": [
+    {
+     "label": "Data Zone US · Standard",
+     "in": 8.8,
+     "out": 44.0,
+     "cache_read": 0.44,
+     "cache_write": 11.0,
+     "cache_write_12h": 22.0,
+     "scope": "geographic",
+     "service": "standard",
+     "endpoint": "Data Zone US",
+     "long_context": {
+      "in": 17.6,
+      "out": 66.0,
+      "cache_read": 0.88,
+      "cache_write": 22.0,
+      "cache_write_12h": 44.0
+     }
+    },
+    {
+     "label": "Data Zone EU / APAC · Standard",
+     "in": 9.6,
+     "out": 48.0,
+     "cache_read": 0.48,
+     "cache_write": 12.0,
+     "scope": "geographic",
+     "service": "standard",
+     "endpoint": "Data Zone EU / APAC",
+     "long_context": {
+      "in": 19.2,
+      "out": 72.0,
+      "cache_read": 0.96,
+      "cache_write": 24.0
+     }
+    },
+    {
+     "label": "Global · Flex",
+     "in": 4.0,
+     "out": 20.0,
+     "cache_read": 0.2,
+     "cache_write": 5.0,
+     "cache_write_12h": 10.0,
+     "scope": "global",
+     "service": "flex",
+     "endpoint": "Global Standard",
+     "long_context": {
+      "in": 8.0,
+      "out": 30.0,
+      "cache_read": 0.4,
+      "cache_write": 10.0,
+      "cache_write_12h": 20.0
+     }
+    }
+   ],
+   "src": [
+    "az_retail",
+    "az_learn_regions"
+   ],
+   "regions": [
+    [
+     "Americas",
+     "global",
+     "Global Standard",
+     "Azure regions listed in the Models Sold Directly catalog (e.g. East US, East US 2, Central US, South Central US, West US, West US 3, Canada, Brazil)"
+    ],
+    [
+     "Americas",
+     "geo",
+     "Data Zone US",
+     "US Data Zone (+10% vs Global Standard)"
+    ],
+    [
+     "Europe",
+     "geo",
+     "Data Zone EU",
+     "EU Data Zone (+20% vs Global Standard)"
+    ],
+    [
+     "APAC",
+     "geo",
+     "Data Zone APAC",
+     "APAC Data Zone (+20% vs Global Standard)"
+    ]
+   ],
+   "hk": [
+    "none",
+    "No Hong Kong (East Asia) deployment; nearest is Southeast Asia (Singapore)"
+   ],
+   "tw": [
+    "none",
+    "No Azure region in Taiwan"
+   ],
+   "cache_write": "priced",
+   "cache_write_ttl": "30m",
+   "notes": [
+    [
+     "Billing",
+     "Verified from Azure Retail Prices API (product Azure OpenAI GPT6, SKU prefix '6.2-astra')."
+    ],
+    [
+     "Residency",
+     "Data Zone costs +10% in the US zone and +20% in EU/APAC zones versus Global Standard."
+    ],
+    [
+     "Caching",
+     "Cached input is 5% of input; 30m cache writes cost 1.25x input and 12h writes cost 2.5x input."
+    ]
+   ],
+   "ids": [
+    "gpt-6.2-astra (model; version 2026-11-17)",
+    "Deployment SKUs: GlobalStandard, DataZoneStandard, GlobalFlex"
    ]
   }
  },
@@ -16191,6 +16530,193 @@
      "Pay-per-token through Unity Gateway (system.ai.gpt-6-2-sol)."
     ]
    ]
+  },
+  "azure_foundry": {
+   "checked_at": "2026-12-04",
+   "reverified": true,
+   "offer": {
+    "in": 2.0,
+    "out": 10.0,
+    "cache_read": 0.1,
+    "cache_write": 2.5,
+    "cache_write_12h": 5.0,
+    "src": "az_retail",
+    "tier": "Global Standard",
+    "scope": "global",
+    "model_id": "gpt-6.2-sol",
+    "long_context": {
+     "in": 4.0,
+     "out": 15.0,
+     "cache_read": 0.2,
+     "cache_write": 5.0,
+     "cache_write_12h": 10.0
+    },
+    "context_threshold": 272000,
+    "context_threshold_inclusive": false
+   },
+   "base": {
+    "endpoint": "Global Standard"
+   },
+   "variants": [
+    {
+     "label": "Data Zone US · Standard",
+     "in": 2.2,
+     "out": 11.0,
+     "cache_read": 0.11,
+     "cache_write": 2.75,
+     "cache_write_12h": 5.5,
+     "scope": "geographic",
+     "service": "standard",
+     "endpoint": "Data Zone US",
+     "long_context": {
+      "in": 4.4,
+      "out": 16.5,
+      "cache_read": 0.22,
+      "cache_write": 5.5,
+      "cache_write_12h": 11.0
+     }
+    },
+    {
+     "label": "Data Zone EU / APAC · Standard",
+     "in": 2.4,
+     "out": 12.0,
+     "cache_read": 0.12,
+     "cache_write": 3.0,
+     "scope": "geographic",
+     "service": "standard",
+     "endpoint": "Data Zone EU / APAC",
+     "long_context": {
+      "in": 4.8,
+      "out": 18.0,
+      "cache_read": 0.24,
+      "cache_write": 6.0
+     }
+    },
+    {
+     "label": "Global · Flex",
+     "in": 1.0,
+     "out": 5.0,
+     "cache_read": 0.05,
+     "cache_write": 1.25,
+     "cache_write_12h": 2.5,
+     "scope": "global",
+     "service": "flex",
+     "endpoint": "Global Standard",
+     "long_context": {
+      "in": 2.0,
+      "out": 7.5,
+      "cache_read": 0.1,
+      "cache_write": 2.5,
+      "cache_write_12h": 5.0
+     }
+    }
+   ],
+   "src": [
+    "az_retail",
+    "az_learn_regions"
+   ],
+   "regions": [
+    [
+     "Americas",
+     "global",
+     "Global Standard",
+     "Azure regions listed in the Models Sold Directly catalog (e.g. East US, East US 2, Central US, South Central US, West US, West US 3, Canada, Brazil)"
+    ],
+    [
+     "Americas",
+     "geo",
+     "Data Zone US",
+     "US Data Zone (+10% vs Global Standard)"
+    ],
+    [
+     "Europe",
+     "geo",
+     "Data Zone EU",
+     "EU Data Zone (+20% vs Global Standard)"
+    ],
+    [
+     "APAC",
+     "geo",
+     "Data Zone APAC",
+     "APAC Data Zone (+20% vs Global Standard)"
+    ]
+   ],
+   "hk": [
+    "none",
+    "No Hong Kong (East Asia) deployment; nearest is Southeast Asia (Singapore)"
+   ],
+   "tw": [
+    "none",
+    "No Azure region in Taiwan"
+   ],
+   "cache_write": "priced",
+   "cache_write_ttl": "30m",
+   "notes": [
+    [
+     "Billing",
+     "Verified from Azure Retail Prices API (product Azure OpenAI GPT6, SKU prefix '6.2-sol')."
+    ],
+    [
+     "Residency",
+     "Data Zone costs +10% in the US zone and +20% in EU/APAC zones versus Global Standard."
+    ],
+    [
+     "Caching",
+     "Cached input is 5% of input; 30m cache writes cost 1.25x input and 12h writes cost 2.5x input."
+    ]
+   ],
+   "ids": [
+    "gpt-6.2-sol (model; version 2026-11-17)",
+    "Deployment SKUs: GlobalStandard, DataZoneStandard, GlobalFlex"
+   ]
+  }
+ },
+ "google/gemini-4-carbon": {
+  "databricks": {
+   "checked_at": "2026-12-04",
+   "notes": [
+    [
+     "Gateway",
+     "Available through Unity Gateway only; use system.ai.gemini-4-carbon in requests (direct queries to databricks-gemini-4-carbon are not supported)."
+    ],
+    [
+     "Caching",
+     "Cache reads cost $0.25 (Standard) / $0.45 (Priority) per 1M tokens; no cache-write fee is published."
+    ]
+   ],
+   "cache_write": "input-rate"
+  }
+ },
+ "google/gemini-4-hydrogen": {
+  "databricks": {
+   "checked_at": "2026-12-04",
+   "notes": [
+    [
+     "Gateway",
+     "Query through Unity Gateway using model service name system.ai.gemini-4-hydrogen (global endpoint; cross-geography routing required; text input only on Databricks)."
+    ],
+    [
+     "Caching",
+     "Standard cache-write pricing ($2.34375 / 33.482 DBU) is effective 12 Jan 2027 per the Databricks *** footnote, so Standard shows no cache-write charge before then; Priority table lists 60.268 DBU ($4.21875)."
+    ]
+   ],
+   "cache_write": "not-listed"
+  }
+ },
+ "google/gemini-4-neon": {
+  "databricks": {
+   "checked_at": "2026-12-04",
+   "notes": [
+    [
+     "Gateway",
+     "Available through Unity Gateway only; use system.ai.gemini-4-neon in requests (direct queries to databricks-gemini-4-neon are not supported)."
+    ],
+    [
+     "Caching",
+     "Standard cache-write pricing ($4.6875 / 66.964 DBU) is effective 12 Jan 2027 per the Databricks *** footnote, so Standard shows no cache-write charge before then; Priority table lists 120.536 DBU ($8.4375)."
+    ]
+   ],
+   "cache_write": "not-listed"
   }
  }
 }

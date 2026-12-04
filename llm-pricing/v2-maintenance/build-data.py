@@ -1026,7 +1026,8 @@ def review_october21(data):
         c["endpoints"]["notes"] = [n for n in c["endpoints"]["notes"] if n[0] != "Caching"] + [
             ["Caching", "Responses API writes: 30m (default) costs 1.25x input; 12h costs 2.5x input. These are total write rates, not surcharges. Reads cost the same for either lifetime. Minimum cacheable prefix: 1,024 tokens."]]
     c = data["models"]["deepseek/deepseek-v4.1-flash"]["platforms"]["databricks"]
-    c["endpoints"]["ids"].append("databricks-deepseek-v4-1-flash-1017 (separate checkpoint; priced in the DBU table)")
+    if c.get("model_id") != "databricks-deepseek-v4-1-flash-1017":
+        c["endpoints"]["ids"].append("databricks-deepseek-v4-1-flash-1017 (separate checkpoint; priced in the DBU table)")
     c["endpoints"]["notes"].append(["Checkpoint review · 21 Oct 2026, updated 13 Nov",
         "Databricks lists a separate DeepSeek V4.1 Flash (1017) endpoint with text and image input. Since the 21 Oct review, the OSS DBU table prices it: Standard 4.286/17.143/0.100 and Priority 7.500/30.000/0.175 DBU per million tokens — at $0.07/DBU $0.30/$1.20/$0.007 Standard (the rates shown here) and $0.525/$2.10/$0.01225 Priority (shown as the Priority tier; the arena model is the 1017 snapshot). The original databricks-deepseek-v4-1-flash endpoint retires on 19 Nov 2026 in pay-per-token and provisioned-throughput modes; the 1017 endpoint is its published replacement."])
     c = data["models"]["google/gemini-4-argon"]["platforms"]["gcloud"]
@@ -1593,6 +1594,128 @@ def add_november20(data):
     data["models"]["google/gemini-4-neon"]["platforms"]["databricks"] = off_dbx()
 
 
+GATEWAY_ONLY = {
+    "google/gemini-4-carbon": "system.ai.gemini-4-carbon",
+    "google/gemini-4-neon": "system.ai.gemini-4-neon",
+    "anthropic/claude-fable-5.2": "system.ai.claude-fable-5-2",
+}
+
+
+def review_december04_pre(data):
+    """4 Dec 2026 review: fix Databricks Gemini 4 Carbon / Hydrogen / Neon, DeepSeek V4.1 Flash (1017),
+    Kimi K3.1 Pro Priority, Grok 4.7 long context, and Gemini 4 non-selling platforms.
+
+    Runs BEFORE apply_endpoints() so Databricks cards pick up their official AWS / Azure / GCP regions
+    from endpoints-auto.json and derive +10% regional Priority tiers automatically.
+    """
+    day = "2026-12-04"
+
+    # Gemini 4 Carbon: Databricks DBU table ("Gemini 4 Argon, 4 Carbon ⌖") prices Standard 71.429 / 357.143 / 3.571
+    # ($5 / $25 / $0.25) and Priority 128.571 / 642.857 / 6.429 ($9 / $45 / $0.45) at $0.07/DBU.
+    carbon_dbx = offer(5, 25, 0.25, src="dbx_prop", tier="Standard pay-per-token",
+                       model_id="databricks-gemini-4-carbon", model_id_source="dbx_models", dbu_rate_basis=0.07)
+    carbon_dbx["variants"] = [
+        variant("Priority", 9, 45, 0.45, service="priority"),
+        variant("Regional processing ⌖ +10%", 5.5, 27.5, 0.275, scope="regional"),
+    ]
+    data["models"]["google/gemini-4-carbon"]["platforms"]["databricks"] = checked(carbon_dbx, day)
+
+    # Gemini 4 Hydrogen: Databricks DBU table ("Gemini 4 Hydrogen ⌖") prices Standard 26.786 / 133.929 / 1.339
+    # ($1.875 / $9.375 / $0.09375; cache write 33.482*** effective 12 Jan 2027) and Priority 48.214 / 241.071 / 2.411 / 60.268
+    # ($3.375 / $16.875 / $0.16875 / $4.21875). Catalog lists system.ai.gemini-4-hydrogen (text input only).
+    hydrogen_dbx = offer(1.875, 9.375, 0.09375, src="dbx_prop", tier="Standard pay-per-token",
+                         model_id="system.ai.gemini-4-hydrogen", model_id_source="dbx_models", dbu_rate_basis=0.07)
+    hydrogen_dbx["variants"] = [
+        variant("Priority", 3.375, 16.875, 0.16875, 4.21875, service="priority"),
+        variant("Regional processing ⌖ +10%", 2.0625, 10.3125, 0.103125, scope="regional"),
+    ]
+    data["models"]["google/gemini-4-hydrogen"]["platforms"]["databricks"] = checked(hydrogen_dbx, day)
+
+    # Gemini 4 Neon: Databricks catalog lists databricks-gemini-4-neon / system.ai.gemini-4-neon, region tables list
+    # system.ai.gemini-4-neon across AWS/Azure/GCP, and DBU table ("Gemini 4 Neon ⌖") prices Standard 53.571 / 267.857 / 2.679
+    # ($3.75 / $18.75 / $0.1875; cache write 66.964*** effective 12 Jan 2027) and Priority 96.429 / 482.143 / 4.821 / 120.536
+    # ($6.75 / $33.75 / $0.3375 / $8.4375).
+    neon_dbx = offer(3.75, 18.75, 0.1875, src="dbx_prop", tier="Standard pay-per-token",
+                     model_id="databricks-gemini-4-neon", model_id_source="dbx_models", dbu_rate_basis=0.07)
+    neon_dbx["variants"] = [
+        variant("Priority", 6.75, 33.75, 0.3375, 8.4375, service="priority"),
+        variant("Regional processing ⌖ +10%", 4.125, 20.625, 0.20625, scope="regional"),
+    ]
+    data["models"]["google/gemini-4-neon"]["platforms"]["databricks"] = checked(neon_dbx, day)
+
+    # Gemini 4 on Bedrock, Azure Foundry, Fireworks and Alibaba: none of those four platforms sells proprietary
+    # Google Gemini models (matching Gemini 3.7 / 3.8 Flash).
+    for gkey in ("google/gemini-4-argon", "google/gemini-4-carbon", "google/gemini-4-hydrogen", "google/gemini-4-neon"):
+        pl_map = data["models"][gkey]["platforms"]
+        pl_map["bedrock"] = checked(unavailable("aws", "Bedrock does not offer Google Gemini models."), day)
+        pl_map["azure_foundry"] = checked(unavailable("azure", "Azure Foundry does not offer Google Gemini models."), day)
+        pl_map["fireworks"] = checked(unavailable("fireworks_nexus", "Fireworks sells open models only; no Google Gemini offer."), day)
+        pl_map["alicloud"] = checked(unavailable("ali", "Alibaba Model Studio does not offer Google Gemini models."), day)
+
+    # DeepSeek V4.1 Flash: the original databricks-deepseek-v4-1-flash retired 19 Nov 2026; Databricks replaced it
+    # with databricks-deepseek-v4-1-flash-1017 (which matches the arena model), priced in dbx-oss at Standard
+    # $0.30 / $1.20 / $0.007 and Priority $0.525 / $2.10 / $0.01225.
+    ds = data["models"]["deepseek/deepseek-v4.1-flash"]
+    ds.pop("warn", None)
+    ds_dbx = ds["platforms"]["databricks"]
+    for k in ("retires_on", "replacement", "retirement_src"):
+        ds_dbx.pop(k, None)
+    ds_dbx.update(model_id="databricks-deepseek-v4-1-flash-1017", model_id_checked_at=day,
+                  pricing_checked_at=day, availability_checked_at=day,
+                  **rates(0.3, 1.2, 0.007))
+    ds_dbx["variants"] = [dict(variant("Priority · 1017 checkpoint", 0.525, 2.1, 0.01225, service="priority"),
+                               pricing_checked_at=day, model_match="confirmed", endpoint="Default")]
+
+    # Kimi K3.1 Pro on Databricks: dbx-oss lists Standard $2 / $10 / $0.20, Priority $3.50 / $17.50 / $0.35, ⌖ +10%.
+    kimi_dbx = offer(2, 10, 0.2, src="dbx_oss", tier="Standard pay-per-token",
+                     model_id="databricks-kimi-k3-1-pro", model_id_source="dbx_models", dbu_rate_basis=0.07)
+    kimi_dbx["variants"] = [
+        variant("Priority", 3.5, 17.5, 0.35, service="priority"),
+        variant("Regional processing ⌖ +10%", 2.2, 11, 0.22, scope="regional"),
+    ]
+    data["models"]["moonshot/kimi-k3.1-pro"]["platforms"]["databricks"] = checked(kimi_dbx, day)
+
+    # Grok 4.7 on Databricks: dbx-prop lists Short context 35.714/107.143/8.929 ($2.50/$7.50/$0.625 list,
+    # $2/$6/$0.50 with 20% promo through 2027-01-31) and Long context (>=200K) 71.429/214.286/17.857
+    # ($5/$15/$1.25 list, $4/$12/$1 with 20% promo through 2027-01-31).
+    g47_dbx = data["models"]["xai/grok-4.7"]["platforms"]["databricks"]
+    g47_dbx["context_threshold"] = 200000
+    g47_dbx["context_threshold_inclusive"] = True
+    g47_dbx["long_context"] = rates(4, 12, 1)
+    if g47_dbx.get("promotion"):
+        g47_dbx["promotion"]["after"]["long_context"] = rates(5, 15, 1.25)
+    for v in g47_dbx.get("variants", []):
+        if v.get("comparison_scope") == "regional":
+            v["long_context"] = rates(4.4, 13.2, 1.1)
+            if v.get("promotion"):
+                v["promotion"]["after"]["long_context"] = rates(5.5, 16.5, 1.375)
+
+
+def gateway_ids(data):
+    """List the Unity Gateway model service name first for models whose serving endpoint cannot be queried directly."""
+    for key, name in GATEWAY_ONLY.items():
+        cell = data["models"][key]["platforms"]["databricks"]
+        e = cell["endpoints"]
+        e["ids"] = [name + " (Unity Gateway model service name; use it in requests)",
+                    *[i + " (catalog endpoint; direct queries are not supported)" if i == cell["model_id"] else i for i in e["ids"]]]
+
+
+def review_december04_post(data):
+    """Clear expired Nov-2026 promotion/valid_through flags on GPT-5.6 Sol after its post-promo list rates
+    were verified on both Databricks (dbx-prop) and OpenAI (openai-pricing)."""
+    day = "2026-12-04"
+    data["models"]["openai/gpt-5.6-sol"].pop("warn", None)
+    for pl in ("databricks", "official"):
+        c = data["models"]["openai/gpt-5.6-sol"]["platforms"][pl]
+        c.pop("promotion", None)
+        c.pop("valid_through", None)
+        c["pricing_checked_at"] = day
+        c["availability_checked_at"] = day
+        for v in c.get("variants", []):
+            v.pop("valid_through", None)
+            v["pricing_checked_at"] = day
+
+
 def build():
     data = json.loads((HERE / "seed-data.json").read_text())
     data.pop("fetched_at", None)
@@ -1629,7 +1752,9 @@ def build():
     add_mistral_large_4(data)
     add_qwen4_max(data)
     add_november20(data)
+    review_december04_pre(data)
     apply_endpoints(data)
+    gateway_ids(data)
     # Google moved all partner billing tables to Model Garden (29 Oct).
     # Keep Google's own models on the existing source and monitor partner prices separately.
     for key, model in data["models"].items():
@@ -1650,9 +1775,8 @@ def build():
                   "Databricks Argon 50% promotion", o.get("label", argon["tier"]))
     check_cache_reads(data)
     review_november11(data)
-    review_november12(data)
-    review_november13(data)
     review_november18(data)
+    review_december04_post(data)
     lifecycle_notices(data)
     # Highlights: neutral, dated facts re-checked against the v2 offers.
     # Plain strings always apply; {"text", "from", "until"} lines apply within their dates, and lines
@@ -1702,6 +1826,7 @@ def build():
     if proven_log:
         data["reviewed_at"] = max(data["reviewed_at"], max(line[:10] for line in proven_log))
     data["changes"] = proven_log[::-1] + [
+        "2026-12-04: Fixed Databricks DBU parser for Gemini and Grok tables (broken since 20 Nov when table headers dropped the empty sub-column) and normalized Unity Gateway system.ai.* region lookups. Priced Gemini 4 Carbon ($5 / $25), Gemini 4 Hydrogen ($1.875 / $9.375) and Gemini 4 Neon ($3.75 / $18.75) on Databricks with Priority and ⌖ regional tiers; moved DeepSeek V4.1 Flash on Databricks to the live 1017 checkpoint ($0.30 / $1.20 Std, $0.525 / $2.10 Priority); added Kimi K3.1 Pro Priority ($3.50 / $17.50) and Grok 4.7 long-context tiers on Databricks. Priced GPT-6.2 Astra ($8 / $40), GPT-6.2 Sol ($2 / $10) and GPT-6.1 Terra ($1 / $5) on Azure Foundry from Retail Prices API meters, added Qwen4 Max on Fireworks ($1.50 / $4.50 Std, $1.875 / $5.625 Priority), updated GPT-5.6 Sol to its post-promo list rates ($5 / $30) on OpenAI and Databricks, removed deprecated Claude Opus 4.8 Fast mode, and marked Gemini 4 unavailable on Bedrock, Azure, Fireworks and Alibaba.",
         "2026-11-14: Added Gemini 4 Hydrogen (arena #10) from the Gemini API and Vertex pricing tables at list rates ($1.50 / $7.50 Standard, $2.70 / $13.50 Priority, $0.75 / $3.75 Batch, cache reads 5% of input; US / EU multi-region +10%; no promotion published). Databricks' catalog lists databricks-gemini-4-hydrogen pay-per-token with text input only; neither DBU table prices it (availability only). Databricks retires Gemini 3.6 Flash pay-per-token on 19 Nov 2026, redirecting calls to Gemini 3.8 Flash at identical prices. OpenAI moved its data-residency region and endpoint tables to a dedicated data-residency guide, which is now monitored directly; regional processing keeps its gpt-6-luna subset in Australia / India / Japan and the +10% residency uplift is unchanged. DeepSeek's speech, file-parsing/OCR and renamed web search tables are scoped out as separate per-request products.",
         "2026-11-13: Added Claude Fable 5.2 (arena #1) at $8 / $40 with $0.20 cache reads (2.5%), $10 / $16 cache writes, Batch $4 / $20 and Fast $16 / $80, from its own sources on every selling platform: the Claude API, Databricks (⌖ DBU table, Unity Gateway), Bedrock Global CRIS, Azure Foundry (CCU, East US / Switzerland North) and Vertex global, with US / EU residency +10% everywhere. Added Mistral Large 4 (arena #47) at $0.70 / $2.10 with $0.07 cached input from the maker API; Azure sells mistral-large-4-latest directly but publishes no per-token prices (availability only). Databricks lists databricks-gemini-4-carbon pay-per-token through Unity Gateway with no DBU rates (availability only).",
         "2026-11-11: Added Gemini 4 Carbon (arena #3) from the Gemini API and Vertex pricing tables at Argon's tier rates ($2 / $10 Standard, $3.60 / $18 Priority, $1 / $5 Batch, US / EU multi-region +10%; introductory rates through 30 Nov 2026, list rates double from 1 Dec). Added Meta's Muse Spark 1.3 ($1.25 / $4.25), Muse Wonder 1.0 ($4 / $20) and Muse Ember 1.0 ($0.10 / $0.50 to 200K input, $0.30 / $1.50 above) from Vertex partner pricing; no other compared platform sells them. Azure's Fireworks catalog added FW-Kimi-K3.1-Pro and FW-DeepSeek-V4.1-Flash-1017 pay-per-token without published prices (availability recorded, no rates copied); FW-MiniMax-M3 pay-per-token retires 24 Nov 2026. Databricks deprecates GLM 5.2 with retirement on 4 Feb 2027 (use GLM 5.3). GPT-6 Luna adds Australia / India / Japan regional processing. Anthropic's Fable 5.2 / Mythos 5.2 launch changes no tracked rate.",

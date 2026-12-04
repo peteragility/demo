@@ -120,6 +120,9 @@ def validate(data):
             else:
                 check(not any(field in cell for field in FIELDS), at + ": an unpriced state contains token rates.")
                 check(cell.get("pricing_checked_at") is None, at + ": an unpriced offer has a price verification date.")
+            if pl == "databricks" and (cell.get("status") == "priced" or (cell.get("status") == "unverified" and cell.get("available"))):
+                check("endpoints" in cell and (not cell.get("model_id") or cell["model_id"] in [i.split(" ")[0] for i in cell["endpoints"].get("ids", [])]),
+                      at + ": an offered Databricks endpoint has no region / ID card (was it replaced after apply_endpoints?).")
             if "endpoints" in cell:
                 e = cell["endpoints"]
                 check(date(e.get("checked_at")) and all(sid in data["source_meta"] for sid in e.get("src", [])) and e.get("src"), at + ": endpoint details need a date and known sources.")

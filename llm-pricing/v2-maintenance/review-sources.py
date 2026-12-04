@@ -179,7 +179,9 @@ def html_records(text, kind):
     visible = clean(" ".join(page.text))
     records = []
     if kind == "catalog":
-        records = ["endpoint: " + x for x in re.findall(r"Endpoint name\s*:\s*(databricks-[a-z0-9-]+)", visible)]
+        found_ep = re.findall(r"Endpoint name\s*:\s*(databricks-[a-z0-9-]+)", visible)
+        found_ep += [official.dbx_endpoint(x) for x in re.findall(r"Model service name\s*:\s*(system\.ai\.[a-z0-9-]+)", visible)]
+        records = ["endpoint: " + x for x in dict.fromkeys(found_ep)]
     elif kind == "text":
         # Documentation pages: every paragraph and list item, plus any tables.
         records = ["product: " + packed(dict(heading=h, text=x)) if video_section(h) else "text: " + x
@@ -501,12 +503,28 @@ def model_regex(model, families=()):
         # A sibling also excludes the named configurations joined by "for" ("GPT-6 Astra for Law").
         return r"(?<![a-z0-9])" + guard + sep.join(parts) + r"(?:[._ -]\d{4,8})?(?![a-z0-9])(?![._ -]?\d)(?!" + sep + r"(?:for" + sep + r")?(?:" + tail + r")\b)"
     tokens = official.norm(model.get("name") or "").split()
-    options = [phrase(tokens)] if tokens else []
+    # Allow optional whitespace between a multi-letter family prefix and its version ("Qwen4 Max" / "Qwen 4 Max").
+    split_tokens = [p for t in tokens for p in re.sub(r"^([a-z]{2,})(\d)", r"\1 \2", t).split()]
+    options = [phrase(split_tokens)] if split_tokens else []
     if len(tokens) > 2 and tokens[0] in ("claude", "gemini", "grok", "kimi"):
         # The family word may be dropped ("Opus 5.5"), but another family's word in front of the
         # short name — any tracked model's, or this one's — means the line is that family's own.
         guard = "".join("(?<!%s%s)" % (word, mark) for word in sorted({*families, tokens[0]}) for mark in " ._/-")
         options.append(phrase(tokens[1:], guard))
+    if len(tokens) >= 2 and tokens[0] == "gpt" and re.match(r"^\d", tokens[1]):
+        # Azure Retail Prices splits "Azure OpenAI GPT6" (productName) from "6.2-astra …" / "61 terra …"
+        # (skuName), sometimes omitting the decimal point ("61 terra", "56sol"). Match that JSON record format
+        # only when preceded by "azure openai gpt" so non-Azure text cannot false-match.
+        ver = tokens[1]
+        ver_rx = "(?:" + re.escape(ver).replace(r"\.", "[._ -]") + ("|" + re.escape(ver.replace(".", "")) if "." in ver else "") + ")"
+        own = {t for t in tokens if re.fullmatch(SIBLINGS, t)}
+        tail = "|".join(x for x in SIBLINGS.split("|") if x not in own)
+        if len(tokens) >= 3:
+            rest = sep.join(re.escape(t).replace(r"\.", "[._ -]") for t in tokens[2:])
+            sku = ver_rx + sep + rest + r"(?![a-z0-9])(?![._ -]?\d)(?!" + sep + r"(?:for" + sep + r")?(?:" + tail + r")\b)"
+        else:
+            sku = ver_rx + r"(?![a-z0-9])(?![._ -]?\d)(?!" + sep + r"(?:for" + sep + r")?(?:" + tail + r")\b)"
+        options.append(r'azure openai gpt\d+.*?"skuname":"' + sku)
     return re.compile("|".join(options)) if options else None
 
 
@@ -521,7 +539,10 @@ def close(a, b):
 
 
 # Databricks DBU-table row names that differ from the page's model name.
-DBX_TABLE_NAMES = {"qwen/qwen3-next-80b-instruct": "Qwen 3 80B Instruct"}
+DBX_TABLE_NAMES = {
+    "qwen/qwen3-next-80b-instruct": "Qwen 3 80B Instruct",
+    "deepseek/deepseek-v4.1-flash": "DeepSeek V4.1 Flash (1017)",
+}
 
 
 def dbx_rate(value):
@@ -617,7 +638,7 @@ def dbx_coverage(data, current, facts, complete, previous=None):
                 # The second column is pay-per-token; batch/provisioned columns do not establish it.
                 regions = official.AZURE if sid.endswith("azure") else official.GCP if sid.endswith("gcp") else official.AWS
                 if len(cells) >= 2 and cells[0] in regions:
-                    found.update(re.findall(r"databricks-[a-z0-9-]+", cells[1]))
+                    found.update(official.dbx_endpoint(n) for n in re.findall(official.DBX_NAME, cells[1]))
         for endpoint in found:
             endpoints.setdefault(endpoint, []).append(dict(id=sid, url=snapshot["url"]))
     findings = {}
@@ -628,11 +649,12 @@ def dbx_coverage(data, current, facts, complete, previous=None):
         candidates = {"databricks-" + re.sub(r"[^a-z0-9]+", "-", n.lower()).strip("-")
                       for n in (model.get("name"), model.get("short")) if n}
         if cell.get("model_id"):
-            candidates.add(cell["model_id"])
+            candidates.add(official.dbx_endpoint(cell["model_id"]))
         matches = sorted(candidates & endpoints.keys())
         names = {official.compact(n) for n in (model.get("name"), model.get("short"), DBX_TABLE_NAMES.get(key)) if n}
         row = next((r for name, r in facts.items() if official.compact(name) in names), None)
-        missing = matches and (not cell.get("available") or cell.get("model_id") not in matches)
+        canon_id = official.dbx_endpoint(cell["model_id"]) if cell.get("model_id") else None
+        missing = matches and (not cell.get("available") or canon_id not in matches)
         if not missing and not row:
             continue
         sources = {source["id"]: source for endpoint in matches for source in endpoints[endpoint]}
@@ -666,8 +688,10 @@ def coverage_markdown(findings):
 
 
 def dbx_availability(text):
-    """A DBU-table finding about which models or tiers Databricks sells, not about a rate: quiet."""
-    return text.startswith(("now priced", "not found", "Priority tier", "regional processing"))
+    """A DBU-table finding about newly added models or tiers Databricks sells, not about a rate or
+    disappearing rows: quiet. "not found" is intentionally NOT quiet so a table-format change that
+    drops models always surfaces for review."""
+    return text.startswith(("now priced", "Priority tier", "regional processing"))
 
 
 def dbx_fact_issues(data, facts, today, complete=True):

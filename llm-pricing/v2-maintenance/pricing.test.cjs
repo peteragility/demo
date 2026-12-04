@@ -485,6 +485,26 @@ test('GPT-6.1 Terra keeps exact platform tiers, context boundary and cache lifet
   const bedrock = model.platforms.bedrock;
   assert.ok(bedrock.variants.every(v => v.service_tier === 'standard'));
   close(bedrock.variants[0].in, 1.1); close(bedrock.variants[0].long_context.out, 8.25);
-  assert.equal(model.platforms.azure_foundry.status, 'unverified');
-  assert.equal(model.platforms.azure_foundry.in, undefined);
+  const azure = model.platforms.azure_foundry;
+  assert.equal(azure.status, 'priced');
+  close(azure.in, 1); close(azure.out, 5); close(azure.cache_read, 0.05); close(azure.cache_write, 1.25); close(azure.cache_write_12h, 2.5);
+  close(azure.long_context.in, 2); close(azure.long_context.out, 7.5);
+});
+
+test('Databricks Gemini 4 Carbon / Hydrogen / Neon and DeepSeek 1017 are priced and live', () => {
+  for (const [key, inp, out] of [
+    ['google/gemini-4-carbon', 5, 25],
+    ['google/gemini-4-neon', 3.75, 18.75],
+    ['google/gemini-4-hydrogen', 1.875, 9.375],
+    ['deepseek/deepseek-v4.1-flash', 0.3, 1.2],
+  ]) {
+    const dbx = published.models[key].platforms.databricks;
+    const res = M.resolveOffer(dbx, {asOf: '2026-12-04'});
+    assert.equal(res.status, 'priced', key + ' should be priced on Databricks');
+    close(res.in, inp); close(res.out, out);
+  }
+  assert.equal(published.models['deepseek/deepseek-v4.1-flash'].platforms.databricks.model_id, 'databricks-deepseek-v4-1-flash-1017');
+  assert.equal(published.models['qwen/qwen4-max'].platforms.fireworks.status, 'priced');
+  close(published.models['qwen/qwen4-max'].platforms.fireworks.in, 1.5);
+  close(M.resolveOffer(published.models['openai/gpt-5.6-sol'].platforms.official, {asOf: '2026-12-04'}).in, 5);
 });

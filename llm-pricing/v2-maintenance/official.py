@@ -281,6 +281,28 @@ def expand_names(label):
 
 # ---- Databricks model-serving regions -------------------------------------------------------
 
+# Endpoint names in Databricks' tables. A model served only through Unity Gateway is listed by its
+# model service name, system.ai.<name>; its catalog endpoint name is databricks-<name> (for example
+# system.ai.gemini-4-carbon and databricks-gemini-4-carbon). Some service names keep the prefix
+# (system.ai.databricks-gemini-4-argon for databricks-gemini-4-argon).
+DBX_NAME = r"((?:databricks-|system\.ai\.)[a-z0-9-]+)"
+
+
+def dbx_endpoint(name):
+    """The catalog endpoint name (databricks-<name>) for a name in Databricks' tables."""
+    if not name.startswith("system.ai."):
+        return name
+    rest = name[len("system.ai."):]
+    return rest if rest.startswith("databricks-") else "databricks-" + rest
+
+
+def dbx_endpoint_aliases(name):
+    """All table names that refer to the same Databricks endpoint (both databricks-<x> and system.ai.<x>)."""
+    canon = dbx_endpoint(name)
+    short = canon[len("databricks-"):] if canon.startswith("databricks-") else canon
+    return {name, canon, "system.ai." + short, "system.ai." + canon}
+
+
 def dbx_regions(html):
     """{endpoint: {region: {"cross": bool, "adi": bool}}} from the pay-per-token column.
 
@@ -295,7 +317,7 @@ def dbx_regions(html):
         if len(row) < 2:
             continue
         region, cell = row[0].strip(), row[1]
-        for name, marks in re.findall(r"((?:databricks-[a-z0-9-]+|system\.ai\.[a-z0-9-]+))((?:\s*[⥂†‡])*)", cell):
+        for name, marks in re.findall(DBX_NAME + r"((?:\s*[⥂†‡])*)", cell):
             out.setdefault(name, {})[region] = {"cross": "⥂" in marks, "adi": "†" in marks}
     if len(out) < 10:
         raise ValueError("Too few Databricks endpoints in the region table.")
@@ -368,8 +390,12 @@ def dbx_price_rows(html, usd_per_dbu):
             continue
         names = {"Input": "in", "Output": "out", "Cache read": "cache_read", "Cache write": "cache_write", "Cache write (1hr)": "cache_write_1h"}
         fields = [names.get(h.strip()) for h in rows[1]]
-        has_part = rows[0][1:2] == [""]
+        # Some Pay Per Token tables span the Model header across two columns (Model + sub-row label)
+        # without an empty second header cell (e.g. Gemini and Grok tables since Nov 2026); detect
+        # the sub-row column from data row width as well as the header.
+        has_part = rows[0][1:2] == [""] or any(len(r) == len(fields) + 2 for r in rows[2:])
         current = None
+        parsed_rows = 0
         for row in rows[2:]:
             cells = [c.strip() for c in row]
             # A row that starts with a sub-row label continues the previous model.
@@ -385,6 +411,9 @@ def dbx_price_rows(html, usd_per_dbu):
             for name in expand_names(current):
                 entry = out.setdefault(norm(name), {"label": current, "regional": "⌖" in current})
                 entry.setdefault(tier, {})[part.lower()] = rates
+                parsed_rows += 1
+        if parsed_rows == 0:
+            raise ValueError(f"Pay Per Token table yielded no rows ({title}); the page format may have changed.")
     if len(out) < 10:
         raise ValueError("Too few Databricks price rows; the page format may have changed.")
     return out

@@ -44,8 +44,12 @@ def build(data, pages):
     out = {"databricks": {}}
     for key, model in sorted(data["models"].items()):
         endpoint = model["platforms"]["databricks"].get("model_id")
-        if endpoint and any(endpoint in regions for regions in per_cloud.values()):
-            out["databricks"][key] = official.dbx_endpoint_regions(endpoint, per_cloud)
+        if not endpoint:
+            continue
+        aliases = official.dbx_endpoint_aliases(endpoint)
+        matched = next((name for name in sorted(aliases) if any(name in regions for regions in per_cloud.values())), None)
+        if matched:
+            out["databricks"][key] = official.dbx_endpoint_regions(matched, per_cloud)
     return out
 
 

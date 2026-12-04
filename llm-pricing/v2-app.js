@@ -149,6 +149,8 @@
       const t = LONG[pl] + ': ' + state + (a ? ' · closest ' + a.name + ' $' + fmt(a.in) + ' / $' + fmt(a.out) : '') + (c.note ? ' · ' + c.note : '');
       return `<td class="c na${shade}" title="${esc(t)}"><span class="x" aria-label="${esc(state)}">✕</span>${a ? `<span class="alt"><span class="an">${esc(shortAlt(a))}</span><span class="ap"> ${fmt(a.in)} / ${fmt(a.out)}</span></span>` : ''}</td>`;
     }
+    // Offered without a published per-token price: say so, rather than the "?" used when the offer itself is unverified.
+    if (k === 'unk' && c && c.available) return `<td class="c unk avail${shade}" title="${esc(LONG[pl] + ': offered, price pending verification' + (c.note ? ' · ' + c.note : ''))}"><span class="q" aria-label="offered, price pending">✓</span></td>`;
     if (k === 'unk') return `<td class="c unk${shade}" title="${esc(LONG[pl] + ': ' + ((c && c.note) || 'not verified'))}"><span class="q" aria-label="not verified">?</span></td>`;
     if (pl === 'databricks') return `<td class="c dbx" title="${esc(tip(pl, c))}">${io(c)}</td>`;
     const d = deltaOf(r.k, pl), dir = dirOf(d);
@@ -280,15 +282,17 @@
     const chk = CHECKS && CHECKS.cells && CHECKS.cells[mk + '|' + pl];
     if (chk && chk.changed_at) return `<span class="chg" title="${esc('Official source changed: ' + (chk.sources || []).join(', ') + '. Prices shown are the last reviewed ones.')}">source changed ${esc(chk.changed_at)} · re-check</span>`;
     const day = [c.pricing_checked_at, chk && chk.verified].filter(Boolean).sort().pop();
-    const price = day ? 'verified ' + esc(day) : '';
+    const price = day ? (pendingOffer(c) ? 'sources checked ' : 'verified ') + esc(day) : '';
     const regions = c.endpoints && c.endpoints.checked_at;
     return price + (regions ? (price ? ' · ' : '') + 'regions checked ' + esc(regions) : '');
   }
 
+  const pendingOffer = c => Boolean(c) && kind(c) === 'unk' && c.available && Boolean(c.endpoints);
+
   function cardHtml(mk, pl) {
     const c = DATA.models[mk].platforms[pl], e = c.endpoints, d = deltaOf(mk, pl), dir = dirOf(d);
     const src = srcUrl(c, pl), when = checkedText(mk, pl, c);
-    const chip = pl === 'databricks' ? '<span class="cdv base">reference</span>' : d == null ? '' : `<span class="cdv ${dir}">${dir === 'par' ? '= Databricks' : dLabel(d, dir) + ' vs Databricks'}</span>`;
+    const chip = pl === 'databricks' ? (pendingOffer(c) ? '' : '<span class="cdv base">reference</span>') : d == null ? '' : `<span class="cdv ${dir}">${dir === 'par' ? '= Databricks' : dLabel(d, dir) + ' vs Databricks'}</span>`;
     // One link per label: the offer's price source first, then the other sources the card cites.
     const seen = new Set(['prices']), links = [src && `<a href="${esc(src)}" target="_blank" rel="noopener">prices ↗</a>`];
     for (const id of (e && e.src) || []) {
@@ -299,6 +303,7 @@
     }
     links.splice(0, links.length, ...links.filter(Boolean));
     const extra = [];
+    if (pendingOffer(c)) extra.push(`<b>Price pending verification</b>${c.note ? ' · ' + esc(c.note) : ''}`);
     if (c.promotion && !c.promotion_expired) extra.push(`From ${esc(shift(c.promotion.ends_on, 1))}: <b>${fx(c.promotion.after.in)} / ${fx(c.promotion.after.out)}</b>${M.validRate(c.promotion.after.cache_read) ? ' · cache read ' + fx(c.promotion.after.cache_read) : ''}`);
     if (M.validRate(c.cache_storage) && c.cache_storage > 0) extra.push(`Cache storage $${fx(c.cache_storage)} per 1M tokens per hour`);
     if (c.retires_on) extra.push(`${AS_OF >= c.retires_on ? 'Retired' : 'Retires'} ${esc(c.retires_on)} · use ${esc((c.replacement || []).join(' / '))}`);
@@ -314,7 +319,8 @@
   function cardsHtml(r) {
     const m = r.m, warn = notices(m).join(' · ');
     const meta = [m.maker, m.about, m.ctx && ('context ' + m.ctx)].filter(Boolean).join(' · ');
-    const live = PL.filter(pl => kind(m.platforms[pl]) === 'ok');
+    // Priced offers get a card, and so does an offer that is sold but not yet priced when its regions are known.
+    const live = PL.filter(pl => kind(m.platforms[pl]) === 'ok' || pendingOffer(m.platforms[pl]));
     const rest = PL.filter(pl => !live.includes(pl)).map(pl => {
       const c = m.platforms[pl], k = kind(c);
       const st = k === 'gpu' ? 'dedicated GPU deployment only' : c.status === 'retired' ? 'retired' : k === 'na' ? 'not offered' : c.available ? 'price pending verification' : 'not verified';
