@@ -139,7 +139,10 @@
   "published_at": "2026-12-02"
  },
  "databricks_coverage": [],
- "review": [],
+ "review": [
+  "Gemini 3.7 Flash · databricks",
+  "Inkling · official"
+ ],
  "issue_url": "https://github.com/peteragility/demo/issues?q=is%3Aopen+label%3Allm-pricing-review",
  "cells": {
   "amazon/ergo-1.0|alicloud": {
@@ -448,7 +451,10 @@
    "sources": [
     "dbx-regions"
    ],
-   "quiet": true
+   "quiet": true,
+   "unchecked": [
+    "dbx-models"
+   ]
   },
   "deepseek/deepseek-v4-flash|fireworks": {
    "verified": "2026-12-05"
@@ -466,7 +472,10 @@
    "verified": "2026-12-05"
   },
   "deepseek/deepseek-v4-pro|databricks": {
-   "verified": "2026-12-05"
+   "verified": "2026-12-05",
+   "unchecked": [
+    "dbx-models"
+   ]
   },
   "deepseek/deepseek-v4-pro|fireworks": {
    "verified": "2026-12-05"
@@ -568,7 +577,10 @@
    "verified": "2026-12-05"
   },
   "google/gemini-3.6-flash|databricks": {
-   "verified": "2026-12-05"
+   "verified": "2026-12-05",
+   "unchecked": [
+    "dbx-models"
+   ]
   },
   "google/gemini-3.6-flash|fireworks": {
    "verified": "2026-12-05"
@@ -589,7 +601,11 @@
    "verified": "2026-12-05"
   },
   "google/gemini-3.7-flash|databricks": {
-   "verified": "2026-12-05"
+   "verified": "2026-12-05",
+   "changed_at": "2026-12-05",
+   "sources": [
+    "dbx-models"
+   ]
   },
   "google/gemini-3.7-flash|fireworks": {
    "verified": "2026-12-05"
@@ -885,7 +901,10 @@
    "verified": "2026-12-05"
   },
   "moonshot/kimi-k2.7|databricks": {
-   "verified": "2026-12-05"
+   "verified": "2026-12-05",
+   "unchecked": [
+    "dbx-retirement"
+   ]
   },
   "moonshot/kimi-k2.7|fireworks": {
    "verified": "2026-12-05"
@@ -1227,7 +1246,10 @@
    "verified": "2026-12-05"
   },
   "qwen/qwen3.5-122b|databricks": {
-   "verified": "2026-12-05"
+   "verified": "2026-12-05",
+   "unchecked": [
+    "dbx-models"
+   ]
   },
   "qwen/qwen3.5-122b|official": {
    "verified": "2026-12-05"
@@ -1355,13 +1377,20 @@
    "sources": [
     "dbx-regions"
    ],
-   "quiet": true
+   "quiet": true,
+   "unchecked": [
+    "dbx-models"
+   ]
   },
   "tml/inkling|fireworks": {
    "verified": "2026-12-05"
   },
   "tml/inkling|official": {
-   "verified": "2026-12-05"
+   "verified": "2026-12-05",
+   "changed_at": "2026-12-05",
+   "sources": [
+    "api-other-tml-tinker-pricing"
+   ]
   },
   "xai/grok-4.6|alicloud": {
    "verified": "2026-12-05"

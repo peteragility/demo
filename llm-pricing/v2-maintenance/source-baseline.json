@@ -14624,12 +14624,13 @@
   "dbx-region-aws": {
    "url": "https://docs.databricks.com/aws/en/unity-gateway/model-region-availability",
    "kind": "tables",
-   "digest": "dc9856b75ffbd4d53a4eb6e56381ca84dd4f12a5c7abcc4986eadf81b2baeecd",
+   "digest": "252ce191c7124e5bc25632129dfe27d52a0d914ce5cf7269c931e4f3b21852ca",
    "records": [
     "notice: Anthropic Claude 3.7 Sonnet is no longer available. See Legacy, deprecated, and retired models for the recommended replacement model and guidance for how to migrate during deprecation.",
     "notice: Anthropic Claude Sonnet 4 is deprecated and planned for retirement on October 9, 2026. See Legacy, deprecated, and retired models for its retirement date, recommended replacement model and guidance for how to migrate during deprecation.",
     "notice: Anthropic Claude Sonnet 4.5 will be retired on March 15, 2027. See Legacy, deprecated, and retired models for the recommended replacement model and guidance for how to migrate during deprecation.",
     "notice: DeepSeek V4.1 Flash will be retired on November 19, 2026. See Legacy, deprecated, and retired models for the recommended replacement model and guidance for how to migrate during deprecation.",
+    "notice: Google Gemini 3.7 Flash will be retired on January 14, 2027. See Legacy, deprecated, and retired models for the recommended replacement model and guidance for how to migrate during deprecation.",
     "notice: OpenAI GPT-5 mini will be retired on December 11, 2026. See Legacy, deprecated, and retired models for the recommended replacement model and guidance for how to migrate during deprecation.",
     "notice: OpenAI GPT-5 nano will be retired on December 11, 2026. API calls to GPT-5 nano are not redirected after that date, so migrate your workloads before December 11, 2026. See Legacy, deprecated, and retired models for the recommended replacement model and guidance for how to migrate during deprecation.",
     "notice: OpenAI GPT-5 will be retired on December 11, 2026. See Legacy, deprecated, and retired models for the recommended replacement model and guidance for how to migrate during deprecation.",
@@ -14717,12 +14718,13 @@
   "dbx-region-gcp": {
    "url": "https://docs.databricks.com/gcp/en/unity-gateway/model-region-availability",
    "kind": "tables",
-   "digest": "2adecf987fb3b261926d80b066dc7c3c5cc0d771fe998c20ebe59c9111ccbcc7",
+   "digest": "fb63ad6ececd850deec2c4fe925b001e5016a27d9e9da0a53e994598fee2ebdf",
    "records": [
     "notice: Anthropic Claude 3.7 Sonnet is no longer available. See Legacy, deprecated, and retired models for the recommended replacement model and guidance for how to migrate during deprecation.",
     "notice: Anthropic Claude Sonnet 4 is deprecated. See Legacy, deprecated, and retired models for its retirement date, recommended replacement model and guidance for how to migrate during deprecation.",
     "notice: Anthropic Claude Sonnet 4.5 will be retired on March 15, 2027. See Legacy, deprecated, and retired models for the recommended replacement model and guidance for how to migrate during deprecation.",
     "notice: DeepSeek V4.1 Flash will be retired on November 19, 2026. See Legacy, deprecated, and retired models for the recommended replacement model and guidance for how to migrate during deprecation.",
+    "notice: Google Gemini 3.7 Flash will be retired on January 14, 2027. See Legacy, deprecated, and retired models for the recommended replacement model and guidance for how to migrate during deprecation.",
     "notice: OpenAI GPT-5 mini will be retired on December 11, 2026. See Legacy, deprecated, and retired models for the recommended replacement model and guidance for how to migrate during deprecation.",
     "notice: OpenAI GPT-5 nano will be retired on December 11, 2026. API calls to GPT-5 nano are not redirected after that date, so migrate your workloads before December 11, 2026. See Legacy, deprecated, and retired models for the recommended replacement model and guidance for how to migrate during deprecation.",
     "notice: OpenAI GPT-5 will be retired on December 11, 2026. See Legacy, deprecated, and retired models for the recommended replacement model and guidance for how to migrate during deprecation.",
@@ -14746,7 +14748,7 @@
   "dbx-retirement": {
    "url": "https://docs.databricks.com/aws/en/machine-learning/retired-models-policy",
    "kind": "tables",
-   "digest": "99575c756ec0aa686e95568eed59d7830f8248d659e0ee534cb02ca264fca784",
+   "digest": "63a9e0d1af9c018791d72e999cb8eda533e4b64a9fea6b7abe913a7909754eda",
    "records": [
     "notice: Databricks takes the following steps to notify customers about a model deprecation: In the Databricks UI, a warning message indicates that the model is deprecated. The applicable documentation contains a notice that indicates the model is deprecated, along with a retirement date.",
     "notice: Deprecation notification and transition to retirement",
@@ -14779,6 +14781,7 @@
     "table: {\"cells\":[\"Gemini 2.5 Pro\",\"Provisioned throughput: October 2, 2026\",\"Gemini 3.1 Pro or Gemini 3.5 Flash\"],\"heading\":\"Legacy, deprecated, and retired models ​\"}",
     "table: {\"cells\":[\"Gemini 3 Pro\",\"Provisioned throughput: March 26, 2026\",\"Gemini 3.1 Pro. To allow more time for migration, between March 26, 2026 and June 7, 2026, API calls to Gemini 3 Pro will be temporarily redirected to Gemini 3.1 Pro. The pricing for both models is identical.\"],\"heading\":\"Legacy, deprecated, and retired models ​\"}",
     "table: {\"cells\":[\"Gemini 3.6 Flash\",\"Pay-per-token: November 19, 2026\",\"Gemini 3.8 Flash. Starting November 19, 2026, API calls to Gemini 3.6 Flash will be automatically redirected to Gemini 3.8 Flash. The pricing for both models is identical.\"],\"heading\":\"Legacy, deprecated, and retired models ​\"}",
+    "table: {\"cells\":[\"Gemini 3.7 Flash\",\"Pay-per-token: January 14, 2027\",\"Gemini 4 Hydrogen\"],\"heading\":\"Legacy, deprecated, and retired models ​\"}",
     "table: {\"cells\":[\"Kimi K2.7\",\"Pay-per-token: October 30, 2026\",\"Kimi K3\"],\"heading\":\"Legacy, deprecated, and retired models ​\"}",
     "table: {\"cells\":[\"Legacy\",\"Deprecation notification and transition to retirement\",\"On the retirement date\"],\"heading\":\"Model lifecycle policy ​ / Foundation Model APIs ​\"}",
     "table: {\"cells\":[\"MPT 30B / MPT 30B Instruct\",\"Pay-per-token: August 30, 2024 Provisioned throughput: December 19, 2025\",\"Pay-per-token: Meta-Llama-4-Maverick Provisioned throughput: Comparable model on the same offering, like Llama 3.2, 3.3, or 4 model of similar size.\"],\"heading\":\"Legacy, deprecated, and retired models ​\"}",
