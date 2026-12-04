@@ -50,6 +50,7 @@
     "https://developers.openai.com/api/docs/supported-countries.md",
     "https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference-supported.html",
     "https://docs.aws.amazon.com/bedrock/latest/userguide/endpoints-region-availability.html",
+    "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
     "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-fable-5-1.html",
     "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-fable-5-2.html",
     "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-fable-5.html",
@@ -363,6 +364,10 @@
     "aws_gpt62": {
       "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json",
       "label": "Bedrock GPT-6.2 Astra / GPT-6.2 Sol price feed (with the model cards)"
+    },
+    "aws_ergo": {
+      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+      "label": "Bedrock Amazon Ergo 1.0 model card and pricing"
     },
     "aws_gpt54": {
       "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-54.html",
@@ -5850,7 +5855,7 @@
               "label": "Serverless · Priority",
               "comparison_scope": "unverified",
               "service_tier": "priority",
-              "pricing_checked_at": "2026-10-04",
+              "pricing_checked_at": "2026-12-05",
               "endpoint": "Serverless",
               "id": "variant-0",
               "model_match": "confirmed"
@@ -5862,7 +5867,7 @@
               "label": "Serverless · Fast",
               "comparison_scope": "unverified",
               "service_tier": "priority",
-              "pricing_checked_at": "2026-10-04",
+              "pricing_checked_at": "2026-12-05",
               "endpoint": "Serverless",
               "tier_label": "Fast",
               "id": "variant-1",
@@ -5875,7 +5880,7 @@
               "label": "US-only serverless · Standard",
               "comparison_scope": "geographic",
               "service_tier": "standard",
-              "pricing_checked_at": "2026-10-04",
+              "pricing_checked_at": "2026-12-05",
               "endpoint": "US-only serverless",
               "id": "variant-2",
               "model_match": "confirmed"
@@ -5887,7 +5892,7 @@
               "label": "US-only serverless · Priority",
               "comparison_scope": "geographic",
               "service_tier": "priority",
-              "pricing_checked_at": "2026-10-04",
+              "pricing_checked_at": "2026-12-05",
               "endpoint": "US-only serverless",
               "id": "variant-3",
               "model_match": "confirmed"
@@ -5898,7 +5903,7 @@
               "label": "Batch API · Batch",
               "comparison_scope": "unverified",
               "service_tier": "batch",
-              "pricing_checked_at": "2026-10-04",
+              "pricing_checked_at": "2026-12-05",
               "endpoint": "Batch API",
               "id": "variant-4",
               "model_match": "confirmed"
@@ -5910,12 +5915,12 @@
           "model_match": "confirmed",
           "comparison_scope": "global",
           "service_tier": "standard",
-          "pricing_checked_at": "2026-10-04",
-          "availability_checked_at": "2026-10-04",
+          "pricing_checked_at": "2026-12-05",
+          "availability_checked_at": "2026-12-05",
           "url": "https://docs.fireworks.ai/serverless/pricing",
           "endpoint": "Serverless",
           "endpoints": {
-            "checked_at": "2026-10-04",
+            "checked_at": "2026-12-05",
             "src": [
               "fw_fw_batch",
               "fw_fw_pricing",
@@ -5958,6 +5963,10 @@
               [
                 "Input limits",
                 "Fireworks serves a 1,040K-token context (1,048,576 max positions); image input supported."
+              ],
+              [
+                "Spot",
+                "Best-effort Spot serverless is available at 50% of Standard ($1.50 / $7.50 / $0.15 cached), with no availability guarantee."
               ]
             ],
             "ids": [
@@ -6537,7 +6546,7 @@
               "label": "Serverless · Priority",
               "comparison_scope": "unverified",
               "service_tier": "priority",
-              "pricing_checked_at": "2026-10-04",
+              "pricing_checked_at": "2026-12-05",
               "endpoint": "Serverless",
               "id": "variant-0",
               "model_match": "confirmed"
@@ -6549,7 +6558,7 @@
               "label": "Serverless · Fast",
               "comparison_scope": "unverified",
               "service_tier": "priority",
-              "pricing_checked_at": "2026-10-04",
+              "pricing_checked_at": "2026-12-05",
               "endpoint": "Serverless",
               "tier_label": "Fast",
               "id": "variant-1",
@@ -6562,7 +6571,7 @@
               "label": "US-only serverless · Standard",
               "comparison_scope": "geographic",
               "service_tier": "standard",
-              "pricing_checked_at": "2026-10-04",
+              "pricing_checked_at": "2026-12-05",
               "endpoint": "US-only serverless",
               "id": "variant-2",
               "model_match": "confirmed"
@@ -6574,7 +6583,7 @@
               "label": "US-only serverless · Priority",
               "comparison_scope": "geographic",
               "service_tier": "priority",
-              "pricing_checked_at": "2026-10-04",
+              "pricing_checked_at": "2026-12-05",
               "endpoint": "US-only serverless",
               "id": "variant-3",
               "model_match": "confirmed"
@@ -6585,9 +6594,21 @@
               "label": "Batch API · Batch",
               "comparison_scope": "unverified",
               "service_tier": "batch",
-              "pricing_checked_at": "2026-10-04",
+              "pricing_checked_at": "2026-12-05",
               "endpoint": "Batch API",
               "id": "variant-4",
+              "model_match": "confirmed"
+            },
+            {
+              "in": 0.7,
+              "out": 2.2,
+              "cache_read": 0.13,
+              "label": "Serverless · Flex",
+              "comparison_scope": "unverified",
+              "service_tier": "flex",
+              "pricing_checked_at": "2026-12-05",
+              "endpoint": "Serverless",
+              "id": "variant-5",
               "model_match": "confirmed"
             }
           ],
@@ -6597,12 +6618,12 @@
           "model_match": "confirmed",
           "comparison_scope": "global",
           "service_tier": "standard",
-          "pricing_checked_at": "2026-10-04",
-          "availability_checked_at": "2026-10-04",
+          "pricing_checked_at": "2026-12-05",
+          "availability_checked_at": "2026-12-05",
           "url": "https://docs.fireworks.ai/serverless/pricing",
           "endpoint": "Serverless",
           "endpoints": {
-            "checked_at": "2026-10-04",
+            "checked_at": "2026-12-05",
             "src": [
               "fw_fw_batch",
               "fw_fw_pricing",
@@ -6645,6 +6666,10 @@
               [
                 "Input limits",
                 "Text-only input; 1,040K-token context on serverless and on-demand."
+              ],
+              [
+                "Spot & Flex",
+                "Flex and best-effort Spot both price at 50% of Standard ($0.70 / $2.20 / $0.13 cached)."
               ]
             ],
             "ids": [
@@ -7629,7 +7654,7 @@
               "label": "Serverless · Priority",
               "comparison_scope": "unverified",
               "service_tier": "priority",
-              "pricing_checked_at": "2026-10-04",
+              "pricing_checked_at": "2026-12-05",
               "endpoint": "Serverless",
               "id": "variant-0",
               "model_match": "confirmed"
@@ -7641,7 +7666,7 @@
               "label": "US-only serverless · Standard",
               "comparison_scope": "geographic",
               "service_tier": "standard",
-              "pricing_checked_at": "2026-10-04",
+              "pricing_checked_at": "2026-12-05",
               "endpoint": "US-only serverless",
               "id": "variant-1",
               "model_match": "confirmed"
@@ -7653,7 +7678,7 @@
               "label": "US-only serverless · Priority",
               "comparison_scope": "geographic",
               "service_tier": "priority",
-              "pricing_checked_at": "2026-10-04",
+              "pricing_checked_at": "2026-12-05",
               "endpoint": "US-only serverless",
               "id": "variant-2",
               "model_match": "confirmed"
@@ -7664,7 +7689,7 @@
               "label": "Batch API · Batch",
               "comparison_scope": "unverified",
               "service_tier": "batch",
-              "pricing_checked_at": "2026-10-04",
+              "pricing_checked_at": "2026-12-05",
               "endpoint": "Batch API",
               "id": "variant-3",
               "model_match": "confirmed"
@@ -7704,15 +7729,15 @@
               "id": "variant-5"
             },
             {
-              "in": 2.4,
-              "out": 9.6,
-              "cache_read": 0.048,
-              "label": "Serverless 1017 · Ultra-fast (Preview)",
+              "in": 1.2,
+              "out": 4.8,
+              "cache_read": 0.024,
+              "label": "Serverless 1017 · Ultra-fast",
               "comparison_scope": "unverified",
               "service_tier": "standard",
               "pricing_checked_at": "2026-11-04",
               "endpoint": "Serverless 1017",
-              "tier_label": "Ultra-fast (Preview)",
+              "tier_label": "Ultra-fast",
               "model_id": "accounts/fireworks/routers/deepseek-v4p1-flash-1017-ultrafast",
               "snapshot": "DeepSeek-V4.1-Flash-1017",
               "model_match": "unverified",
@@ -7754,6 +7779,19 @@
               "availability_checked_at": "2026-10-23",
               "url": "https://docs.fireworks.ai/serverless/us-only-serverless",
               "id": "variant-8"
+            },
+            {
+              "in": 0.15,
+              "out": 0.6,
+              "cache_read": 0.003,
+              "label": "Serverless 1017 · Flex",
+              "comparison_scope": "unverified",
+              "service_tier": "flex",
+              "pricing_checked_at": "2026-12-05",
+              "endpoint": "Serverless 1017",
+              "model_id": "accounts/fireworks/models/deepseek-v4p1-flash-1017",
+              "model_match": "unverified",
+              "id": "variant-9"
             }
           ],
           "src": "fireworks",
@@ -7767,7 +7805,7 @@
           "url": "https://docs.fireworks.ai/serverless/pricing",
           "endpoint": "Serverless",
           "endpoints": {
-            "checked_at": "2026-10-04",
+            "checked_at": "2026-12-05",
             "src": [
               "fw_fw_batch",
               "fw_fw_pricing",
@@ -7822,6 +7860,10 @@
               [
                 "Checkpoint review · 4 Nov 2026",
                 "Fireworks lists an Ultra-fast (Preview) speed mode for the 1017 checkpoint at 8× its Standard rates ($2.40 / $9.60, cached input $0.048), served by the router deepseek-v4p1-flash-1017-ultrafast; Priority is not offered on it. Fireworks says preview modes are under active development and change quickly."
+              ],
+              [
+                "Spot & Flex",
+                "Fireworks also offers best-effort Spot ($0.15 / $0.60 / $0.003 cached) on both checkpoints and Flex on 1017; Ultra-fast cut 50% to $1.20 / $4.80 / $0.024 and left Preview."
               ]
             ],
             "ids": [
@@ -8689,7 +8731,7 @@
               "label": "Serverless · Priority",
               "comparison_scope": "unverified",
               "service_tier": "priority",
-              "pricing_checked_at": "2026-10-04",
+              "pricing_checked_at": "2026-12-05",
               "endpoint": "Serverless",
               "id": "variant-0",
               "model_match": "confirmed"
@@ -8701,7 +8743,7 @@
               "label": "US-only serverless · Standard",
               "comparison_scope": "geographic",
               "service_tier": "standard",
-              "pricing_checked_at": "2026-10-04",
+              "pricing_checked_at": "2026-12-05",
               "endpoint": "US-only serverless",
               "id": "variant-1",
               "model_match": "confirmed"
@@ -8713,7 +8755,7 @@
               "label": "US-only serverless · Priority",
               "comparison_scope": "geographic",
               "service_tier": "priority",
-              "pricing_checked_at": "2026-10-04",
+              "pricing_checked_at": "2026-12-05",
               "endpoint": "US-only serverless",
               "id": "variant-2",
               "model_match": "confirmed"
@@ -8724,9 +8766,21 @@
               "label": "Batch API · Batch",
               "comparison_scope": "unverified",
               "service_tier": "batch",
-              "pricing_checked_at": "2026-10-04",
+              "pricing_checked_at": "2026-12-05",
               "endpoint": "Batch API",
               "id": "variant-3",
+              "model_match": "confirmed"
+            },
+            {
+              "in": 0.075,
+              "out": 0.25,
+              "cache_read": 0.015,
+              "label": "Serverless · Flex",
+              "comparison_scope": "unverified",
+              "service_tier": "flex",
+              "pricing_checked_at": "2026-12-05",
+              "endpoint": "Serverless",
+              "id": "variant-4",
               "model_match": "confirmed"
             }
           ],
@@ -8736,12 +8790,12 @@
           "model_match": "confirmed",
           "comparison_scope": "global",
           "service_tier": "standard",
-          "pricing_checked_at": "2026-10-04",
-          "availability_checked_at": "2026-10-04",
+          "pricing_checked_at": "2026-12-05",
+          "availability_checked_at": "2026-12-05",
           "url": "https://docs.fireworks.ai/serverless/pricing",
           "endpoint": "Serverless",
           "endpoints": {
-            "checked_at": "2026-10-04",
+            "checked_at": "2026-12-05",
             "src": [
               "fw_fw_batch",
               "fw_fw_pricing",
@@ -9153,6 +9207,10 @@
               [
                 "Residency",
                 "Thinking Machines is US-based; data may be stored and processed in the United States or other countries."
+              ],
+              [
+                "Retirement",
+                "Thinking Machines Tinker lists Inkling (64K and 256K) as retiring 14 Dec 2026."
               ]
             ],
             "ids": [
@@ -27963,6 +28021,10 @@
               [
                 "Tiers",
                 "Gemini API Contributor is an invite-only private preview with data contribution; its discounted prices are excluded from the general-access comparison."
+              ],
+              [
+                "Deprecation",
+                "Gemini 4 Argon is deprecated on the Gemini API; effective 15 Dec 2026 requests automatically route to Gemini 4 Carbon at identical $4 / $20 list rates."
               ]
             ],
             "ids": [
@@ -28966,7 +29028,7 @@
               "label": "Serverless · Priority",
               "comparison_scope": "unverified",
               "service_tier": "priority",
-              "pricing_checked_at": "2026-11-22",
+              "pricing_checked_at": "2026-12-05",
               "endpoint": "Serverless",
               "id": "variant-0",
               "model_match": "confirmed"
@@ -28998,12 +29060,25 @@
               "url": "https://docs.fireworks.ai/serverless/us-only-serverless",
               "id": "variant-2",
               "model_match": "confirmed"
+            },
+            {
+              "in": 5.0,
+              "out": 25.0,
+              "cache_read": 0.5,
+              "label": "Serverless · Ultra-fast (Preview)",
+              "comparison_scope": "unverified",
+              "service_tier": "priority",
+              "pricing_checked_at": "2026-12-05",
+              "endpoint": "Serverless",
+              "tier_label": "Ultra-fast (Preview)",
+              "id": "variant-3",
+              "model_match": "confirmed"
             }
           ],
           "model_id_checked_at": "2026-11-05",
           "endpoint": "Serverless",
           "endpoints": {
-            "checked_at": "2026-11-22",
+            "checked_at": "2026-12-05",
             "src": [
               "fw_fw_pricing",
               "fw_fw_us_only"
@@ -33668,12 +33743,204 @@
           "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
         }
       }
+    },
+    "amazon/ergo-1.0": {
+      "name": "Amazon Ergo 1.0",
+      "short": "Ergo 1.0",
+      "maker": "Amazon",
+      "group": "oss",
+      "oss": true,
+      "ctx": "1M",
+      "badges": [
+        "Added"
+      ],
+      "about": "Open-weight MoE · 55B active / 1.1T total",
+      "platforms": {
+        "bedrock": {
+          "in": 1,
+          "out": 3,
+          "cache_read": 0.03,
+          "cache_write": 1.25,
+          "src": "aws_ergo",
+          "tier": "Global CRIS · Standard",
+          "model_id": "amazon.ergo-1.0",
+          "note": null,
+          "status": "priced",
+          "pricing_checked_at": "2026-12-05",
+          "availability_checked_at": "2026-12-05",
+          "comparison_scope": "global",
+          "service_tier": "standard",
+          "model_match": "confirmed",
+          "variants": [
+            {
+              "in": 1,
+              "out": 3,
+              "cache_read": 0.03,
+              "cache_write": 1.25,
+              "label": "Global CRIS · Flex",
+              "comparison_scope": "global",
+              "service_tier": "flex",
+              "pricing_checked_at": "2026-12-05",
+              "endpoint": "Global CRIS",
+              "id": "variant-0",
+              "model_match": "confirmed"
+            },
+            {
+              "in": 1,
+              "out": 3,
+              "cache_read": 0.03,
+              "cache_write": 1.25,
+              "label": "Global CRIS · Batch",
+              "comparison_scope": "global",
+              "service_tier": "batch",
+              "pricing_checked_at": "2026-12-05",
+              "endpoint": "Global CRIS",
+              "id": "variant-1",
+              "model_match": "confirmed"
+            },
+            {
+              "in": 1.1,
+              "out": 3.3,
+              "cache_read": 0.033,
+              "cache_write": 1.375,
+              "label": "US CRIS · Standard",
+              "comparison_scope": "geographic",
+              "service_tier": "standard",
+              "pricing_checked_at": "2026-12-05",
+              "endpoint": "US CRIS",
+              "id": "variant-2",
+              "model_match": "confirmed"
+            },
+            {
+              "in": 1.1,
+              "out": 3.3,
+              "cache_read": 0.033,
+              "cache_write": 1.375,
+              "label": "US CRIS · Flex",
+              "comparison_scope": "geographic",
+              "service_tier": "flex",
+              "pricing_checked_at": "2026-12-05",
+              "endpoint": "US CRIS",
+              "id": "variant-3",
+              "model_match": "confirmed"
+            },
+            {
+              "in": 1.1,
+              "out": 3.3,
+              "cache_read": 0.033,
+              "cache_write": 1.375,
+              "label": "US CRIS · Batch",
+              "comparison_scope": "geographic",
+              "service_tier": "batch",
+              "pricing_checked_at": "2026-12-05",
+              "endpoint": "US CRIS",
+              "id": "variant-4",
+              "model_match": "confirmed"
+            }
+          ],
+          "model_id_checked_at": "2026-12-05",
+          "endpoint": "Global CRIS",
+          "endpoints": {
+            "checked_at": "2026-12-05",
+            "src": [
+              "aws_ergo",
+              "aws"
+            ],
+            "regions": [],
+            "hk": [
+              "none",
+              "No Bedrock endpoint in Hong Kong (ap-east-1)"
+            ],
+            "tw": [
+              "none",
+              "No access from Taipei (ap-east-2) for this model"
+            ],
+            "notes": [
+              [
+                "Tiers",
+                "Standard (on-demand), Flex and Batch are billed at the same rate ($1 / $3 Global CRIS; $1.10 / $3.30 US CRIS)."
+              ],
+              [
+                "Caching",
+                "Implicit and explicit prompt caching supported: cache reads $0.03 (3% of input), 30-minute cache writes $1.25 (1.25x input) on Global CRIS (+10% on US CRIS)."
+              ],
+              [
+                "Access",
+                "Available through Global CRIS and US Geo CRIS only; in-region inference is not supported. Zero Data Retention and Zero Operator Access apply on Bedrock."
+              ]
+            ],
+            "ids": [
+              "global.amazon.ergo-1.0 (Global CRIS inference profile)",
+              "us.amazon.ergo-1.0 (US Geo CRIS inference profile)",
+              "amazon.ergo-1.0 (base model ID)"
+            ],
+            "cache_write": "priced"
+          },
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html"
+        },
+        "official": {
+          "status": "unavailable",
+          "src": "aws_ergo",
+          "note": "Amazon publishes Ergo 1.0 on Bedrock (plus open weights on Hugging Face); no separate standalone maker API.",
+          "pricing_checked_at": null,
+          "availability_checked_at": "2026-12-05",
+          "model_id": null,
+          "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html"
+        },
+        "databricks": {
+          "status": "unavailable",
+          "src": "dbx_models",
+          "note": "Not in the Databricks supported-models catalog.",
+          "pricing_checked_at": null,
+          "availability_checked_at": "2026-12-05",
+          "model_id": null,
+          "url": "https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models"
+        },
+        "azure_foundry": {
+          "status": "unavailable",
+          "src": "az_learn_regions",
+          "note": "Not in the Azure Foundry catalog.",
+          "pricing_checked_at": null,
+          "availability_checked_at": "2026-12-05",
+          "model_id": null,
+          "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability"
+        },
+        "fireworks": {
+          "status": "unavailable",
+          "src": "fireworks",
+          "note": "Not on Fireworks serverless pricing.",
+          "pricing_checked_at": null,
+          "availability_checked_at": "2026-12-05",
+          "model_id": null,
+          "url": "https://docs.fireworks.ai/serverless/pricing"
+        },
+        "gcloud": {
+          "status": "unavailable",
+          "src": "vertex_partner",
+          "note": "Not in Vertex partner pricing.",
+          "pricing_checked_at": null,
+          "availability_checked_at": "2026-12-05",
+          "model_id": null,
+          "url": "https://cloud.google.com/model-garden/partner-models/pricing"
+        },
+        "alicloud": {
+          "status": "unavailable",
+          "src": "ali",
+          "note": "Not in Alibaba Model Studio pricing.",
+          "pricing_checked_at": null,
+          "availability_checked_at": "2026-12-05",
+          "model_id": null,
+          "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
+        }
+      },
+      "model_key": "amazon/ergo-1.0"
     }
   },
   "reviewed_at": "2026-10-28",
   "changes": [
     "2026-10-26: Databricks now prices Gemini 4 Argon at $2.5 / $12.5 per its DBU table, added by the daily check.",
     "2026-10-28: Claude Sonnet 5.5 on Databricks FMAPI: cache read $0.20 → $0.10, applied by the daily check from its official source.",
+    "2026-12-05: Added Amazon Ergo 1.0 (arena #41, open-weight 1.1T MoE, 1M context) on Amazon Bedrock ($1 / $3 Global CRIS, $0.03 cache read, $1.25 30m cache write; US CRIS +10%; Flex and Batch at the same rates). Marked Tencent #25 Hy4 as not sold with general access on compared platforms (Fireworks sells HY4 Flash, a separate smaller model). Updated Fireworks tiers (DeepSeek V4.1 Flash 1017 Ultra-fast cut 50% to $1.20 / $4.80 and out of Preview; added Flex on DeepSeek 1017, GLM 5.3 and GLM 5.3 Flash, Spot notes, and Kimi K3.1 Pro Ultra-fast Preview $5 / $25). Recorded Gemini 4 Argon's 15 Dec 2026 Gemini API auto-routing to Carbon and Inkling's 14 Dec 2026 Tinker retirement.",
     "2026-12-04: Fixed Databricks DBU parser for Gemini and Grok tables (broken since 20 Nov when table headers dropped the empty sub-column) and normalized Unity Gateway system.ai.* region lookups. Priced Gemini 4 Carbon ($5 / $25), Gemini 4 Hydrogen ($1.875 / $9.375) and Gemini 4 Neon ($3.75 / $18.75) on Databricks with Priority and ⌖ regional tiers; moved DeepSeek V4.1 Flash on Databricks to the live 1017 checkpoint ($0.30 / $1.20 Std, $0.525 / $2.10 Priority); added Kimi K3.1 Pro Priority ($3.50 / $17.50) and Grok 4.7 long-context tiers on Databricks. Priced GPT-6.2 Astra ($8 / $40), GPT-6.2 Sol ($2 / $10) and GPT-6.1 Terra ($1 / $5) on Azure Foundry from Retail Prices API meters, added Qwen4 Max on Fireworks ($1.50 / $4.50 Std, $1.875 / $5.625 Priority), updated GPT-5.6 Sol to its post-promo list rates ($5 / $30) on OpenAI and Databricks, removed deprecated Claude Opus 4.8 Fast mode, and marked Gemini 4 unavailable on Bedrock, Azure, Fireworks and Alibaba.",
     "2026-11-14: Added Gemini 4 Hydrogen (arena #10) from the Gemini API and Vertex pricing tables at list rates ($1.50 / $7.50 Standard, $2.70 / $13.50 Priority, $0.75 / $3.75 Batch, cache reads 5% of input; US / EU multi-region +10%; no promotion published). Databricks' catalog lists databricks-gemini-4-hydrogen pay-per-token with text input only; neither DBU table prices it (availability only). Databricks retires Gemini 3.6 Flash pay-per-token on 19 Nov 2026, redirecting calls to Gemini 3.8 Flash at identical prices. OpenAI moved its data-residency region and endpoint tables to a dedicated data-residency guide, which is now monitored directly; regional processing keeps its gpt-6-luna subset in Australia / India / Japan and the +10% residency uplift is unchanged. DeepSeek's speech, file-parsing/OCR and renamed web search tables are scoped out as separate per-request products.",
     "2026-11-13: Added Claude Fable 5.2 (arena #1) at $8 / $40 with $0.20 cache reads (2.5%), $10 / $16 cache writes, Batch $4 / $20 and Fast $16 / $80, from its own sources on every selling platform: the Claude API, Databricks (⌖ DBU table, Unity Gateway), Bedrock Global CRIS, Azure Foundry (CCU, East US / Switzerland North) and Vertex global, with US / EU residency +10% everywhere. Added Mistral Large 4 (arena #47) at $0.70 / $2.10 with $0.07 cached input from the maker API; Azure sells mistral-large-4-latest directly but publishes no per-token prices (availability only). Databricks lists databricks-gemini-4-carbon pay-per-token through Unity Gateway with no DBU rates (availability only).",

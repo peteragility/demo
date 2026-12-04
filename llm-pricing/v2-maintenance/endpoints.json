@@ -1444,7 +1444,7 @@
    ]
   },
   "fireworks": {
-   "checked_at": "2026-10-04",
+   "checked_at": "2026-12-05",
    "reverified": true,
    "base": {
     "endpoint": "Serverless"
@@ -1539,6 +1539,10 @@
     [
      "Input limits",
      "Fireworks serves a 1,040K-token context (1,048,576 max positions); image input supported."
+    ],
+    [
+     "Spot",
+     "Best-effort Spot serverless is available at 50% of Standard ($1.50 / $7.50 / $0.15 cached), with no availability guarantee."
     ]
    ],
    "ids": [
@@ -1693,7 +1697,7 @@
    ]
   },
   "fireworks": {
-   "checked_at": "2026-11-22",
+   "checked_at": "2026-12-05",
    "base": {
     "endpoint": "Serverless"
    },
@@ -1730,6 +1734,16 @@
      "model_id": "accounts/fireworks/routers/kimi-k3p1-pro-us",
      "pricing_checked_at": "2026-11-22",
      "url": "https://docs.fireworks.ai/serverless/us-only-serverless"
+    },
+    {
+     "label": "Serverless · Ultra-fast (Preview)",
+     "in": 5.0,
+     "out": 25.0,
+     "cache_read": 0.5,
+     "scope": "unverified",
+     "service": "priority",
+     "endpoint": "Serverless",
+     "tier_label": "Ultra-fast (Preview)"
     }
    ],
    "src": [
@@ -10830,7 +10844,7 @@
    ]
   },
   "fireworks": {
-   "checked_at": "2026-10-04",
+   "checked_at": "2026-12-05",
    "base": {
     "endpoint": "Serverless",
     "pricing_checked_at": "2026-10-04",
@@ -10905,14 +10919,14 @@
      "url": "https://app.fireworks.ai/models/fireworks/deepseek-v4p1-flash-1017"
     },
     {
-     "label": "Serverless 1017 · Ultra-fast (Preview)",
-     "in": 2.4,
-     "out": 9.6,
-     "cache_read": 0.048,
+     "label": "Serverless 1017 · Ultra-fast",
+     "in": 1.2,
+     "out": 4.8,
+     "cache_read": 0.024,
      "scope": "unverified",
      "service": "standard",
      "endpoint": "Serverless 1017",
-     "tier_label": "Ultra-fast (Preview)",
+     "tier_label": "Ultra-fast",
      "model_id": "accounts/fireworks/routers/deepseek-v4p1-flash-1017-ultrafast",
      "snapshot": "DeepSeek-V4.1-Flash-1017",
      "model_match": "unverified",
@@ -10952,6 +10966,17 @@
      "pricing_checked_at": "2026-10-23",
      "availability_checked_at": "2026-10-23",
      "url": "https://docs.fireworks.ai/serverless/us-only-serverless"
+    },
+    {
+     "label": "Serverless 1017 · Flex",
+     "in": 0.15,
+     "out": 0.6,
+     "cache_read": 0.003,
+     "scope": "unverified",
+     "service": "flex",
+     "endpoint": "Serverless 1017",
+     "model_id": "accounts/fireworks/models/deepseek-v4p1-flash-1017",
+     "model_match": "unverified"
     }
    ],
    "src": [
@@ -11009,6 +11034,10 @@
     [
      "Checkpoint review · 4 Nov 2026",
      "Fireworks lists an Ultra-fast (Preview) speed mode for the 1017 checkpoint at 8× its Standard rates ($2.40 / $9.60, cached input $0.048), served by the router deepseek-v4p1-flash-1017-ultrafast; Priority is not offered on it. Fireworks says preview modes are under active development and change quickly."
+    ],
+    [
+     "Spot & Flex",
+     "Fireworks also offers best-effort Spot ($0.15 / $0.60 / $0.003 cached) on both checkpoints and Flex on 1017; Ultra-fast cut 50% to $1.20 / $4.80 / $0.024 and left Preview."
     ]
    ],
    "ids": [
@@ -11618,7 +11647,7 @@
    ]
   },
   "fireworks": {
-   "checked_at": "2026-10-04",
+   "checked_at": "2026-12-05",
    "reverified": true,
    "base": {
     "endpoint": "Serverless"
@@ -11668,6 +11697,15 @@
      "scope": "unverified",
      "service": "batch",
      "endpoint": "Batch API"
+    },
+    {
+     "label": "Serverless · Flex",
+     "in": 0.7,
+     "out": 2.2,
+     "cache_read": 0.13,
+     "scope": "unverified",
+     "service": "flex",
+     "endpoint": "Serverless"
     }
    ],
    "src": [
@@ -11713,6 +11751,10 @@
     [
      "Input limits",
      "Text-only input; 1,040K-token context on serverless and on-demand."
+    ],
+    [
+     "Spot & Flex",
+     "Flex and best-effort Spot both price at 50% of Standard ($0.70 / $2.20 / $0.13 cached)."
     ]
    ],
    "ids": [
@@ -13207,7 +13249,7 @@
  },
  "zai/glm-5.3-flash": {
   "fireworks": {
-   "checked_at": "2026-10-04",
+   "checked_at": "2026-12-05",
    "reverified": true,
    "base": {
     "endpoint": "Serverless"
@@ -13247,6 +13289,15 @@
      "scope": "unverified",
      "service": "batch",
      "endpoint": "Batch API"
+    },
+    {
+     "label": "Serverless · Flex",
+     "in": 0.075,
+     "out": 0.25,
+     "cache_read": 0.015,
+     "scope": "unverified",
+     "service": "flex",
+     "endpoint": "Serverless"
     }
    ],
    "src": [
@@ -16717,6 +16768,50 @@
     ]
    ],
    "cache_write": "not-listed"
+  }
+ },
+ "amazon/ergo-1.0": {
+  "bedrock": {
+   "checked_at": "2026-12-05",
+   "reverified": true,
+   "regions_from_card": true,
+   "base": {
+    "endpoint": "Global CRIS"
+   },
+   "src": [
+    "aws_ergo",
+    "aws"
+   ],
+   "regions": [],
+   "hk": [
+    "none",
+    "No Hong Kong (ap-east-1) Bedrock support"
+   ],
+   "tw": [
+    "routed",
+    "Taipei (ap-east-2) through Global CRIS routing"
+   ],
+   "cache_write": "priced",
+   "cache_write_ttl": "30m",
+   "notes": [
+    [
+     "Tiers",
+     "Standard (on-demand), Flex and Batch are billed at the same rate ($1 / $3 Global CRIS; $1.10 / $3.30 US CRIS)."
+    ],
+    [
+     "Caching",
+     "Implicit and explicit prompt caching supported: cache reads $0.03 (3% of input), 30-minute cache writes $1.25 (1.25x input) on Global CRIS (+10% on US CRIS)."
+    ],
+    [
+     "Access",
+     "Available through Global CRIS and US Geo CRIS only; in-region inference is not supported. Zero Data Retention and Zero Operator Access apply on Bedrock."
+    ]
+   ],
+   "ids": [
+    "global.amazon.ergo-1.0 (Global CRIS inference profile)",
+    "us.amazon.ergo-1.0 (US Geo CRIS inference profile)",
+    "amazon.ergo-1.0 (base model ID)"
+   ]
   }
  }
 }

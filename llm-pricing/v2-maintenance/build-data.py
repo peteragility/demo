@@ -1601,6 +1601,36 @@ GATEWAY_ONLY = {
 }
 
 
+def add_ergo_1_0(data):
+    """Amazon Ergo 1.0 (arena #41, 'Ergo') launched 1 Dec 2026: open-weight 1.1T MoE (55B active),
+    1M context, hosted on Amazon Bedrock (Global CRIS $1/$3/$0.03/$1.25; US CRIS +10%; Flex and
+    Batch billed at the same rates). No other compared platform sells it."""
+    day = "2026-12-05"
+    aws = offer(1, 3, 0.03, 1.25, src="aws_ergo", tier="Global CRIS · Standard",
+                model_id="amazon.ergo-1.0")
+    aws["variants"] = [
+        variant("Global CRIS · Flex", 1, 3, 0.03, 1.25, service="flex", endpoint="Global CRIS"),
+        variant("Global CRIS · Batch", 1, 3, 0.03, 1.25, service="batch", endpoint="Global CRIS"),
+        variant("US CRIS · Standard", 1.1, 3.3, 0.033, 1.375, scope="geographic", endpoint="US CRIS"),
+        variant("US CRIS · Flex", 1.1, 3.3, 0.033, 1.375, scope="geographic", service="flex", endpoint="US CRIS"),
+        variant("US CRIS · Batch", 1.1, 3.3, 0.033, 1.375, scope="geographic", service="batch", endpoint="US CRIS"),
+    ]
+    platforms = dict(
+        bedrock=aws,
+        official=unavailable("aws_ergo", "Amazon publishes Ergo 1.0 on Bedrock (plus open weights on Hugging Face); no separate standalone maker API."),
+        databricks=unavailable("dbx_models", "Not in the Databricks supported-models catalog."),
+        azure_foundry=unavailable("az_learn_regions", "Not in the Azure Foundry catalog."),
+        fireworks=unavailable("fireworks", "Not on Fireworks serverless pricing."),
+        gcloud=unavailable("vertex_partner", "Not in Vertex partner pricing."),
+        alicloud=unavailable("ali", "Not in Alibaba Model Studio pricing."),
+    )
+    data["models"]["amazon/ergo-1.0"] = dict(
+        name="Amazon Ergo 1.0", short="Ergo 1.0", maker="Amazon", group="oss", oss=True,
+        ctx="1M", badges=["Added"], about="Open-weight MoE · 55B active / 1.1T total",
+        platforms={pl: checked(c, day) for pl, c in platforms.items()},
+    )
+
+
 def review_december04_pre(data):
     """4 Dec 2026 review: fix Databricks Gemini 4 Carbon / Hydrogen / Neon, DeepSeek V4.1 Flash (1017),
     Kimi K3.1 Pro Priority, Grok 4.7 long context, and Gemini 4 non-selling platforms.
@@ -1714,6 +1744,14 @@ def review_december04_post(data):
         for v in c.get("variants", []):
             v.pop("valid_through", None)
             v["pricing_checked_at"] = day
+    argon_api = data["models"]["google/gemini-4-argon"]["platforms"]["official"]
+    if argon_api.get("endpoints"):
+        argon_api["endpoints"]["notes"] = [n for n in argon_api["endpoints"]["notes"] if n[0] != "Deprecation"] + [
+            ["Deprecation", "Gemini 4 Argon is deprecated on the Gemini API; effective 15 Dec 2026 requests automatically route to Gemini 4 Carbon at identical $4 / $20 list rates."]]
+    ink_api = data["models"]["tml/inkling"]["platforms"]["official"]
+    if ink_api.get("endpoints"):
+        ink_api["endpoints"]["notes"] = [n for n in ink_api["endpoints"]["notes"] if n[0] != "Retirement"] + [
+            ["Retirement", "Thinking Machines Tinker lists Inkling (64K and 256K) as retiring 14 Dec 2026."]]
 
 
 def build():
@@ -1733,6 +1771,8 @@ def build():
         "xai_46": ("https://docs.x.ai/developers/models/grok-4.6", "xAI Grok 4.6 pricing"),
         "aws_gpt62": ("https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json",
                       "Bedrock GPT-6.2 Astra / GPT-6.2 Sol price feed (with the model cards)"),
+        "aws_ergo": ("https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html",
+                     "Bedrock Amazon Ergo 1.0 model card and pricing"),
     }
     for sid, (url, label) in sources.items():
         data["source_meta"][sid] = dict(url=url, label=label)
@@ -1752,6 +1792,7 @@ def build():
     add_mistral_large_4(data)
     add_qwen4_max(data)
     add_november20(data)
+    add_ergo_1_0(data)
     review_december04_pre(data)
     apply_endpoints(data)
     gateway_ids(data)
@@ -1826,6 +1867,7 @@ def build():
     if proven_log:
         data["reviewed_at"] = max(data["reviewed_at"], max(line[:10] for line in proven_log))
     data["changes"] = proven_log[::-1] + [
+        "2026-12-05: Added Amazon Ergo 1.0 (arena #41, open-weight 1.1T MoE, 1M context) on Amazon Bedrock ($1 / $3 Global CRIS, $0.03 cache read, $1.25 30m cache write; US CRIS +10%; Flex and Batch at the same rates). Marked Tencent #25 Hy4 as not sold with general access on compared platforms (Fireworks sells HY4 Flash, a separate smaller model). Updated Fireworks tiers (DeepSeek V4.1 Flash 1017 Ultra-fast cut 50% to $1.20 / $4.80 and out of Preview; added Flex on DeepSeek 1017, GLM 5.3 and GLM 5.3 Flash, Spot notes, and Kimi K3.1 Pro Ultra-fast Preview $5 / $25). Recorded Gemini 4 Argon's 15 Dec 2026 Gemini API auto-routing to Carbon and Inkling's 14 Dec 2026 Tinker retirement.",
         "2026-12-04: Fixed Databricks DBU parser for Gemini and Grok tables (broken since 20 Nov when table headers dropped the empty sub-column) and normalized Unity Gateway system.ai.* region lookups. Priced Gemini 4 Carbon ($5 / $25), Gemini 4 Hydrogen ($1.875 / $9.375) and Gemini 4 Neon ($3.75 / $18.75) on Databricks with Priority and ⌖ regional tiers; moved DeepSeek V4.1 Flash on Databricks to the live 1017 checkpoint ($0.30 / $1.20 Std, $0.525 / $2.10 Priority); added Kimi K3.1 Pro Priority ($3.50 / $17.50) and Grok 4.7 long-context tiers on Databricks. Priced GPT-6.2 Astra ($8 / $40), GPT-6.2 Sol ($2 / $10) and GPT-6.1 Terra ($1 / $5) on Azure Foundry from Retail Prices API meters, added Qwen4 Max on Fireworks ($1.50 / $4.50 Std, $1.875 / $5.625 Priority), updated GPT-5.6 Sol to its post-promo list rates ($5 / $30) on OpenAI and Databricks, removed deprecated Claude Opus 4.8 Fast mode, and marked Gemini 4 unavailable on Bedrock, Azure, Fireworks and Alibaba.",
         "2026-11-14: Added Gemini 4 Hydrogen (arena #10) from the Gemini API and Vertex pricing tables at list rates ($1.50 / $7.50 Standard, $2.70 / $13.50 Priority, $0.75 / $3.75 Batch, cache reads 5% of input; US / EU multi-region +10%; no promotion published). Databricks' catalog lists databricks-gemini-4-hydrogen pay-per-token with text input only; neither DBU table prices it (availability only). Databricks retires Gemini 3.6 Flash pay-per-token on 19 Nov 2026, redirecting calls to Gemini 3.8 Flash at identical prices. OpenAI moved its data-residency region and endpoint tables to a dedicated data-residency guide, which is now monitored directly; regional processing keeps its gpt-6-luna subset in Australia / India / Japan and the +10% residency uplift is unchanged. DeepSeek's speech, file-parsing/OCR and renamed web search tables are scoped out as separate per-request products.",
         "2026-11-13: Added Claude Fable 5.2 (arena #1) at $8 / $40 with $0.20 cache reads (2.5%), $10 / $16 cache writes, Batch $4 / $20 and Fast $16 / $80, from its own sources on every selling platform: the Claude API, Databricks (⌖ DBU table, Unity Gateway), Bedrock Global CRIS, Azure Foundry (CCU, East US / Switzerland North) and Vertex global, with US / EU residency +10% everywhere. Added Mistral Large 4 (arena #47) at $0.70 / $2.10 with $0.07 cached input from the maker API; Azure sells mistral-large-4-latest directly but publishes no per-token prices (availability only). Databricks lists databricks-gemini-4-carbon pay-per-token through Unity Gateway with no DBU rates (availability only).",

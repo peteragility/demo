@@ -73,14 +73,19 @@
     "meta/muse-ember": "^muse ember\\b",
     "openai/gpt-6.2-astra": "^gpt 6[. ]2 astra\\b",
     "openai/gpt-6.2-sol": "^gpt 6[. ]2 sol\\b",
-    "google/gemini-4-neon": "^gemini 4 neon\\b(?! cyber)"
+    "google/gemini-4-neon": "^gemini 4 neon\\b(?! cyber)",
+    "amazon/ergo-1.0": "^ergo\\b"
   },
   "top": 50,
-  "not_sold_note": "Top-50 models that a compared platform's page names but that it does not sell with general access (a gated or on-request preview). Any other top-50 model with no reviewed prices that a platform page names opens the review issue. Reviewed 2026-10-20: Muse Spark Open is a limited serverless preview through 2026-10-29 on US-only capacity; production uses dedicated capacity, not a general-access per-token offer (https://fireworks.ai/models/fireworks/muse-spark-open). Recheck after the preview ends.",
+  "not_sold_note": "Top-50 models that a compared platform's page names but that it does not sell with general access (a gated or on-request preview). Any other top-50 model with no reviewed prices that a platform page names opens the review issue. Reviewed 2026-10-20: Muse Spark Open is a limited serverless preview through 2026-10-29 on US-only capacity; production uses dedicated capacity, not a general-access per-token offer (https://fireworks.ai/models/fireworks/muse-spark-open). Recheck after the preview ends. Reviewed 2026-12-05: Fireworks sells HY4 Flash (accounts/fireworks/models/hy4-flash), not Tencent's #25 Hy4; no compared platform sells Hy4 with general access.",
   "not_sold": [
     {
       "name": "Muse Spark Open (Max)",
       "through": "2026-10-29"
+    },
+    {
+      "name": "Hy4",
+      "through": "2027-01-31"
     }
   ]
 }
