@@ -1,6 +1,7 @@
 {
   "source": "https://arena.ai/leaderboard/",
   "dataset_source": "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Fleaderboard-dataset&config=webdev&split=latest",
+  "parquet_source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/webdev/latest-00000-of-00001.parquet",
   "board_id": "webdev",
   "board": "Best WebDev (Code | Overall)",
   "board_url": "https://arena.ai/leaderboard/code/webdev",

@@ -8,6 +8,7 @@ Exit 0 = ranking current (written or unchanged), 1 = source or parser failure (f
 """
 import argparse
 import datetime as dt
+import io
 import json
 from pathlib import Path
 import re
@@ -84,8 +85,8 @@ def build(config, html, today, previous=None):
     return build_entries(config, board_entries(html, config["board_id"]), today, previous)
 
 
-def read_url(address, attempts=4):
-    """GET with retries for rate limits (429), transient server errors and network drops, as the source review does.
+def read_bytes(address, attempts=4):
+    """GET bytes with retries for rate limits (429), transient server errors, timeouts and network drops.
 
     Refusals such as 403 are not retried, so a blocked source still fails fast.
     """
@@ -93,16 +94,16 @@ def read_url(address, attempts=4):
     for attempt in range(attempts):
         try:
             with urllib.request.urlopen(request, timeout=30) as response:
-                text = response.read(30 * 1024 * 1024 + 1)
-                if len(text) > 30 * 1024 * 1024:
+                data = response.read(30 * 1024 * 1024 + 1)
+                if len(data) > 30 * 1024 * 1024:
                     raise ValueError("Ranking source exceeded the 30 MB limit.")
-                return text.decode("utf-8")
+                return data
         except urllib.error.HTTPError as error:
             if error.code not in (429, 500, 502, 503, 504) or attempt == attempts - 1:
                 raise
             wait = int(error.headers.get("Retry-After") or 0) if error.headers else 0
             wait, problem = min(max(wait, 5 * 3 ** attempt), 60), error
-        except urllib.error.URLError as error:
+        except (urllib.error.URLError, TimeoutError) as error:
             if attempt == attempts - 1:
                 raise
             wait, problem = 5 * 3 ** attempt, error
@@ -110,42 +111,27 @@ def read_url(address, attempts=4):
         time.sleep(wait)
 
 
-def dataset_entries(config, today):
-    """Arena's own export: webdev/latest, overall only, through the public Dataset Viewer API."""
-    if config["board_id"] != "webdev":
-        raise ValueError("The official dataset reader is scoped to the WebDev board.")
-    base = config["dataset_source"]
-    parsed = urllib.parse.urlparse(base)
-    query = urllib.parse.parse_qs(parsed.query)
-    if (parsed.scheme != "https" or parsed.netloc != "datasets-server.huggingface.co" or parsed.path != "/rows"
-            or any(query.get(key) != [value] for key, value in
-                   (("dataset", "lmarena-ai/leaderboard-dataset"), ("config", "webdev"), ("split", "latest")))):
-        raise ValueError("Unexpected official leaderboard dataset URL.")
-    entries, dates, offset = [], set(), 0
-    for _ in range(20):
-        page = json.loads(read_url(base + "&" + urllib.parse.urlencode(dict(offset=offset, length=100))))
-        if not isinstance(page, dict):
-            raise ValueError("Invalid official dataset response.")
-        rows = page.get("rows")
-        total = page.get("num_rows_total")
-        if page.get("partial") is not False or not isinstance(rows, list) or not rows or type(total) is not int:
-            raise ValueError("Incomplete official dataset response.")
-        for i, wrapper in enumerate(rows):
-            if not isinstance(wrapper, dict) or wrapper.get("row_idx") != offset + i or wrapper.get("truncated_cells"):
-                raise ValueError("Missing or truncated official dataset rows.")
-            row = wrapper.get("row", {})
-            if not isinstance(row, dict):
-                raise ValueError("Invalid official dataset row.")
-            if row.get("category") != "overall":
-                continue
-            if type(row.get("rank")) is not int or row["rank"] < 1 or not isinstance(row.get("model_name"), str) or not row["model_name"]:
-                raise ValueError("Unexpected official dataset model or rank.")
-            if row["rank"] <= config["top"]:
-                dates.add(row.get("leaderboard_publish_date"))
-                entries.append(dict(rank=row["rank"], modelDisplayName=row["model_name"], modelOrganization=row.get("organization", "")))
-        if len(entries) >= config["top"] or offset + len(rows) >= total:
-            break
-        offset += len(rows)
+def read_url(address, attempts=4):
+    return read_bytes(address, attempts=attempts).decode("utf-8")
+
+
+def _validate_dataset_rows(config, rows, today):
+    """Validate rows from either the HuggingFace Parquet file or the Dataset Viewer JSON API."""
+    entries, dates = [], set()
+    for row in rows:
+        if not isinstance(row, dict):
+            raise ValueError("Invalid official dataset row.")
+        if row.get("category") != "overall":
+            continue
+        rank = row.get("rank")
+        if type(rank) is not int or rank < 1 or not isinstance(row.get("model_name"), str) or not row["model_name"]:
+            raise ValueError("Unexpected official dataset model or rank.")
+        if rank <= config["top"]:
+            pub = row.get("leaderboard_publish_date")
+            if isinstance(pub, (dt.date, dt.datetime)):
+                pub = pub.isoformat()[:10]
+            dates.add(pub)
+            entries.append(dict(rank=rank, modelDisplayName=row["model_name"], modelOrganization=row.get("organization") or ""))
     if len(dates) != 1:
         raise ValueError("Official WebDev export has missing or mixed publication dates.")
     published = dates.pop()
@@ -161,6 +147,64 @@ def dataset_entries(config, today):
     # Includes the same complete, unique top-50 and model-matching checks as the website.
     build_entries(config, entries, today)
     return entries, published
+
+
+def parquet_entries(config, today):
+    """Arena's own export: static webdev/latest Parquet file directly from HuggingFace Hub CDN.
+
+    Avoids datasets-server.huggingface.co (which frequently returns 502/503/timeouts when busy or
+    re-indexing). Uses pyarrow when installed; callers fall back to dataset_entries otherwise.
+    """
+    if config["board_id"] != "webdev":
+        raise ValueError("The official dataset reader is scoped to the WebDev board.")
+    url = config.get("parquet_source") or ""
+    parsed = urllib.parse.urlparse(url)
+    if (parsed.scheme != "https" or parsed.netloc != "huggingface.co"
+            or parsed.path != "/datasets/lmarena-ai/leaderboard-dataset/resolve/main/webdev/latest-00000-of-00001.parquet"):
+        raise ValueError("Unexpected official leaderboard Parquet URL.")
+    try:
+        import pyarrow.parquet as pq
+    except ImportError as error:
+        raise ValueError("pyarrow is not installed for direct Parquet reading.") from error
+    raw = read_bytes(url)
+    try:
+        table = pq.read_table(io.BytesIO(raw), columns=["category", "rank", "model_name", "organization", "leaderboard_publish_date"])
+    except Exception as error:
+        raise ValueError("Invalid official Parquet dataset: " + str(error)) from error
+    return _validate_dataset_rows(config, table.to_pylist(), today)
+
+
+def dataset_entries(config, today):
+    """Arena's own export: webdev/latest, overall only, through the public Dataset Viewer API."""
+    if config["board_id"] != "webdev":
+        raise ValueError("The official dataset reader is scoped to the WebDev board.")
+    base = config["dataset_source"]
+    parsed = urllib.parse.urlparse(base)
+    query = urllib.parse.parse_qs(parsed.query)
+    if (parsed.scheme != "https" or parsed.netloc != "datasets-server.huggingface.co" or parsed.path != "/rows"
+            or any(query.get(key) != [value] for key, value in
+                   (("dataset", "lmarena-ai/leaderboard-dataset"), ("config", "webdev"), ("split", "latest")))):
+        raise ValueError("Unexpected official leaderboard dataset URL.")
+    all_rows, overall_seen, offset = [], 0, 0
+    for _ in range(20):
+        page = json.loads(read_url(base + "&" + urllib.parse.urlencode(dict(offset=offset, length=100))))
+        if not isinstance(page, dict):
+            raise ValueError("Invalid official dataset response.")
+        rows = page.get("rows")
+        total = page.get("num_rows_total")
+        if page.get("partial") is not False or not isinstance(rows, list) or not rows or type(total) is not int:
+            raise ValueError("Incomplete official dataset response.")
+        for i, wrapper in enumerate(rows):
+            if not isinstance(wrapper, dict) or wrapper.get("row_idx") != offset + i or wrapper.get("truncated_cells"):
+                raise ValueError("Missing or truncated official dataset rows.")
+            row = wrapper.get("row", {})
+            all_rows.append(row)
+            if isinstance(row, dict) and row.get("category") == "overall" and type(row.get("rank")) is int and 1 <= row["rank"] <= config["top"]:
+                overall_seen += 1
+        if overall_seen >= config["top"] or offset + len(rows) >= total:
+            break
+        offset += len(rows)
+    return _validate_dataset_rows(config, all_rows, today)
 
 
 def discovery(config, today, entries, last_read, error=None):
@@ -241,17 +285,30 @@ def main():
         if args.html:
             entries = board_entries(args.html.read_text(), config["board_id"])
         else:
-            try:
-                entries, published = dataset_entries(config, args.as_of)
-                observed = json.loads(OBSERVED.read_text()) if OBSERVED.exists() else {}
-                if observed.get("board_id") == config["board_id"] and observed.get("published_at") and published < observed["published_at"]:
+            observed = json.loads(OBSERVED.read_text()) if OBSERVED.exists() else {}
+            def check_not_older(pub):
+                if observed.get("board_id") == config["board_id"] and observed.get("published_at") and pub < observed["published_at"]:
                     raise ValueError("Official WebDev export is older than the last observed publication.")
-                source = config["dataset_source"]
-            except (ValueError, OSError) as dataset_error:
+            dataset_errors = []
+            entries = None
+            for label, src_key, reader in (
+                ("Parquet CDN", "parquet_source", parquet_entries),
+                ("Dataset Viewer", "dataset_source", dataset_entries),
+            ):
+                if not config.get(src_key):
+                    continue
+                try:
+                    cand_entries, cand_published = reader(config, args.as_of)
+                    check_not_older(cand_published)
+                    entries, published, source = cand_entries, cand_published, config[src_key]
+                    break
+                except (ValueError, OSError) as err:
+                    dataset_errors.append(f"{label}: {err}")
+            if entries is None:
                 try:
                     entries = board_entries(read_url(config["source"]), config["board_id"])
                 except (ValueError, OSError) as website_error:
-                    raise ValueError(f"Official dataset: {dataset_error}; Arena website: {website_error}") from website_error
+                    raise ValueError(f"Official dataset ({'; '.join(dataset_errors)}); Arena website: {website_error}") from website_error
         ranking, unmatched = build_entries(config, entries, args.as_of, previous)
     except (ValueError, OSError) as error:
         observed = json.loads(OBSERVED.read_text()) if OBSERVED.exists() else {}

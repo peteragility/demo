@@ -59,6 +59,8 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - name: Install Parquet reader for official Arena dataset fallback
+        run: python -m pip install --quiet pyarrow
       - uses: actions/setup-node@v5
         with:
           node-version: '24'
@@ -93,6 +95,8 @@ jobs:
       - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
+      - name: Install Parquet reader for official Arena dataset fallback
+        run: python -m pip install --quiet pyarrow
       - uses: actions/setup-node@v5
         with:
           node-version: '24'

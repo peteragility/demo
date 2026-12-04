@@ -305,7 +305,7 @@ def read_url(address, attempts=4):
                 raise
             wait = int(error.headers.get("Retry-After") or 0) if error.headers else 0
             time.sleep(min(max(wait, 5 * 3 ** attempt), 60))
-        except urllib.error.URLError:
+        except (urllib.error.URLError, TimeoutError):
             if attempt == attempts - 1:
                 raise
             time.sleep(5 * 3 ** attempt)

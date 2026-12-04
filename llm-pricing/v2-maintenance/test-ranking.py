@@ -77,6 +77,7 @@ class RankingTests(unittest.TestCase):
             observed.write_text(json.dumps(dict(board_id="webdev", published_at="2026-10-13",
                                                checked_at="2026-10-15", entries=entries)))
             with patch.object(ranking, "TARGET", target), patch.object(ranking, "OBSERVED", observed), patch.object(
+                ranking, "parquet_entries", side_effect=ValueError("pyarrow unavailable")), patch.object(
                 ranking, "read_url", return_value=json.dumps(dataset_page())) as read, patch.object(ranking.sys, "argv", [
                     "update-ranking.py", "--unpriced", str(unpriced), "--as-of", "2026-10-16"]), redirect_stdout(io.StringIO()):
                 ranking.main()
@@ -93,6 +94,7 @@ class RankingTests(unittest.TestCase):
             root = Path(tmp)
             target, observed, unpriced = [root/n for n in ("ranking.json", "observed.json", "unpriced.json")]
             with patch.object(ranking, "TARGET", target), patch.object(ranking, "OBSERVED", observed), patch.object(
+                ranking, "parquet_entries", side_effect=ValueError("pyarrow unavailable")), patch.object(
                 ranking, "read_url", return_value=json.dumps(dataset_page())) as read, patch.object(ranking.sys, "argv", [
                     "update-ranking.py", "--unpriced", str(unpriced), "--as-of", "2026-10-14"]), redirect_stdout(io.StringIO()):
                 ranking.main()
@@ -110,6 +112,7 @@ class RankingTests(unittest.TestCase):
             target, observed, unpriced = [root/n for n in ("ranking.json", "observed.json", "unpriced.json")]
             observed.write_text(json.dumps(dict(board_id="webdev", published_at="2026-10-14", checked_at="2026-10-14", entries=[])))
             with patch.object(ranking, "TARGET", target), patch.object(ranking, "OBSERVED", observed), patch.object(
+                ranking, "parquet_entries", side_effect=ValueError("pyarrow unavailable")), patch.object(
                 ranking, "read_url", side_effect=[json.dumps(dataset_page()), OSError("HTTP 403")]), patch.object(ranking.sys, "argv", [
                     "update-ranking.py", "--unpriced", str(unpriced), "--as-of", "2026-10-14"]):
                 with self.assertRaises(SystemExit):
@@ -123,12 +126,45 @@ class RankingTests(unittest.TestCase):
             target, observed, unpriced = [root/n for n in ("ranking.json", "observed.json", "unpriced.json")]
             entries = [entry(n, "Kimi K3" if n == 30 else f"Unpriced model {n}") for n in range(1, 51)]
             with patch.object(ranking, "TARGET", target), patch.object(ranking, "OBSERVED", observed), patch.object(
+                ranking, "parquet_entries", side_effect=OSError("CDN unavailable")), patch.object(
                 ranking, "read_url", side_effect=[OSError("Dataset unavailable"), page(entries)]), patch.object(ranking.sys, "argv", [
                     "update-ranking.py", "--unpriced", str(unpriced), "--as-of", "2026-10-14"]), redirect_stdout(io.StringIO()):
                 ranking.main()
             status = json.loads(unpriced.read_text())
             self.assertNotIn("error", status)
             self.assertEqual(status["source"], CONFIG["source"])
+
+    def test_parquet_cdn_avoids_flaky_dataset_viewer_and_validates_url(self):
+        entries = [entry(n, "Kimi K3" if n == 30 else f"Unpriced model {n}") for n in range(1, 51)]
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            target, observed, unpriced = [root/n for n in ("ranking.json", "observed.json", "unpriced.json")]
+            with patch.object(ranking, "TARGET", target), patch.object(ranking, "OBSERVED", observed), patch.object(
+                ranking, "parquet_entries", return_value=(entries, "2026-10-13")) as pq_read, patch.object(
+                ranking, "read_url", side_effect=AssertionError("datasets-server should not be called when Parquet CDN succeeds")), patch.object(
+                ranking.sys, "argv", ["update-ranking.py", "--unpriced", str(unpriced), "--as-of", "2026-10-14"]), redirect_stdout(io.StringIO()):
+                ranking.main()
+            self.assertEqual(pq_read.call_count, 1)
+            status = json.loads(unpriced.read_text())
+            self.assertNotIn("error", status)
+            self.assertEqual(status["source"], CONFIG["parquet_source"])
+            self.assertEqual(status["published_at"], "2026-10-13")
+        wrong = dict(CONFIG, parquet_source="https://evil.example/latest.parquet")
+        with self.assertRaisesRegex(ValueError, "Unexpected official"):
+            ranking.parquet_entries(wrong, "2026-10-14")
+        try:
+            import pyarrow as pa
+            import pyarrow.parquet as pq
+        except ImportError:
+            return
+        rows = [dict(category="frontend", rank=1, model_name="Other", organization="y", leaderboard_publish_date="2026-10-13")] + [
+            dict(category="overall", rank=n, model_name="Kimi K3" if n == 30 else f"Unpriced model {n}",
+                 organization="x", leaderboard_publish_date="2026-10-13") for n in range(1, 51)]
+        buf = io.BytesIO()
+        pq.write_table(pa.Table.from_pylist(rows), buf)
+        with patch.object(ranking, "read_bytes", return_value=buf.getvalue()):
+            parsed_entries, pub = ranking.parquet_entries(CONFIG, "2026-10-14")
+        self.assertEqual((len(parsed_entries), pub, parsed_entries[29]["modelDisplayName"]), (50, "2026-10-13", "Kimi K3"))
     def test_failed_read_keeps_ranking_and_reports_detection_failure(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -154,7 +190,7 @@ class RankingTests(unittest.TestCase):
         try:
             with redirect_stderr(io.StringIO()):
                 with patch.object(ranking.time, "sleep") as wait, patch.object(ranking.urllib.request, "urlopen", side_effect=[
-                        failure(503, "Service Temporarily Unavailable"), urllib.error.URLError("reset"), io.BytesIO(b"ok")]) as fetch:
+                        failure(503, "Service Temporarily Unavailable"), TimeoutError("The read operation timed out"), io.BytesIO(b"ok")]) as fetch:
                     self.assertEqual(ranking.read_url(CONFIG["source"]), "ok")
                 self.assertEqual((fetch.call_count, [c.args[0] for c in wait.call_args_list]), (3, [5, 15]))
                 with patch.object(ranking.time, "sleep"), patch.object(ranking.urllib.request, "urlopen", side_effect=[
