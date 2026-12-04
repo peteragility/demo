@@ -10,14 +10,19 @@ on:
         type: boolean
         default: false
   push:
-    paths: ['content-watch/**', 'scripts/page-status.py', 'tests/test_page_status.py', 'llm-pricing/v2-maintenance/official.py', '.github/workflows/content-source-review.yml']
+    paths: ['content-watch/**', 'databricks-sizing/**', 'sandbox-compare/**', 'scripts/page-status.py', 'tests/test_page_status.py', 'llm-pricing/v2-maintenance/official.py', '.github/workflows/content-source-review.yml']
   pull_request:
-    paths: ['content-watch/**', 'scripts/page-status.py', 'tests/test_page_status.py', 'llm-pricing/v2-maintenance/official.py', '.github/workflows/content-source-review.yml']
+    paths: ['content-watch/**', 'databricks-sizing/**', 'sandbox-compare/**', 'scripts/page-status.py', 'tests/test_page_status.py', 'llm-pricing/v2-maintenance/official.py', '.github/workflows/content-source-review.yml']
 permissions:
   contents: read
 jobs:
   validate:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: read
+    outputs:
+      auto_baseline: ${{ steps.baseline_check.outputs.auto_baseline }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -26,9 +31,23 @@ jobs:
       - run: |
           python3 -m unittest discover -s content-watch -p 'test_*.py'
           python3 -m unittest discover -s tests -p 'test_*.py'
+      - name: Check whether this push resolves the open review issue
+        id: baseline_check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+        run: |
+          auto=false
+          if [ "${{ github.event_name }}" = push ] && [ "${{ github.ref }}" = refs/heads/main ] && [ "${{ github.actor }}" != "github-actions[bot]" ]; then
+            number=$(gh issue list --label demo-content-review --state open --json number --jq '.[0].number // empty')
+            if [ -n "$number" ] && printf '%s\n' "$COMMIT_MSG" | grep -Eq "(^|[^0-9])#${number}([^0-9]|$)"; then
+              auto=true
+            fi
+          fi
+          echo "auto_baseline=$auto" >> "$GITHUB_OUTPUT"
   review:
     needs: validate
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || needs.validate.outputs.auto_baseline == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     concurrency:
@@ -49,7 +68,7 @@ jobs:
         id: review
         continue-on-error: true
         env:
-          RECORD_BASELINE: ${{ inputs.record_baseline }}
+          RECORD_BASELINE: ${{ inputs.record_baseline || needs.validate.outputs.auto_baseline == 'true' }}
         run: |
           args=()
           if [ "$RECORD_BASELINE" = true ]; then args+=(--record-baseline); fi

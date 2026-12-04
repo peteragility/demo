@@ -442,7 +442,7 @@ class SourceReviewTests(unittest.TestCase):
 
     def test_workflow_fails_after_reporting_an_arena_outage(self):
         workflow = (HERE.parent.parent / ".github/workflows/llm-pricing-v2-review.yml").read_text()
-        self.assertIn("if: inputs.record_baseline && steps.ranking.outcome == 'success'", workflow)
+        self.assertIn("if: (inputs.record_baseline || needs.validate.outputs.auto_baseline == 'true') && steps.ranking.outcome == 'success'", workflow)
         step = workflow.split("      - name: Require a successful Arena ranking check\n", 1)[1]
         script = textwrap.dedent(step.split("        run: |\n", 1)[1]).replace("${{ steps.publish.outcome }}", "success")
         with tempfile.TemporaryDirectory() as tmp:
@@ -590,7 +590,7 @@ class SourceReviewTests(unittest.TestCase):
             maintenance.mkdir()
             for name in ("v2-data.json", "v2-math.js"):
                 shutil.copy2(HERE.parent / name, root / name)
-            for name in ("build-data.py", "validate-data.py", "seed-data.json", "verified-ids.json", "endpoints.json",
+            for name in ("build-data.py", "validate-data.py", "catalog.json",
                          "endpoints-auto.json", "prices-auto.json", "pricing.test.cjs", "pricing-fixtures.json", "pricing-regression-fixtures.json"):
                 shutil.copy2(HERE / name, maintenance / name)
             data = json.loads((root / "v2-data.json").read_text())
@@ -1579,6 +1579,27 @@ class SourceReviewTests(unittest.TestCase):
         hk, tw = review.official.bedrock_hk_tw(marks)
         self.assertEqual(hk[0], "none")
         self.assertEqual(tw[0], "routed")
+
+    def test_noise_filters_ignore_aws_description_wording_healthcare_skus_and_vertex_embeddings(self):
+        # 1. AWS Marketplace description-only wording change at identical price/attributes is low risk;
+        #    changing price or unit is still high risk.
+        base = {"attributes": {"model": "Claude Opus 5", "inferenceType": "Input tokens", "regionCode": "us-east-1"},
+                "unit": "1M tokens", "begin": "0", "end": "Inf", "price": {"USD": "5.5000000000"},
+                "description": "AWS Marketplace software usage|us-east-1|Million Input Tokens Standard"}
+        reworded = dict(base, description="AWS Marketplace software usage|us-east-1|Input Tokens - Standard")
+        repriced = dict(base, price={"USD": "6.0000000000"})
+        rx = review.model_regex({"name": "Claude Opus 5"})
+        self.assertEqual(review.classify([review.packed(base)], [review.packed(reworded)], rx)[0], "low")
+        self.assertEqual(review.classify([review.packed(base)], [review.packed(repriced)], rx)[0], "high")
+        # 2. Healthcare vertical SKU is a separate configuration, not base GPT-6.2 Astra.
+        astra_rx = review.model_regex({"name": "GPT-6.2 Astra"})
+        self.assertFalse(astra_rx.search(review.official.norm('gpt-6.2-astra-healthcare | $8.00 | $40.00')))
+        self.assertFalse(astra_rx.search(review.official.norm('GPT-6.2 Astra Healthcare promotional pricing')))
+        self.assertTrue(astra_rx.search(review.official.norm('gpt-6.2-astra | $8.00 | $40.00')))
+        # 3. Vertex Embedding costs table is scoped out as a separate product, not shared LLM rules.
+        emb = 'table: ' + review.packed({"heading": "Google models / Other Google models / Embedding costs",
+                                         "cells": ["Embeddings for Text (price/1,000 chars)", "", "", "Batch", "$0.00002"]})
+        self.assertTrue(review.names_a_model(emb, []))
 
 
 if __name__ == "__main__":

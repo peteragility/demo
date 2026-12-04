@@ -48,6 +48,11 @@ jobs:
     if: github.event_name == 'push' || github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: read
+    outputs:
+      auto_baseline: ${{ steps.baseline_check.outputs.auto_baseline }}
     concurrency:
       group: llm-pricing-v2-validate-${{ github.ref }}
       cancel-in-progress: true
@@ -74,9 +79,24 @@ jobs:
           node --test v2-maintenance/pricing.test.cjs
           node --check v2-app.js
           node v2-maintenance/browser-check.mjs
+      - name: Check whether this push resolves the open review issue
+        id: baseline_check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          COMMIT_MSG: ${{ github.event.head_commit.message }}
+        run: |
+          auto=false
+          if [ "${{ github.event_name }}" = push ] && [ "${{ github.ref }}" = refs/heads/main ] && [ "${{ github.actor }}" != "github-actions[bot]" ]; then
+            number=$(gh issue list --label llm-pricing-review --state open --json number --jq '.[0].number // empty')
+            if [ -n "$number" ] && printf '%s\n' "$COMMIT_MSG" | grep -Eq "(^|[^0-9])#${number}([^0-9]|$)"; then
+              auto=true
+            fi
+          fi
+          echo "auto_baseline=$auto" >> "$GITHUB_OUTPUT"
 
   refresh:
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    needs: validate
+    if: ${{ always() && (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (needs.validate.result == 'success' && needs.validate.outputs.auto_baseline == 'true')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     # One refresh at a time: a manual run waits for the scheduled one.
@@ -114,9 +134,11 @@ jobs:
           python v2-maintenance/test-review-sources.py
           python v2-maintenance/test-ranking.py
           node --test v2-maintenance/pricing.test.cjs
-      # A person who resolved the review issue accepts today's sources as the reviewed baseline.
+      # A person who resolved the review issue accepts today's sources as the reviewed baseline
+      # (either by ticking record_baseline on manual dispatch, or automatically on a push to main
+      # whose commit message references the open llm-pricing-review issue number).
       - name: Record the reviewed baseline
-        if: inputs.record_baseline && steps.ranking.outcome == 'success'
+        if: (inputs.record_baseline || needs.validate.outputs.auto_baseline == 'true') && steps.ranking.outcome == 'success'
         run: python v2-maintenance/review-sources.py --report-dir "$RUNNER_TEMP/llm-pricing-v2-baseline" --record-baseline
       # Coverage compares current catalog/region/DBU listings with the dataset, independently of baseline diffs.
       - name: Check official sources and Databricks catalog coverage

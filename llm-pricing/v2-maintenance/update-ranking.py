@@ -233,7 +233,7 @@ def report(ranking, previous, unmatched, config):
     lines += ["## Changes", ""] + (moves or ["No change in the page order."]) + [""]
     if unmatched:
         lines += [f"## In the top {config.get('top')} but not reviewed for the page", "",
-                  "List one once a compared platform hosts it: add verified pricing in build-data.py and a pattern in ranking-config.json.", ""]
+                  "List one once a compared platform hosts it: add verified pricing in catalog.json and a pattern in ranking-config.json.", ""]
         lines += [f"- #{e['rank']} {e['modelDisplayName']} ({e.get('modelOrganization', '')})" for e in unmatched]
         lines.append("")
     return "\n".join(lines)

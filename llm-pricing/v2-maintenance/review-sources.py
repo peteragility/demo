@@ -481,7 +481,7 @@ def make_report(baseline, current, errors, data, today):
 
 # ---- Per-offer checks ------------------------------------------------------------------------
 
-SIBLINGS = r"flash|flashx|fast|lite|mini|nano|pro|prime|max|plus|turbo|instant|codex|air|image|thinking|preview|embedding|vl|coder|tts|audio|live|realtime|robotics|computer-use|cyber|law"
+SIBLINGS = r"flash|flashx|fast|lite|mini|nano|pro|prime|max|plus|turbo|instant|codex|air|image|thinking|preview|embedding|vl|coder|tts|audio|live|realtime|robotics|computer-use|cyber|law|healthcare"
 
 
 def name_families(models):
@@ -786,9 +786,12 @@ def risk_tokens(line, rx):
     elif line.startswith("{"):
         # Structured price feeds may encode whole-dollar rates as JSON integers. Include
         # their field names, meter/tier and units so reassignments cannot pass as wording.
+        # On AWS price feeds, exclude pure prose description wording when attributes, price,
+        # unit and tier bounds are identical (numbers/dates in description are still tokenized above).
         record = json.loads(line)
         if any(k in record for k in ("retailPrice", "price", "input", "output", "cached_input")):
-            tokens.add("price:assignment:" + packed(record))
+            key_record = {k: v for k, v in record.items() if k != "description"} if ("attributes" in record and "price" in record) else record
+            tokens.add("price:assignment:" + packed(key_record))
     tokens |= {"date:" + d.lower() for d in DATE.findall(line)}
     places = sorted(set(PLACE.findall(text)))
     if places:
@@ -859,6 +862,7 @@ def names_a_model(record, rxs):
         # input/output token rates. Scope both old and new records consistently.
         if (video_section(row.get("heading", ""))
                 or row.get("heading", "").strip(" \u200b") == "Decision models"
+                or row.get("heading", "").strip(" \u200b") == "Google models / Other Google models / Embedding costs"
                 or row.get("heading", "") == "Amazon Bedrock pricing / Amazon Bedrock Guardrails"):
             return True
     text = official.norm(record)
@@ -1356,16 +1360,16 @@ def issue_markdown(report, cells, changes, fact_issues, data, listed, failing=No
     action = [a for a in due if needs_action(a)]
     if action:
         lines += [f"## Tier rates expiring within {DUE_WINDOW} days or overdue", "",
-                  "After that date the tier shows \"not verified\". Re-check its rates and update `endpoints.json`, then record the reviewed baseline. Overdue findings stay open until resolved.", ""]
+                  "After that date the tier shows \"not verified\". Re-check its rates and update `catalog.json`, then record the reviewed baseline. Overdue findings stay open until resolved.", ""]
         lines += [f"- {a['model']} · {a['platform']} · {a['event']} {a['date']} ({a['state']})" for a in action] + [""]
     scheduled = [a for a in due if not needs_action(a)]
     if scheduled:
         lines += [f"## Dates within {DUE_WINDOW} days (the page switches on its own)", ""]
         lines += [f"- {a['model']} · {a['platform']} · {a['event']} {a['date']} ({a['state']})" for a in scheduled] + [""]
     lines += ["## How to resolve", "",
-              "1. Open each source, confirm the change, and update `llm-pricing/v2-maintenance/build-data.py` or `endpoints.json`.",
-              "2. Run `python v2-maintenance/build-data.py` and the tests, then push.",
-              "3. Record the reviewed baseline: Actions → *LLM pricing v2 daily refresh* → Run workflow, tick **Record the reviewed baseline**. That run re-checks every source and closes this issue when nothing is left. (Locally: `review-sources.py --record-baseline`; it refuses if any source cannot be read.)",
+              "1. Open each source, confirm the change, and update `llm-pricing/v2-maintenance/catalog.json`.",
+              "2. Run `python v2-maintenance/build-data.py` and the tests, then push to `main` with `(issue #<number>)` in the commit message.",
+              "3. Pushing to `main` with the open review issue number automatically runs the refresh, records the reviewed baseline and closes this issue when nothing is left (or manually: Actions → *LLM pricing v2 daily refresh* → Run workflow, tick **Record the reviewed baseline**).",
               "",
               "Price changes the check can prove from the official source (Databricks' DBU tables, or a table row where only the price moved) are applied automatically; changes that leave every price, rate, limit, date and region untouched, and lines about models the page does not track, are accepted. Both are listed in the run summary.", ""]
     return "\n".join(lines), review
