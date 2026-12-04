@@ -1,71 +1,73 @@
 {
- "checkedAt": "2026-11-22",
- "lakebase": {
-  "AWS": {
-   "status": "available",
-   "source": "https://docs.databricks.com/aws/en/oltp/projects/manage-projects#region-availability",
-   "regions": [
-    "US East (N. Virginia)",
-    "US East (Ohio)",
-    "US West (Oregon)",
-    "Canada",
-    "SA (Brazil)",
-    "Europe (Frankfurt)",
-    "Europe (Ireland)",
-    "Europe (London)",
-    "Europe (France)",
-    "AP (Mumbai)",
-    "AP (Singapore)",
-    "AP (Sydney)",
-    "AP (Jakarta)",
-    "AP (Tokyo)",
-    "AP (Seoul)"
-   ]
-  },
-  "Azure": {
-   "status": "available",
-   "source": "https://learn.microsoft.com/en-us/azure/databricks/oltp/projects/manage-projects#region-availability",
-   "regions": [
-    "US East",
-    "US East 2",
-    "US Central",
-    "US North Central",
-    "US South Central",
-    "US West",
-    "US West 2",
-    "US West 3",
-    "US West Central",
-    "Canada Central",
-    "Canada East",
-    "Brazil South",
-    "North Europe",
-    "UK South",
-    "West Europe",
-    "France Central",
-    "Germany West Central",
-    "Sweden Central",
-    "Switzerland North",
-    "UAE North",
-    "South Africa North",
-    "Australia East",
-    "Australia Southeast",
-    "India Central",
-    "Asia Southeast",
-    "Asia East",
-    "Japan East",
-    "Korea Central"
-   ]
-  },
-  "GCP": {
-   "status": "beta",
-   "source": "https://docs.databricks.com/gcp/en/oltp/projects/manage-projects#region-availability",
-   "regions": [
-    "US (Virginia)",
-    "US (Iowa)",
-    "US (Oregon)",
-    "Europe (Frankfurt)",
-    "Asia (Singapore)"
-   ]
+  "checkedAt": "2026-12-05",
+  "lakebase": {
+    "AWS": {
+      "status": "available",
+      "source": "https://docs.databricks.com/aws/en/oltp/projects/manage-projects#region-availability",
+      "regions": [
+        "US East (N. Virginia)",
+        "US East (Ohio)",
+        "US West (Oregon)",
+        "Canada",
+        "SA (Brazil)",
+        "Europe (Frankfurt)",
+        "Europe (Ireland)",
+        "Europe (London)",
+        "Europe (France)",
+        "AP (Mumbai)",
+        "AP (Singapore)",
+        "AP (Sydney)",
+        "AP (Jakarta)",
+        "AP (Tokyo)",
+        "AP (Seoul)"
+      ]
+    },
+    "Azure": {
+      "status": "available",
+      "source": "https://learn.microsoft.com/en-us/azure/databricks/oltp/projects/manage-projects#region-availability",
+      "regions": [
+        "US East",
+        "US East 2",
+        "US Central",
+        "US North Central",
+        "US South Central",
+        "US West",
+        "US West 2",
+        "US West 3",
+        "US West Central",
+        "Canada Central",
+        "Canada East",
+        "Brazil South",
+        "North Europe",
+        "UK South",
+        "West Europe",
+        "France Central",
+        "Germany West Central",
+        "Sweden Central",
+        "Switzerland North",
+        "UAE North",
+        "South Africa North",
+        "Australia East",
+        "Australia Southeast",
+        "India Central",
+        "Asia Southeast",
+        "Asia East",
+        "Japan East",
+        "Korea Central",
+        "IN West Jio"
+      ]
+    },
+    "GCP": {
+      "status": "beta",
+      "source": "https://docs.databricks.com/gcp/en/oltp/projects/manage-projects#region-availability",
+      "regions": [
+        "US (Virginia)",
+        "US (Iowa)",
+        "US (Oregon)",
+        "Europe (Frankfurt)",
+        "Asia (Singapore)",
+        "US (South Carolina)"
+      ]
+    }
   }
- }
 }
