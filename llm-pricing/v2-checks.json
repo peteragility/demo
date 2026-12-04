@@ -1,880 +1,446 @@
 {
  "schema": 1,
- "checked_at": "2026-12-02",
- "sources_checked": 123,
+ "checked_at": "2026-12-05",
+ "sources_checked": 124,
  "sources_failed": [],
  "sources_read": {
-  "dbx-models": "2026-12-02",
-  "dbx-oss": "2026-12-02",
-  "dbx-proprietary": "2026-12-02",
-  "dbx-retirement": "2026-12-02",
-  "openai-pricing": "2026-12-02",
-  "anthropic-pricing": "2026-12-02",
-  "anthropic-models": "2026-12-02",
-  "google-pricing": "2026-12-02",
-  "vertex-pricing": "2026-12-02",
-  "aws-prices": "2026-12-02",
-  "aws-marketplace": "2026-12-02",
-  "aws-openai-models": "2026-12-02",
-  "aws-gpt61": "2026-12-02",
-  "aws-gpt6sol": "2026-12-02",
-  "aws-gpt6luna": "2026-12-02",
-  "azure-prices": "2026-12-02",
-  "fireworks-pricing": "2026-12-02",
-  "fireworks-v4pro": "2026-12-02",
-  "fireworks-v4flash": "2026-12-02",
-  "fireworks-kimi27": "2026-12-02",
-  "xai-grok47": "2026-12-02",
-  "xai-grok46": "2026-12-02",
-  "aws-grok47": "2026-12-02",
-  "aws-grok46": "2026-12-02",
-  "deepseek-pricing": "2026-12-02",
-  "kimi-pricing": "2026-12-02",
-  "zai-pricing": "2026-12-02",
-  "alibaba-pricing": "2026-12-02",
-  "dbx-region-aws": "2026-12-02",
-  "dbx-region-azure": "2026-12-02",
-  "dbx-region-gcp": "2026-12-02",
-  "aws-kimi-k3": "2026-12-02",
-  "fireworks-modes": "2026-12-02",
-  "fireworks-us": "2026-12-02",
-  "alibaba-regions": "2026-12-02",
-  "azure-partners": "2026-12-02",
-  "minimax-pricing": "2026-12-02",
-  "mistral-card": "2026-12-02",
-  "ali-ali-batch": "2026-12-02",
-  "ali-ali-prime": "2026-12-02",
-  "api-other-deepseek-privacy": "2026-12-02",
-  "api-other-mistral-limits": "2026-12-02",
-  "api-other-mistral-pricing": "2026-12-02",
-  "api-other-mistral-priority": "2026-12-02",
-  "api-other-mistral-regional": "2026-12-02",
-  "api-other-moonshot-privacy": "2026-12-02",
-  "api-other-tml-privacy": "2026-12-02",
-  "api-other-tml-serverless-json": "2026-12-02",
-  "api-other-tml-tinker-pricing": "2026-12-02",
-  "api-other-zai-privacy": "2026-12-02",
-  "api-west-anthropic-countries": "2026-12-02",
-  "api-west-anthropic-fast": "2026-12-02",
-  "api-west-anthropic-pricing": "2026-12-02",
-  "api-west-anthropic-residency": "2026-12-02",
-  "api-west-google-regions": "2026-12-02",
-  "api-west-openai-countries": "2026-12-02",
-  "api-west-openai-m-gpt-6-1-sol": "2026-12-02",
-  "api-west-openai-your-data": "2026-12-02",
-  "api-west-openai-data-residency": "2026-12-02",
-  "api-west-xai-pricing": "2026-12-02",
-  "api-west-xai-regions": "2026-12-02",
-  "aws-card-claude-fable-5": "2026-12-02",
-  "aws-card-claude-fable-5-1": "2026-12-02",
-  "aws-card-claude-fable-5-2": "2026-12-02",
-  "aws-card-claude-opus-4-8": "2026-12-02",
-  "aws-card-claude-opus-4-7": "2026-12-02",
-  "aws-card-claude-opus-4-6": "2026-12-02",
-  "aws-card-claude-opus-5": "2026-12-02",
-  "aws-card-claude-opus-5-5": "2026-12-02",
-  "aws-card-claude-sonnet-5": "2026-12-02",
-  "aws-card-claude-sonnet-5-5": "2026-12-02",
-  "aws-card-gpt-5-4": "2026-12-02",
-  "aws-card-gpt-5-5": "2026-12-02",
-  "aws-card-gpt-5-6-luna": "2026-12-02",
-  "aws-card-gpt-5-6-sol": "2026-12-02",
-  "aws-card-gpt-5-6-terra": "2026-12-02",
-  "aws-card-gpt-6-astra": "2026-12-02",
-  "aws-endpoint-regions": "2026-12-02",
-  "az-anthropic-countries": "2026-12-02",
-  "az-aoai-pricing": "2026-12-02",
-  "az-deepseek-pricing": "2026-12-02",
-  "az-fw-pricing": "2026-12-02",
-  "az-learn-fireworks": "2026-12-02",
-  "az-learn-fireworks-faq": "2026-12-02",
-  "az-learn-partners": "2026-12-02",
-  "az-learn-region-support": "2026-12-02",
-  "az-learn-regions": "2026-12-02",
-  "az-mistral-pricing": "2026-12-02",
-  "fireworks-nexus": "2026-12-02",
-  "fw-fw-batch": "2026-12-02",
-  "fw-fw-m-inkling": "2026-12-02",
-  "fw-fw-residency": "2026-12-02",
-  "gcp-claude-fable-5": "2026-12-02",
-  "gcp-claude-fable-5-1": "2026-12-02",
-  "gcp-claude-fable-5-2": "2026-12-02",
-  "gcp-claude-opus-4-8": "2026-12-02",
-  "gcp-claude-opus-4-7": "2026-12-02",
-  "gcp-claude-opus-4-6": "2026-12-02",
-  "gcp-claude-opus-5": "2026-12-02",
-  "gcp-claude-opus-5-5": "2026-12-02",
-  "gcp-claude-sonnet-5": "2026-12-02",
-  "gcp-claude-sonnet-5-5": "2026-12-02",
-  "gcp-gemini-3-1-pro": "2026-12-02",
-  "gcp-gemini-3-6-flash": "2026-12-02",
-  "gcp-gemini-3-7-flash": "2026-12-02",
-  "gcp-gemini-3-8-flash": "2026-12-02",
-  "gcp-glm": "2026-12-02",
-  "gcp-glm-5-2": "2026-12-02",
-  "gcp-grok-4-6": "2026-12-02",
-  "gcp-grok-4-7": "2026-12-02",
-  "gcp-locations": "2026-12-02",
-  "aws-model-cards": "2026-12-02",
-  "aws-card-glm-5-3": "2026-12-02",
-  "aws-card-kimi-k31-highspeed": "2026-12-02",
-  "aws-pricing-page": "2026-12-02",
-  "gcp-gemini-4-argon": "2026-12-02",
-  "api-google-gemini-4-argon": "2026-12-02",
-  "gcp-deepseek-v4-1-flash": "2026-12-02",
-  "api-west-openai-m-gpt-6-1-terra": "2026-12-02",
-  "aws-card-gpt-6-1-terra": "2026-12-02",
-  "aws-card-gpt-6-2-astra": "2026-12-02",
-  "aws-card-gpt-6-2-sol": "2026-12-02",
-  "vertex-partner-pricing": "2026-12-02"
+  "dbx-models": "2026-12-05",
+  "dbx-oss": "2026-12-05",
+  "dbx-proprietary": "2026-12-05",
+  "dbx-retirement": "2026-12-05",
+  "openai-pricing": "2026-12-05",
+  "anthropic-pricing": "2026-12-05",
+  "anthropic-models": "2026-12-05",
+  "google-pricing": "2026-12-05",
+  "vertex-pricing": "2026-12-05",
+  "aws-prices": "2026-12-05",
+  "aws-marketplace": "2026-12-05",
+  "aws-openai-models": "2026-12-05",
+  "aws-gpt61": "2026-12-05",
+  "aws-gpt6sol": "2026-12-05",
+  "aws-gpt6luna": "2026-12-05",
+  "azure-prices": "2026-12-05",
+  "fireworks-pricing": "2026-12-05",
+  "fireworks-v4pro": "2026-12-05",
+  "fireworks-v4flash": "2026-12-05",
+  "fireworks-kimi27": "2026-12-05",
+  "xai-grok47": "2026-12-05",
+  "xai-grok46": "2026-12-05",
+  "aws-grok47": "2026-12-05",
+  "aws-grok46": "2026-12-05",
+  "deepseek-pricing": "2026-12-05",
+  "kimi-pricing": "2026-12-05",
+  "zai-pricing": "2026-12-05",
+  "alibaba-pricing": "2026-12-05",
+  "dbx-region-aws": "2026-12-05",
+  "dbx-region-azure": "2026-12-05",
+  "dbx-region-gcp": "2026-12-05",
+  "aws-kimi-k3": "2026-12-05",
+  "fireworks-modes": "2026-12-05",
+  "fireworks-us": "2026-12-05",
+  "alibaba-regions": "2026-12-05",
+  "azure-partners": "2026-12-05",
+  "minimax-pricing": "2026-12-05",
+  "mistral-card": "2026-12-05",
+  "ali-ali-batch": "2026-12-05",
+  "ali-ali-prime": "2026-12-05",
+  "api-other-deepseek-privacy": "2026-12-05",
+  "api-other-mistral-limits": "2026-12-05",
+  "api-other-mistral-pricing": "2026-12-05",
+  "api-other-mistral-priority": "2026-12-05",
+  "api-other-mistral-regional": "2026-12-05",
+  "api-other-moonshot-privacy": "2026-12-05",
+  "api-other-tml-privacy": "2026-12-05",
+  "api-other-tml-serverless-json": "2026-12-05",
+  "api-other-tml-tinker-pricing": "2026-12-05",
+  "api-other-zai-privacy": "2026-12-05",
+  "api-west-anthropic-countries": "2026-12-05",
+  "api-west-anthropic-fast": "2026-12-05",
+  "api-west-anthropic-pricing": "2026-12-05",
+  "api-west-anthropic-residency": "2026-12-05",
+  "api-west-google-regions": "2026-12-05",
+  "api-west-openai-countries": "2026-12-05",
+  "api-west-openai-m-gpt-6-1-sol": "2026-12-05",
+  "api-west-openai-your-data": "2026-12-05",
+  "api-west-openai-data-residency": "2026-12-05",
+  "api-west-xai-pricing": "2026-12-05",
+  "api-west-xai-regions": "2026-12-05",
+  "aws-card-claude-fable-5": "2026-12-05",
+  "aws-card-claude-fable-5-1": "2026-12-05",
+  "aws-card-claude-fable-5-2": "2026-12-05",
+  "aws-card-claude-opus-4-8": "2026-12-05",
+  "aws-card-claude-opus-4-7": "2026-12-05",
+  "aws-card-claude-opus-4-6": "2026-12-05",
+  "aws-card-claude-opus-5": "2026-12-05",
+  "aws-card-claude-opus-5-5": "2026-12-05",
+  "aws-card-claude-sonnet-5": "2026-12-05",
+  "aws-card-claude-sonnet-5-5": "2026-12-05",
+  "aws-card-gpt-5-4": "2026-12-05",
+  "aws-card-gpt-5-5": "2026-12-05",
+  "aws-card-gpt-5-6-luna": "2026-12-05",
+  "aws-card-gpt-5-6-sol": "2026-12-05",
+  "aws-card-gpt-5-6-terra": "2026-12-05",
+  "aws-card-gpt-6-astra": "2026-12-05",
+  "aws-endpoint-regions": "2026-12-05",
+  "az-anthropic-countries": "2026-12-05",
+  "az-aoai-pricing": "2026-12-05",
+  "az-deepseek-pricing": "2026-12-05",
+  "az-fw-pricing": "2026-12-05",
+  "az-learn-fireworks": "2026-12-05",
+  "az-learn-fireworks-faq": "2026-12-05",
+  "az-learn-partners": "2026-12-05",
+  "az-learn-region-support": "2026-12-05",
+  "az-learn-regions": "2026-12-05",
+  "az-mistral-pricing": "2026-12-05",
+  "fireworks-nexus": "2026-12-05",
+  "fw-fw-batch": "2026-12-05",
+  "fw-fw-m-inkling": "2026-12-05",
+  "fw-fw-residency": "2026-12-05",
+  "gcp-claude-fable-5": "2026-12-05",
+  "gcp-claude-fable-5-1": "2026-12-05",
+  "gcp-claude-fable-5-2": "2026-12-05",
+  "gcp-claude-opus-4-8": "2026-12-05",
+  "gcp-claude-opus-4-7": "2026-12-05",
+  "gcp-claude-opus-4-6": "2026-12-05",
+  "gcp-claude-opus-5": "2026-12-05",
+  "gcp-claude-opus-5-5": "2026-12-05",
+  "gcp-claude-sonnet-5": "2026-12-05",
+  "gcp-claude-sonnet-5-5": "2026-12-05",
+  "gcp-gemini-3-1-pro": "2026-12-05",
+  "gcp-gemini-3-6-flash": "2026-12-05",
+  "gcp-gemini-3-7-flash": "2026-12-05",
+  "gcp-gemini-3-8-flash": "2026-12-05",
+  "gcp-glm": "2026-12-05",
+  "gcp-glm-5-2": "2026-12-05",
+  "gcp-grok-4-6": "2026-12-05",
+  "gcp-grok-4-7": "2026-12-05",
+  "gcp-locations": "2026-12-05",
+  "aws-model-cards": "2026-12-05",
+  "aws-card-glm-5-3": "2026-12-05",
+  "aws-card-kimi-k31-highspeed": "2026-12-05",
+  "aws-pricing-page": "2026-12-05",
+  "gcp-gemini-4-argon": "2026-12-05",
+  "api-google-gemini-4-argon": "2026-12-05",
+  "gcp-deepseek-v4-1-flash": "2026-12-05",
+  "api-west-openai-m-gpt-6-1-terra": "2026-12-05",
+  "aws-card-gpt-6-1-terra": "2026-12-05",
+  "aws-card-gpt-6-2-astra": "2026-12-05",
+  "aws-card-gpt-6-2-sol": "2026-12-05",
+  "vertex-partner-pricing": "2026-12-05",
+  "aws-card-amazon-ergo-1-0": "2026-12-05"
  },
- "pending_general": [
-  {
-   "source": "openai-pricing",
-   "url": "https://developers.openai.com/api/docs/pricing.md",
-   "risk": "high",
-   "reason": "a price, rate, multiplier or context limit changed",
-   "added": [],
-   "removed": [
-    "table: {\"cells\":[\"chatgpt-image-latest\",\"Image\",\"$4.00\",\"$16.00\",\"$1.00\"],\"heading\":\"Grouped Pricing Table data\"}",
-    "table: {\"cells\":[\"chatgpt-image-latest\",\"Image\",\"$8.00\",\"$32.00\",\"$2.00\"],\"heading\":\"Grouped Pricing Table data\"}",
-    "table: {\"cells\":[\"chatgpt-image-latest\",\"Text\",\"$2.50\",\"$5.00\",\"$0.63\"],\"heading\":\"Grouped Pricing Table data\"}",
-    "table: {\"cells\":[\"chatgpt-image-latest\",\"Text\",\"$5.00\",\"$10.00\",\"$1.25\"],\"heading\":\"Grouped Pricing Table data\"}"
-   ],
-   "added_all": [],
-   "removed_all": [
-    "table: {\"cells\":[\"chatgpt-image-latest\",\"Image\",\"$4.00\",\"$16.00\",\"$1.00\"],\"heading\":\"Grouped Pricing Table data\"}",
-    "table: {\"cells\":[\"chatgpt-image-latest\",\"Image\",\"$8.00\",\"$32.00\",\"$2.00\"],\"heading\":\"Grouped Pricing Table data\"}",
-    "table: {\"cells\":[\"chatgpt-image-latest\",\"Text\",\"$2.50\",\"$5.00\",\"$0.63\"],\"heading\":\"Grouped Pricing Table data\"}",
-    "table: {\"cells\":[\"chatgpt-image-latest\",\"Text\",\"$5.00\",\"$10.00\",\"$1.25\"],\"heading\":\"Grouped Pricing Table data\"}"
-   ],
-   "baseline_digest": "763d1a7c1400cc9fbaa960f529bd3204d28a456ac2c56031af52358705838138"
-  },
-  {
-   "source": "google-pricing",
-   "url": "https://ai.google.dev/gemini-api/docs/pricing",
-   "risk": "high",
-   "reason": "a price, rate, multiplier or context limit changed",
-   "added": [
-    "table: {\"cells\":[\"Antigravity Agent\",\"All model inference is charged at standard Gemini list rates, including input, output, and intermediate input / reasoning tokens generated during agentic loops.\",\"Environment compute (CPU, memory, sandbox execution) is not billed during the preview period.\"],\"heading\":\"Gemini Developer API pricing / Pricing for agents\"}",
-    "table: {\"cells\":[\"Managed agents in Gemini API\",\"All model inference is charged at standard Gemini list rates, including input, output, and intermediate input / reasoning tokens generated during agentic loops.\",\"Environment compute (CPU, memory, sandbox execution) is not billed during the preview period.\"],\"heading\":\"Gemini Developer API pricing / Pricing for agents\"}"
-   ],
-   "removed": [
-    "table: {\"cells\":[\"Antigravity Agent\",\"All model inference is charged at standard Gemini list rates, including input, output, and intermediate input / reasoning tokens generated during agentic loops. (See pricing details).\",\"Environment compute (CPU, memory, sandbox execution) is not billed during the preview period.\"],\"heading\":\"Gemini Developer API pricing / Pricing for agents\"}",
-    "table: {\"cells\":[\"Managed agents in Gemini API\",\"All model inference is charged at standard Gemini list rates, including input, output, and intermediate input / reasoning tokens generated during agentic loops. (See pricing details).\",\"Environment compute (CPU, memory, sandbox execution) is not billed during the preview period.\"],\"heading\":\"Gemini Developer API pricing / Pricing for agents\"}"
-   ],
-   "added_all": [
-    "table: {\"cells\":[\"Antigravity Agent\",\"All model inference is charged at standard Gemini list rates, including input, output, and intermediate input / reasoning tokens generated during agentic loops.\",\"Environment compute (CPU, memory, sandbox execution) is not billed during the preview period.\"],\"heading\":\"Gemini Developer API pricing / Pricing for agents\"}",
-    "table: {\"cells\":[\"Managed agents in Gemini API\",\"All model inference is charged at standard Gemini list rates, including input, output, and intermediate input / reasoning tokens generated during agentic loops.\",\"Environment compute (CPU, memory, sandbox execution) is not billed during the preview period.\"],\"heading\":\"Gemini Developer API pricing / Pricing for agents\"}"
-   ],
-   "removed_all": [
-    "table: {\"cells\":[\"Antigravity Agent\",\"All model inference is charged at standard Gemini list rates, including input, output, and intermediate input / reasoning tokens generated during agentic loops. (See pricing details).\",\"Environment compute (CPU, memory, sandbox execution) is not billed during the preview period.\"],\"heading\":\"Gemini Developer API pricing / Pricing for agents\"}",
-    "table: {\"cells\":[\"Managed agents in Gemini API\",\"All model inference is charged at standard Gemini list rates, including input, output, and intermediate input / reasoning tokens generated during agentic loops. (See pricing details).\",\"Environment compute (CPU, memory, sandbox execution) is not billed during the preview period.\"],\"heading\":\"Gemini Developer API pricing / Pricing for agents\"}"
-   ],
-   "baseline_digest": "7b1e6875e20f472ca6398066d54ef0244724a4a300b90d95587c8a909ed1d85e"
-  },
-  {
-   "source": "fireworks-pricing",
-   "url": "https://docs.fireworks.ai/serverless/pricing",
-   "risk": "high",
-   "reason": "a price, rate, multiplier or context limit changed",
-   "added": [
-    "table: {\"cells\":[\"HY4 Flash\",\"$0.07 / $0.003 / $0.281\",\"$0.0875 / $0.00375 / $0.35125\"],\"heading\":\"Text and vision models\"}",
-    "table: {\"cells\":[\"Inkling 2 Mini\",\"$0.15 / $0.015 / $0.50\",\"$0.1875 / $0.01875 / $0.625\"],\"heading\":\"Text and vision models\"}",
-    "table: {\"cells\":[\"Inkling 2 Small\",\"$0.30 / $0.03 / $1.00\",\"$0.375 / $0.0375 / $1.25\"],\"heading\":\"Text and vision models\"}"
-   ],
-   "removed": [],
-   "added_all": [
-    "table: {\"cells\":[\"HY4 Flash\",\"$0.07 / $0.003 / $0.281\",\"$0.0875 / $0.00375 / $0.35125\"],\"heading\":\"Text and vision models\"}",
-    "table: {\"cells\":[\"Inkling 2 Mini\",\"$0.15 / $0.015 / $0.50\",\"$0.1875 / $0.01875 / $0.625\"],\"heading\":\"Text and vision models\"}",
-    "table: {\"cells\":[\"Inkling 2 Small\",\"$0.30 / $0.03 / $1.00\",\"$0.375 / $0.0375 / $1.25\"],\"heading\":\"Text and vision models\"}"
-   ],
-   "removed_all": [],
-   "baseline_digest": "e7252e03fe5edb1af98274552fe52e982e953bcb7de14c5641dd896ad2d8436e"
-  },
-  {
-   "source": "alibaba-pricing",
-   "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
-   "risk": "high",
-   "reason": "a price, rate, multiplier or context limit and a date and a region or its availability changed",
-   "added": [
-    "notice: decision-model-preview (retires on December 14, 2026)",
-    "table: {\"cells\":[\"720P\",\"$0.12/ s\"],\"heading\":\"Video Generation / Vidu-Reference-to-Video / Singapore\"}",
-    "table: {\"cells\":[\"Model ID\",\"Input unit price (per million tokens)\",\"Free quota\"],\"heading\":\"Industry Models / Decision Model / Germany (Frankfurt)\"}",
-    "table: {\"cells\":[\"Model ID\",\"Input unit price (per million tokens)\",\"Free quota\"],\"heading\":\"Industry Models / Decision Model / Hong Kong (China)\"}",
-    "table: {\"cells\":[\"Model ID\",\"Input unit price (per million tokens)\",\"Free quota\"],\"heading\":\"Industry Models / Decision Model / Japan (Tokyo)\"}",
-    "table: {\"cells\":[\"Model ID\",\"Input unit price (per million tokens)\",\"Free quota\"],\"heading\":\"Industry Models / Decision Model / US (Virginia)\"}",
-    "table: {\"cells\":[\"decision-model\",\"$0.042\",\"1 million tokens\"],\"heading\":\"Industry Models / Decision Model / Singapore\"}",
-    "table: {\"cells\":[\"decision-model\",\"$0.042\",\"No free quota\"],\"heading\":\"Industry Models / Decision Model / China (Beijing)\"}",
-    "table: {\"cells\":[\"decision-model\",\"$0.042\",\"No free quota\"],\"heading\":\"Industry Models / Decision Model / Germany (Frankfurt)\"}",
-    "table: {\"cells\":[\"decision-model\",\"$0.042\",\"No free quota\"],\"heading\":\"Industry Models / Decision Model / Hong Kong (China)\"}",
-    "table: {\"cells\":[\"decision-model\",\"$0.042\",\"No free quota\"],\"heading\":\"Industry Models / Decision Model / Japan (Tokyo)\"}",
-    "table: {\"cells\":[\"decision-model\",\"$0.042\",\"No free quota\"],\"heading\":\"Industry Models / Decision Model / US (Virginia)\"}"
-   ],
-   "removed": [
-    "table: {\"cells\":[\"decision-model-preview\",\"Limited Time Free\"],\"heading\":\"Industry Models / Decision Model / China (Beijing)\"}",
-    "table: {\"cells\":[\"decision-model-preview\",\"Limited Time Free\"],\"heading\":\"Industry Models / Decision Model / Singapore\"}",
-    "table: {\"cells\":[\"vidu/viduq3-mix_reference2video\",\"720P\",\"$0.12/ s\",\"None\"],\"heading\":\"Video Generation / Vidu-Reference-to-Video / Singapore\"}"
-   ],
-   "added_all": [
-    "notice: decision-model-preview (retires on December 14, 2026)",
-    "table: {\"cells\":[\"720P\",\"$0.12/ s\"],\"heading\":\"Video Generation / Vidu-Reference-to-Video / Singapore\"}",
-    "table: {\"cells\":[\"Model ID\",\"Input unit price (per million tokens)\",\"Free quota\"],\"heading\":\"Industry Models / Decision Model / Germany (Frankfurt)\"}",
-    "table: {\"cells\":[\"Model ID\",\"Input unit price (per million tokens)\",\"Free quota\"],\"heading\":\"Industry Models / Decision Model / Hong Kong (China)\"}",
-    "table: {\"cells\":[\"Model ID\",\"Input unit price (per million tokens)\",\"Free quota\"],\"heading\":\"Industry Models / Decision Model / Japan (Tokyo)\"}",
-    "table: {\"cells\":[\"Model ID\",\"Input unit price (per million tokens)\",\"Free quota\"],\"heading\":\"Industry Models / Decision Model / US (Virginia)\"}",
-    "table: {\"cells\":[\"decision-model\",\"$0.042\",\"1 million tokens\"],\"heading\":\"Industry Models / Decision Model / Singapore\"}",
-    "table: {\"cells\":[\"decision-model\",\"$0.042\",\"No free quota\"],\"heading\":\"Industry Models / Decision Model / China (Beijing)\"}",
-    "table: {\"cells\":[\"decision-model\",\"$0.042\",\"No free quota\"],\"heading\":\"Industry Models / Decision Model / Germany (Frankfurt)\"}",
-    "table: {\"cells\":[\"decision-model\",\"$0.042\",\"No free quota\"],\"heading\":\"Industry Models / Decision Model / Hong Kong (China)\"}",
-    "table: {\"cells\":[\"decision-model\",\"$0.042\",\"No free quota\"],\"heading\":\"Industry Models / Decision Model / Japan (Tokyo)\"}",
-    "table: {\"cells\":[\"decision-model\",\"$0.042\",\"No free quota\"],\"heading\":\"Industry Models / Decision Model / US (Virginia)\"}",
-    "table: {\"cells\":[\"decision-model-preview (retires on December 14, 2026)\",\"Limited Time Free\"],\"heading\":\"Industry Models / Decision Model / China (Beijing)\"}",
-    "table: {\"cells\":[\"decision-model-preview (retires on December 14, 2026)\",\"Limited Time Free\"],\"heading\":\"Industry Models / Decision Model / Singapore\"}",
-    "table: {\"cells\":[\"vidu/viduq3-mix_reference2video\",\"540P\",\"$0.08/ s\",\"None\"],\"heading\":\"Video Generation / Vidu-Reference-to-Video / Singapore\"}"
-   ],
-   "removed_all": [
-    "table: {\"cells\":[\"decision-model-preview\",\"Limited Time Free\"],\"heading\":\"Industry Models / Decision Model / China (Beijing)\"}",
-    "table: {\"cells\":[\"decision-model-preview\",\"Limited Time Free\"],\"heading\":\"Industry Models / Decision Model / Singapore\"}",
-    "table: {\"cells\":[\"vidu/viduq3-mix_reference2video\",\"720P\",\"$0.12/ s\",\"None\"],\"heading\":\"Video Generation / Vidu-Reference-to-Video / Singapore\"}"
-   ],
-   "baseline_digest": "068f426fe5287337042b9bb1956916f9bd2b9026b69c73c076380ea8a5ca9e1d"
-  },
-  {
-   "source": "fireworks-modes",
-   "url": "https://docs.fireworks.ai/serverless/serverless-modes",
-   "risk": "high",
-   "reason": "a price, rate, multiplier or context limit changed",
-   "added": [
-    "table: {\"cells\":[\"Fast\",\"Interactive applications that require fast response speeds. Use a Fast model ID.\",\"Aims for 100+ tokens per second of generated throughput. Same model and quality.\",\"—\",\"Higher\"],\"heading\":\"Documentation Index\"}",
-    "table: {\"cells\":[\"Flex\",\"Cost-sensitive workloads that can tolerate slower speeds. Use a Flex model ID.\",\"Slower\",\"—\",\"50% of Standard\"],\"heading\":\"Documentation Index\"}",
-    "table: {\"cells\":[\"Mode\",\"Use case\",\"Speed vs Standard\",\"Availability\",\"Price vs Standard\"],\"heading\":\"Documentation Index\"}",
-    "table: {\"cells\":[\"Model\",\"model ID\"],\"heading\":\"Ultra-fast\"}",
-    "table: {\"cells\":[\"Priority\",\"Workloads that require higher reliability during peak traffic. Set service_tier: \\\"priority\\\".\",\"—\",\"Prioritized above Standard and less likely to be load shed (503)\",\"Higher\"],\"heading\":\"Documentation Index\"}",
-    "table: {\"cells\":[\"Spot\",\"Work that doesn’t need an immediate answer: evals, data generation, background and batch-style jobs, and routers. Set service_tier: \\\"spot\\\".\",\"Same model and quality as Standard\",\"Best-effort\",\"50% of Standard\"],\"heading\":\"Documentation Index\"}",
-    "table: {\"cells\":[\"Standard\",\"General use. The default; no service_tier parameter needed.\",\"Baseline\",\"Baseline\",\"Baseline\"],\"heading\":\"Documentation Index\"}",
-    "table: {\"cells\":[\"Ultra-fast\",\"Highly latency-sensitive applications. Use an Ultra-fast model ID.\",\"Aims for 3-6x generation speed (up to 8x for agentic coding tasks). Same model and quality.\",\"—\",\"Higher\"],\"heading\":\"Documentation Index\"}",
-    "text: Run large, non-urgent workloads on Fireworks"
-   ],
-   "removed": [
-    "table: {\"cells\":[\"Model\",\"model ID\"],\"heading\":\"Ultra-fast (preview)\"}",
-    "text: Fast is for workloads that require higher speeds.",
-    "text: Flex is for cost-sensitive workloads that can tolerate slower speeds.",
-    "text: Priority tier is for workloads that require higher reliability during peak traffic.",
-    "text: Standard is the default mode. No service_tier parameter is needed.",
-    "text: Ultra-fast (Preview) for workloads requiring extremely fast end-to-end generation speeds."
-   ],
-   "added_all": [
-    "table: {\"cells\":[\"Fast\",\"Interactive applications that require fast response speeds. Use a Fast model ID.\",\"Aims for 100+ tokens per second of generated throughput. Same model and quality.\",\"—\",\"Higher\"],\"heading\":\"Documentation Index\"}",
-    "table: {\"cells\":[\"Flex\",\"Cost-sensitive workloads that can tolerate slower speeds. Use a Flex model ID.\",\"Slower\",\"—\",\"50% of Standard\"],\"heading\":\"Documentation Index\"}",
-    "table: {\"cells\":[\"Mode\",\"Use case\",\"Speed vs Standard\",\"Availability\",\"Price vs Standard\"],\"heading\":\"Documentation Index\"}",
-    "table: {\"cells\":[\"Model\",\"model ID\"],\"heading\":\"Ultra-fast\"}",
-    "table: {\"cells\":[\"Priority\",\"Workloads that require higher reliability during peak traffic. Set service_tier: \\\"priority\\\".\",\"—\",\"Prioritized above Standard and less likely to be load shed (503)\",\"Higher\"],\"heading\":\"Documentation Index\"}",
-    "table: {\"cells\":[\"Spot\",\"Work that doesn’t need an immediate answer: evals, data generation, background and batch-style jobs, and routers. Set service_tier: \\\"spot\\\".\",\"Same model and quality as Standard\",\"Best-effort\",\"50% of Standard\"],\"heading\":\"Documentation Index\"}",
-    "table: {\"cells\":[\"Standard\",\"General use. The default; no service_tier parameter needed.\",\"Baseline\",\"Baseline\",\"Baseline\"],\"heading\":\"Documentation Index\"}",
-    "table: {\"cells\":[\"Ultra-fast\",\"Highly latency-sensitive applications. Use an Ultra-fast model ID.\",\"Aims for 3-6x generation speed (up to 8x for agentic coding tasks). Same model and quality.\",\"—\",\"Higher\"],\"heading\":\"Documentation Index\"}",
-    "text: Run large, non-urgent workloads on Fireworks"
-   ],
-   "removed_all": [
-    "table: {\"cells\":[\"Model\",\"model ID\"],\"heading\":\"Ultra-fast (preview)\"}",
-    "text: Fast is for workloads that require higher speeds.",
-    "text: Flex is for cost-sensitive workloads that can tolerate slower speeds.",
-    "text: Priority tier is for workloads that require higher reliability during peak traffic.",
-    "text: Standard is the default mode. No service_tier parameter is needed.",
-    "text: Ultra-fast (Preview) for workloads requiring extremely fast end-to-end generation speeds."
-   ],
-   "baseline_digest": "b05e6291b391630dc554f6041100254fdf2e528c2c58c6d929cdfb03aff4c395"
-  },
-  {
-   "source": "api-west-anthropic-pricing",
-   "url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
-   "risk": "high",
-   "reason": "a price, rate, multiplier or context limit changed",
-   "added": [
-    "item: {\"heading\":\"Are there free tiers or trials?\",\"text\":\"Buy credits on the [Billing](https://platform.claude.com/settings/billing) page (`platform.claude.com/settings/billing`) in the Claude Console. The minimum purchase is $5 USD.\"}",
-    "item: {\"heading\":\"Are there free tiers or trials?\",\"text\":\"If you have a Claude Max, Ultra, or Team plan, claim the monthly API credits it includes. See [API credits for Max, Ultra, and Team plans](https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers).\"}",
-    "item: {\"heading\":\"Are there free tiers or trials?\",\"text\":\"If you’re evaluating the Claude API for enterprise use, [contact sales](https://claude.com/contact-sales) about a trial.\"}",
-    "table: {\"cells\":[\"[Cloud platform pricing](https://platform.claude.com/docs/en/about-claude/pricing#cloud-platform-pricing)\",\"Not available on partner-operated cloud platforms, except Amazon Bedrock. There, AWS bills sessions, and the Claude Managed Agents rates on this page don’t apply.\"],\"heading\":\"Tokens\"}"
-   ],
-   "removed": [
-    "table: {\"cells\":[\"[Cloud platform pricing](https://platform.claude.com/docs/en/about-claude/pricing#cloud-platform-pricing)\",\"Not available on partner-operated cloud platforms.\"],\"heading\":\"Tokens\"}"
-   ],
-   "added_all": [
-    "item: {\"heading\":\"Are there free tiers or trials?\",\"text\":\"Buy credits on the [Billing](https://platform.claude.com/settings/billing) page (`platform.claude.com/settings/billing`) in the Claude Console. The minimum purchase is $5 USD.\"}",
-    "item: {\"heading\":\"Are there free tiers or trials?\",\"text\":\"If you have a Claude Max, Ultra, or Team plan, claim the monthly API credits it includes. See [API credits for Max, Ultra, and Team plans](https://platform.claude.com/docs/en/about-claude/api-credits-for-subscribers).\"}",
-    "item: {\"heading\":\"Are there free tiers or trials?\",\"text\":\"If you’re evaluating the Claude API for enterprise use, [contact sales](https://claude.com/contact-sales) about a trial.\"}",
-    "table: {\"cells\":[\"[Cloud platform pricing](https://platform.claude.com/docs/en/about-claude/pricing#cloud-platform-pricing)\",\"Not available on partner-operated cloud platforms, except Amazon Bedrock. There, AWS bills sessions, and the Claude Managed Agents rates on this page don’t apply.\"],\"heading\":\"Tokens\"}"
-   ],
-   "removed_all": [
-    "table: {\"cells\":[\"[Cloud platform pricing](https://platform.claude.com/docs/en/about-claude/pricing#cloud-platform-pricing)\",\"Not available on partner-operated cloud platforms.\"],\"heading\":\"Tokens\"}"
-   ],
-   "baseline_digest": "fa891d7d3fc2b796728f597d0ae45bf95fb7e998d6d4829ca9ca4cfa9c8d21b1"
-  },
-  {
-   "source": "az-learn-fireworks",
-   "url": "https://learn.microsoft.com/en-us/azure/foundry/how-to/fireworks/fireworks-model-catalog",
-   "risk": "high",
-   "reason": "a price, rate, multiplier or context limit and a date changed",
-   "added": [
-    "table: {\"cells\":[\"Data Zone Standard (US)\",\"US Priority\",\"US Standard\"],\"heading\":\"Fireworks model catalog, deployment types, and regions in Microsoft Foundry / Fireworks on Foundry pricing and serverless mode mapping\"}",
-    "table: {\"cells\":[\"Fireworks on Foundry deployment type\",\"Fireworks Direct serverless mode\",\"Fireworks Direct serverless pricing\"],\"heading\":\"Fireworks model catalog, deployment types, and regions in Microsoft Foundry / Fireworks on Foundry pricing and serverless mode mapping\"}",
-    "table: {\"cells\":[\"Global Standard\",\"Priority\",\"Global Priority\"],\"heading\":\"Fireworks model catalog, deployment types, and regions in Microsoft Foundry / Fireworks on Foundry pricing and serverless mode mapping\"}",
-    "text: All Fireworks on Foundry inference traffic runs on Fireworks Priority mode. Notably, Data Zone Standard (US) benefits from Priority serving at US Standard pricing.",
-    "text: Before September 2026, Fireworks Direct offered only Global pricing, while Foundry offered Fireworks models only through Data Zone Standard (US). For models released before September 2026, the Foundry price is the Fireworks Direct price plus a 10% premium for Data Zone Standard (US).",
-    "text: Data Zone Standard (US): Foundry pricing matches Fireworks Direct US Standard, while traffic still benefits from Priority serving.",
-    "text: Fireworks on Foundry uses the Fireworks Priority serverless mode to support the reliability needs of enterprise production workloads. Compared to Standard, Priority offers:",
-    "text: For Fireworks models newly onboarded to Foundry under the pricing structure introduced in September 2026, the mapping is as follows:",
-    "text: For current pricing and additional details, see Fireworks on Foundry pricing.",
-    "text: Global Standard: Foundry pricing matches Fireworks Direct Global Priority. The 25% premium over Fireworks Direct Global Standard reflects the difference in serving priority, not an additional Foundry markup.",
-    "text: Higher serving priority: Requests are prioritized over Standard traffic during peak demand.",
-    "text: Improved reliability under load: Requests are less likely to be rejected due to server overload (HTTP 503)."
-   ],
-   "removed": [
-    "text: Last updated on 2026-11-10"
-   ],
-   "added_all": [
-    "table: {\"cells\":[\"Data Zone Standard (US)\",\"US Priority\",\"US Standard\"],\"heading\":\"Fireworks model catalog, deployment types, and regions in Microsoft Foundry / Fireworks on Foundry pricing and serverless mode mapping\"}",
-    "table: {\"cells\":[\"Fireworks on Foundry deployment type\",\"Fireworks Direct serverless mode\",\"Fireworks Direct serverless pricing\"],\"heading\":\"Fireworks model catalog, deployment types, and regions in Microsoft Foundry / Fireworks on Foundry pricing and serverless mode mapping\"}",
-    "table: {\"cells\":[\"Global Standard\",\"Priority\",\"Global Priority\"],\"heading\":\"Fireworks model catalog, deployment types, and regions in Microsoft Foundry / Fireworks on Foundry pricing and serverless mode mapping\"}",
-    "text: All Fireworks on Foundry inference traffic runs on Fireworks Priority mode. Notably, Data Zone Standard (US) benefits from Priority serving at US Standard pricing.",
-    "text: Before September 2026, Fireworks Direct offered only Global pricing, while Foundry offered Fireworks models only through Data Zone Standard (US). For models released before September 2026, the Foundry price is the Fireworks Direct price plus a 10% premium for Data Zone Standard (US).",
-    "text: Data Zone Standard (US): Foundry pricing matches Fireworks Direct US Standard, while traffic still benefits from Priority serving.",
-    "text: Fireworks on Foundry uses the Fireworks Priority serverless mode to support the reliability needs of enterprise production workloads. Compared to Standard, Priority offers:",
-    "text: For Fireworks models newly onboarded to Foundry under the pricing structure introduced in September 2026, the mapping is as follows:",
-    "text: For current pricing and additional details, see Fireworks on Foundry pricing.",
-    "text: Global Standard: Foundry pricing matches Fireworks Direct Global Priority. The 25% premium over Fireworks Direct Global Standard reflects the difference in serving priority, not an additional Foundry markup.",
-    "text: Higher serving priority: Requests are prioritized over Standard traffic during peak demand.",
-    "text: Improved reliability under load: Requests are less likely to be rejected due to server overload (HTTP 503).",
-    "text: In September 2026, Fireworks introduced new pricing tiers based on deployment geography (Global/US) and service priority (Standard/Priority). This change allows Foundry prices to map directly to corresponding Fireworks Direct prices for most newly onboarded models.",
-    "text: Last updated on 2026-11-24",
-    "text: Standard has different meanings in Foundry and Fireworks Direct. In Foundry, it refers to a deployment type, while in Fireworks Direct, it refers to a serverless serving mode. These terms aren't interchangeable.",
-    "text: Under the current pricing arrangement, future pricing updates apply only to newly onboarded models and don't affect the existing prices of models already available in Foundry.",
-    "text: While Fireworks Standard is generally suited for individual developers and smaller workloads, Priority is better suited for enterprise applications that require more consistent availability during periods of high demand."
-   ],
-   "removed_all": [
-    "text: Last updated on 2026-11-10"
-   ],
-   "baseline_digest": "715966230de5d0542efac289f20a3d18a51a5e5ff0d483e9e8989853a2c1a386"
-  }
- ],
+ "pending_general": [],
  "ranking": {
   "schema": 1,
-  "checked_at": "2026-12-02",
-  "last_successful_read": "2026-12-02",
+  "checked_at": "2026-12-05",
+  "last_successful_read": "2026-12-05",
   "source": "https://datasets-server.huggingface.co/rows?dataset=lmarena-ai%2Fleaderboard-dataset&config=webdev&split=latest",
   "board_id": "webdev",
-  "published_at": "2026-11-23"
+  "published_at": "2026-12-02"
  },
- "databricks_coverage": [
-  {
-   "model": "google/gemini-4-neon",
-   "name": "Gemini 4 Neon",
-   "endpoints": [
-    "databricks-gemini-4-neon"
-   ],
-   "reason": "official listing is missing from dataset availability",
-   "pricing": "not published in checked DBU tables",
-   "sources": [
-    {
-     "id": "dbx-models",
-     "url": "https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models"
-    }
-   ]
-  }
- ],
- "review": [
-  "Claude Fable 5.2 · azure_foundry",
-  "Claude Fable 5.2 · official",
-  "Claude Fable 5 · bedrock",
-  "Claude Haiku 5.5 · bedrock",
-  "Claude Opus 5.5 · azure_foundry",
-  "Claude Opus 5.5 · official",
-  "Claude Opus 5 · azure_foundry",
-  "Claude Opus 5 · bedrock",
-  "Claude Opus 5 · official",
-  "DeepSeek V4.1 Flash · fireworks",
-  "Gemini 3.8 Flash · databricks",
-  "Gemini 3.8 Flash · official",
-  "Gemini 4 Argon · databricks",
-  "Gemini 4 Argon · gcloud",
-  "Gemini 4 Argon · official",
-  "Gemini 4 Carbon · official",
-  "Kimi K3.1 Pro · databricks",
-  "Kimi K3.1 Pro · fireworks",
-  "Kimi K3 · fireworks",
-  "GPT-5.6 Sol · databricks",
-  "GPT-5.6 Sol · official",
-  "GPT-6 Astra · official",
-  "GPT-6.1 Sol · official",
-  "GPT-6.2 Astra · official",
-  "GPT-6.2 Sol · official",
-  "Qwen4 Max · alicloud",
-  "Qwen4 Max · official",
-  "Inkling · official",
-  "GLM 5.3 Flash · fireworks",
-  "GLM 5.3 · azure_foundry",
-  "GLM 5.3 · fireworks"
- ],
+ "databricks_coverage": [],
+ "review": [],
  "issue_url": "https://github.com/peteragility/demo/issues?q=is%3Aopen+label%3Allm-pricing-review",
  "cells": {
+  "amazon/ergo-1.0|alicloud": {
+   "verified": "2026-12-05"
+  },
+  "amazon/ergo-1.0|azure_foundry": {
+   "verified": "2026-12-05"
+  },
+  "amazon/ergo-1.0|bedrock": {
+   "verified": "2026-12-05"
+  },
+  "amazon/ergo-1.0|databricks": {
+   "verified": "2026-12-05"
+  },
+  "amazon/ergo-1.0|fireworks": {
+   "verified": "2026-12-05"
+  },
+  "amazon/ergo-1.0|official": {
+   "verified": "2026-12-05"
+  },
   "anthropic/claude-fable-5.1|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "anthropic/claude-fable-5.1|azure_foundry": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "anthropic/claude-fable-5.1|bedrock": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "anthropic/claude-fable-5.1|databricks": {
-   "verified": "2026-12-01",
-   "unchecked": [
-    "dbx-oss"
-   ]
+   "verified": "2026-12-05"
   },
   "anthropic/claude-fable-5.1|fireworks": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "anthropic/claude-fable-5.1|gcloud": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "anthropic/claude-fable-5.1|official": {
-   "verified": "2026-11-30",
-   "unchecked": [
-    "api-west-anthropic-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "anthropic/claude-fable-5.2|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "anthropic/claude-fable-5.2|azure_foundry": {
-   "verified": "2026-11-30",
-   "changed_at": "2026-12-01",
-   "sources": [
-    "anthropic-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "anthropic/claude-fable-5.2|bedrock": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "anthropic/claude-fable-5.2|databricks": {
-   "verified": "2026-12-01",
-   "unchecked": [
-    "dbx-oss"
-   ]
+   "verified": "2026-12-05"
   },
   "anthropic/claude-fable-5.2|fireworks": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "anthropic/claude-fable-5.2|gcloud": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "anthropic/claude-fable-5.2|official": {
-   "verified": "2026-11-30",
-   "changed_at": "2026-12-01",
-   "sources": [
-    "anthropic-pricing",
-    "api-west-anthropic-pricing"
-   ],
-   "unchecked": [
-    "api-west-anthropic-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "anthropic/claude-fable-5|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "anthropic/claude-fable-5|azure_foundry": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "anthropic/claude-fable-5|bedrock": {
-   "verified": "2026-11-23",
-   "changed_at": "2026-11-24",
-   "sources": [
-    "aws-marketplace"
-   ]
+   "verified": "2026-12-05"
   },
   "anthropic/claude-fable-5|databricks": {
-   "verified": "2026-12-01",
-   "unchecked": [
-    "dbx-oss"
-   ]
+   "verified": "2026-12-05"
   },
   "anthropic/claude-fable-5|fireworks": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "anthropic/claude-fable-5|gcloud": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "anthropic/claude-fable-5|official": {
-   "verified": "2026-11-30",
-   "unchecked": [
-    "api-west-anthropic-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "anthropic/claude-haiku-4.5|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "anthropic/claude-haiku-4.5|azure_foundry": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "anthropic/claude-haiku-4.5|bedrock": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "anthropic/claude-haiku-4.5|databricks": {
-   "verified": "2026-12-01",
-   "unchecked": [
-    "dbx-oss"
-   ]
+   "verified": "2026-12-05"
   },
   "anthropic/claude-haiku-4.5|fireworks": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "anthropic/claude-haiku-4.5|gcloud": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "anthropic/claude-haiku-4.5|official": {
-   "verified": "2026-11-24",
-   "changed_at": "2026-11-25",
-   "sources": [
-    "anthropic-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "anthropic/claude-haiku-5.5|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "anthropic/claude-haiku-5.5|azure_foundry": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "anthropic/claude-haiku-5.5|bedrock": {
-   "verified": "2026-11-23",
-   "changed_at": "2026-11-24",
-   "sources": [
-    "aws-marketplace"
-   ]
+   "verified": "2026-12-05"
   },
   "anthropic/claude-haiku-5.5|databricks": {
-   "verified": "2026-12-01",
-   "unchecked": [
-    "dbx-oss"
-   ]
+   "verified": "2026-12-05"
   },
   "anthropic/claude-haiku-5.5|fireworks": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "anthropic/claude-haiku-5.5|gcloud": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "anthropic/claude-haiku-5.5|official": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "anthropic/claude-opus-4.6|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "anthropic/claude-opus-4.6|azure_foundry": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "anthropic/claude-opus-4.6|bedrock": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "anthropic/claude-opus-4.6|databricks": {
-   "verified": "2026-12-01",
-   "unchecked": [
-    "dbx-oss",
-    "dbx-proprietary"
-   ]
+   "verified": "2026-12-05"
   },
   "anthropic/claude-opus-4.6|fireworks": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "anthropic/claude-opus-4.6|gcloud": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "anthropic/claude-opus-4.6|official": {
-   "verified": "2026-11-30",
-   "unchecked": [
-    "api-west-anthropic-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "anthropic/claude-opus-4.7|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "anthropic/claude-opus-4.7|azure_foundry": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "anthropic/claude-opus-4.7|bedrock": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "anthropic/claude-opus-4.7|databricks": {
-   "verified": "2026-12-01",
-   "unchecked": [
-    "dbx-oss",
-    "dbx-proprietary"
-   ]
+   "verified": "2026-12-05"
   },
   "anthropic/claude-opus-4.7|fireworks": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "anthropic/claude-opus-4.7|gcloud": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "anthropic/claude-opus-4.7|official": {
-   "verified": "2026-11-30",
-   "unchecked": [
-    "api-west-anthropic-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "anthropic/claude-opus-4.8|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "anthropic/claude-opus-4.8|azure_foundry": {
-   "verified": "2026-11-30",
-   "changed_at": "2026-12-01",
-   "sources": [
-    "anthropic-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "anthropic/claude-opus-4.8|bedrock": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "anthropic/claude-opus-4.8|databricks": {
-   "verified": "2026-12-01",
-   "unchecked": [
-    "dbx-oss",
-    "dbx-proprietary"
-   ]
+   "verified": "2026-12-05"
   },
   "anthropic/claude-opus-4.8|fireworks": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "anthropic/claude-opus-4.8|gcloud": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "anthropic/claude-opus-4.8|official": {
-   "verified": "2026-11-30",
-   "changed_at": "2026-12-01",
-   "sources": [
-    "anthropic-pricing",
-    "api-west-anthropic-pricing"
-   ],
-   "unchecked": [
-    "api-west-anthropic-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "anthropic/claude-opus-5.5|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "anthropic/claude-opus-5.5|azure_foundry": {
-   "verified": "2026-11-30",
-   "changed_at": "2026-12-01",
-   "sources": [
-    "anthropic-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "anthropic/claude-opus-5.5|bedrock": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "anthropic/claude-opus-5.5|databricks": {
-   "verified": "2026-12-01",
-   "unchecked": [
-    "dbx-oss"
-   ]
+   "verified": "2026-12-05"
   },
   "anthropic/claude-opus-5.5|fireworks": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "anthropic/claude-opus-5.5|gcloud": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "anthropic/claude-opus-5.5|official": {
-   "verified": "2026-11-30",
-   "changed_at": "2026-12-01",
-   "sources": [
-    "anthropic-pricing",
-    "api-west-anthropic-pricing"
-   ],
-   "unchecked": [
-    "api-west-anthropic-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "anthropic/claude-opus-5|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "anthropic/claude-opus-5|azure_foundry": {
-   "verified": "2026-11-30",
-   "changed_at": "2026-12-01",
-   "sources": [
-    "anthropic-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "anthropic/claude-opus-5|bedrock": {
-   "verified": "2026-11-23",
-   "changed_at": "2026-11-24",
-   "sources": [
-    "aws-marketplace"
-   ]
+   "verified": "2026-12-05"
   },
   "anthropic/claude-opus-5|databricks": {
-   "verified": "2026-12-01",
-   "unchecked": [
-    "dbx-oss",
-    "dbx-proprietary"
-   ]
+   "verified": "2026-12-05"
   },
   "anthropic/claude-opus-5|fireworks": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "anthropic/claude-opus-5|gcloud": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "anthropic/claude-opus-5|official": {
-   "verified": "2026-11-30",
-   "changed_at": "2026-12-01",
-   "sources": [
-    "anthropic-pricing",
-    "api-west-anthropic-fast",
-    "api-west-anthropic-pricing"
-   ],
-   "unchecked": [
-    "api-west-anthropic-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "anthropic/claude-sonnet-4.6|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "anthropic/claude-sonnet-4.6|azure_foundry": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "anthropic/claude-sonnet-4.6|bedrock": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "anthropic/claude-sonnet-4.6|databricks": {
-   "verified": "2026-12-01",
-   "unchecked": [
-    "dbx-oss",
-    "dbx-proprietary"
-   ]
+   "verified": "2026-12-05"
   },
   "anthropic/claude-sonnet-4.6|fireworks": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "anthropic/claude-sonnet-4.6|gcloud": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "anthropic/claude-sonnet-4.6|official": {
-   "verified": "2026-11-24",
-   "changed_at": "2026-11-25",
-   "sources": [
-    "anthropic-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "anthropic/claude-sonnet-5.5|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "anthropic/claude-sonnet-5.5|azure_foundry": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "anthropic/claude-sonnet-5.5|bedrock": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "anthropic/claude-sonnet-5.5|databricks": {
-   "verified": "2026-12-01",
-   "unchecked": [
-    "dbx-oss"
-   ]
+   "verified": "2026-12-05"
   },
   "anthropic/claude-sonnet-5.5|fireworks": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "anthropic/claude-sonnet-5.5|gcloud": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "anthropic/claude-sonnet-5.5|official": {
-   "verified": "2026-11-30",
-   "unchecked": [
-    "api-west-anthropic-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "anthropic/claude-sonnet-5|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "anthropic/claude-sonnet-5|azure_foundry": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "anthropic/claude-sonnet-5|bedrock": {
-   "verified": "2026-11-23",
-   "changed_at": "2026-11-24",
-   "sources": [
-    "aws-marketplace"
-   ]
+   "verified": "2026-12-05"
   },
   "anthropic/claude-sonnet-5|databricks": {
-   "verified": "2026-12-01",
-   "unchecked": [
-    "dbx-oss"
-   ]
+   "verified": "2026-12-05"
   },
   "anthropic/claude-sonnet-5|fireworks": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "anthropic/claude-sonnet-5|gcloud": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "anthropic/claude-sonnet-5|official": {
-   "verified": "2026-11-30",
-   "unchecked": [
-    "api-west-anthropic-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "deepseek/deepseek-v4-flash|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "deepseek/deepseek-v4-flash|azure_foundry": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "deepseek/deepseek-v4-flash|bedrock": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "deepseek/deepseek-v4-flash|databricks": {
    "verified": "2026-11-06",
@@ -882,1273 +448,760 @@
    "sources": [
     "dbx-regions"
    ],
-   "quiet": true,
-   "unchecked": [
-    "dbx-models",
-    "dbx-oss",
-    "dbx-proprietary"
-   ]
-  },
-  "deepseek/deepseek-v4-flash|fireworks": {
-   "verified": "2026-12-02"
-  },
-  "deepseek/deepseek-v4-flash|official": {
-   "verified": "2026-12-02"
-  },
-  "deepseek/deepseek-v4-pro|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing",
-    "alibaba-regions"
-   ]
-  },
-  "deepseek/deepseek-v4-pro|azure_foundry": {
-   "verified": "2026-11-24",
-   "unchecked": [
-    "az-learn-fireworks"
-   ]
-  },
-  "deepseek/deepseek-v4-pro|bedrock": {
-   "verified": "2026-12-02"
-  },
-  "deepseek/deepseek-v4-pro|databricks": {
-   "verified": "2026-10-30",
-   "changed_at": "2026-10-31",
-   "sources": [
-    "dbx-regions"
-   ],
-   "quiet": true,
-   "unchecked": [
-    "dbx-models",
-    "dbx-oss",
-    "dbx-proprietary"
-   ]
-  },
-  "deepseek/deepseek-v4-pro|fireworks": {
-   "verified": "2026-12-02"
-  },
-  "deepseek/deepseek-v4-pro|official": {
-   "verified": "2026-12-02"
-  },
-  "deepseek/deepseek-v4.1-flash|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing",
-    "alibaba-regions"
-   ]
-  },
-  "deepseek/deepseek-v4.1-flash|azure_foundry": {
-   "verified": "2026-11-24",
-   "unchecked": [
-    "az-learn-fireworks"
-   ]
-  },
-  "deepseek/deepseek-v4.1-flash|bedrock": {
-   "verified": "2026-12-02"
-  },
-  "deepseek/deepseek-v4.1-flash|databricks": {
-   "verified": "2026-12-01",
-   "unchecked": [
-    "dbx-proprietary"
-   ]
-  },
-  "deepseek/deepseek-v4.1-flash|fireworks": {
-   "verified": "2026-11-24",
-   "changed_at": "2026-11-26",
-   "sources": [
-    "fireworks-pricing"
-   ],
-   "unchecked": [
-    "fireworks-pricing"
-   ]
-  },
-  "deepseek/deepseek-v4.1-flash|gcloud": {
-   "verified": "2026-12-02"
-  },
-  "deepseek/deepseek-v4.1-flash|official": {
-   "verified": "2026-12-02"
-  },
-  "google/gemini-3.1-flash-lite|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
-  },
-  "google/gemini-3.1-flash-lite|azure_foundry": {
-   "verified": "2026-12-02"
-  },
-  "google/gemini-3.1-flash-lite|bedrock": {
-   "verified": "2026-12-02"
-  },
-  "google/gemini-3.1-flash-lite|databricks": {
-   "verified": "2026-11-19",
-   "changed_at": "2026-11-20",
-   "sources": [
-    "dbx-prices"
-   ],
-   "quiet": true,
-   "unchecked": [
-    "dbx-oss"
-   ]
-  },
-  "google/gemini-3.1-flash-lite|fireworks": {
-   "verified": "2026-12-02"
-  },
-  "google/gemini-3.1-flash-lite|gcloud": {
-   "verified": "2026-12-02"
-  },
-  "google/gemini-3.1-flash-lite|official": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "google-pricing"
-   ]
-  },
-  "google/gemini-3.1-pro|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
-  },
-  "google/gemini-3.1-pro|azure_foundry": {
-   "verified": "2026-12-02"
-  },
-  "google/gemini-3.1-pro|bedrock": {
-   "verified": "2026-12-02"
-  },
-  "google/gemini-3.1-pro|databricks": {
-   "verified": "2026-11-19",
-   "changed_at": "2026-11-20",
-   "sources": [
-    "dbx-prices"
-   ],
-   "quiet": true,
-   "unchecked": [
-    "dbx-oss"
-   ]
-  },
-  "google/gemini-3.1-pro|fireworks": {
-   "verified": "2026-12-02"
-  },
-  "google/gemini-3.1-pro|gcloud": {
-   "verified": "2026-12-02"
-  },
-  "google/gemini-3.1-pro|official": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "google-pricing"
-   ]
-  },
-  "google/gemini-3.5-flash-lite|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
-  },
-  "google/gemini-3.5-flash-lite|azure_foundry": {
-   "verified": "2026-12-02"
-  },
-  "google/gemini-3.5-flash-lite|bedrock": {
-   "verified": "2026-12-02"
-  },
-  "google/gemini-3.5-flash-lite|databricks": {
-   "verified": "2026-11-19",
-   "changed_at": "2026-11-20",
-   "sources": [
-    "dbx-prices"
-   ],
-   "quiet": true,
-   "unchecked": [
-    "dbx-oss"
-   ]
-  },
-  "google/gemini-3.5-flash-lite|fireworks": {
-   "verified": "2026-12-02"
-  },
-  "google/gemini-3.5-flash-lite|gcloud": {
-   "verified": "2026-12-02"
-  },
-  "google/gemini-3.5-flash-lite|official": {
-   "verified": "2026-11-23",
-   "changed_at": "2026-12-02",
-   "sources": [
-    "google-pricing"
-   ],
-   "unchecked": [
-    "google-pricing"
-   ]
-  },
-  "google/gemini-3.6-flash|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
-  },
-  "google/gemini-3.6-flash|azure_foundry": {
-   "verified": "2026-12-02"
-  },
-  "google/gemini-3.6-flash|bedrock": {
-   "verified": "2026-12-02"
-  },
-  "google/gemini-3.6-flash|databricks": {
-   "verified": "2026-11-25",
-   "unchecked": [
-    "dbx-models",
-    "dbx-oss"
-   ]
-  },
-  "google/gemini-3.6-flash|fireworks": {
-   "verified": "2026-12-02"
-  },
-  "google/gemini-3.6-flash|gcloud": {
-   "verified": "2026-12-02"
-  },
-  "google/gemini-3.6-flash|official": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "google-pricing"
-   ]
-  },
-  "google/gemini-3.7-flash|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
-  },
-  "google/gemini-3.7-flash|azure_foundry": {
-   "verified": "2026-12-02"
-  },
-  "google/gemini-3.7-flash|bedrock": {
-   "verified": "2026-12-02"
-  },
-  "google/gemini-3.7-flash|databricks": {
-   "verified": "2026-11-19",
-   "changed_at": "2026-11-20",
-   "sources": [
-    "dbx-prices"
-   ],
-   "quiet": true,
-   "unchecked": [
-    "dbx-oss"
-   ]
-  },
-  "google/gemini-3.7-flash|fireworks": {
-   "verified": "2026-12-02"
-  },
-  "google/gemini-3.7-flash|gcloud": {
-   "verified": "2026-12-02"
-  },
-  "google/gemini-3.7-flash|official": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "google-pricing"
-   ]
-  },
-  "google/gemini-3.8-flash|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
-  },
-  "google/gemini-3.8-flash|azure_foundry": {
-   "verified": "2026-12-02"
-  },
-  "google/gemini-3.8-flash|bedrock": {
-   "verified": "2026-12-02"
-  },
-  "google/gemini-3.8-flash|databricks": {
-   "verified": "2026-11-18",
-   "changed_at": "2026-11-19",
-   "sources": [
-    "dbx-proprietary"
-   ],
-   "unchecked": [
-    "dbx-oss"
-   ]
-  },
-  "google/gemini-3.8-flash|fireworks": {
-   "verified": "2026-12-02"
-  },
-  "google/gemini-3.8-flash|gcloud": {
-   "verified": "2026-12-02"
-  },
-  "google/gemini-3.8-flash|official": {
-   "verified": "2026-11-23",
-   "changed_at": "2026-12-02",
-   "sources": [
-    "google-pricing"
-   ],
-   "unchecked": [
-    "google-pricing"
-   ]
-  },
-  "google/gemini-4-argon|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
-  },
-  "google/gemini-4-argon|azure_foundry": {
-   "verified": "2026-12-02"
-  },
-  "google/gemini-4-argon|bedrock": {
-   "verified": "2026-12-02"
-  },
-  "google/gemini-4-argon|databricks": {
-   "verified": "2026-11-19",
-   "changed_at": "2026-11-20",
-   "sources": [
-    "dbx-proprietary"
-   ],
-   "unchecked": [
-    "dbx-oss"
-   ]
-  },
-  "google/gemini-4-argon|fireworks": {
-   "verified": "2026-12-02"
-  },
-  "google/gemini-4-argon|gcloud": {
-   "verified": "2026-11-23",
-   "changed_at": "2026-11-24",
-   "sources": [
-    "vertex-pricing"
-   ]
-  },
-  "google/gemini-4-argon|official": {
-   "verified": "2026-11-23",
-   "changed_at": "2026-11-24",
-   "sources": [
-    "api-google-gemini-4-argon",
-    "google-pricing"
-   ],
-   "unchecked": [
-    "google-pricing"
-   ]
-  },
-  "google/gemini-4-carbon|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
-  },
-  "google/gemini-4-carbon|azure_foundry": {
-   "verified": "2026-12-02"
-  },
-  "google/gemini-4-carbon|bedrock": {
-   "verified": "2026-12-02"
-  },
-  "google/gemini-4-carbon|databricks": {
-   "verified": "2026-12-01",
-   "unchecked": [
-    "dbx-oss"
-   ]
-  },
-  "google/gemini-4-carbon|fireworks": {
-   "verified": "2026-12-02"
-  },
-  "google/gemini-4-carbon|gcloud": {
-   "verified": "2026-12-02"
-  },
-  "google/gemini-4-carbon|official": {
-   "verified": "2026-11-23",
-   "changed_at": "2026-12-02",
-   "sources": [
-    "google-pricing"
-   ],
-   "unchecked": [
-    "google-pricing"
-   ]
-  },
-  "google/gemini-4-hydrogen|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
-  },
-  "google/gemini-4-hydrogen|azure_foundry": {
-   "verified": "2026-12-02"
-  },
-  "google/gemini-4-hydrogen|bedrock": {
-   "verified": "2026-12-02"
-  },
-  "google/gemini-4-hydrogen|databricks": {
-   "verified": "2026-12-01",
-   "unchecked": [
-    "dbx-oss"
-   ]
-  },
-  "google/gemini-4-hydrogen|fireworks": {
-   "verified": "2026-12-02"
-  },
-  "google/gemini-4-hydrogen|gcloud": {
-   "verified": "2026-12-02"
-  },
-  "google/gemini-4-hydrogen|official": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "google-pricing"
-   ]
-  },
-  "google/gemini-4-neon|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
-  },
-  "google/gemini-4-neon|azure_foundry": {
-   "verified": "2026-12-02"
-  },
-  "google/gemini-4-neon|bedrock": {
-   "verified": "2026-12-02"
-  },
-  "google/gemini-4-neon|databricks": {
-   "verified": "2026-11-26",
-   "changed_at": "2026-11-27",
-   "sources": [
-    "dbx-models"
-   ],
    "quiet": true
   },
+  "deepseek/deepseek-v4-flash|fireworks": {
+   "verified": "2026-12-05"
+  },
+  "deepseek/deepseek-v4-flash|official": {
+   "verified": "2026-12-05"
+  },
+  "deepseek/deepseek-v4-pro|alicloud": {
+   "verified": "2026-12-05"
+  },
+  "deepseek/deepseek-v4-pro|azure_foundry": {
+   "verified": "2026-12-05"
+  },
+  "deepseek/deepseek-v4-pro|bedrock": {
+   "verified": "2026-12-05"
+  },
+  "deepseek/deepseek-v4-pro|databricks": {
+   "verified": "2026-12-05"
+  },
+  "deepseek/deepseek-v4-pro|fireworks": {
+   "verified": "2026-12-05"
+  },
+  "deepseek/deepseek-v4-pro|official": {
+   "verified": "2026-12-05"
+  },
+  "deepseek/deepseek-v4.1-flash|alicloud": {
+   "verified": "2026-12-05"
+  },
+  "deepseek/deepseek-v4.1-flash|azure_foundry": {
+   "verified": "2026-12-05"
+  },
+  "deepseek/deepseek-v4.1-flash|bedrock": {
+   "verified": "2026-12-05"
+  },
+  "deepseek/deepseek-v4.1-flash|databricks": {
+   "verified": "2026-12-05"
+  },
+  "deepseek/deepseek-v4.1-flash|fireworks": {
+   "verified": "2026-12-05"
+  },
+  "deepseek/deepseek-v4.1-flash|gcloud": {
+   "verified": "2026-12-05"
+  },
+  "deepseek/deepseek-v4.1-flash|official": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-3.1-flash-lite|alicloud": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-3.1-flash-lite|azure_foundry": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-3.1-flash-lite|bedrock": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-3.1-flash-lite|databricks": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-3.1-flash-lite|fireworks": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-3.1-flash-lite|gcloud": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-3.1-flash-lite|official": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-3.1-pro|alicloud": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-3.1-pro|azure_foundry": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-3.1-pro|bedrock": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-3.1-pro|databricks": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-3.1-pro|fireworks": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-3.1-pro|gcloud": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-3.1-pro|official": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-3.5-flash-lite|alicloud": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-3.5-flash-lite|azure_foundry": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-3.5-flash-lite|bedrock": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-3.5-flash-lite|databricks": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-3.5-flash-lite|fireworks": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-3.5-flash-lite|gcloud": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-3.5-flash-lite|official": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-3.6-flash|alicloud": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-3.6-flash|azure_foundry": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-3.6-flash|bedrock": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-3.6-flash|databricks": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-3.6-flash|fireworks": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-3.6-flash|gcloud": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-3.6-flash|official": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-3.7-flash|alicloud": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-3.7-flash|azure_foundry": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-3.7-flash|bedrock": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-3.7-flash|databricks": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-3.7-flash|fireworks": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-3.7-flash|gcloud": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-3.7-flash|official": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-3.8-flash|alicloud": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-3.8-flash|azure_foundry": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-3.8-flash|bedrock": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-3.8-flash|databricks": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-3.8-flash|fireworks": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-3.8-flash|gcloud": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-3.8-flash|official": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-4-argon|alicloud": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-4-argon|azure_foundry": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-4-argon|bedrock": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-4-argon|databricks": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-4-argon|fireworks": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-4-argon|gcloud": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-4-argon|official": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-4-carbon|alicloud": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-4-carbon|azure_foundry": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-4-carbon|bedrock": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-4-carbon|databricks": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-4-carbon|fireworks": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-4-carbon|gcloud": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-4-carbon|official": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-4-hydrogen|alicloud": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-4-hydrogen|azure_foundry": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-4-hydrogen|bedrock": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-4-hydrogen|databricks": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-4-hydrogen|fireworks": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-4-hydrogen|gcloud": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-4-hydrogen|official": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-4-neon|alicloud": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-4-neon|azure_foundry": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-4-neon|bedrock": {
+   "verified": "2026-12-05"
+  },
+  "google/gemini-4-neon|databricks": {
+   "verified": "2026-12-05"
+  },
   "google/gemini-4-neon|fireworks": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "google/gemini-4-neon|gcloud": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "google/gemini-4-neon|official": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "google-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "google/gemma-3-12b|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "google/gemma-3-12b|azure_foundry": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "google/gemma-3-12b|bedrock": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "google/gemma-3-12b|databricks": {
    "verified": "2026-12-01",
    "changed_at": "2026-12-02",
    "sources": [
-    "dbx-oss"
+    "dbx-prices"
    ],
-   "unchecked": [
-    "dbx-proprietary"
-   ]
+   "quiet": true
   },
   "meta/llama-3.1-8b|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "meta/llama-3.1-8b|azure_foundry": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "meta/llama-3.1-8b|bedrock": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "meta/llama-3.1-8b|databricks": {
    "verified": "2026-12-01",
    "changed_at": "2026-12-02",
    "sources": [
-    "dbx-oss"
+    "dbx-prices"
    ],
-   "unchecked": [
-    "dbx-proprietary"
-   ]
+   "quiet": true
   },
   "meta/llama-3.3-70b|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "meta/llama-3.3-70b|azure_foundry": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "meta/llama-3.3-70b|bedrock": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "meta/llama-3.3-70b|databricks": {
    "verified": "2026-12-01",
    "changed_at": "2026-12-02",
    "sources": [
-    "dbx-oss"
+    "dbx-prices"
    ],
-   "unchecked": [
-    "dbx-proprietary"
-   ]
+   "quiet": true
   },
   "meta/llama-3.3-70b|gcloud": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "meta/llama-4-maverick|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "meta/llama-4-maverick|azure_foundry": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "meta/llama-4-maverick|bedrock": {
-   "verified": "2026-12-01",
-   "unchecked": [
-    "aws-model-cards",
-    "aws-prices"
-   ]
+   "verified": "2026-12-05"
   },
   "meta/llama-4-maverick|databricks": {
    "verified": "2026-12-01",
    "changed_at": "2026-12-02",
    "sources": [
-    "dbx-oss"
-   ],
-   "unchecked": [
-    "dbx-proprietary"
-   ]
-  },
-  "meta/llama-4-maverick|gcloud": {
-   "verified": "2026-12-02"
-  },
-  "meta/muse-ember|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
-  },
-  "meta/muse-ember|azure_foundry": {
-   "verified": "2026-11-24",
-   "unchecked": [
-    "az-learn-fireworks"
-   ]
-  },
-  "meta/muse-ember|bedrock": {
-   "verified": "2026-12-02"
-  },
-  "meta/muse-ember|databricks": {
-   "verified": "2026-12-02"
-  },
-  "meta/muse-ember|fireworks": {
-   "verified": "2026-11-24",
-   "unchecked": [
-    "fireworks-pricing"
-   ]
-  },
-  "meta/muse-spark-1.3|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
-  },
-  "meta/muse-spark-1.3|azure_foundry": {
-   "verified": "2026-11-24",
-   "unchecked": [
-    "az-learn-fireworks"
-   ]
-  },
-  "meta/muse-spark-1.3|bedrock": {
-   "verified": "2026-12-02"
-  },
-  "meta/muse-spark-1.3|databricks": {
-   "verified": "2026-12-02"
-  },
-  "meta/muse-spark-1.3|fireworks": {
-   "verified": "2026-11-24",
-   "unchecked": [
-    "fireworks-pricing"
-   ]
-  },
-  "meta/muse-wonder|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
-  },
-  "meta/muse-wonder|azure_foundry": {
-   "verified": "2026-11-24",
-   "unchecked": [
-    "az-learn-fireworks"
-   ]
-  },
-  "meta/muse-wonder|bedrock": {
-   "verified": "2026-12-02"
-  },
-  "meta/muse-wonder|databricks": {
-   "verified": "2026-12-02"
-  },
-  "meta/muse-wonder|fireworks": {
-   "verified": "2026-11-24",
-   "unchecked": [
-    "fireworks-pricing"
-   ]
-  },
-  "minimax/minimax-m3|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
-  },
-  "minimax/minimax-m3|azure_foundry": {
-   "verified": "2026-11-24",
-   "unchecked": [
-    "az-learn-fireworks"
-   ]
-  },
-  "minimax/minimax-m3|bedrock": {
-   "verified": "2026-12-02"
-  },
-  "minimax/minimax-m3|databricks": {
-   "verified": "2026-12-02"
-  },
-  "minimax/minimax-m3|fireworks": {
-   "verified": "2026-11-24",
-   "unchecked": [
-    "fireworks-pricing"
-   ]
-  },
-  "minimax/minimax-m3|official": {
-   "verified": "2026-12-02"
-  },
-  "mistral/mistral-large-4|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
-  },
-  "mistral/mistral-large-4|azure_foundry": {
-   "verified": "2026-12-02"
-  },
-  "mistral/mistral-large-4|bedrock": {
-   "verified": "2026-12-02"
-  },
-  "mistral/mistral-large-4|databricks": {
-   "verified": "2026-12-02"
-  },
-  "mistral/mistral-large-4|fireworks": {
-   "verified": "2026-11-24",
-   "unchecked": [
-    "fireworks-pricing"
-   ]
-  },
-  "mistral/mistral-medium-3.5|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
-  },
-  "mistral/mistral-medium-3.5|azure_foundry": {
-   "verified": "2026-12-02"
-  },
-  "mistral/mistral-medium-3.5|bedrock": {
-   "verified": "2026-12-02"
-  },
-  "mistral/mistral-medium-3.5|databricks": {
-   "verified": "2026-12-02"
-  },
-  "mistral/mistral-medium-3.5|fireworks": {
-   "verified": "2026-11-24",
-   "unchecked": [
-    "fireworks-pricing"
-   ]
-  },
-  "mistral/mistral-medium-3.5|official": {
-   "verified": "2026-11-24",
-   "changed_at": "2026-11-25",
-   "sources": [
-    "api-other-mistral-limits",
-    "api-other-mistral-pricing",
-    "api-other-mistral-priority",
-    "api-other-mistral-regional",
-    "mistral-card"
-   ]
-  },
-  "moonshot/kimi-k2.7|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
-  },
-  "moonshot/kimi-k2.7|azure_foundry": {
-   "verified": "2026-12-02"
-  },
-  "moonshot/kimi-k2.7|bedrock": {
-   "verified": "2026-12-02"
-  },
-  "moonshot/kimi-k2.7|databricks": {
-   "verified": "2026-12-01",
-   "unchecked": [
-    "dbx-oss",
-    "dbx-proprietary"
-   ]
-  },
-  "moonshot/kimi-k2.7|fireworks": {
-   "verified": "2026-12-02"
-  },
-  "moonshot/kimi-k2.7|official": {
-   "verified": "2026-12-02"
-  },
-  "moonshot/kimi-k3.1-pro|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
-  },
-  "moonshot/kimi-k3.1-pro|azure_foundry": {
-   "verified": "2026-11-24",
-   "unchecked": [
-    "az-learn-fireworks"
-   ]
-  },
-  "moonshot/kimi-k3.1-pro|bedrock": {
-   "verified": "2026-12-02"
-  },
-  "moonshot/kimi-k3.1-pro|databricks": {
-   "verified": "2026-12-01",
-   "changed_at": "2026-12-02",
-   "sources": [
-    "dbx-oss"
-   ],
-   "unchecked": [
-    "dbx-proprietary"
-   ]
-  },
-  "moonshot/kimi-k3.1-pro|fireworks": {
-   "verified": "2026-11-24",
-   "changed_at": "2026-11-26",
-   "sources": [
-    "fireworks-pricing"
-   ],
-   "unchecked": [
-    "fireworks-pricing"
-   ]
-  },
-  "moonshot/kimi-k3.1-pro|official": {
-   "verified": "2026-12-02"
-  },
-  "moonshot/kimi-k3|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing",
-    "alibaba-regions"
-   ]
-  },
-  "moonshot/kimi-k3|azure_foundry": {
-   "verified": "2026-11-24",
-   "unchecked": [
-    "az-learn-fireworks"
-   ]
-  },
-  "moonshot/kimi-k3|bedrock": {
-   "verified": "2026-12-02"
-  },
-  "moonshot/kimi-k3|databricks": {
-   "verified": "2026-12-01",
-   "unchecked": [
-    "dbx-proprietary"
-   ]
-  },
-  "moonshot/kimi-k3|fireworks": {
-   "verified": "2026-11-24",
-   "changed_at": "2026-12-02",
-   "sources": [
-    "fireworks-pricing"
-   ],
-   "unchecked": [
-    "fireworks-pricing"
-   ]
-  },
-  "moonshot/kimi-k3|official": {
-   "verified": "2026-11-26",
-   "changed_at": "2026-11-27",
-   "sources": [
-    "api-other-moonshot-privacy"
+    "dbx-prices"
    ],
    "quiet": true
   },
+  "meta/llama-4-maverick|gcloud": {
+   "verified": "2026-12-05"
+  },
+  "meta/muse-ember|alicloud": {
+   "verified": "2026-12-05"
+  },
+  "meta/muse-ember|azure_foundry": {
+   "verified": "2026-12-05"
+  },
+  "meta/muse-ember|bedrock": {
+   "verified": "2026-12-05"
+  },
+  "meta/muse-ember|databricks": {
+   "verified": "2026-12-05"
+  },
+  "meta/muse-ember|fireworks": {
+   "verified": "2026-12-05"
+  },
+  "meta/muse-spark-1.3|alicloud": {
+   "verified": "2026-12-05"
+  },
+  "meta/muse-spark-1.3|azure_foundry": {
+   "verified": "2026-12-05"
+  },
+  "meta/muse-spark-1.3|bedrock": {
+   "verified": "2026-12-05"
+  },
+  "meta/muse-spark-1.3|databricks": {
+   "verified": "2026-12-05"
+  },
+  "meta/muse-spark-1.3|fireworks": {
+   "verified": "2026-12-05"
+  },
+  "meta/muse-wonder|alicloud": {
+   "verified": "2026-12-05"
+  },
+  "meta/muse-wonder|azure_foundry": {
+   "verified": "2026-12-05"
+  },
+  "meta/muse-wonder|bedrock": {
+   "verified": "2026-12-05"
+  },
+  "meta/muse-wonder|databricks": {
+   "verified": "2026-12-05"
+  },
+  "meta/muse-wonder|fireworks": {
+   "verified": "2026-12-05"
+  },
+  "minimax/minimax-m3|alicloud": {
+   "verified": "2026-12-05"
+  },
+  "minimax/minimax-m3|azure_foundry": {
+   "verified": "2026-12-05"
+  },
+  "minimax/minimax-m3|bedrock": {
+   "verified": "2026-12-05"
+  },
+  "minimax/minimax-m3|databricks": {
+   "verified": "2026-12-05"
+  },
+  "minimax/minimax-m3|fireworks": {
+   "verified": "2026-12-05"
+  },
+  "minimax/minimax-m3|official": {
+   "verified": "2026-12-05"
+  },
+  "mistral/mistral-large-4|alicloud": {
+   "verified": "2026-12-05"
+  },
+  "mistral/mistral-large-4|azure_foundry": {
+   "verified": "2026-12-05"
+  },
+  "mistral/mistral-large-4|bedrock": {
+   "verified": "2026-12-05"
+  },
+  "mistral/mistral-large-4|databricks": {
+   "verified": "2026-12-05"
+  },
+  "mistral/mistral-large-4|fireworks": {
+   "verified": "2026-12-05"
+  },
+  "mistral/mistral-medium-3.5|alicloud": {
+   "verified": "2026-12-05"
+  },
+  "mistral/mistral-medium-3.5|azure_foundry": {
+   "verified": "2026-12-05"
+  },
+  "mistral/mistral-medium-3.5|bedrock": {
+   "verified": "2026-12-05"
+  },
+  "mistral/mistral-medium-3.5|databricks": {
+   "verified": "2026-12-05"
+  },
+  "mistral/mistral-medium-3.5|fireworks": {
+   "verified": "2026-12-05"
+  },
+  "mistral/mistral-medium-3.5|official": {
+   "verified": "2026-12-05"
+  },
+  "moonshot/kimi-k2.7|alicloud": {
+   "verified": "2026-12-05"
+  },
+  "moonshot/kimi-k2.7|azure_foundry": {
+   "verified": "2026-12-05"
+  },
+  "moonshot/kimi-k2.7|bedrock": {
+   "verified": "2026-12-05"
+  },
+  "moonshot/kimi-k2.7|databricks": {
+   "verified": "2026-12-05"
+  },
+  "moonshot/kimi-k2.7|fireworks": {
+   "verified": "2026-12-05"
+  },
+  "moonshot/kimi-k2.7|official": {
+   "verified": "2026-12-05"
+  },
+  "moonshot/kimi-k3.1-pro|alicloud": {
+   "verified": "2026-12-05"
+  },
+  "moonshot/kimi-k3.1-pro|azure_foundry": {
+   "verified": "2026-12-05"
+  },
+  "moonshot/kimi-k3.1-pro|bedrock": {
+   "verified": "2026-12-05"
+  },
+  "moonshot/kimi-k3.1-pro|databricks": {
+   "verified": "2026-12-05"
+  },
+  "moonshot/kimi-k3.1-pro|fireworks": {
+   "verified": "2026-12-05"
+  },
+  "moonshot/kimi-k3.1-pro|official": {
+   "verified": "2026-12-05"
+  },
+  "moonshot/kimi-k3|alicloud": {
+   "verified": "2026-12-05"
+  },
+  "moonshot/kimi-k3|azure_foundry": {
+   "verified": "2026-12-05"
+  },
+  "moonshot/kimi-k3|bedrock": {
+   "verified": "2026-12-05"
+  },
+  "moonshot/kimi-k3|databricks": {
+   "verified": "2026-12-05"
+  },
+  "moonshot/kimi-k3|fireworks": {
+   "verified": "2026-12-05"
+  },
+  "moonshot/kimi-k3|official": {
+   "verified": "2026-12-05"
+  },
   "openai/gpt-5.4|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-5.4|azure_foundry": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "openai/gpt-5.4|bedrock": {
-   "verified": "2026-12-02",
-   "accepted": [
-    "aws-card-gpt-5-4"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-5.4|databricks": {
-   "verified": "2026-12-01",
-   "unchecked": [
-    "dbx-oss"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-5.4|fireworks": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "openai/gpt-5.4|official": {
-   "verified": "2026-11-30",
-   "unchecked": [
-    "api-west-openai-your-data",
-    "openai-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-5.5|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-5.5|azure_foundry": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "openai/gpt-5.5|bedrock": {
-   "verified": "2026-12-01",
-   "unchecked": [
-    "aws-openai-models"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-5.5|databricks": {
-   "verified": "2026-12-01",
-   "unchecked": [
-    "dbx-oss"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-5.5|fireworks": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "openai/gpt-5.5|official": {
-   "verified": "2026-11-30",
-   "unchecked": [
-    "openai-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-5.6-luna|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-5.6-luna|azure_foundry": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "openai/gpt-5.6-luna|bedrock": {
-   "verified": "2026-12-01",
-   "unchecked": [
-    "aws-openai-models"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-5.6-luna|databricks": {
-   "verified": "2026-12-01",
-   "unchecked": [
-    "dbx-oss"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-5.6-luna|fireworks": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "openai/gpt-5.6-luna|official": {
-   "verified": "2026-11-30",
-   "unchecked": [
-    "api-west-openai-your-data",
-    "openai-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-5.6-sol|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-5.6-sol|azure_foundry": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "openai/gpt-5.6-sol|bedrock": {
-   "verified": "2026-12-01",
-   "unchecked": [
-    "aws-openai-models"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-5.6-sol|databricks": {
-   "verified": "2026-11-21",
-   "changed_at": "2026-11-22",
-   "sources": [
-    "dbx-prices"
-   ],
-   "unchecked": [
-    "dbx-oss"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-5.6-sol|fireworks": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "openai/gpt-5.6-sol|official": {
-   "verified": "2026-11-30",
-   "changed_at": "2026-12-02",
-   "sources": [
-    "openai-pricing"
-   ],
-   "unchecked": [
-    "api-west-openai-your-data",
-    "openai-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-5.6-terra|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-5.6-terra|azure_foundry": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "openai/gpt-5.6-terra|bedrock": {
-   "verified": "2026-12-01",
-   "unchecked": [
-    "aws-openai-models"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-5.6-terra|databricks": {
-   "verified": "2026-12-01",
-   "unchecked": [
-    "dbx-oss"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-5.6-terra|fireworks": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "openai/gpt-5.6-terra|official": {
-   "verified": "2026-11-30",
-   "unchecked": [
-    "api-west-openai-your-data",
-    "openai-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-6-astra|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-6-astra|azure_foundry": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "openai/gpt-6-astra|bedrock": {
-   "verified": "2026-12-02",
-   "accepted": [
-    "aws-card-gpt-6-astra"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-6-astra|databricks": {
-   "verified": "2026-12-01",
-   "unchecked": [
-    "dbx-oss"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-6-astra|fireworks": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "openai/gpt-6-astra|official": {
-   "verified": "2026-11-24",
-   "changed_at": "2026-11-25",
-   "sources": [
-    "openai-pricing"
-   ],
-   "unchecked": [
-    "api-west-openai-your-data",
-    "openai-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-6-luna|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-6-luna|azure_foundry": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "openai/gpt-6-luna|bedrock": {
-   "verified": "2026-12-02",
-   "accepted": [
-    "aws-gpt6luna",
-    "aws-model-cards"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-6-luna|databricks": {
-   "verified": "2026-12-01",
-   "unchecked": [
-    "dbx-oss"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-6-luna|fireworks": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "openai/gpt-6-luna|official": {
-   "verified": "2026-11-30",
-   "unchecked": [
-    "api-west-openai-your-data",
-    "openai-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-6-sol|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-6-sol|azure_foundry": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "openai/gpt-6-sol|bedrock": {
-   "verified": "2026-12-02",
-   "accepted": [
-    "aws-gpt6sol",
-    "aws-model-cards"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-6-sol|databricks": {
-   "verified": "2026-12-01",
-   "unchecked": [
-    "dbx-oss"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-6-sol|fireworks": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "openai/gpt-6-sol|official": {
-   "verified": "2026-11-30",
-   "unchecked": [
-    "api-west-openai-your-data",
-    "openai-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-6.1-sol|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-6.1-sol|azure_foundry": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "openai/gpt-6.1-sol|bedrock": {
-   "verified": "2026-12-02",
-   "accepted": [
-    "aws-gpt61"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-6.1-sol|databricks": {
-   "verified": "2026-12-01",
-   "unchecked": [
-    "dbx-oss"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-6.1-sol|fireworks": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "openai/gpt-6.1-sol|official": {
-   "verified": "2026-11-24",
-   "changed_at": "2026-11-25",
-   "sources": [
-    "openai-pricing"
-   ],
-   "unchecked": [
-    "api-west-openai-your-data",
-    "openai-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-6.1-terra|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-6.1-terra|azure_foundry": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "openai/gpt-6.1-terra|bedrock": {
-   "verified": "2026-12-02",
-   "accepted": [
-    "aws-card-gpt-6-1-terra"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-6.1-terra|databricks": {
-   "verified": "2026-12-01",
-   "unchecked": [
-    "dbx-oss"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-6.1-terra|fireworks": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "openai/gpt-6.1-terra|official": {
-   "verified": "2026-11-30",
-   "unchecked": [
-    "openai-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-6.2-astra|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-6.2-astra|azure_foundry": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "openai/gpt-6.2-astra|bedrock": {
-   "verified": "2026-12-02",
-   "accepted": [
-    "aws-card-gpt-6-2-astra"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-6.2-astra|databricks": {
-   "verified": "2026-11-25",
-   "unchecked": [
-    "dbx-models",
-    "dbx-oss"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-6.2-astra|fireworks": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "openai/gpt-6.2-astra|official": {
-   "verified": "2026-11-24",
-   "changed_at": "2026-11-25",
-   "sources": [
-    "openai-pricing"
-   ],
-   "unchecked": [
-    "openai-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-6.2-sol|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-6.2-sol|azure_foundry": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "openai/gpt-6.2-sol|bedrock": {
-   "verified": "2026-12-02",
-   "accepted": [
-    "aws-card-gpt-6-2-sol"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-6.2-sol|databricks": {
-   "verified": "2026-11-25",
-   "unchecked": [
-    "dbx-models",
-    "dbx-oss",
-    "dbx-proprietary"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-6.2-sol|fireworks": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "openai/gpt-6.2-sol|official": {
-   "verified": "2026-11-24",
-   "changed_at": "2026-11-25",
-   "sources": [
-    "openai-pricing"
-   ],
-   "unchecked": [
-    "openai-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-oss-120b|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-oss-120b|azure_foundry": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "openai/gpt-oss-120b|bedrock": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "openai/gpt-oss-120b|databricks": {
    "verified": "2026-12-01",
    "changed_at": "2026-12-02",
    "sources": [
-    "dbx-oss"
+    "dbx-prices"
    ],
-   "unchecked": [
-    "dbx-proprietary"
-   ]
+   "quiet": true
   },
   "openai/gpt-oss-120b|fireworks": {
-   "verified": "2026-11-24",
-   "unchecked": [
-    "fireworks-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-oss-120b|gcloud": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "openai/gpt-oss-120b|official": {
-   "verified": "2026-11-30",
-   "unchecked": [
-    "openai-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-oss-20b|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "openai/gpt-oss-20b|azure_foundry": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "openai/gpt-oss-20b|bedrock": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "openai/gpt-oss-20b|databricks": {
    "verified": "2026-12-01",
    "changed_at": "2026-12-02",
    "sources": [
-    "dbx-oss"
+    "dbx-prices"
    ],
-   "unchecked": [
-    "dbx-proprietary"
-   ]
+   "quiet": true
   },
   "openai/gpt-oss-20b|gcloud": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "openai/gpt-oss-20b|official": {
-   "verified": "2026-11-30",
-   "unchecked": [
-    "openai-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "qwen/qwen3-next-80b-instruct|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "qwen/qwen3-next-80b-instruct|azure_foundry": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "qwen/qwen3-next-80b-instruct|bedrock": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "qwen/qwen3-next-80b-instruct|databricks": {
    "verified": "2026-12-01",
@@ -2156,248 +1209,145 @@
    "sources": [
     "dbx-prices"
    ],
-   "quiet": true,
-   "unchecked": [
-    "dbx-oss",
-    "dbx-proprietary"
-   ]
+   "quiet": true
   },
   "qwen/qwen3-next-80b-instruct|gcloud": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "qwen/qwen3-next-80b-instruct|official": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "qwen/qwen3.5-122b|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "qwen/qwen3.5-122b|azure_foundry": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "qwen/qwen3.5-122b|bedrock": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "qwen/qwen3.5-122b|databricks": {
-   "verified": "2026-11-25",
-   "unchecked": [
-    "dbx-models",
-    "dbx-oss",
-    "dbx-proprietary"
-   ]
+   "verified": "2026-12-05"
   },
   "qwen/qwen3.5-122b|official": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "qwen/qwen3.7-max|alicloud": {
-   "verified": "2026-11-23",
-   "changed_at": "2026-11-28",
-   "sources": [
-    "alibaba-pricing"
-   ],
-   "unchecked": [
-    "alibaba-pricing",
-    "alibaba-regions"
-   ]
+   "verified": "2026-12-05"
   },
   "qwen/qwen3.7-max|azure_foundry": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "qwen/qwen3.7-max|bedrock": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "qwen/qwen3.7-max|databricks": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "qwen/qwen3.7-max|fireworks": {
-   "verified": "2026-11-24",
-   "unchecked": [
-    "fireworks-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "qwen/qwen3.7-max|official": {
-   "verified": "2026-11-23",
-   "changed_at": "2026-11-28",
-   "sources": [
-    "alibaba-pricing"
-   ],
-   "unchecked": [
-    "alibaba-pricing",
-    "alibaba-regions"
-   ]
+   "verified": "2026-12-05"
   },
   "qwen/qwen3.7-plus|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing",
-    "alibaba-regions"
-   ]
+   "verified": "2026-12-05"
   },
   "qwen/qwen3.7-plus|azure_foundry": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "qwen/qwen3.7-plus|bedrock": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "qwen/qwen3.7-plus|databricks": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "qwen/qwen3.7-plus|fireworks": {
-   "verified": "2026-11-24",
-   "unchecked": [
-    "fireworks-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "qwen/qwen3.7-plus|official": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing",
-    "alibaba-regions"
-   ]
+   "verified": "2026-12-05"
   },
   "qwen/qwen3.8-27b|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing",
-    "alibaba-regions"
-   ]
+   "verified": "2026-12-05"
   },
   "qwen/qwen3.8-27b|azure_foundry": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "qwen/qwen3.8-27b|bedrock": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "qwen/qwen3.8-27b|databricks": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "qwen/qwen3.8-27b|fireworks": {
-   "verified": "2026-11-24",
-   "unchecked": [
-    "fireworks-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "qwen/qwen3.8-27b|official": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing",
-    "alibaba-regions"
-   ]
+   "verified": "2026-12-05"
   },
   "qwen/qwen3.8-flash|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing",
-    "alibaba-regions"
-   ]
+   "verified": "2026-12-05"
   },
   "qwen/qwen3.8-flash|azure_foundry": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "qwen/qwen3.8-flash|bedrock": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "qwen/qwen3.8-flash|databricks": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "qwen/qwen3.8-flash|fireworks": {
-   "verified": "2026-11-24",
-   "unchecked": [
-    "fireworks-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "qwen/qwen3.8-flash|official": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing",
-    "alibaba-regions"
-   ]
+   "verified": "2026-12-05"
   },
   "qwen/qwen3.8-max|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing",
-    "alibaba-regions"
-   ]
+   "verified": "2026-12-05"
   },
   "qwen/qwen3.8-max|azure_foundry": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "qwen/qwen3.8-max|bedrock": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "qwen/qwen3.8-max|databricks": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "qwen/qwen3.8-max|fireworks": {
-   "verified": "2026-11-24",
-   "unchecked": [
-    "fireworks-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "qwen/qwen3.8-max|official": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing",
-    "alibaba-regions"
-   ]
+   "verified": "2026-12-05"
   },
   "qwen/qwen4-max|alicloud": {
-   "verified": "2026-11-23",
-   "changed_at": "2026-11-24",
-   "sources": [
-    "alibaba-pricing"
-   ],
-   "unchecked": [
-    "alibaba-pricing",
-    "alibaba-regions"
-   ]
+   "verified": "2026-12-05"
   },
   "qwen/qwen4-max|azure_foundry": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "qwen/qwen4-max|bedrock": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "qwen/qwen4-max|databricks": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "qwen/qwen4-max|fireworks": {
-   "verified": "2026-11-24",
-   "unchecked": [
-    "fireworks-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "qwen/qwen4-max|official": {
-   "verified": "2026-11-23",
-   "changed_at": "2026-11-24",
-   "sources": [
-    "alibaba-pricing"
-   ],
-   "unchecked": [
-    "alibaba-pricing",
-    "alibaba-regions"
-   ]
+   "verified": "2026-12-05"
   },
   "tml/inkling|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "tml/inkling|azure_foundry": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "tml/inkling|bedrock": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "tml/inkling|databricks": {
    "verified": "2026-11-07",
@@ -2405,187 +1355,106 @@
    "sources": [
     "dbx-regions"
    ],
-   "quiet": true,
-   "unchecked": [
-    "dbx-models",
-    "dbx-proprietary"
-   ]
+   "quiet": true
   },
   "tml/inkling|fireworks": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "tml/inkling|official": {
-   "verified": "2026-11-24",
-   "changed_at": "2026-11-25",
-   "sources": [
-    "api-other-tml-tinker-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "xai/grok-4.6|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "xai/grok-4.6|azure_foundry": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "xai/grok-4.6|bedrock": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "xai/grok-4.6|databricks": {
-   "verified": "2026-11-19",
-   "changed_at": "2026-11-20",
-   "sources": [
-    "dbx-prices"
-   ],
-   "quiet": true,
-   "unchecked": [
-    "dbx-oss"
-   ]
+   "verified": "2026-12-05"
   },
   "xai/grok-4.6|gcloud": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "xai/grok-4.6|official": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "xai/grok-4.7|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "xai/grok-4.7|azure_foundry": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "xai/grok-4.7|bedrock": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "xai/grok-4.7|databricks": {
-   "verified": "2026-11-19",
-   "changed_at": "2026-11-20",
-   "sources": [
-    "dbx-prices"
-   ],
-   "quiet": true,
-   "unchecked": [
-    "dbx-oss"
-   ]
+   "verified": "2026-12-05"
   },
   "xai/grok-4.7|gcloud": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "xai/grok-4.7|official": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "zai/glm-5.2|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing",
-    "alibaba-regions"
-   ]
+   "verified": "2026-12-05"
   },
   "zai/glm-5.2|azure_foundry": {
-   "verified": "2026-11-24",
-   "unchecked": [
-    "az-learn-fireworks"
-   ]
+   "verified": "2026-12-05"
   },
   "zai/glm-5.2|bedrock": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "zai/glm-5.2|databricks": {
-   "verified": "2026-12-01",
-   "unchecked": [
-    "dbx-proprietary"
-   ]
+   "verified": "2026-12-05"
   },
   "zai/glm-5.2|fireworks": {
-   "verified": "2026-11-24",
-   "unchecked": [
-    "fireworks-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "zai/glm-5.2|gcloud": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "zai/glm-5.2|official": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "zai/glm-5.3-flash|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "zai/glm-5.3-flash|azure_foundry": {
-   "verified": "2026-11-24",
-   "unchecked": [
-    "az-learn-fireworks"
-   ]
+   "verified": "2026-12-05"
   },
   "zai/glm-5.3-flash|bedrock": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "zai/glm-5.3-flash|databricks": {
-   "verified": "2026-12-01",
-   "unchecked": [
-    "dbx-proprietary"
-   ]
+   "verified": "2026-12-05"
   },
   "zai/glm-5.3-flash|fireworks": {
-   "verified": "2026-11-24",
-   "changed_at": "2026-11-26",
-   "sources": [
-    "fireworks-pricing"
-   ],
-   "unchecked": [
-    "fireworks-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "zai/glm-5.3-flash|official": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "zai/glm-5.3|alicloud": {
-   "verified": "2026-11-23",
-   "unchecked": [
-    "alibaba-pricing",
-    "alibaba-regions"
-   ]
+   "verified": "2026-12-05"
   },
   "zai/glm-5.3|azure_foundry": {
-   "verified": "2026-11-24",
-   "changed_at": "2026-11-25",
-   "sources": [
-    "az-learn-fireworks"
-   ],
-   "unchecked": [
-    "az-learn-fireworks"
-   ]
+   "verified": "2026-12-05"
   },
   "zai/glm-5.3|bedrock": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   },
   "zai/glm-5.3|databricks": {
-   "verified": "2026-12-01",
-   "unchecked": [
-    "dbx-oss",
-    "dbx-proprietary"
-   ]
+   "verified": "2026-12-05"
   },
   "zai/glm-5.3|fireworks": {
-   "verified": "2026-11-24",
-   "changed_at": "2026-11-25",
-   "sources": [
-    "fireworks-pricing"
-   ],
-   "unchecked": [
-    "fireworks-pricing"
-   ]
+   "verified": "2026-12-05"
   },
   "zai/glm-5.3|official": {
-   "verified": "2026-12-02"
+   "verified": "2026-12-05"
   }
  }
 }
