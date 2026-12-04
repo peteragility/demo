@@ -29,7 +29,7 @@ const server = http.createServer(async (request, response) => {
 await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
 const origin = 'http://127.0.0.1:' + server.address().port;
 const pageURL = process.env.LLM_PRICING_PAGE_URL || origin + '/';
-const proc = spawn(chrome, ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--disable-background-networking', '--remote-debugging-port=0', '--user-data-dir=' + profile, 'about:blank'], {stdio: ['ignore', 'ignore', 'pipe']});
+const proc = spawn(chrome, ['--headless=new', '--disable-gpu', '--disable-dev-shm-usage', '--no-first-run', '--no-default-browser-check', '--disable-background-networking', '--remote-debugging-port=0', '--user-data-dir=' + profile, 'about:blank'], {stdio: ['ignore', 'ignore', 'pipe']});
 let chromeLog = '', startupError;
 proc.stderr.on('data', chunk => {chromeLog += chunk.toString();});
 proc.on('error', error => {startupError = error;});
@@ -38,7 +38,7 @@ let socket, id = 0;
 const pending = new Map(), exceptions = [];
 try {
   const activePort = path.join(profile, 'DevToolsActivePort');
-  for (let n = 0; n < 100 && !fs.existsSync(activePort); n++) {
+  for (let n = 0; n < 300 && !fs.existsSync(activePort); n++) {
     if (startupError) throw startupError;
     if (proc.exitCode != null) throw new Error('Chrome stopped: ' + chromeLog.slice(-1200));
     await pause(100);

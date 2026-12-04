@@ -215,7 +215,8 @@ def bedrock_marks(html):
             for row in table["rows"][1:]:
                 code = row[0].split(" ")[0]
                 old = marks.get(code, ("no", "no", "no"))
-                marks[code] = tuple("yes" if "yes" in (a, b) else "no" for a, b in zip(old, (row[1:4] + ["no"] * 3)[:3]))
+                yes = lambda v: v.strip().lower() in ("yes", "✓", "✔", "true", "supported")
+                marks[code] = tuple("yes" if yes(a) or yes(b) else "no" for a, b in zip(old, (row[1:4] + ["no"] * 3)[:3]))
     return marks
 
 

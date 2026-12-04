@@ -1566,6 +1566,20 @@ class SourceReviewTests(unittest.TestCase):
         self.assertTrue(qwen4_rx.search(review.official.norm('table: {"cells":["Qwen 4 Max","$1.50 / $0.075 / $4.50"]}')))
         self.assertTrue(qwen4_rx.search(review.official.norm('qwen4-max')))
 
+    def test_bedrock_marks_reads_unicode_checkmarks(self):
+        html = (
+            "<table><tr><th>Region</th><th>In-Region</th><th>Geo</th><th>Global</th></tr>"
+            "<tr><td>us-east-1 (N. Virginia)</td><td></td><td>✓</td><td>✓</td></tr>"
+            "<tr><td>ap-east-2 (Taipei)</td><td></td><td></td><td>✓</td></tr>"
+            "<tr><td>ap-east-1 (Hong Kong)</td><td></td><td></td><td></td></tr></table>"
+        )
+        marks = review.official.bedrock_marks(html)
+        self.assertEqual(marks["us-east-1"], ("no", "yes", "yes"))
+        self.assertEqual(marks["ap-east-2"], ("no", "no", "yes"))
+        hk, tw = review.official.bedrock_hk_tw(marks)
+        self.assertEqual(hk[0], "none")
+        self.assertEqual(tw[0], "routed")
+
 
 if __name__ == "__main__":
     unittest.main()
