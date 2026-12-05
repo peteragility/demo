@@ -14,6 +14,12 @@ class WatchTests(unittest.TestCase):
         self.assertEqual(watch.material_records(before), watch.material_records(after))
         self.assertNotEqual(watch.material_records(before), watch.material_records(after.replace('$0.10', '$0.12')))
 
+    def test_rest_api_path_version_is_not_a_price(self):
+        before = '<p>Change data feed is public preview.</p><p>curl "$WORKSPACE/api/2.0/postgres/projects"</p>'
+        after = before.replace('/api/2.0/', '/api/2.1/')
+        self.assertEqual(watch.material_records(before), watch.material_records(after))
+        self.assertNotIn('price:2.0', watch.material_records(before))
+
     def test_integer_limits_and_status_are_material(self):
         before = '<h1>Lakebase</h1><p>Maximum 500 branches. Lakebase Search is public preview.</p>'
         for after in (before.replace('500', '600'), before.replace('public preview', 'generally available')):

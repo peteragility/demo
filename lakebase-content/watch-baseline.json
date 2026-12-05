@@ -708,7 +708,7 @@
       ]
     },
     "clickhouse-postgres-pricing": {
-      "url": "https://clickhouse.com/docs/cloud/managed-postgres/pricing",
+      "url": "https://clickhouse.com/docs/products/managed-postgres/pricing",
       "records": [
         "limit:118 gb",
         "limit:60 tb",
@@ -1094,7 +1094,6 @@
         "limit:96 cu",
         "limit:96 gb",
         "price:0.5",
-        "price:2.0",
         "price:31.5",
         "price:8×",
         "price:assignment:[[\"understanding computes ​ / autoscaling ​\",[\"autoscaling (# 64 cu)\",\"use a slider to specify minimum and maximum compute sizes. lakebase scales up and down within these boundaries based on current load. available for computes up to 64 cu (128 gb)\"]],[[0,[\"0.5\"]]]]",
@@ -1102,7 +1101,6 @@
         "price:assignment:[[\"understanding computes ​ / compute sizing ​ / available compute sizes ​ / compute specifications ​\",[\"# cu\",\"~1 gb\",\"105\"]],[[0,[\"0.5\"]]]]",
         "price:sequence:[\"0.5\",\"31.5\"]",
         "price:sequence:[\"0.5\"]",
-        "price:sequence:[\"2.0\"]",
         "price:sequence:[\"8×\"]",
         "status:autoscaling:private preview",
         "status:lakebase:private preview"
@@ -1194,10 +1192,8 @@
         "limit:8 gb",
         "limit:8–16 cu",
         "price:0.5",
-        "price:2.0",
         "price:assignment:[[\"create and manage projects ​ / configure project settings ​ / compute defaults ​\",[\"# cu\",\"1 gb\"]],[[0,[\"0.5\"]]]]",
         "price:sequence:[\"0.5\"]",
-        "price:sequence:[\"2.0\"]",
         "status:lakebase:private preview"
       ]
     },

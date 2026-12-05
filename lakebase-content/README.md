@@ -107,3 +107,9 @@ The [Azure PostgreSQL page](https://azure.microsoft.com/en-us/pricing/details/po
 - Verified Lakebase pricing FAQ DSU conversion table (`15` DSUs/GB-mo DB storage, `8.60` PITR, `3.91` Snapshots) matches existing calculator storage/PITR rates (`$0.345` / `$0.200` per GB-mo in US AWS).
 - Verified Lakebase Disaster Recovery removed the unsupported CLI/API note while remaining account-team gated (Private Preview).
 - Verified AWS RDS price-list version `20261202142257` leaves modeled PostgreSQL and Aurora PostgreSQL rates unchanged.
+
+### 2026-12-05 review (issue #74)
+
+- Verified the Lakebase CDF page adds REST examples under `/api/2.0/postgres/...`; no rate, limit or status changed. `review_sources.py` no longer reads an API path version as a numeric price, and the stale `price:2.0` records were dropped from the `lakebase-15`, `lakebase-03` and `lakebase-08` baselines.
+- Updated the ClickHouse Managed PostgreSQL pricing source to its new canonical URL (`/docs/products/managed-postgres/pricing`); the page's material records are unchanged.
+- Re-ran the checks: 22 sources read, 0 findings, 0 unreadable.

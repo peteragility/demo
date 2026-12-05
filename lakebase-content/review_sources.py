@@ -19,6 +19,7 @@ UNITS = re.compile(r"\b\d[\d,]*(?:\.\d+)?\s*(?:compute units?|cus?|connections?|
 RANGES = re.compile(r"\b\d[\d,]*(?:\.\d+)?\s*(?:to|through|[–—-])\s*\d[\d,]*(?:\.\d+)?\s*(?:compute units?|cus?|connections?|branches?|days?|seconds?|minutes?|(?:read )?replicas?|gb|gib|tb|tib|vcpu)\b", re.I)
 STATUS = re.compile(r"\bgenerally available\b|\bgeneral availability\b|\bga\b|\bbeta\b|\b(?:public|private) preview\b", re.I)
 FEATURES = ("direct writes", "lakebase search", "change data feed", "cross-region", "disaster recovery", "lakehouse//rt", "high availability", "autoscaling", "lakebase", "managed postgres")
+API_VERSION_PATH = re.compile(r"/api/\d+(?:\.\d+)+")
 REGIONS = {"us-east-1", "us-west-2", "ap-southeast-1", "ap-northeast-1", "ap-east-1"}
 LAKEBASE_REGIONS = {"US East (N. Virginia)", "US West (Oregon)", "AP (Singapore)", "AP (Tokyo)",
                     "US East", "US West 2", "Asia Southeast", "Japan East", "Asia East",
@@ -60,7 +61,8 @@ def material_records(text, kind="html"):
         if re.search(r"postgres(?:ql)?.*\bversions?\b|postgres(?:ql)?\s+\d", normalized):
             versions = re.findall(r"(?<![\w.])(?:[89]|[1-9]\d)(?:\.\d+)?(?![\w.])", normalized)
             if versions: tokens.add("engine-versions:" + review.packed(sorted(set(versions))))
-        for token in review.risk_tokens(record, None):
+        # A REST path such as /api/2.0/postgres/... is an API version, not a numeric rate.
+        for token in review.risk_tokens(API_VERSION_PATH.sub("/api/", record), None):
             # Dates and regional navigation are not rate/limit changes. Numeric price-row
             # assignments remain intact; nonnumeric header/layout changes wait for a real value.
             if token.startswith("price:") and not token.startswith("price:columns:"):
