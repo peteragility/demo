@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<script src="../assets/site-analytics.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWS re:Invent 2026 for Databricks — Key data announcements, with the Databricks angle</title>
+<link rel="canonical" href="https://peteragility.github.io/demo/aws-reinvent-2026/">
+<meta name="description" content="The AWS re:Invent 2026 data and analytics announcements that touch Databricks: Aurora branching and data groups, PostgreSQL to S3 Tables, Athena on DuckDB, AWS Context, System Tables, Data Grants and Glue catalog discovery of Unity Catalog. Status, dates and the Databricks angle for each. Compiled 2026-12-05.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Peter’s Demo Lab">
+<meta property="og:title" content="AWS re:Invent 2026 for Databricks">
+<meta property="og:description" content="Key AWS data announcements from re:Invent 2026, each with its status and what it means for Databricks.">
+<meta property="og:url" content="https://peteragility.github.io/demo/aws-reinvent-2026/">
+<meta property="og:image" content="https://peteragility.github.io/demo/assets/demo-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<style>
+:root{--orange:#FF3621;--obsidian:#1B3139;--ink:#0e1f26;--body:#33474f;--muted:#64767f;--bg:#fff;--bg-alt:#f7f6f3;--line:#e3e0da;--link:#a52a1c;--ga:#1a7f5c;--ga-bg:#e6f4ee;--prev:#a35a00;--prev-bg:#fff1dc;--dev:#5b3fa8;--dev-bg:#efe9fb;--maxw:1120px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{font-family:"Inter",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--body);background:var(--bg);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{color:var(--obsidian);line-height:1.25;text-wrap:pretty}
+a{color:var(--link);text-underline-offset:3px;overflow-wrap:anywhere}
+strong,b{color:var(--obsidian)}
+:focus-visible{outline:3px solid var(--ga);outline-offset:3px}
+header{background:var(--obsidian);color:#fff;padding:30px 24px 26px;border-bottom:4px solid var(--orange)}
+header .inner,main,footer .inner{max-width:var(--maxw);margin:0 auto}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);font-weight:700;margin-bottom:10px}
+header h1{color:#fff;font-size:clamp(28px,4vw,40px);font-weight:800;margin-bottom:8px}
+.tagline{color:#dbe5e9;font-size:17px;max-width:780px}
+.meta{margin-top:10px;font-size:13px;color:#b1c2c9}
+header a{color:#fff}
+main{padding:8px 24px 40px}
+section{margin-top:30px}
+h2{font-size:22px;margin-bottom:10px}
+.lede{font-size:17px;max-width:820px}
+.tldr{background:var(--bg-alt);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-top:14px}
+.tldr li{margin:6px 0 6px 20px}
+.tldr li::marker{color:var(--orange)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 6px}
+.filters button{font:inherit;font-size:13px;font-weight:600;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--body);cursor:pointer}
+.filters button[aria-pressed="true"]{background:var(--obsidian);color:#fff;border-color:var(--obsidian)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(330px,100%),1fr));gap:18px;margin-top:14px}
+.card{border:1px solid var(--line);border-radius:10px;padding:18px 18px 14px;background:#fff;display:flex;flex-direction:column}
+.card[hidden]{display:none}
+.card h3{font-size:18px;margin:8px 0 2px}
+.card .date{font-size:12.5px;color:var(--muted)}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;letter-spacing:.02em}
+.pill-ga{background:var(--ga-bg);color:var(--ga)}
+.pill-prev{background:var(--prev-bg);color:var(--prev)}
+.pill-dev{background:var(--dev-bg);color:var(--dev)}
+.card p{margin:10px 0}
+.card .label{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-top:12px}
+.card .why{border-left:3px solid var(--orange);padding-left:12px}
+.card .say{background:var(--bg-alt);border-radius:8px;padding:10px 12px;font-size:14px}
+.card .src{margin-top:auto;padding-top:12px;font-size:13px}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:12px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--obsidian);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+.sources li{margin:6px 0 6px 20px}
+.note{font-size:13.5px;color:var(--muted);margin-top:14px}
+footer{border-top:1px solid var(--line);padding:22px 24px 40px;font-size:13px;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+<div class="inner">
+<div class="kicker">AWS re:Invent 2026 · 30 Nov – 4 Dec 2026 · Las Vegas</div>
+<h1>AWS re:Invent 2026 for Databricks</h1>
+<p class="tagline">The database and analytics announcements from AWS that touch the Databricks platform: what shipped, at what stage, and what it means for Lakebase, the lakehouse and Unity Catalog.</p>
+<p class="meta">Compiled 5 Dec 2026 from AWS What's New posts and keynote recaps · <a href="../">Demo home</a> · <a href="#sources">Sources</a></p>
+</div>
+</header>
+<main>
+
+<section id="takeaways" aria-labelledby="tldr-h">
+<h2 id="tldr-h">Three takeaways</h2>
+<p class="lede">AWS spent its Data &amp; AI keynote rebuilding the database layer for AI agents. Almost every launch lands on ground Databricks already occupies, which makes the week a useful map of where the two platforms now overlap.</p>
+<div class="tldr">
+<ul>
+<li><b>AWS validated Postgres branching as infrastructure.</b> Aurora PostgreSQL branching and data groups are previews; Lakebase branching has been GA, with 500 copy-on-write branches per project, and connects each branch to Unity Catalog and the lakehouse.</li>
+<li><b>Analytics is consolidating on open table formats.</b> Aurora-to-S3 Tables replication, System Tables and Athena on DuckDB all standardise on Iceberg in S3 Tables. Lakehouse data reaches the same engines through UniForm, without a second copy.</li>
+<li><b>The governance contest moved to the semantic layer.</b> AWS Context is GA with Databricks catalog connectors in preview, and Glue can now discover Unity Catalog. AWS is reading Databricks metadata; the business definitions still live where they are governed.</li>
+</ul>
+</div>
+</section>
+
+<section id="announcements" aria-labelledby="ann-h">
+<h2 id="ann-h">Announcements</h2>
+<p class="note">Filter by theme. Statuses are as announced at re:Invent; previews should not sit on a critical path.</p>
+<div class="filters" role="group" aria-label="Filter announcements" hidden>
+<button type="button" data-filter="all" aria-pressed="true">All</button>
+<button type="button" data-filter="lakebase" aria-pressed="false">Lakebase</button>
+<button type="button" data-filter="lakehouse" aria-pressed="false">Lakehouse &amp; analytics</button>
+<button type="button" data-filter="governance" aria-pressed="false">Governance</button>
+<button type="button" data-filter="catalog" aria-pressed="false">Catalog &amp; agents</button>
+</div>
+<div class="grid">
+
+<article class="card" data-theme="lakebase" id="branching">
+<span class="pill pill-prev">Preview</span> <span class="date">2 Dec 2026</span>
+<h3>Aurora PostgreSQL database branching</h3>
+<p>Isolated, writable copies of a production database in about a minute, using copy-on-write storage. Each branch runs its own serverless compute, scales to zero when idle, inherits the parent's security policies and supports dynamic data masking. No separate branching fee: customers pay compute and storage for changed data. Requires PostgreSQL 17 or later, in three preview regions.</p>
+<span class="label">Why it matters for Databricks</span>
+<p class="why">AWS is offering the pattern Lakebase shipped first: a branch per developer, agent or pull request. Lakebase branches are copy-on-write (500 per project), expire on a schedule, bill only changed data while they are temporary, and are governed objects in Unity Catalog.</p>
+<span class="label">How to talk about it</span>
+<p class="say">Welcome the validation, then move the conversation past the branch: what happens when a branch's data needs analytics, lineage or governance. That is where Lakebase stays on one platform.</p>
+<p class="src">Sources: <a href="https://builder.aws.com/content/3MviVYNbEE0ImYzzk0oYfEKGmVk/top-10-aws-reinvent-2026-launches-im-excited-about">AWS Builder Center top-10 launches</a> · <a href="https://docs.databricks.com/aws/en/oltp/projects/branches">Lakebase branches docs</a></p>
+</article>
+
+<article class="card" data-theme="lakebase" id="data-groups">
+<span class="pill pill-prev">Preview</span> <span class="date">2 Dec 2026</span>
+<h3>Aurora Data Groups</h3>
+<p>Multi-tenancy inside one Aurora PostgreSQL cluster. Each tenant is a data group with its own KMS key and independent restore, and a data group can move to another cluster in seconds without application changes. More than 1,000 data groups per cluster. The preview runs on PostgreSQL 19 beta in the RDS preview environment.</p>
+<span class="label">Why it matters for Databricks</span>
+<p class="why">Per-tenant keys and tenant-level restore on a shared cluster are new in Aurora. Lakebase does not have a direct per-tenant key equivalent, so treat this as a real SaaS differentiator for AWS rather than a parity claim.</p>
+<span class="label">How to talk about it</span>
+<p class="say">For multi-tenant SaaS, ask what the tenant also needs: reporting on tenant data, shared feature stores, model serving. Data groups solve isolation; Lakebase is chosen when the same data has to feed analytics.</p>
+<p class="src">Sources: <a href="https://builder.aws.com/content/3MxF6Q3oUMigIelb03zsXYkaIxB/aws-reinvent-2026-data-and-ai-keynote-what-was-announced">Data &amp; AI keynote recap</a> · <a href="https://versich.com/blog/aws-re-invent-2026-day-3-recap">Day 3 recap</a></p>
+</article>
+
+<article class="card" data-theme="lakehouse" id="aurora-s3tables">
+<span class="pill pill-prev">Preview</span> <span class="date">2 Dec 2026</span>
+<h3>Aurora PostgreSQL replication to S3 Tables</h3>
+<p>Managed, continuous replication of selected Aurora PostgreSQL tables into S3 Tables as Apache Iceberg tables, with lag measured in minutes. Schema changes are handled, scope is by database, schema or table, and column filters can exclude personal data. Requires PostgreSQL 16.4, 17.4 or 18.3 or later. Tables appear in the Glue Data Catalog for Athena, Redshift, EMR and Spark.</p>
+<span class="label">Why it matters for Databricks</span>
+<p class="why">AWS is removing the ETL between Postgres and its own lakehouse. Lakebase does the same into Delta Lake: a synced Postgres copy for analytics is GA, PostgreSQL-to-Delta change data feed is in Public Preview, and Lakehouse//RT over Lakebase is in Beta.</p>
+<span class="label">How to talk about it</span>
+<p class="say">Both paths end in an open table format. Ask which engine governs the copy, who owns the transformations after landing, and whether a second copy of every table is what the customer wants to pay for.</p>
+<p class="src">Sources: <a href="https://builder.aws.com/content/3MxF6Q3oUMigIelb03zsXYkaIxB/aws-reinvent-2026-data-and-ai-keynote-what-was-announced">Data &amp; AI keynote recap</a> · <a href="https://dev.classmethod.jp/en/articles/20261203-amazon-aurora-postgresql-s3-tables-preview">DevelopersIO note</a></p>
+</article>
+
+<article class="card" data-theme="lakehouse" id="athena-duckdb">
+<span class="pill pill-prev">Public preview</span> <span class="date">1 Dec 2026</span>
+<h3>Amazon Athena powered by DuckDB</h3>
+<p>Athena gains the DuckDB engine as a public preview in five regions, with per-query compute billing, Arrow result streaming, an ADBC driver and Iceberg v3 support. DuckDB Scales spreads one query across many machines; AWS plans to open-source it under the DuckDB Foundation's MIT licence in the first half of 2027. AWS states up to 2x faster and up to 50% lower cost than engine v3 on queries over 100 GB; these are vendor figures. General availability is planned for 2027, with DuckDB also coming to EMR and Redshift.</p>
+<span class="label">Why it matters for Databricks</span>
+<p class="why">A cheaper, simpler ad-hoc SQL engine targets the same workload as serverless SQL on small and medium data. It competes on price per query and on DuckDB's popularity with developers, not on warehouse features.</p>
+<span class="label">How to talk about it</span>
+<p class="say">Position it honestly: excellent for ad-hoc Iceberg queries. The conversation changes when the customer needs one governance layer, streaming, managed Delta tables with predictive optimisation, or a shared engine with the BI and AI tooling.</p>
+<p class="src">Sources: <a href="https://builder.aws.com/content/3MxF6Q3oUMigIelb03zsXYkaIxB/aws-reinvent-2026-data-and-ai-keynote-what-was-announced">Data &amp; AI keynote recap</a> · <a href="https://query.farm/blog/aws-reinvent-2026-duckdb">Query.Farm on DuckDB at re:Invent</a></p>
+</article>
+
+<article class="card" data-theme="catalog" id="aws-context">
+<span class="pill pill-ga">GA</span> <span class="date">1 Dec 2026</span>
+<h3>AWS Context</h3>
+<p>A context graph that maps where company data lives, what business terms mean and how calculations connect, so agents query meaning instead of guessing from column names. Generally available in three regions. Building and storing graphs is free for Aurora, RDS, DynamoDB, Athena, Redshift and S3 Tables. Agents reach it through MCP tools, inherit IAM permissions and return answers traceable to sources. Connectors for Snowflake and Databricks catalogs are in preview; support for code is expected in early 2027.</p>
+<span class="label">Why it matters for Databricks</span>
+<p class="why">This is AWS building a semantic layer, the job Unity Catalog semantic models, metrics views and Genie already do inside Databricks. The Databricks catalog connector means AWS agents will read Unity Catalog metadata.</p>
+<span class="label">How to talk about it</span>
+<p class="say">Make the graph free and AWS owns the definitions. If business meaning lives in AWS Context, Unity Catalog becomes a table list. Keep definitions in Unity Catalog and treat AWS Context as one more consumer.</p>
+<p class="src">Sources: <a href="https://www.ryzlabs.com/b/aws-reinvent-2026-ai-agents">RYZ Labs agent recap</a> · <a href="https://montecarlo.ai/blog-aws-context">Monte Carlo on AWS Context</a></p>
+</article>
+
+<article class="card" data-theme="catalog" id="glue-discovery">
+<span class="pill pill-prev">Launched</span> <span class="date">30 Nov 2026</span>
+<h3>Glue Data Catalog discovers Unity Catalog and Snowflake Horizon</h3>
+<p>Glue adds discovery support for Snowflake Horizon and Databricks Unity Catalog, plus semantic search across the catalog. You point a Glue catalog at Unity Catalog with read credentials and Glue copies tables, models and semantic views with their descriptions, tags and owners on a schedule you choose. This is separate from Glue catalog federation, which lets AWS engines query Unity Catalog Iceberg tables live.</p>
+<span class="label">Why it matters for Databricks</span>
+<p class="why">AWS is pulling Unity Catalog metadata into its own agent context layer. It is a scheduled metadata copy, not live governance: permissions, lineage and business meaning remain in Unity Catalog.</p>
+<span class="label">How to talk about it</span>
+<p class="say">Unity Catalog is now the source that AWS reads. Use it to argue for one catalog: a Databricks table can be found by Athena and by AWS agents without a second copy of the data or the permissions.</p>
+<p class="src">Sources: <a href="https://www.beri.net/article/aws-glue-data-catalog-semantic-search-ga-snowflake-horizon-databricks-unity-catalog-federation-cross-catalog-lineage-agent-context-pricing">Beri summary of the Glue launches</a> · <a href="https://docs.databricks.com/aws/en/voices/data-governance/uc-glue-vended-credentials">Databricks: query Unity Catalog from AWS</a></p>
+</article>
+
+<article class="card" data-theme="lakehouse" id="system-tables">
+<span class="pill pill-ga">Launched</span> <span class="date">29 Nov 2026</span>
+<h3>AWS System Tables</h3>
+<p>AWS publishes metadata from 20 services as more than 100 read-only Apache Iceberg tables, kept up to date in S3 Tables in your own account. Resource tables list inventories and configuration; operational tables record queries, job runs and requests. Query them with Athena, Redshift, any Iceberg engine or AWS Agent Toolkit skills. Region availability varies by service, and EMR needs Spark 8.2 or later.</p>
+<span class="label">Why it matters for Databricks</span>
+<p class="why">Databricks ships its own system tables in Unity Catalog for billing, compute, lineage and audit. AWS now offers the cloud-side equivalent as Iceberg, so cost and usage analysis can span both platforms with one engine.</p>
+<span class="label">How to talk about it</span>
+<p class="say">This is an integration opportunity more than a threat: read AWS system tables from Databricks and join them with Databricks system tables for a single cost and lineage view.</p>
+<p class="src">Sources: <a href="https://aws.amazon.com/about-aws/whats-new/2026/11/aws-expands-system-tables-20-services">AWS What's New post</a> · <a href="https://builder.aws.com/content/3MxF6Q3oUMigIelb03zsXYkaIxB/aws-reinvent-2026-data-and-ai-keynote-what-was-announced">Data &amp; AI keynote recap</a></p>
+</article>
+
+<article class="card" data-theme="governance" id="data-grants">
+<span class="pill pill-dev">In development</span> <span class="date">1–2 Dec 2026</span>
+<h3>AWS Data Grants</h3>
+<p>A permission model in which the access policy is stored with the data, like a file permission. Storage does the coarse check and a trusted query engine enforces row and column rules. In the keynote demo, a grant made in DuckDB was enforced by S3 and the agent received only the allowed column. AWS plans to open-source the policy language as a reference in early 2027 and roll grants across services during 2027. Not the data grants that AWS Data Exchange has had since 2023.</p>
+<span class="label">Why it matters for Databricks</span>
+<p class="why">AWS is designing the model Unity Catalog already enforces: policy attached to the data, inherited by every engine that reads it, with row filters and column masks applied server-side.</p>
+<span class="label">How to talk about it</span>
+<p class="say">The direction is right and it is a 2027 roadmap. Customers need this today; Unity Catalog does it now across Delta, Iceberg and federated data.</p>
+<p class="src">Sources: <a href="https://builder.aws.com/content/3MxF6Q3oUMigIelb03zsXYkaIxB/aws-reinvent-2026-data-and-ai-keynote-what-was-announced">Data &amp; AI keynote recap</a> · <a href="https://www.investing.com/news/transcripts/aws-at-reinvent-2026-data-becomes-the-ai-battleground-93CH-5062392">Keynote transcript excerpt</a></p>
+</article>
+
+<article class="card" data-theme="governance" id="agent-governance">
+<span class="pill pill-prev">Preview</span> <span class="date">1 Dec 2026</span>
+<h3>Agent identity, rules and spend limits on Bedrock</h3>
+<p>Agents get their own IAM identities, plain-language rules enforced outside the model, dollar spend limits and per-agent cost tracking. Amazon Bedrock Gateway is a gated preview that gives administrators model access controls and dollar limits by user, group or role. Most of these are previews.</p>
+<span class="label">Why it matters for Databricks</span>
+<p class="why">This is the governance layer for agents that Databricks provides through Unity Catalog service principals, model serving quotas, lineages and budgets. AWS is closing the gap on agent cost control and identity.</p>
+<span class="label">How to talk about it</span>
+<p class="say">Identity and budgets are table stakes. The differentiator is that Unity Catalog governs the data and the models the agent uses in one place, not only the gateway in front of a model.</p>
+<p class="src">Sources: <a href="https://www.ryzlabs.com/b/aws-reinvent-2026-ai-agents">RYZ Labs agent recap</a> · <a href="https://www.theneuron.ai/news/aws-wants-ai-agents-to-have-rules-they-cant-talk-their-way-around">The Neuron keynote summary</a></p>
+</article>
+
+</div>
+</section>
+
+<section id="glance" aria-labelledby="glance-h">
+<h2 id="glance-h">At a glance</h2>
+<div class="tablewrap">
+<table>
+<thead><tr><th>Announcement</th><th>Status on 5 Dec 2026</th><th>Databricks surface</th></tr></thead>
+<tbody>
+<tr><td>Aurora PostgreSQL branching</td><td>Preview</td><td>Lakebase branches (GA)</td></tr>
+<tr><td>Aurora Data Groups</td><td>Preview</td><td>Lakebase multi-tenant</td></tr>
+<tr><td>Aurora PostgreSQL to S3 Tables</td><td>Preview</td><td>Lakebase analytics sync, UniForm</td></tr>
+<tr><td>Athena powered by DuckDB</td><td>Public preview, GA planned 2027</td><td>Serverless SQL warehouses</td></tr>
+<tr><td>AWS Context</td><td>GA; Databricks connector in preview</td><td>Unity Catalog semantic models, Genie</td></tr>
+<tr><td>Glue discovery of Unity Catalog</td><td>Launched</td><td>Unity Catalog</td></tr>
+<tr><td>AWS System Tables</td><td>Launched</td><td>Unity Catalog system tables</td></tr>
+<tr><td>AWS Data Grants</td><td>In development, 2027 rollout</td><td>Unity Catalog grants, row filters, column masks</td></tr>
+<tr><td>Bedrock agent identity and limits</td><td>Mostly preview</td><td>Unity Catalog identities, budgets</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="reading" aria-labelledby="reading-h">
+<h2 id="reading-h">How to read the week</h2>
+<p class="lede">Read together, the launches form one move: capabilities that teams used to build in the application layer, such as tenant isolation, analytics pipelines, permissions and business definitions, are being pushed down into AWS infrastructure. The gap AWS itself acknowledged is the workflow on top: a branch does not prove a migration is safe, and correct SQL does not prove a correct answer.</p>
+<p class="note">This page is a personal briefing, not official Databricks positioning. Performance numbers are AWS's own. Preview features and dates can change; check the linked AWS pages before quoting them to a customer.</p>
+</section>
+
+<section id="sources" aria-labelledby="sources-h">
+<h2 id="sources-h">Sources</h2>
+<ul class="sources">
+<li><a href="https://aws.amazon.com/about-aws/whats-new/2026/11/aws-expands-system-tables-20-services">AWS expands system tables to 20 AWS services</a>, AWS What's New, 29 Nov 2026</li>
+<li><a href="https://builder.aws.com/content/3MxF6Q3oUMigIelb03zsXYkaIxB/aws-reinvent-2026-data-and-ai-keynote-what-was-announced">AWS re:Invent 2026 Data &amp; AI keynote: what was announced</a>, AWS Builder Center</li>
+<li><a href="https://builder.aws.com/content/3MviVYNbEE0ImYzzk0oYfEKGmVk/top-10-aws-reinvent-2026-launches-im-excited-about">Top 10 AWS re:Invent 2026 launches</a>, AWS Builder Center</li>
+<li><a href="https://query.farm/blog/aws-reinvent-2026-duckdb">AWS re:Invent 2026: a wider audience for DuckDB</a>, Query.Farm</li>
+<li><a href="https://www.ryzlabs.com/b/aws-reinvent-2026-ai-agents">AWS re:Invent 2026: what the agent news means for your team</a>, RYZ Labs</li>
+<li><a href="https://www.beri.net/article/aws-glue-data-catalog-semantic-search-ga-snowflake-horizon-databricks-unity-catalog-federation-cross-catalog-lineage-agent-context-pricing">AWS Glue adds Snowflake and Databricks metadata for agents</a>, The D*AI*LY Brief</li>
+<li><a href="https://versich.com/blog/aws-re-invent-2026-day-3-recap">AWS re:Invent 2026 Day 3 recap</a>, Versich</li>
+<li><a href="https://docs.databricks.com/aws/en/oltp/projects/branches">Lakebase branches</a> and <a href="https://docs.databricks.com/aws/en/voices/data-governance/uc-glue-vended-credentials">Querying Unity Catalog tables from AWS</a>, Databricks docs</li>
+</ul>
+</section>
+</main>
+<footer><div class="inner">Peter's Demo Lab · Compiled 5 Dec 2026 from the sources above · <a href="../">Demo home</a></div></footer>
+<script>
+(()=>{const box=document.querySelector('.filters');if(!box)return;box.hidden=false;const cards=[...document.querySelectorAll('.card[data-theme]')];for(const button of box.querySelectorAll('button')){button.addEventListener('click',()=>{for(const other of box.querySelectorAll('button'))other.setAttribute('aria-pressed',other===button?'true':'false');const filter=button.dataset.filter;for(const card of cards)card.hidden=filter!=='all'&&card.dataset.theme!==filter;});}})();
+</script>
+</body>
+</html>
