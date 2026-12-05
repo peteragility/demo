@@ -2,7 +2,7 @@
  "schema": 1,
  "checked_at": "2026-12-05",
  "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/webdev/latest-00000-of-00001.parquet",
- "published_at": "2026-12-02",
+ "published_at": "2026-12-04",
  "board_id": "webdev",
  "entries": [
   {
@@ -82,13 +82,13 @@
   },
   {
    "rank": 16,
-   "modelDisplayName": "GPT-6.1 Terra (Max)",
-   "modelOrganization": "openai"
+   "modelDisplayName": "GLM-5.4 (Max)",
+   "modelOrganization": "zai"
   },
   {
    "rank": 17,
-   "modelDisplayName": "GLM-5.4 (Max)",
-   "modelOrganization": "zai"
+   "modelDisplayName": "GPT-6.1 Terra (Max)",
+   "modelOrganization": "openai"
   },
   {
    "rank": 18,
@@ -147,13 +147,13 @@
   },
   {
    "rank": 29,
-   "modelDisplayName": "Inkling 2 Small",
-   "modelOrganization": "thinky"
+   "modelDisplayName": "Grok 4.7 (xHigh)",
+   "modelOrganization": "xai"
   },
   {
    "rank": 30,
-   "modelDisplayName": "Grok 4.7 (xHigh)",
-   "modelOrganization": "xai"
+   "modelDisplayName": "Inkling 2 Small",
+   "modelOrganization": "thinky"
   },
   {
    "rank": 31,
@@ -167,13 +167,13 @@
   },
   {
    "rank": 33,
-   "modelDisplayName": "Claude Fable 5 (High)",
-   "modelOrganization": "anthropic"
+   "modelDisplayName": "Qwen3.8-Flash-Next",
+   "modelOrganization": "alibaba"
   },
   {
    "rank": 34,
-   "modelDisplayName": "Qwen3.8-Flash-Next",
-   "modelOrganization": "alibaba"
+   "modelDisplayName": "Claude Fable 5 (High)",
+   "modelOrganization": "anthropic"
   },
   {
    "rank": 35,
@@ -197,48 +197,48 @@
   },
   {
    "rank": 39,
-   "modelDisplayName": "GPT-5.6 Sol (xHigh, Codex Harness)",
-   "modelOrganization": "openai"
-  },
-  {
-   "rank": 40,
-   "modelDisplayName": "GLM-5.3-Flash",
-   "modelOrganization": "zai"
-  },
-  {
-   "rank": 41,
    "modelDisplayName": "Ergo",
    "modelOrganization": "amazon"
   },
   {
+   "rank": 40,
+   "modelDisplayName": "GPT-5.6 Sol (xHigh, Codex Harness)",
+   "modelOrganization": "openai"
+  },
+  {
+   "rank": 41,
+   "modelDisplayName": "Ernie 5.5 Flash Preview",
+   "modelOrganization": "baidu"
+  },
+  {
    "rank": 42,
-   "modelDisplayName": "GLM-5.2 (Max)",
+   "modelDisplayName": "GLM-5.3-Flash",
    "modelOrganization": "zai"
   },
   {
    "rank": 43,
+   "modelDisplayName": "GLM-5.2 (Max)",
+   "modelOrganization": "zai"
+  },
+  {
+   "rank": 44,
    "modelDisplayName": "U2 Flash",
    "modelOrganization": "unisound"
   },
   {
-   "rank": 44,
+   "rank": 45,
    "modelDisplayName": "Claude Haiku 5.5 (High)",
    "modelOrganization": "anthropic"
   },
   {
-   "rank": 45,
+   "rank": 46,
    "modelDisplayName": "Qwen3.8-27B",
    "modelOrganization": "alibaba"
   },
   {
-   "rank": 46,
+   "rank": 47,
    "modelDisplayName": "Gemini 3.7 Flash (High)",
    "modelOrganization": "google"
-  },
-  {
-   "rank": 47,
-   "modelDisplayName": "MiniMax-M3.1-Flash",
-   "modelOrganization": "minimax"
   },
   {
    "rank": 48,
@@ -247,13 +247,13 @@
   },
   {
    "rank": 49,
-   "modelDisplayName": "Gemini 3.8 Flash (High)",
-   "modelOrganization": "google"
+   "modelDisplayName": "MiniMax-M3.1-Flash",
+   "modelOrganization": "minimax"
   },
   {
    "rank": 50,
-   "modelDisplayName": "DeepSeek-V4-Flash (High)",
-   "modelOrganization": "deepseek"
+   "modelDisplayName": "Gemini 3.8 Flash (High)",
+   "modelOrganization": "google"
   }
  ]
 }

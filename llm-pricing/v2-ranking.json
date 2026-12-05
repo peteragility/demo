@@ -60,7 +60,7 @@
    "arena": "Claude Opus 5 (Max)"
   },
   "openai/gpt-6.1-terra": {
-   "rank": 16,
+   "rank": 17,
    "arena": "GPT-6.1 Terra (Max)"
   },
   "google/gemini-4-argon": {
@@ -95,21 +95,21 @@
    "rank": 28,
    "arena": "Muse Wonder (Max)"
   },
-  "tml/inkling": {
-   "rank": 29,
-   "arena": "Inkling 2 Small"
-  },
   "xai/grok-4.7": {
-   "rank": 30,
+   "rank": 29,
    "arena": "Grok 4.7 (xHigh)"
   },
-  "anthropic/claude-fable-5": {
-   "rank": 33,
-   "arena": "Claude Fable 5 (High)"
+  "tml/inkling": {
+   "rank": 30,
+   "arena": "Inkling 2 Small"
   },
   "qwen/qwen3.8-flash": {
-   "rank": 34,
+   "rank": 33,
    "arena": "Qwen3.8-Flash-Next"
+  },
+  "anthropic/claude-fable-5": {
+   "rank": 34,
+   "arena": "Claude Fable 5 (High)"
   },
   "zai/glm-5.3": {
    "rank": 36,
@@ -119,49 +119,45 @@
    "rank": 38,
    "arena": "Grok 4.6 (High)"
   },
-  "openai/gpt-5.6-sol": {
+  "amazon/ergo-1.0": {
    "rank": 39,
+   "arena": "Ergo"
+  },
+  "openai/gpt-5.6-sol": {
+   "rank": 40,
    "arena": "GPT-5.6 Sol (xHigh, Codex Harness)"
   },
   "zai/glm-5.3-flash": {
-   "rank": 40,
+   "rank": 42,
    "arena": "GLM-5.3-Flash"
   },
-  "amazon/ergo-1.0": {
-   "rank": 41,
-   "arena": "Ergo"
-  },
   "zai/glm-5.2": {
-   "rank": 42,
+   "rank": 43,
    "arena": "GLM-5.2 (Max)"
   },
   "anthropic/claude-haiku-5.5": {
-   "rank": 44,
+   "rank": 45,
    "arena": "Claude Haiku 5.5 (High)"
   },
   "qwen/qwen3.8-27b": {
-   "rank": 45,
+   "rank": 46,
    "arena": "Qwen3.8-27B"
   },
   "google/gemini-3.7-flash": {
-   "rank": 46,
-   "arena": "Gemini 3.7 Flash (High)"
-  },
-  "minimax/minimax-m3": {
    "rank": 47,
-   "arena": "MiniMax-M3.1-Flash"
+   "arena": "Gemini 3.7 Flash (High)"
   },
   "meta/muse-ember": {
    "rank": 48,
    "arena": "Muse Ember (Max)"
   },
-  "google/gemini-3.8-flash": {
+  "minimax/minimax-m3": {
    "rank": 49,
-   "arena": "Gemini 3.8 Flash (High)"
+   "arena": "MiniMax-M3.1-Flash"
   },
-  "deepseek/deepseek-v4-flash": {
+  "google/gemini-3.8-flash": {
    "rank": 50,
-   "arena": "DeepSeek-V4-Flash (High)"
+   "arena": "Gemini 3.8 Flash (High)"
   }
  }
 }
