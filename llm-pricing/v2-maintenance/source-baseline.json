@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "checked_at": "2026-12-05",
+ "checked_at": "2026-12-06",
  "acknowledged_lifecycle": [
   "deepseek/deepseek-v4-flash|databricks|retirement|2026-11-05",
   "deepseek/deepseek-v4-pro|databricks|retirement|2026-10-30",
@@ -3594,7 +3594,7 @@
   "api-west-openai-data-residency": {
    "url": "https://developers.openai.com/api/docs/guides/data-residency.md",
    "kind": "markdown",
-   "digest": "6686d5791274040b19ab666a4726cfddbc02f925c2c224b933e96df6a62b761c",
+   "digest": "87e4cb9743f82f417948cce955bfeb961cef6e852d11405635d7076b4e13577c",
    "records": [
     "item: {\"heading\":\"/v1/chat/completions\",\"text\":\"Cannot set store=true in non-US regions.\"}",
     "item: {\"heading\":\"/v1/chat/completions\",\"text\":\"[Extended prompt caching](https://developers.openai.com/api/docs/guides/prompt-caching#prompt-cache-retention) in regions that do not support Regional processing may require that OpenAI process and temporarily store Customer Content outside of the Region to deliver the services.\"}",
@@ -3625,7 +3625,9 @@
     "table: {\"cells\":[\"`/v1/files`\",\"Files\",\"All listed regions\",\"None\",\"Service-level support\",\"None\",\"—\"],\"heading\":\"API Endpoint, tool and model support\"}",
     "table: {\"cells\":[\"`/v1/fine_tuning/jobs`\",\"Fine-tuning\",\"All listed regions\",\"United States, Europe (EEA + Switzerland)\",\"`gpt-4o-2024-08-06`, `gpt-4o-mini-2024-07-18`, `gpt-4.1-2025-04-14`, `gpt-4.1-mini-2025-04-14`\",\"None\",\"—\"],\"heading\":\"API Endpoint, tool and model support\"}",
     "table: {\"cells\":[\"`/v1/images/edits`\",\"Images\",\"All listed regions\",\"United States, Europe (EEA + Switzerland)\",\"`gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2`\",\"None\",\"—\"],\"heading\":\"API Endpoint, tool and model support\"}",
+    "table: {\"cells\":[\"`/v1/images/edits`\",\"Images\",\"United States\",\"United States\",\"`gpt-image-2.6-sunburst`, `gpt-image-2.6-flare`\",\"None\",\"—\"],\"heading\":\"API Endpoint, tool and model support\"}",
     "table: {\"cells\":[\"`/v1/images/generations`\",\"Images\",\"All listed regions\",\"United States, Europe (EEA + Switzerland)\",\"`gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2`\",\"None\",\"—\"],\"heading\":\"API Endpoint, tool and model support\"}",
+    "table: {\"cells\":[\"`/v1/images/generations`\",\"Images\",\"United States\",\"United States\",\"`gpt-image-2.6-sunburst`, `gpt-image-2.6-flare`\",\"None\",\"—\"],\"heading\":\"API Endpoint, tool and model support\"}",
     "table: {\"cells\":[\"`/v1/live/sessions`\",\"GPT-Live\",\"United States, Europe (EEA + Switzerland)\",\"United States, Europe (EEA + Switzerland)\",\"`gpt-live-1`, `gpt-live-1.1`\",\"None\",\"—\"],\"heading\":\"API Endpoint, tool and model support\"}",
     "table: {\"cells\":[\"`/v1/moderations` (CSAM classifier)\",\"Moderation\",\"Not specified\",\"Not specified\",\"`omni-moderation-csam-latest`\",\"—\",\"Available to approved organizations. Regional processing coverage is not specified for this model.\"],\"heading\":\"API Endpoint, tool and model support\"}",
     "table: {\"cells\":[\"`/v1/moderations`\",\"Moderation\",\"All listed regions\",\"United States, Europe (EEA + Switzerland)\",\"`omni-moderation-latest`\",\"None\",\"—\"],\"heading\":\"API Endpoint, tool and model support\"}",
@@ -8361,7 +8363,7 @@
   "aws-model-cards": {
    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/toc-contents.json",
    "kind": "aws-toc",
-   "digest": "2a7d4a2d3aea8aedd325d4498bb6ed1d83f5fc1465396d843e3c4a65696dbfa9",
+   "digest": "0823a5bb23593b1a00db7bedee94c3f19543861337834336d2ba7b402a3ba556",
    "records": [
     "card: Amazon Ergo License FAQs | model-card-amazon-ergo-1-0-license.html",
     "card: Amazon Ergo-1.0 | model-card-amazon-ergo-1-0.html",
@@ -8405,6 +8407,7 @@
     "card: GLM 4.7 | model-card-zai-glm-4-7.html",
     "card: GLM 5 | model-card-zai-glm-5.html",
     "card: GLM 5.3 | model-card-zai-glm-5-3.html",
+    "card: GLM 5.4 | model-card-zai-glm-5-4.html",
     "card: GPT OSS Safeguard 120B | model-card-openai-gpt-oss-safeguard-120b.html",
     "card: GPT OSS Safeguard 20B | model-card-openai-gpt-oss-safeguard-20b.html",
     "card: GPT-5.4 | model-card-openai-gpt-54.html",
