@@ -4,13 +4,13 @@
 <script src="../assets/site-analytics.js" defer></script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AWS re:Invent 2026 for Databricks — Key data announcements, with the Databricks angle</title>
+<title>AWS re:Invent 2026 for Databricks — Data, AI gateway and model announcements, with the Databricks angle</title>
 <link rel="canonical" href="https://peteragility.github.io/demo/aws-reinvent-2026/">
-<meta name="description" content="The AWS re:Invent 2026 data and analytics announcements that touch Databricks: Aurora branching and data groups, PostgreSQL to S3 Tables, Athena on DuckDB, AWS Context, System Tables, Data Grants and Glue catalog discovery of Unity Catalog. Status, dates and the Databricks angle for each. Compiled 2026-12-05.">
+<meta name="description" content="The AWS re:Invent 2026 data and AI announcements that touch Databricks: Amazon Bedrock Gateway and smart routing versus Unity Gateway, Amazon Ergo open weights, Claude Managed Agents on Bedrock, Aurora branching and data groups, PostgreSQL to S3 Tables, Athena on DuckDB, AWS Context, System Tables, Data Grants and Glue catalog discovery of Unity Catalog. Status, dates and the Databricks angle for each. Updated 2026-12-05.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Peter’s Demo Lab">
 <meta property="og:title" content="AWS re:Invent 2026 for Databricks">
-<meta property="og:description" content="Key AWS data announcements from re:Invent 2026, each with its status and what it means for Databricks.">
+<meta property="og:description" content="Key AWS data and AI announcements from re:Invent 2026, from Bedrock Gateway and Amazon Ergo to Aurora branching, each with its status and what it means for Databricks.">
 <meta property="og:url" content="https://peteragility.github.io/demo/aws-reinvent-2026/">
 <meta property="og:image" content="https://peteragility.github.io/demo/assets/demo-preview.png">
 <meta property="og:image:width" content="1200">
@@ -70,19 +70,20 @@ footer{border-top:1px solid var(--line);padding:22px 24px 40px;font-size:13px;co
 <div class="inner">
 <div class="kicker">AWS re:Invent 2026 · 30 Nov – 4 Dec 2026 · Las Vegas</div>
 <h1>AWS re:Invent 2026 for Databricks</h1>
-<p class="tagline">The database and analytics announcements from AWS that touch the Databricks platform: what shipped, at what stage, and what it means for Lakebase, the lakehouse and Unity Catalog.</p>
-<p class="meta">Compiled 5 Dec 2026 from AWS What's New posts and keynote recaps · <a href="../">Demo home</a> · <a href="#sources">Sources</a></p>
+<p class="tagline">The data, AI gateway and model announcements from AWS that touch the Databricks platform: what shipped, at what stage, and what it means for Lakebase, the lakehouse, Unity Catalog and Unity Gateway.</p>
+<p class="meta">Compiled 5 Dec 2026, updated 5 Dec 2026 with the CEO keynote launches · <a href="../">Demo home</a> · <a href="#sources">Sources</a></p>
 </div>
 </header>
 <main>
 
 <section id="takeaways" aria-labelledby="tldr-h">
-<h2 id="tldr-h">Three takeaways</h2>
-<p class="lede">AWS spent its Data &amp; AI keynote rebuilding the database layer for AI agents. Almost every launch lands on ground Databricks already occupies, which makes the week a useful map of where the two platforms now overlap.</p>
+<h2 id="tldr-h">Four takeaways</h2>
+<p class="lede">AWS spent its CEO keynote turning model access and agent governance into managed services, and its Data &amp; AI keynote rebuilding the database layer for those agents. Almost every launch lands on ground Databricks already occupies, which makes the week a useful map of where the two platforms now overlap.</p>
 <div class="tldr">
 <ul>
 <li><b>AWS validated Postgres branching as infrastructure.</b> Aurora PostgreSQL branching and data groups are previews; Lakebase branching has been GA, with 500 copy-on-write branches per project, and connects each branch to Unity Catalog and the lakehouse.</li>
 <li><b>Analytics is consolidating on open table formats.</b> Aurora-to-S3 Tables replication, System Tables and Athena on DuckDB all standardise on Iceberg in S3 Tables. Lakehouse data reaches the same engines through UniForm, without a second copy.</li>
+<li><b>AWS built a gateway in front of the models, and it looks like Unity Gateway.</b> Amazon Bedrock Gateway and smart routing are a gated preview: per-user dollar limits, external providers, fallbacks and automatic routing inside a model family. Unity Gateway already ships budgets, rate limits, fallbacks and Smart Routing; the details differ, so the comparison is feature by feature, not headline by headline.</li>
 <li><b>The governance contest moved to the semantic layer.</b> AWS Context is GA with Databricks catalog connectors in preview, and Glue can now discover Unity Catalog. AWS is reading Databricks metadata; the business definitions still live where they are governed.</li>
 </ul>
 </div>
@@ -97,6 +98,7 @@ footer{border-top:1px solid var(--line);padding:22px 24px 40px;font-size:13px;co
 <button type="button" data-filter="lakehouse" aria-pressed="false">Lakehouse &amp; analytics</button>
 <button type="button" data-filter="governance" aria-pressed="false">Governance</button>
 <button type="button" data-filter="catalog" aria-pressed="false">Catalog &amp; agents</button>
+<button type="button" data-filter="models" aria-pressed="false">Models &amp; compute</button>
 </div>
 <div class="grid">
 
@@ -114,7 +116,7 @@ footer{border-top:1px solid var(--line);padding:22px 24px 40px;font-size:13px;co
 <article class="card" data-theme="lakebase" id="data-groups">
 <span class="pill pill-prev">Preview</span> <span class="date">2 Dec 2026</span>
 <h3>Aurora Data Groups</h3>
-<p>Multi-tenancy inside one Aurora PostgreSQL cluster. Each tenant is a data group with its own KMS key and independent restore, and a data group can move to another cluster in seconds without application changes. More than 1,000 data groups per cluster. The preview runs on PostgreSQL 19 beta in the RDS preview environment.</p>
+<p>Multi-tenancy inside one Aurora PostgreSQL cluster. Each tenant is a data group with its own KMS key and independent restore, and a data group can move to another cluster in seconds without application changes. More than 1,000 data groups per cluster. The preview runs on PostgreSQL 19 beta in the RDS preview environment. A sibling preview, database cluster groups for Aurora MySQL, operates many clusters as one group with coordinated upgrades and point-in-time restore; PostgreSQL support is listed as coming soon.</p>
 <span class="label">Why it matters for Databricks</span>
 <p class="why">Per-tenant keys and tenant-level restore on a shared cluster are new in Aurora. Lakebase does not have a direct per-tenant key equivalent, so treat this as a real SaaS differentiator for AWS rather than a parity claim.</p>
 <span class="label">How to talk about it</span>
@@ -188,15 +190,70 @@ footer{border-top:1px solid var(--line);padding:22px 24px 40px;font-size:13px;co
 <p class="src">Sources: <a href="https://builder.aws.com/content/3MxF6Q3oUMigIelb03zsXYkaIxB/aws-reinvent-2026-data-and-ai-keynote-what-was-announced">Data &amp; AI keynote recap</a> · <a href="https://www.investing.com/news/transcripts/aws-at-reinvent-2026-data-becomes-the-ai-battleground-93CH-5062392">Keynote transcript excerpt</a></p>
 </article>
 
+<article class="card" data-theme="governance" id="bedrock-gateway">
+<span class="pill pill-prev">Gated preview</span> <span class="date">1 Dec 2026</span>
+<h3>Amazon Bedrock Gateway and smart routing</h3>
+<p>A fully managed gateway between applications or coding tools and the models. You connect an identity provider such as Okta or Microsoft Entra ID, or use IAM. The gateway ties each request to a person or application, controls which models each user and group can call, and enforces daily, weekly or monthly dollar limits; a request is stopped before it reaches a model once the limit is hit. Administrators can set fallback models and share one gateway across accounts. Requests are recorded to your own S3 bucket with caller, model and cost, with CloudWatch, OpenTelemetry and CloudTrail for observability. Supported external providers are reachable through the same gateway with your own credentials. Smart routing sends each request to the best-fit model inside a family, can run in shadow mode on live traffic first, and in the preview works with Anthropic and OpenAI models. AWS states comparable quality at 40 to 50% lower inference cost than always using the most capable model; that is an AWS figure.</p>
+<span class="label">Why it matters for Databricks</span>
+<p class="why">This is the closest AWS has come to Unity Gateway. Both put access control, budgets, fallbacks and model routing in front of pay-per-token and external models. Databricks has rate limits per user and group, traffic splitting and fallbacks, budgets with near real-time blocking and per-user thresholds, inference tables, and Smart Routing, which is in Beta and today works with Claude Code.</p>
+<span class="label">How to talk about it</span>
+<p class="say">Compare honestly. AWS is ahead on identity-provider sign-in and a gateway shared across accounts; Databricks is ahead on what the gateway is attached to: Unity Catalog permissions on data, models, functions and MCP servers, with service policies for guardrails. Smart Routing is Beta on both sides, so sell routing as a roadmap conversation, not a feature.</p>
+<p class="src">Sources: <a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview">AWS What's New post</a> · <a href="https://docs.databricks.com/aws/en/ai-gateway/">Unity Gateway docs</a> · <a href="https://docs.databricks.com/aws/en/ai-gateway/budgets">Unity Gateway budgets</a></p>
+</article>
+
 <article class="card" data-theme="governance" id="agent-governance">
 <span class="pill pill-prev">Preview</span> <span class="date">1 Dec 2026</span>
-<h3>Agent identity, rules and spend limits on Bedrock</h3>
-<p>Agents get their own IAM identities, plain-language rules enforced outside the model, dollar spend limits and per-agent cost tracking. Amazon Bedrock Gateway is a gated preview that gives administrators model access controls and dollar limits by user, group or role. Most of these are previews.</p>
+<h3>Agent identity, rules and supply-chain checks</h3>
+<p>AWS Greenlight (preview) turns rules written in plain language into deterministic checks enforced outside the agent, deny by default, before each tool call runs; it is available for Kiro and as a plugin for Claude Code and Codex. AWS IAM for agents (preview) gives each agent or subagent its own verifiable identity that can be referenced in policies and audited in CloudTrail. AWS Continuum adds previews that screen open-source packages, agent skills and MCP servers before they are installed, and an inventory of agents running across AWS, Azure and Google Cloud.</p>
 <span class="label">Why it matters for Databricks</span>
-<p class="why">This is the governance layer for agents that Databricks provides through Unity Catalog service principals, model serving quotas, lineages and budgets. AWS is closing the gap on agent cost control and identity.</p>
+<p class="why">Databricks answers the first two with Unity Catalog: agents are registered models, tools are governed functions and MCP services, and service policies act on requests and responses. The third is new ground: AWS is policing the MCP servers and skills themselves before they reach an environment.</p>
 <span class="label">How to talk about it</span>
-<p class="say">Identity and budgets are table stakes. The differentiator is that Unity Catalog governs the data and the models the agent uses in one place, not only the gateway in front of a model.</p>
-<p class="src">Sources: <a href="https://www.ryzlabs.com/b/aws-reinvent-2026-ai-agents">RYZ Labs agent recap</a> · <a href="https://www.theneuron.ai/news/aws-wants-ai-agents-to-have-rules-they-cant-talk-their-way-around">The Neuron keynote summary</a></p>
+<p class="say">AWS checks what the agent is allowed to do. Unity Catalog also checks what the agent is allowed to see, row by row, table by table. For MCP supply-chain risk, the honest answer is that this is a control to add to the roadmap conversation, not a shipped equivalent.</p>
+<p class="src">Sources: <a href="https://versich.com/blog/aws-re-invent-2026-day-2-recap">Versich Day 2 recap</a> · <a href="https://docs.databricks.com/aws/en/ai-gateway/">Unity Gateway docs</a></p>
+</article>
+
+<article class="card" data-theme="models" id="ergo">
+<span class="pill pill-ga">GA on Bedrock</span> <span class="date">1 Dec 2026</span>
+<h3>Amazon Ergo, AWS's first open-weight model</h3>
+<p>A mixture-of-experts reasoning model built for software engineering and long agent tasks: 1.1 trillion parameters with 55 billion active per token, a 1 million-token context window and up to 128,000 output tokens, text in and text out. Released under the Amazon Ergo Open-Weights License, which allows commercial use, fine-tuning and modification, with weights on Hugging Face. On Bedrock it is listed at $1 per million input and $3 per million output tokens. AWS reports more than 400 output tokens per second on Trainium3 and up to 2,200 in a Turbo mode on Trainium3SR that is in limited preview. Benchmark claims, including first among US open-weight models on the seven coding benchmarks AWS reports, are Amazon's own.</p>
+<span class="label">Why it matters for Databricks</span>
+<p class="why">A US-originated open-weight model at commodity price changes the default for coding-agent traffic. Open-weight models can be served on Databricks Model Serving on your own endpoints; whether Ergo appears among the Databricks-served foundation models is a Databricks decision, not an AWS one.</p>
+<span class="label">How to talk about it</span>
+<p class="say">Treat Ergo as a line item in a Smart Routing comparison, not a rival platform. The question customers will ask is cost per completed task on their own repos, and that can be measured through Unity Gateway against Claude, GPT and GLM with one budget view.</p>
+<p class="src">Sources: <a href="https://www.aboutamazon.com/md/amazon-ergo">Amazon: Introducing Amazon Ergo</a> · <a href="https://versich.com/blog/aws-re-invent-2026-day-2-recap">Versich Day 2 recap</a></p>
+</article>
+
+<article class="card" data-theme="models" id="bedrock-agent-marketplace">
+<span class="pill pill-prev">Preview</span> <span class="date">1–2 Dec 2026</span>
+<h3>Bedrock as the agent marketplace: Claude Managed Agents, Claude on premises, GPT-6 Cyber</h3>
+<p>Claude Managed Agents for Amazon Bedrock (preview) is Anthropic's managed agent harness, operated and billed by AWS, for long-running agents that plan, write and run code and call tools. The agent's tools and code run in the customer's own AWS account, access follows existing IAM permissions, and AWS charges nothing beyond the models and resources used. It is listed in 14 regions and AWS labels it a beta service. Alongside it, AWS and Anthropic said Claude models can run inside AWS AI Factories, AWS-operated infrastructure in a customer's own data center. AWS also expanded its OpenAI partnership: GPT-6 Cyber on Bedrock for eligible customers and joint forward-deployed engineering.</p>
+<span class="label">Why it matters for Databricks</span>
+<p class="why">AWS is now the place where Anthropic's harness and OpenAI's models are bought and run, with the customer's AWS account as the sandbox. Databricks' agent story is different: agents built on governed data and evaluated against it, not a first-party frontier model.</p>
+<span class="label">How to talk about it</span>
+<p class="say">Managed agents run inside an account with IAM as the boundary. Ask what the agent is allowed to query and how its answers are evaluated against business data. Those are Unity Catalog, Genie and agent evaluation questions, and they sit above whichever harness the customer picks.</p>
+<p class="src">Sources: <a href="https://iacompa.com/news/anthropic-claude-managed-agents-amazon-bedrock-preview">Claude Managed Agents preview summary</a> · <a href="https://www.datastudios.org/post/claude-on-premises-aws-ai-factories-managed-agents-bedrock">Claude on premises via AWS AI Factories</a> · <a href="https://gpubrazil.com/en/blog/aws-reinvent-2026-announcements-agents-trainium.html">re:Invent 2026 keynote recap</a></p>
+</article>
+
+<article class="card" data-theme="models" id="silicon">
+<span class="pill pill-prev">Limited preview</span> <span class="date">1 Dec 2026</span>
+<h3>Trainium3SR, Trainium4 and EC2 P7</h3>
+<p>Trainium3SR pairs Trainium3, which handles the prompt, with an SRAM-based chip that generates the response token by token; AWS cites 2,200 output tokens per second for Ergo and plans to optimise more Bedrock models for it. Trainium4, due in the second half of 2027, now targets 10x the compute, 5x the memory bandwidth and 2x the memory capacity of Trainium3. EC2 P7 instances with NVIDIA Rubin GPUs are generally available in two US regions. AWS says Trainium serves most of Bedrock's traffic and that OpenAI has committed to 2 gigawatts of Trainium capacity from 2027.</p>
+<span class="label">Why it matters for Databricks</span>
+<p class="why">Cheaper inference is the input to cheaper agents. The sources for this page contain no Trainium or P7 announcement that names Databricks-managed compute, so treat this as AWS platform context.</p>
+<span class="label">How to talk about it</span>
+<p class="say">Inference price per token is dropping on every cloud. The spend that does not shrink is the unmanaged part: retries, runaway agents and duplicate calls, which is the budget and routing conversation.</p>
+<p class="src">Sources: <a href="https://gpubrazil.com/en/blog/aws-reinvent-2026-announcements-agents-trainium.html">re:Invent 2026 keynote recap</a> · <a href="https://versich.com/blog/aws-re-invent-2026-day-2-recap">Versich Day 2 recap</a></p>
+</article>
+
+<article class="card" data-theme="catalog" id="quick-ops-agent">
+<span class="pill pill-ga">GA</span> <span class="date">2 Dec 2026</span>
+<h3>AWS Quick Docs, Sheets and Slides, and AWS Ops Agent</h3>
+<p>AWS Quick gains document, spreadsheet and presentation editors in which a person and an agent edit the same file: Quick Docs in preview in December 2026, Sheets and Slides in January 2027, at no extra charge for Quick subscribers. AWS Ops Agent, the renamed AWS DevOps Agent, is generally available with network diagnostics, operations for AI workloads on Bedrock, AgentCore and SageMaker, FinOps, and mitigation plans executed step by step with approval in chat.</p>
+<span class="label">Why it matters for Databricks</span>
+<p class="why">Quick is AWS's business-user surface on AWS Context, so the free context graph now ends in documents and spreadsheets rather than dashboards. Ops Agent covers AWS AI services; Databricks workloads are not in the scope listed in the announcement.</p>
+<span class="label">How to talk about it</span>
+<p class="say">AWS Quick competes with office copilots. Genie and Databricks Assistant are data tools: they answer from governed tables and metrics with lineage back to Unity Catalog. That difference is worth stating before a demo.</p>
+<p class="src">Sources: <a href="https://builder.aws.com/content/3MxF6Q3oUMigIelb03zsXYkaIxB/aws-reinvent-2026-data-and-ai-keynote-what-was-announced">Data &amp; AI keynote recap</a> · <a href="https://aws.amazon.com/blogs/mt/aws-ops-agent-evolution-of-aws-devops-agent/">AWS Ops Agent announcement</a></p>
 </article>
 
 </div>
@@ -216,7 +273,12 @@ footer{border-top:1px solid var(--line);padding:22px 24px 40px;font-size:13px;co
 <tr><td>Glue discovery of Unity Catalog</td><td>Launched</td><td>Unity Catalog</td></tr>
 <tr><td>AWS System Tables</td><td>Launched</td><td>Unity Catalog system tables</td></tr>
 <tr><td>AWS Data Grants</td><td>In development, 2027 rollout</td><td>Unity Catalog grants, row filters, column masks</td></tr>
-<tr><td>Bedrock agent identity and limits</td><td>Mostly preview</td><td>Unity Catalog identities, budgets</td></tr>
+<tr><td>Amazon Bedrock Gateway and smart routing</td><td>Gated preview</td><td>Unity Gateway: budgets, rate limits, fallbacks, Smart Routing (Beta)</td></tr>
+<tr><td>Greenlight, IAM for agents, Continuum previews</td><td>Preview</td><td>Unity Catalog service policies, governed MCP</td></tr>
+<tr><td>Amazon Ergo open weights</td><td>GA on Bedrock; Turbo limited preview</td><td>Model Serving endpoints, Smart Routing comparison</td></tr>
+<tr><td>Claude Managed Agents, Claude on premises, GPT-6 Cyber</td><td>Preview</td><td>Agent evaluation, Genie, governed data</td></tr>
+<tr><td>Trainium3SR, Trainium4, EC2 P7</td><td>Limited preview; 2027; GA</td><td>Platform context</td></tr>
+<tr><td>AWS Quick Docs, Sheets, Slides; Ops Agent</td><td>Preview Dec 2026 and Jan 2027; GA</td><td>Genie, Databricks Assistant</td></tr>
 </tbody>
 </table>
 </div>
@@ -224,7 +286,7 @@ footer{border-top:1px solid var(--line);padding:22px 24px 40px;font-size:13px;co
 
 <section id="reading" aria-labelledby="reading-h">
 <h2 id="reading-h">How to read the week</h2>
-<p class="lede">Read together, the launches form one move: capabilities that teams used to build in the application layer, such as tenant isolation, analytics pipelines, permissions and business definitions, are being pushed down into AWS infrastructure. The gap AWS itself acknowledged is the workflow on top: a branch does not prove a migration is safe, and correct SQL does not prove a correct answer.</p>
+<p class="lede">Read together, the launches form one move: capabilities that teams used to build in the application layer, such as tenant isolation, analytics pipelines, permissions and business definitions, are being pushed down into AWS infrastructure. The CEO keynote made the same move one layer up: identity, budgets, routing and rules for agents became managed services in front of the models. The gap AWS itself acknowledged is the workflow on top: a branch does not prove a migration is safe, and correct SQL does not prove a correct answer.</p>
 <p class="note">This page is a personal briefing, not official Databricks positioning. Performance numbers are AWS's own. Preview features and dates can change; check the linked AWS pages before quoting them to a customer.</p>
 </section>
 
@@ -232,6 +294,10 @@ footer{border-top:1px solid var(--line);padding:22px 24px 40px;font-size:13px;co
 <h2 id="sources-h">Sources</h2>
 <ul class="sources">
 <li><a href="https://aws.amazon.com/about-aws/whats-new/2026/11/aws-expands-system-tables-20-services">AWS expands system tables to 20 AWS services</a>, AWS What's New, 29 Nov 2026</li>
+<li><a href="https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-bedrock-gateway-smart-routing-gated-preview">Amazon Bedrock Gateway and smart routing are now available in gated preview</a>, AWS What's New, 1 Dec 2026</li>
+<li><a href="https://www.aboutamazon.com/md/amazon-ergo">Introducing Amazon Ergo</a>, Amazon, 1 Dec 2026</li>
+<li><a href="https://versich.com/blog/aws-re-invent-2026-day-2-recap">AWS re:Invent 2026 Day 2 recap</a>, Versich</li>
+<li><a href="https://docs.databricks.com/aws/en/ai-gateway/">Unity Gateway</a> and <a href="https://docs.databricks.com/aws/en/ai-gateway/budgets">Unity Gateway budgets</a>, Databricks docs</li>
 <li><a href="https://builder.aws.com/content/3MxF6Q3oUMigIelb03zsXYkaIxB/aws-reinvent-2026-data-and-ai-keynote-what-was-announced">AWS re:Invent 2026 Data &amp; AI keynote: what was announced</a>, AWS Builder Center</li>
 <li><a href="https://builder.aws.com/content/3MviVYNbEE0ImYzzk0oYfEKGmVk/top-10-aws-reinvent-2026-launches-im-excited-about">Top 10 AWS re:Invent 2026 launches</a>, AWS Builder Center</li>
 <li><a href="https://query.farm/blog/aws-reinvent-2026-duckdb">AWS re:Invent 2026: a wider audience for DuckDB</a>, Query.Farm</li>
@@ -242,7 +308,7 @@ footer{border-top:1px solid var(--line);padding:22px 24px 40px;font-size:13px;co
 </ul>
 </section>
 </main>
-<footer><div class="inner">Peter's Demo Lab · Compiled 5 Dec 2026 from the sources above · <a href="../">Demo home</a></div></footer>
+<footer><div class="inner">Peter's Demo Lab · Compiled 5 Dec 2026 from the sources above, updated 5 Dec 2026 · <a href="../">Demo home</a></div></footer>
 <script>
 (()=>{const box=document.querySelector('.filters');if(!box)return;box.hidden=false;const cards=[...document.querySelectorAll('.card[data-theme]')];for(const button of box.querySelectorAll('button')){button.addEventListener('click',()=>{for(const other of box.querySelectorAll('button'))other.setAttribute('aria-pressed',other===button?'true':'false');const filter=button.dataset.filter;for(const card of cards)card.hidden=filter!=='all'&&card.dataset.theme!==filter;});}})();
 </script>
