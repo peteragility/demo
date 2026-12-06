@@ -1311,6 +1311,11 @@
   "vertex_partner": {
    "url": "https://cloud.google.com/model-garden/partner-models/pricing",
    "label": "Google Model Garden partner model pricing"
+  },
+  "aws_card_glm_5_4": {
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-zai-glm-5-4.html",
+   "label": "Bedrock GLM 5.4 model card",
+   "short": "model page"
   }
  },
  "platform_meta": {
@@ -1521,6 +1526,7 @@
   ]
  },
  "changes": [
+  "2026-12-07: GLM 5.4 (arena #16) added at its own published list price: Z.ai API and Amazon Bedrock Global CRIS $1.40 / $4.40 with $0.26 cache reads; US CRIS +10%.",
   "2026-12-05: Gemini 3.7 Flash on Databricks retires on 14 Jan 2027 (recommended replacement Gemini 4 Hydrogen) per the official retirement table; the supported-models page carries the notice. Inkling on Tinker: section heading rename only, prices unchanged (issue #73).",
   "2026-10-26: Databricks now prices Gemini 4 Argon at $2.5 / $12.5 per its DBU table, added by the daily check.",
   "2026-10-28: Claude Sonnet 5.5 on Databricks FMAPI: cache read $0.20 → $0.10, applied by the daily check from its official source.",
@@ -29094,6 +29100,247 @@
      "note": "Not in Alibaba Model Studio pricing.",
      "pricing_checked_at": null,
      "availability_checked_at": "2026-12-05",
+     "model_id": null,
+     "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
+    }
+   }
+  },
+  "zai/glm-5.4": {
+   "name": "GLM 5.4",
+   "short": "GLM 5.4",
+   "maker": "Z.ai",
+   "group": "oss",
+   "oss": true,
+   "ctx": "1M",
+   "about": "750B · text + image · reasoning always on",
+   "badges": [
+    "Added"
+   ],
+   "note": "Sold on Bedrock and the Z.ai API at the same list price; no Databricks price, so no Δ.",
+   "in": 1.4,
+   "out": 4.4,
+   "cache_read": 0.26,
+   "cache_write": null,
+   "unit": "USD/1M",
+   "platforms": {
+    "bedrock": {
+     "in": 1.4,
+     "out": 4.4,
+     "cache_read": 0.26,
+     "cache_write": 1.75,
+     "src": "aws_pricing_page",
+     "tier": "Global CRIS",
+     "model_id": "zai.glm-5.4",
+     "note": null,
+     "status": "priced",
+     "pricing_checked_at": "2026-12-07",
+     "availability_checked_at": "2026-12-07",
+     "comparison_scope": "global",
+     "service_tier": "standard",
+     "model_match": "confirmed",
+     "variants": [
+      {
+       "in": 2.45,
+       "out": 7.7,
+       "cache_read": 0.455,
+       "cache_write": 3.0625,
+       "label": "Global CRIS · Priority",
+       "comparison_scope": "global",
+       "service_tier": "priority",
+       "pricing_checked_at": "2026-12-07",
+       "endpoint": "Global CRIS",
+       "id": "variant-0",
+       "model_match": "confirmed",
+       "derived": "AWS pricing page rule: Priority is 75% above the Standard tier"
+      },
+      {
+       "in": 2.695,
+       "out": 8.47,
+       "cache_read": 0.5005,
+       "cache_write": 3.36875,
+       "label": "US CRIS · Priority",
+       "comparison_scope": "geographic",
+       "service_tier": "priority",
+       "pricing_checked_at": "2026-12-07",
+       "endpoint": "US CRIS",
+       "id": "variant-1",
+       "model_match": "confirmed",
+       "derived": "AWS pricing page rule: Priority is 75% above the Standard tier"
+      },
+      {
+       "in": 0.7,
+       "out": 2.2,
+       "cache_read": 0.13,
+       "cache_write": 0.875,
+       "label": "Global CRIS · Flex",
+       "comparison_scope": "global",
+       "service_tier": "flex",
+       "pricing_checked_at": "2026-12-07",
+       "endpoint": "Global CRIS",
+       "id": "variant-2",
+       "model_match": "confirmed",
+       "derived": "AWS pricing page rule: Flex is 50% below the Standard tier"
+      },
+      {
+       "in": 0.77,
+       "out": 2.42,
+       "cache_read": 0.143,
+       "cache_write": 0.9625,
+       "label": "US CRIS · Flex",
+       "comparison_scope": "geographic",
+       "service_tier": "flex",
+       "pricing_checked_at": "2026-12-07",
+       "endpoint": "US CRIS",
+       "id": "variant-3",
+       "model_match": "confirmed",
+       "derived": "AWS pricing page rule: Flex is 50% below the Standard tier"
+      }
+     ],
+     "model_id_checked_at": "2026-12-07",
+     "endpoint": "Global CRIS",
+     "endpoints": {
+      "checked_at": "2026-12-07",
+      "src": [
+       "aws_card_glm_5_4"
+      ],
+      "regions": [],
+      "hk": [
+       "none",
+       "No Bedrock endpoint in Hong Kong (ap-east-1)"
+      ],
+      "tw": [
+       "routed",
+       "Taipei (ap-east-2) through global cross-region inference only"
+      ],
+      "notes": [
+       [
+        "Access",
+        "Launched 4 Dec 2026; AWS says access is for eligible customers."
+       ],
+       [
+        "Residency",
+        "Cross-region inference only: US CRIS keeps processing in the US; no in-region processing."
+       ],
+       [
+        "Caching",
+        "Implicit and explicit caching; cache writes last at least 30 minutes; 1,024-token minimum per checkpoint."
+       ],
+       [
+        "Tiers",
+        "Priority and Flex prices follow AWS's stated rules (+75% / −50%); no published Batch support."
+       ]
+      ],
+      "ids": [
+       "global.zai.glm-5.4 (global inference profile)",
+       "us.zai.glm-5.4 (US geo inference profile)",
+       "zai.glm-5.4 (model)"
+      ],
+      "cache_write": "priced"
+     },
+     "url": "https://aws.amazon.com/bedrock/pricing/",
+     "regions_from_card": true
+    },
+    "official": {
+     "in": 1.4,
+     "out": 4.4,
+     "cache_read": 0.26,
+     "tier": "Z.ai API",
+     "note": "Cache storage free for a limited time.",
+     "src": "zai",
+     "status": "priced",
+     "model_id": null,
+     "model_match": "confirmed",
+     "comparison_scope": "global",
+     "service_tier": "standard",
+     "pricing_checked_at": "2026-12-07",
+     "availability_checked_at": "2026-12-07",
+     "url": "https://docs.z.ai/guides/overview/pricing",
+     "endpoint": "Z.ai API",
+     "cache_storage": 0,
+     "endpoints": {
+      "checked_at": "2026-12-07",
+      "src": [
+       "api_other_zai_pricing",
+       "api_other_zai_privacy"
+      ],
+      "regions": [
+       [
+        "APAC",
+        "in-region",
+        "Z.ai API",
+        "Singapore"
+       ]
+      ],
+      "hk": [
+       "none",
+       "No Hong Kong region or endpoint; Z.ai's API DPA says customer data is generally processed in Singapore"
+      ],
+      "tw": [
+       "none",
+       "No Taiwan region or endpoint; Z.ai's API DPA says customer data is generally processed in Singapore"
+      ],
+      "notes": [
+       [
+        "Residency",
+        "API DPA: customer data is generally processed in Singapore; API inputs and outputs are processed in real time and not stored."
+       ],
+       [
+        "Caching",
+        "Caching is implicit (automatic); new tokens bill at standard input price; cached-input storage is listed as 'Limited-time Free'."
+       ],
+       [
+        "Reasoning",
+        "Reasoning cannot be disabled (thinking.type only supports enabled); Z.ai recommends reasoning_effort max. Text, image, video and file input, 1M context, 128K max output."
+       ]
+      ],
+      "ids": [
+       "glm-5.4 (model ID)"
+      ],
+      "cache_write": "input-rate"
+     }
+    },
+    "databricks": {
+     "status": "unavailable",
+     "src": "dbx_models",
+     "note": "Not in the Databricks supported-models catalog; no DBU table row.",
+     "pricing_checked_at": null,
+     "availability_checked_at": "2026-12-07",
+     "model_id": null,
+     "url": "https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models"
+    },
+    "azure_foundry": {
+     "status": "unavailable",
+     "src": "azure",
+     "note": "Not in the Azure Foundry catalog, its Fireworks catalog or the retail prices.",
+     "pricing_checked_at": null,
+     "availability_checked_at": "2026-12-07",
+     "model_id": null,
+     "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability"
+    },
+    "fireworks": {
+     "status": "unavailable",
+     "src": "fireworks",
+     "note": "Not on Fireworks serverless pricing.",
+     "pricing_checked_at": null,
+     "availability_checked_at": "2026-12-07",
+     "model_id": null,
+     "url": "https://docs.fireworks.ai/serverless/pricing"
+    },
+    "gcloud": {
+     "status": "unavailable",
+     "src": "vertex",
+     "note": "Not in Vertex partner pricing.",
+     "pricing_checked_at": null,
+     "availability_checked_at": "2026-12-07",
+     "model_id": null,
+     "url": "https://cloud.google.com/model-garden/partner-models/pricing"
+    },
+    "alicloud": {
+     "status": "unavailable",
+     "src": "ali",
+     "note": "Not in Alibaba Model Studio pricing.",
+     "pricing_checked_at": null,
+     "availability_checked_at": "2026-12-07",
      "model_id": null,
      "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
     }

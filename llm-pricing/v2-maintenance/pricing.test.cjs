@@ -508,3 +508,26 @@ test('Databricks Gemini 4 Carbon / Hydrogen / Neon and DeepSeek 1017 are priced 
   close(published.models['qwen/qwen4-max'].platforms.fireworks.in, 1.5);
   close(M.resolveOffer(published.models['openai/gpt-5.6-sol'].platforms.official, {asOf: '2026-12-04'}).in, 5);
 });
+
+test('GLM 5.4 uses its own published Z.ai and Bedrock rates, with no Databricks delta source', () => {
+  const model = published.models['zai/glm-5.4'];
+  assert.ok(model, 'arena top-50 model must have its own offers');
+  const maker = M.resolveOffer(model.platforms.official, {asOf: '2026-12-07'});
+  close(maker.in, 1.4); close(maker.out, 4.4); close(maker.cache_read, 0.26);
+  assert.equal(model.platforms.official.endpoints.cache_write, 'input-rate', 'Z.ai bills new cache tokens at the input rate');
+  const bedrock = model.platforms.bedrock;
+  assert.equal(bedrock.model_id, 'zai.glm-5.4');
+  close(bedrock.in, 1.4); close(bedrock.out, 4.4); close(bedrock.cache_read, 0.26); close(bedrock.cache_write, 1.75);
+  for (const v of bedrock.variants) {
+    const geo = v.endpoint === 'US CRIS';
+    const [inp, out, read, write] = geo ? [1.54, 4.84, 0.286, 1.925] : [1.4, 4.4, 0.26, 1.75];
+    const factor = v.service_tier === 'priority' ? 1.75 : 0.5;
+    close(v.in, inp * factor); close(v.out, out * factor); close(v.cache_read, read * factor); close(v.cache_write, write * factor);
+    assert.equal(v.comparison_scope, geo ? 'geographic' : 'global');
+  }
+  assert.equal(bedrock.variants.length, 4);
+  assert.equal(bedrock.variants.some(v => v.service_tier === 'batch'), false);
+  for (const platform of ['databricks', 'azure_foundry', 'fireworks', 'gcloud', 'alicloud']) {
+    assert.equal(model.platforms[platform].status, 'unavailable', platform);
+  }
+});
