@@ -531,3 +531,46 @@ test('GLM 5.4 uses its own published Z.ai and Bedrock rates, with no Databricks 
     assert.equal(model.platforms[platform].status, 'unavailable', platform);
   }
 });
+
+test('Amazon Ergo 1.0 is offered on Databricks through Unity Gateway, with no inferred price', () => {
+  const cell = published.models['amazon/ergo-1.0'].platforms.databricks;
+  assert.equal(cell.status, 'unverified'); assert.equal(cell.available, true);
+  assert.equal(cell.in, undefined); assert.equal(cell.out, undefined); assert.equal(cell.pricing_checked_at, null);
+  assert.equal(cell.model_id, 'databricks-amazon-ergo-1-0');
+  assert.ok(cell.endpoints.ids.some(id => id.startsWith('system.ai.amazon-ergo-1-0')), 'Unity Gateway service name is listed');
+  assert.ok(cell.endpoints.regions.length >= 3, 'regions come from the official region tables');
+  assert.equal(cell.endpoints.notes.some(([kind]) => kind === 'Billing'), false, 'no DBU billing line without a published DBU price');
+  close(published.models['amazon/ergo-1.0'].platforms.bedrock.in, 1);
+});
+
+test('Qwen4 Max lists Singapore under both Alibaba deployment scopes at unchanged Global rates', () => {
+  for (const platform of ['official', 'alicloud']) {
+    const cell = published.models['qwen/qwen4-max'].platforms[platform];
+    close(cell.in, 1.413); close(cell.out, 4.24);
+    const scopes = cell.endpoints.regions.filter(r => r[3].includes('Singapore')).map(r => r[2]);
+    assert.deepEqual(scopes, ['International', 'Global'], platform);
+    close(cell.variants.find(v => v.endpoint === 'International (Singapore)').in, 1.5);
+  }
+});
+
+test('Claude Sonnet 5.5 Bedrock residency note and IDs follow the card-derived geo profiles', () => {
+  const e = published.models['anthropic/claude-sonnet-5.5'].platforms.bedrock.endpoints;
+  const profile = (scope, places) => e.regions.some(r => r[2] === scope && r[3] === places);
+  const note = e.notes.find(([kind]) => kind === 'Residency')[1];
+  for (const [short, scope, places] of [['jp', 'JP CRIS', 'Tokyo, Osaka'], ['au', 'AU CRIS', 'Sydney, Melbourne']]) {
+    const listed = profile(scope, places);
+    assert.equal(e.ids.some(id => id.startsWith(short + '.anthropic.claude-sonnet-5-5')), listed, short + ' inference profile');
+    assert.equal(note.includes(scope.slice(0, 2) + ' (' + places.replace(', ', '/') + ')'), listed, scope + ' in the residency note');
+  }
+});
+
+test('Alibaba cards list Singapore under the Global scope for Qwen4 Max, Qwen3.8 Flash and Qwen3.7 Plus', () => {
+  for (const [key, inp, out] of [['qwen/qwen4-max', 1.413, 4.24], ['qwen/qwen3.8-flash', 0.113, 0.382], ['qwen/qwen3.7-plus', 0.276, 1.101]]) {
+    for (const platform of ['official', 'alicloud']) {
+      const cell = published.models[key].platforms[platform];
+      close(cell.in, inp); close(cell.out, out);
+      const places = cell.endpoints.regions.filter(r => r[2] === 'Global').map(r => r[3]).join(' · ');
+      assert.ok(places.includes('Singapore'), key + ' Global scope lists Singapore');
+    }
+  }
+});

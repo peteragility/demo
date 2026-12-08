@@ -200,7 +200,8 @@ def dbx_endpoints(cell, found):
         notes.append(["Azure", "Azure Databricks provides access through ADI Services, provided by Databricks (†)."])
     if not found:
         notes.append(["Regions", "The endpoint is in the supported-models catalog but not yet in Databricks' region tables."])
-    notes.append(["Billing", "DBU list rate $0.07 per DBU; committed-use discounts lower it."])
+    if cell["status"] == "priced":  # an offered model with no published DBU price has no DBU billing line
+        notes.append(["Billing", "DBU list rate $0.07 per DBU; committed-use discounts lower it."])
     if cell["status"] == "priced":
         policy = "priced" if M_valid(cell.get("cache_write")) else "input-rate" if M_valid(cell.get("cache_read")) else "no-caching"
     else:

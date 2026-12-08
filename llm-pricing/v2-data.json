@@ -2112,7 +2112,7 @@
       "notes": [
        [
         "Residency",
-        "Geo profiles only US (with Canada) and EU; every APAC source, including Tokyo, is Global CRIS only."
+        "Geo profiles: US (with Canada), EU, JP (Tokyo/Osaka) and AU (Sydney/Melbourne); Seoul, Singapore and Taipei are global-only."
        ],
        [
         "In-region",
@@ -2122,6 +2122,7 @@
       "ids": [
        "anthropic.claude-sonnet-5-5 (model ID; bedrock-runtime + bedrock-mantle)",
        "us.anthropic.claude-sonnet-5-5 (US geo inference profile)",
+       "jp.anthropic.claude-sonnet-5-5 (JP geo inference profile)",
        "eu.anthropic.claude-sonnet-5-5 (EU geo inference profile)",
        "au.anthropic.claude-sonnet-5-5 (AU geo inference profile)",
        "global.anthropic.claude-sonnet-5-5 (global inference profile)",
@@ -25885,7 +25886,7 @@
      "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
      "endpoint": "Global",
      "endpoints": {
-      "checked_at": "2026-10-28",
+      "checked_at": "2026-12-09",
       "src": [
        "ali_ali_batch",
        "ali_ali_pricing",
@@ -25927,7 +25928,7 @@
         "APAC",
         "global",
         "Global",
-        "Hong Kong, Tokyo"
+        "Singapore, Hong Kong, Tokyo"
        ],
        [
         "APAC",
@@ -26059,7 +26060,7 @@
      "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
      "endpoint": "Global",
      "endpoints": {
-      "checked_at": "2026-10-28",
+      "checked_at": "2026-12-09",
       "src": [
        "ali_ali_batch",
        "ali_ali_pricing",
@@ -26101,7 +26102,7 @@
         "APAC",
         "global",
         "Global",
-        "Hong Kong, Tokyo"
+        "Singapore, Hong Kong, Tokyo"
        ],
        [
         "APAC",
@@ -26693,7 +26694,7 @@
         "APAC",
         "global",
         "Global",
-        "Hong Kong, Tokyo"
+        "Singapore, Hong Kong, Tokyo"
        ],
        [
         "APAC",
@@ -26723,7 +26724,7 @@
        ],
        [
         "Billing",
-        "Alias shows limited-time discounts, no end date: Global 20% off daytime, 60% off at night (22:00-08:00 UTC+8); other scopes 20% off."
+        "Alias shows limited-time discounts, no end date: Global 20% off daytime, 60% off at night (22:00-08:00 UTC+8); other scopes 20% off. Singapore's Global-scope row lists no discount."
        ],
        [
         "Residency",
@@ -26882,7 +26883,7 @@
         "APAC",
         "global",
         "Global",
-        "Hong Kong, Tokyo"
+        "Singapore, Hong Kong, Tokyo"
        ],
        [
         "APAC",
@@ -26912,7 +26913,7 @@
        ],
        [
         "Billing",
-        "Alias shows limited-time discounts, no end date: Global 20% off daytime, 60% off at night (22:00-08:00 UTC+8); other scopes 20% off."
+        "Alias shows limited-time discounts, no end date: Global 20% off daytime, 60% off at night (22:00-08:00 UTC+8); other scopes 20% off. Singapore's Global-scope row lists no discount."
        ],
        [
         "Residency",
@@ -31572,7 +31573,7 @@
      "note": "Published cache prices per million tokens: write $1.767 (5m) / $2.827 (1h), read $0.071.",
      "status": "priced",
      "pricing_checked_at": "2026-11-18",
-     "availability_checked_at": "2026-11-18",
+     "availability_checked_at": "2026-12-09",
      "comparison_scope": "global",
      "service_tier": "standard",
      "model_match": "confirmed",
@@ -31620,7 +31621,7 @@
      "model_id_checked_at": "2026-11-18",
      "endpoint": "Global",
      "endpoints": {
-      "checked_at": "2026-11-18",
+      "checked_at": "2026-12-09",
       "src": [
        "ali_ali_batch",
        "ali_ali_pricing",
@@ -31649,7 +31650,7 @@
         "APAC",
         "global",
         "Global",
-        "Hong Kong, Tokyo"
+        "Singapore, Hong Kong, Tokyo"
        ],
        [
         "APAC",
@@ -31669,7 +31670,7 @@
       "notes": [
        [
         "Caching",
-        "Published cache prices per million tokens: Global and Beijing write $1.767 (5m) / $2.827 (1h), explicit or implicit read $0.071; Singapore $1.875 / $3 / $0.075."
+        "Published cache prices per million tokens: Global and Beijing write $1.767 (5m) / $2.827 (1h), explicit or implicit read $0.071; Singapore International scope $1.875 / $3 / $0.075. Alibaba now describes Qwen4 Max cache writes as about 125% (5m) and 200% (1h) of the input price and lists exact cache prices only in the Bailian console; no separate cache price is published for Singapore's Global scope."
        ],
        [
         "Batch",
@@ -31677,7 +31678,7 @@
        ],
        [
         "Free quota",
-        "Singapore lists a 1-million-token free quota (90 days); Global scopes list none."
+        "Singapore's International scope lists a 1-million-token free quota (90 days); Global scopes list none."
        ]
       ],
       "ids": [
@@ -31699,7 +31700,7 @@
      "note": "Published cache prices per million tokens: write $1.767 (5m) / $2.827 (1h), read $0.071.",
      "status": "priced",
      "pricing_checked_at": "2026-11-18",
-     "availability_checked_at": "2026-11-18",
+     "availability_checked_at": "2026-12-09",
      "comparison_scope": "global",
      "service_tier": "standard",
      "model_match": "confirmed",
@@ -31747,7 +31748,7 @@
      "model_id_checked_at": "2026-11-18",
      "endpoint": "Global",
      "endpoints": {
-      "checked_at": "2026-11-18",
+      "checked_at": "2026-12-09",
       "src": [
        "ali_ali_batch",
        "ali_ali_pricing",
@@ -31776,7 +31777,7 @@
         "APAC",
         "global",
         "Global",
-        "Hong Kong, Tokyo"
+        "Singapore, Hong Kong, Tokyo"
        ],
        [
         "APAC",
@@ -31796,7 +31797,7 @@
       "notes": [
        [
         "Caching",
-        "Published cache prices per million tokens: Global and Beijing write $1.767 (5m) / $2.827 (1h), explicit or implicit read $0.071; Singapore $1.875 / $3 / $0.075."
+        "Published cache prices per million tokens: Global and Beijing write $1.767 (5m) / $2.827 (1h), explicit or implicit read $0.071; Singapore International scope $1.875 / $3 / $0.075. Alibaba now describes Qwen4 Max cache writes as about 125% (5m) and 200% (1h) of the input price and lists exact cache prices only in the Bailian console; no separate cache price is published for Singapore's Global scope."
        ],
        [
         "Batch",
@@ -31804,7 +31805,7 @@
        ],
        [
         "Free quota",
-        "Singapore lists a 1-million-token free quota (90 days); Global scopes list none."
+        "Singapore's International scope lists a 1-million-token free quota (90 days); Global scopes list none."
        ]
       ],
       "ids": [
@@ -33931,13 +33932,67 @@
      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html"
     },
     "databricks": {
-     "status": "unavailable",
+     "status": "unverified",
+     "available": true,
      "src": "dbx_models",
-     "note": "Not in the Databricks supported-models catalog.",
+     "note": "Listed in the Databricks supported-models catalog through Unity Gateway only; no Databricks DBU price is published for it.",
+     "model_id": "databricks-amazon-ergo-1-0",
+     "model_id_source": "dbx_models",
+     "model_id_checked_at": "2026-12-09",
      "pricing_checked_at": null,
-     "availability_checked_at": "2026-12-05",
-     "model_id": null,
-     "url": "https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models"
+     "availability_checked_at": "2026-12-09",
+     "url": "https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models",
+     "endpoints": {
+      "checked_at": "2026-12-09",
+      "src": [
+       "dbx_region",
+       "dbx_region_azure",
+       "dbx_region_gcp"
+      ],
+      "regions": [
+       [
+        "Americas",
+        "in-region",
+        "In-region",
+        "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+       ],
+       [
+        "Europe",
+        "global",
+        "Cross-geo",
+        "AWS Frankfurt, Ireland, London, Paris · GCP London, Frankfurt"
+       ],
+       [
+        "APAC",
+        "global",
+        "Cross-geo",
+        "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney · GCP Mumbai, Singapore"
+       ]
+      ],
+      "hk": [
+       "none",
+       "No Hong Kong region in Databricks' model-serving tables"
+      ],
+      "tw": [
+       "none",
+       "No Taiwan region in Databricks' model-serving tables"
+      ],
+      "notes": [
+       [
+        "Launch",
+        "Databricks serves this model through Amazon Bedrock. Pay-per-token only: input and output model tokens are free during the launch, while other Unity Gateway fees can apply; batch inference and provisioned throughput are not supported."
+       ],
+       [
+        "Residency",
+        "Cross-geo regions need cross-geography routing enabled; Databricks serves them based on GPU availability."
+       ]
+      ],
+      "ids": [
+       "system.ai.amazon-ergo-1-0 (Unity Gateway model service name; use it in requests)",
+       "databricks-amazon-ergo-1-0 (catalog endpoint; direct queries are not supported)"
+      ],
+      "cache_write": "not-listed"
+     }
     },
     "azure_foundry": {
      "status": "unavailable",
