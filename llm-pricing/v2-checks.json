@@ -1,221 +1,647 @@
 {
  "schema": 1,
- "checked_at": "2026-12-08",
+ "checked_at": "2026-12-09",
  "sources_checked": 125,
  "sources_failed": [],
  "sources_read": {
-  "dbx-models": "2026-12-08",
-  "dbx-oss": "2026-12-08",
-  "dbx-proprietary": "2026-12-08",
-  "dbx-retirement": "2026-12-08",
-  "openai-pricing": "2026-12-08",
-  "anthropic-pricing": "2026-12-08",
-  "anthropic-models": "2026-12-08",
-  "google-pricing": "2026-12-08",
-  "vertex-pricing": "2026-12-08",
-  "aws-prices": "2026-12-08",
-  "aws-marketplace": "2026-12-08",
-  "aws-openai-models": "2026-12-08",
-  "aws-gpt61": "2026-12-08",
-  "aws-gpt6sol": "2026-12-08",
-  "aws-gpt6luna": "2026-12-08",
-  "azure-prices": "2026-12-08",
-  "fireworks-pricing": "2026-12-08",
-  "fireworks-v4pro": "2026-12-08",
-  "fireworks-v4flash": "2026-12-08",
-  "fireworks-kimi27": "2026-12-08",
-  "xai-grok47": "2026-12-08",
-  "xai-grok46": "2026-12-08",
-  "aws-grok47": "2026-12-08",
-  "aws-grok46": "2026-12-08",
-  "deepseek-pricing": "2026-12-08",
-  "kimi-pricing": "2026-12-08",
-  "zai-pricing": "2026-12-08",
-  "alibaba-pricing": "2026-12-08",
-  "dbx-region-aws": "2026-12-08",
-  "dbx-region-azure": "2026-12-08",
-  "dbx-region-gcp": "2026-12-08",
-  "aws-kimi-k3": "2026-12-08",
-  "fireworks-modes": "2026-12-08",
-  "fireworks-us": "2026-12-08",
-  "alibaba-regions": "2026-12-08",
-  "azure-partners": "2026-12-08",
-  "minimax-pricing": "2026-12-08",
-  "mistral-card": "2026-12-08",
-  "ali-ali-batch": "2026-12-08",
-  "ali-ali-prime": "2026-12-08",
-  "api-other-deepseek-privacy": "2026-12-08",
-  "api-other-mistral-limits": "2026-12-08",
-  "api-other-mistral-pricing": "2026-12-08",
-  "api-other-mistral-priority": "2026-12-08",
-  "api-other-mistral-regional": "2026-12-08",
-  "api-other-moonshot-privacy": "2026-12-08",
-  "api-other-tml-privacy": "2026-12-08",
-  "api-other-tml-serverless-json": "2026-12-08",
-  "api-other-tml-tinker-pricing": "2026-12-08",
-  "api-other-zai-privacy": "2026-12-08",
-  "api-west-anthropic-countries": "2026-12-08",
-  "api-west-anthropic-fast": "2026-12-08",
-  "api-west-anthropic-pricing": "2026-12-08",
-  "api-west-anthropic-residency": "2026-12-08",
-  "api-west-google-regions": "2026-12-08",
-  "api-west-openai-countries": "2026-12-08",
-  "api-west-openai-m-gpt-6-1-sol": "2026-12-08",
-  "api-west-openai-your-data": "2026-12-08",
-  "api-west-openai-data-residency": "2026-12-08",
-  "api-west-xai-pricing": "2026-12-08",
-  "api-west-xai-regions": "2026-12-08",
-  "aws-card-claude-fable-5": "2026-12-08",
-  "aws-card-claude-fable-5-1": "2026-12-08",
-  "aws-card-claude-fable-5-2": "2026-12-08",
-  "aws-card-claude-opus-4-8": "2026-12-08",
-  "aws-card-claude-opus-4-7": "2026-12-08",
-  "aws-card-claude-opus-4-6": "2026-12-08",
-  "aws-card-claude-opus-5": "2026-12-08",
-  "aws-card-claude-opus-5-5": "2026-12-08",
-  "aws-card-claude-sonnet-5": "2026-12-08",
-  "aws-card-claude-sonnet-5-5": "2026-12-08",
-  "aws-card-gpt-5-4": "2026-12-08",
-  "aws-card-gpt-5-5": "2026-12-08",
-  "aws-card-gpt-5-6-luna": "2026-12-08",
-  "aws-card-gpt-5-6-sol": "2026-12-08",
-  "aws-card-gpt-5-6-terra": "2026-12-08",
-  "aws-card-gpt-6-astra": "2026-12-08",
-  "aws-endpoint-regions": "2026-12-08",
-  "az-anthropic-countries": "2026-12-08",
-  "az-aoai-pricing": "2026-12-08",
-  "az-deepseek-pricing": "2026-12-08",
-  "az-fw-pricing": "2026-12-08",
-  "az-learn-fireworks": "2026-12-08",
-  "az-learn-fireworks-faq": "2026-12-08",
-  "az-learn-partners": "2026-12-08",
-  "az-learn-region-support": "2026-12-08",
-  "az-learn-regions": "2026-12-08",
-  "az-mistral-pricing": "2026-12-08",
-  "fireworks-nexus": "2026-12-08",
-  "fw-fw-batch": "2026-12-08",
-  "fw-fw-m-inkling": "2026-12-08",
-  "fw-fw-residency": "2026-12-08",
-  "gcp-claude-fable-5": "2026-12-08",
-  "gcp-claude-fable-5-1": "2026-12-08",
-  "gcp-claude-fable-5-2": "2026-12-08",
-  "gcp-claude-opus-4-8": "2026-12-08",
-  "gcp-claude-opus-4-7": "2026-12-08",
-  "gcp-claude-opus-4-6": "2026-12-08",
-  "gcp-claude-opus-5": "2026-12-08",
-  "gcp-claude-opus-5-5": "2026-12-08",
-  "gcp-claude-sonnet-5": "2026-12-08",
-  "gcp-claude-sonnet-5-5": "2026-12-08",
-  "gcp-gemini-3-1-pro": "2026-12-08",
-  "gcp-gemini-3-6-flash": "2026-12-08",
-  "gcp-gemini-3-7-flash": "2026-12-08",
-  "gcp-gemini-3-8-flash": "2026-12-08",
-  "gcp-glm": "2026-12-08",
-  "gcp-glm-5-2": "2026-12-08",
-  "gcp-grok-4-6": "2026-12-08",
-  "gcp-grok-4-7": "2026-12-08",
-  "gcp-locations": "2026-12-08",
-  "aws-model-cards": "2026-12-08",
-  "aws-card-glm-5-3": "2026-12-08",
-  "aws-card-kimi-k31-highspeed": "2026-12-08",
-  "aws-pricing-page": "2026-12-08",
-  "gcp-gemini-4-argon": "2026-12-08",
-  "api-google-gemini-4-argon": "2026-12-08",
-  "gcp-deepseek-v4-1-flash": "2026-12-08",
-  "api-west-openai-m-gpt-6-1-terra": "2026-12-08",
-  "aws-card-gpt-6-1-terra": "2026-12-08",
-  "aws-card-gpt-6-2-astra": "2026-12-08",
-  "aws-card-gpt-6-2-sol": "2026-12-08",
-  "vertex-partner-pricing": "2026-12-08",
-  "aws-card-amazon-ergo-1-0": "2026-12-08",
-  "aws-card-glm-5-4": "2026-12-08"
+  "dbx-models": "2026-12-09",
+  "dbx-oss": "2026-12-09",
+  "dbx-proprietary": "2026-12-09",
+  "dbx-retirement": "2026-12-09",
+  "openai-pricing": "2026-12-09",
+  "anthropic-pricing": "2026-12-09",
+  "anthropic-models": "2026-12-09",
+  "google-pricing": "2026-12-09",
+  "vertex-pricing": "2026-12-09",
+  "aws-prices": "2026-12-09",
+  "aws-marketplace": "2026-12-09",
+  "aws-openai-models": "2026-12-09",
+  "aws-gpt61": "2026-12-09",
+  "aws-gpt6sol": "2026-12-09",
+  "aws-gpt6luna": "2026-12-09",
+  "azure-prices": "2026-12-09",
+  "fireworks-pricing": "2026-12-09",
+  "fireworks-v4pro": "2026-12-09",
+  "fireworks-v4flash": "2026-12-09",
+  "fireworks-kimi27": "2026-12-09",
+  "xai-grok47": "2026-12-09",
+  "xai-grok46": "2026-12-09",
+  "aws-grok47": "2026-12-09",
+  "aws-grok46": "2026-12-09",
+  "deepseek-pricing": "2026-12-09",
+  "kimi-pricing": "2026-12-09",
+  "zai-pricing": "2026-12-09",
+  "alibaba-pricing": "2026-12-09",
+  "dbx-region-aws": "2026-12-09",
+  "dbx-region-azure": "2026-12-09",
+  "dbx-region-gcp": "2026-12-09",
+  "aws-kimi-k3": "2026-12-09",
+  "fireworks-modes": "2026-12-09",
+  "fireworks-us": "2026-12-09",
+  "alibaba-regions": "2026-12-09",
+  "azure-partners": "2026-12-09",
+  "minimax-pricing": "2026-12-09",
+  "mistral-card": "2026-12-09",
+  "ali-ali-batch": "2026-12-09",
+  "ali-ali-prime": "2026-12-09",
+  "api-other-deepseek-privacy": "2026-12-09",
+  "api-other-mistral-limits": "2026-12-09",
+  "api-other-mistral-pricing": "2026-12-09",
+  "api-other-mistral-priority": "2026-12-09",
+  "api-other-mistral-regional": "2026-12-09",
+  "api-other-moonshot-privacy": "2026-12-09",
+  "api-other-tml-privacy": "2026-12-09",
+  "api-other-tml-serverless-json": "2026-12-09",
+  "api-other-tml-tinker-pricing": "2026-12-09",
+  "api-other-zai-privacy": "2026-12-09",
+  "api-west-anthropic-countries": "2026-12-09",
+  "api-west-anthropic-fast": "2026-12-09",
+  "api-west-anthropic-pricing": "2026-12-09",
+  "api-west-anthropic-residency": "2026-12-09",
+  "api-west-google-regions": "2026-12-09",
+  "api-west-openai-countries": "2026-12-09",
+  "api-west-openai-m-gpt-6-1-sol": "2026-12-09",
+  "api-west-openai-your-data": "2026-12-09",
+  "api-west-openai-data-residency": "2026-12-09",
+  "api-west-xai-pricing": "2026-12-09",
+  "api-west-xai-regions": "2026-12-09",
+  "aws-card-claude-fable-5": "2026-12-09",
+  "aws-card-claude-fable-5-1": "2026-12-09",
+  "aws-card-claude-fable-5-2": "2026-12-09",
+  "aws-card-claude-opus-4-8": "2026-12-09",
+  "aws-card-claude-opus-4-7": "2026-12-09",
+  "aws-card-claude-opus-4-6": "2026-12-09",
+  "aws-card-claude-opus-5": "2026-12-09",
+  "aws-card-claude-opus-5-5": "2026-12-09",
+  "aws-card-claude-sonnet-5": "2026-12-09",
+  "aws-card-claude-sonnet-5-5": "2026-12-09",
+  "aws-card-gpt-5-4": "2026-12-09",
+  "aws-card-gpt-5-5": "2026-12-09",
+  "aws-card-gpt-5-6-luna": "2026-12-09",
+  "aws-card-gpt-5-6-sol": "2026-12-09",
+  "aws-card-gpt-5-6-terra": "2026-12-09",
+  "aws-card-gpt-6-astra": "2026-12-09",
+  "aws-endpoint-regions": "2026-12-09",
+  "az-anthropic-countries": "2026-12-09",
+  "az-aoai-pricing": "2026-12-09",
+  "az-deepseek-pricing": "2026-12-09",
+  "az-fw-pricing": "2026-12-09",
+  "az-learn-fireworks": "2026-12-09",
+  "az-learn-fireworks-faq": "2026-12-09",
+  "az-learn-partners": "2026-12-09",
+  "az-learn-region-support": "2026-12-09",
+  "az-learn-regions": "2026-12-09",
+  "az-mistral-pricing": "2026-12-09",
+  "fireworks-nexus": "2026-12-09",
+  "fw-fw-batch": "2026-12-09",
+  "fw-fw-m-inkling": "2026-12-09",
+  "fw-fw-residency": "2026-12-09",
+  "gcp-claude-fable-5": "2026-12-09",
+  "gcp-claude-fable-5-1": "2026-12-09",
+  "gcp-claude-fable-5-2": "2026-12-09",
+  "gcp-claude-opus-4-8": "2026-12-09",
+  "gcp-claude-opus-4-7": "2026-12-09",
+  "gcp-claude-opus-4-6": "2026-12-09",
+  "gcp-claude-opus-5": "2026-12-09",
+  "gcp-claude-opus-5-5": "2026-12-09",
+  "gcp-claude-sonnet-5": "2026-12-09",
+  "gcp-claude-sonnet-5-5": "2026-12-09",
+  "gcp-gemini-3-1-pro": "2026-12-09",
+  "gcp-gemini-3-6-flash": "2026-12-09",
+  "gcp-gemini-3-7-flash": "2026-12-09",
+  "gcp-gemini-3-8-flash": "2026-12-09",
+  "gcp-glm": "2026-12-09",
+  "gcp-glm-5-2": "2026-12-09",
+  "gcp-grok-4-6": "2026-12-09",
+  "gcp-grok-4-7": "2026-12-09",
+  "gcp-locations": "2026-12-09",
+  "aws-model-cards": "2026-12-09",
+  "aws-card-glm-5-3": "2026-12-09",
+  "aws-card-kimi-k31-highspeed": "2026-12-09",
+  "aws-pricing-page": "2026-12-09",
+  "gcp-gemini-4-argon": "2026-12-09",
+  "api-google-gemini-4-argon": "2026-12-09",
+  "gcp-deepseek-v4-1-flash": "2026-12-09",
+  "api-west-openai-m-gpt-6-1-terra": "2026-12-09",
+  "aws-card-gpt-6-1-terra": "2026-12-09",
+  "aws-card-gpt-6-2-astra": "2026-12-09",
+  "aws-card-gpt-6-2-sol": "2026-12-09",
+  "vertex-partner-pricing": "2026-12-09",
+  "aws-card-amazon-ergo-1-0": "2026-12-09",
+  "aws-card-glm-5-4": "2026-12-09"
  },
  "pending_general": [
+  {
+   "source": "fireworks-pricing",
+   "url": "https://docs.fireworks.ai/serverless/pricing",
+   "risk": "high",
+   "reason": "a price, rate, multiplier or context limit changed",
+   "added": [
+    "table: {\"cells\":[\"Model\",\"Standard\",\"Priority\"],\"heading\":\"Specialized Model Inference on Serverless\"}",
+    "table: {\"cells\":[\"Muse Glimmer 30B\",\"$0.35 / $0.04 / $1.50\",\"$0.525 / $0.06 / $2.25\"],\"heading\":\"Specialized Model Inference on Serverless\"}"
+   ],
+   "removed": [],
+   "added_all": [
+    "table: {\"cells\":[\"Model\",\"Standard\",\"Priority\"],\"heading\":\"Specialized Model Inference on Serverless\"}",
+    "table: {\"cells\":[\"Muse Glimmer 30B\",\"$0.35 / $0.04 / $1.50\",\"$0.525 / $0.06 / $2.25\"],\"heading\":\"Specialized Model Inference on Serverless\"}"
+   ],
+   "removed_all": [],
+   "baseline_digest": "ecc5b68d08d3b154f56599702cd7965f26a97fe5a235eddf64acfad783782a1e"
+  },
   {
    "source": "alibaba-pricing",
    "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
    "risk": "high",
    "reason": "a price, rate, multiplier or context limit and a region or its availability changed",
    "added": [
-    "table: {\"cells\":[\"1080P\",\"$0.152639/ s\",\"$0.254399/ s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / China (Beijing)\"}",
-    "table: {\"cells\":[\"1080P\",\"$0.152639/ s\",\"$0.254399/ s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Germany (Frankfurt)\"}",
-    "table: {\"cells\":[\"1080P\",\"$0.152639/ s\",\"$0.254399/ s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Hong Kong (China)\"}",
-    "table: {\"cells\":[\"1080P\",\"$0.152639/ s\",\"$0.254399/ s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Japan (Tokyo)\"}",
-    "table: {\"cells\":[\"1080P\",\"$0.152639/ s\",\"$0.254399/ s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / United States (Virginia)\"}",
-    "table: {\"cells\":[\"1080P\",\"$0.165025/ s\",\"$0.165025/ s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / China (Beijing)\"}",
-    "table: {\"cells\":[\"1080P\",\"$0.165025/ s\",\"$0.165025/ s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Germany (Frankfurt)\"}",
-    "table: {\"cells\":[\"1080P\",\"$0.165025/ s\",\"$0.165025/ s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Hong Kong (China)\"}",
-    "table: {\"cells\":[\"1080P\",\"$0.165025/ s\",\"$0.165025/ s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Japan (Tokyo)\"}",
-    "table: {\"cells\":[\"1080P\",\"$0.165025/ s\",\"$0.165025/ s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / United States (Virginia)\"}",
-    "table: {\"cells\":[\"1080P\",\"$0.168/ s\",\"$0.28/ s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Singapore\"}",
-    "table: {\"cells\":[\"1080P\",\"$0.2/ s\",\"$0.2/ s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Singapore\"}"
+    "notice: Context cache enjoys discounts",
+    "notice: Context cache is offered at a discount",
+    "notice: Factors that affect billing: If the model supports Batch calls, the unit prices of its input and output tokens are both billed at 50% of the real-time inference price; if the model supports context cache, only input tokens enjoy discounts. The two cannot take effect at the same time.",
+    "notice: Factors that affect billing: If the model supports context cache, only input tokens are eligible for discounts.",
+    "notice: Note Some models support context cache (explicit cache and implicit cache). Input tokens that hit the cache and tokens used to create an explicit cache are billed at unit prices different from standard input (for example, explicit cache creation is billed at 125% of the standard input unit price, and cache hits are billed at 10%). The input unit prices in the price tables of this article do not include cache prices. For the billing rules, unit price discounts, and supported models of caching, see Context cache.",
+    "notice: Note The following table shows the Original prices. Some models offer limited-time time-based discounts (see the label next to the price). Off-peak hours are from 22:00 to 8:00 the next day in UTC+8, and all other hours are Peak, subject to the billing time.",
+    "notice: Note The limited-time discounts shown in the table are for reference only; actual discounts are subject to your bills.",
+    "notice: Note This article only shows the original model invocation prices. Go to the Model Studio console to view promotional offers. Actual discounts are subject to your bills.",
+    "notice: Note This model is about to be deprecated. For more information, see the deprecation notice.",
+    "notice: Original $0.276 (limited-time 20% discount)",
+    "notice: Original $0.276 (limited-time off-peak 60% discount) Peak 20% discount",
+    "notice: Original $0.4 (limited-time 20% discount)"
    ],
-   "removed": [],
+   "removed": [
+    "notice: Billing factors: If the model supports context cache, only input tokens are eligible for the discount.",
+    "notice: Context cache enjoys a discount",
+    "notice: Context cache offers a discount",
+    "notice: Factors that affect billing: If the model supports Batch calls, the unit prices of both input and output tokens are billed at 50% of the real-time inference price; if the model supports context caching, only input tokens enjoy a discount. The two cannot take effect at the same time.",
+    "notice: Note Some models support context caching (Explicit Cache and implicit cache). Input tokens that hit the cache and tokens used to create an Explicit Cache are billed at unit prices different from standard input (for example, Explicit Cache creation is billed at 125% of the standard input unit price, and cache hits are billed at 10%). The input unit prices in the price tables of this page do not include cache prices. For the billing rules, unit price discounts, and supported models of caching, see Context cache.",
+    "notice: Note The following table shows the original prices. Some models have limited-time off-peak discounts (see the label next to the price). Off-peak hours are 22:00 to 8:00 the next day in UTC+8, and all other hours are peak hours, based on the billing time.",
+    "notice: Note This model will be retired soon. For details, see the retirement notice.",
+    "notice: Note This page shows only the Original prices of model invocation. Go to the Model Studio console to view promotional offers; the actual discount is subject to the bill.",
+    "notice: Session Cache is eligible for a discount",
+    "notice: decision-model-preview (retires on December 14, 2026)",
+    "table: {\"cells\":[\"1080P\",\"$0.035838/ s\"],\"heading\":\"Video Generation / Wan-reference-to-video / China (Beijing)\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.0375/ s\"],\"heading\":\"Video Generation / Wan-reference-to-video / Singapore\"}"
+   ],
    "added_all": [
-    "table: {\"cells\":[\"1080P\",\"$0.152639/ s\",\"$0.254399/ s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / China (Beijing)\"}",
-    "table: {\"cells\":[\"1080P\",\"$0.152639/ s\",\"$0.254399/ s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Germany (Frankfurt)\"}",
-    "table: {\"cells\":[\"1080P\",\"$0.152639/ s\",\"$0.254399/ s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Hong Kong (China)\"}",
-    "table: {\"cells\":[\"1080P\",\"$0.152639/ s\",\"$0.254399/ s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Japan (Tokyo)\"}",
-    "table: {\"cells\":[\"1080P\",\"$0.152639/ s\",\"$0.254399/ s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / United States (Virginia)\"}",
-    "table: {\"cells\":[\"1080P\",\"$0.165025/ s\",\"$0.165025/ s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / China (Beijing)\"}",
-    "table: {\"cells\":[\"1080P\",\"$0.165025/ s\",\"$0.165025/ s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Germany (Frankfurt)\"}",
-    "table: {\"cells\":[\"1080P\",\"$0.165025/ s\",\"$0.165025/ s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Hong Kong (China)\"}",
-    "table: {\"cells\":[\"1080P\",\"$0.165025/ s\",\"$0.165025/ s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Japan (Tokyo)\"}",
-    "table: {\"cells\":[\"1080P\",\"$0.165025/ s\",\"$0.165025/ s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / United States (Virginia)\"}",
-    "table: {\"cells\":[\"1080P\",\"$0.168/ s\",\"$0.28/ s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Singapore\"}",
-    "table: {\"cells\":[\"1080P\",\"$0.2/ s\",\"$0.2/ s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Singapore\"}",
+    "notice: Context cache enjoys discounts",
+    "notice: Context cache is offered at a discount",
+    "notice: Factors that affect billing: If the model supports Batch calls, the unit prices of its input and output tokens are both billed at 50% of the real-time inference price; if the model supports context cache, only input tokens enjoy discounts. The two cannot take effect at the same time.",
+    "notice: Factors that affect billing: If the model supports context cache, only input tokens are eligible for discounts.",
+    "notice: Note Some models support context cache (explicit cache and implicit cache). Input tokens that hit the cache and tokens used to create an explicit cache are billed at unit prices different from standard input (for example, explicit cache creation is billed at 125% of the standard input unit price, and cache hits are billed at 10%). The input unit prices in the price tables of this article do not include cache prices. For the billing rules, unit price discounts, and supported models of caching, see Context cache.",
+    "notice: Note The following table shows the Original prices. Some models offer limited-time time-based discounts (see the label next to the price). Off-peak hours are from 22:00 to 8:00 the next day in UTC+8, and all other hours are Peak, subject to the billing time.",
+    "notice: Note The limited-time discounts shown in the table are for reference only; actual discounts are subject to your bills.",
+    "notice: Note This article only shows the original model invocation prices. Go to the Model Studio console to view promotional offers. Actual discounts are subject to your bills.",
+    "notice: Note This model is about to be deprecated. For more information, see the deprecation notice.",
+    "notice: Original $0.276 (limited-time 20% discount)",
+    "notice: Original $0.276 (limited-time off-peak 60% discount) Peak 20% discount",
+    "notice: Original $0.4 (limited-time 20% discount)",
+    "notice: Original $0.826 (limited-time 20% discount)",
+    "notice: Original $0.826 (limited-time off-peak 60% discount) Peak 20% discount",
+    "notice: Original $1.101 (limited-time 20% discount)",
+    "notice: Original $1.101 (limited-time off-peak 60% discount) Peak 20% discount",
+    "notice: Original $1.2 (limited-time 20% discount)",
+    "notice: Original $1.6 (limited-time 20% discount)",
+    "notice: Original $3.301 (limited-time 20% discount)",
+    "notice: Original $3.301 (limited-time off-peak 60% discount) Peak 20% discount",
+    "notice: Original $4.8 (limited-time 20% discount)",
+    "notice: Session Cache is offered at a discount",
+    "notice: The following table shows original prices. Some models offer limited-time off-peak discounts (see the labels next to the prices). Off-peak hours are from 22:00 to 8:00 the next day (UTC+8), and all other hours are Peak hours, based on the billing time.",
+    "notice: The limited-time discounts marked in the table are for reference only; actual discounts are subject to your bills.",
+    "table: {\"cells\":[\"1080P\",\"$0.035838/s\"],\"heading\":\"Video Generation / Wanx-I2V based on first frame / China (Beijing)\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.035838/s\"],\"heading\":\"Video Generation / Wanx-reference-to-video / China (Beijing)\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.0375/s\"],\"heading\":\"Video Generation / Wanx-I2V based on first frame / Singapore\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.0375/s\"],\"heading\":\"Video Generation / Wanx-reference-to-video / Singapore\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.068809/s\"],\"heading\":\"Video Generation / Wanx-I2V based on first and last frames / China (Beijing)\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.071676/s\"],\"heading\":\"Video Generation / Wanx-I2V based on first frame / China (Beijing)\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.071676/s\"],\"heading\":\"Video Generation / Wanx-reference-to-video / China (Beijing)\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.075/s\"],\"heading\":\"Video Generation / Wanx-I2V based on first frame / Singapore\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.075/s\"],\"heading\":\"Video Generation / Wanx-reference-to-video / Singapore\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.08/s\"],\"heading\":\"Video Generation / Aishi-I2V-Based on First Frame / Singapore\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.08/s\"],\"heading\":\"Video Generation / Aishi-I2V-Based on First and Last Frame / Singapore\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.08/s\"],\"heading\":\"Video Generation / Aishi-Reference-to-Video / Singapore\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.08/s\"],\"heading\":\"Video Generation / Aishi-T2V / Singapore\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.100347/s\"],\"heading\":\"Video Generation / Wanx-I2V based on first frame / China (Beijing)\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.103/ s\"],\"heading\":\"Video Generation / Aishi-I2V-Based on First Frame / Singapore\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.103/ s\"],\"heading\":\"Video Generation / Aishi-I2V-Based on First and Last Frame / Singapore\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.143353/s\"],\"heading\":\"Video Generation / Wan-Video Editing / China (Beijing)\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.143353/s\"],\"heading\":\"Video Generation / Wanx-I2V / China (Beijing)\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.143353/s\"],\"heading\":\"Video Generation / Wanx-I2V based on first frame / China (Beijing)\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.143353/s\"],\"heading\":\"Video Generation / Wanx-I2V based on first frame / Germany (Frankfurt)\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.143353/s\"],\"heading\":\"Video Generation / Wanx-I2V based on first frame / United States (Virginia)\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.143353/s\"],\"heading\":\"Video Generation / Wanx-reference-to-video / China (Beijing)\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.143353/s\"],\"heading\":\"Video Generation / Wanx-reference-to-video / Germany (Frankfurt)\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.143353/s\"],\"heading\":\"Video Generation / Wanx-reference-to-video / United States (Virginia)\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.145/s\"],\"heading\":\"Video Generation / Vidu-Reference-to-Video / Singapore\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.15/s\"],\"heading\":\"Video Generation / Vidu-Reference-to-Video / Singapore\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.15/s\"],\"heading\":\"Video Generation / Wan-Video Editing / Singapore\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.15/s\"],\"heading\":\"Video Generation / Wanx-I2V / Singapore\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.15/s\"],\"heading\":\"Video Generation / Wanx-I2V based on first frame / Singapore\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.15/s\"],\"heading\":\"Video Generation / Wanx-I2V based on first frame / United States (Virginia)\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.15/s\"],\"heading\":\"Video Generation / Wanx-reference-to-video / Singapore\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.168/s\",\"$0.28/s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Singapore\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.168/s\",\"$0.28/s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / United States (Virginia)\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.2/s\",\"$0.2/s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Singapore\"}",
+    "table: {\"cells\":[\"1080P\",\"0.152639 / s < / p > < / t d > < t d s t y l e = v e r t i c a l A l i g n: \\\" t o p \\\" > < p > 0.152639/s</p></td><td style={{verticalAlign: \\\"top\\\"}}><p> 0.152639/ s < / p >< / t d >< t d s t y l e = v er t i c a l A l i g n: \\\" t o p \\\" >< p > 0.254399/s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / China (Beijing)\"}",
+    "table: {\"cells\":[\"1080P\",\"0.152639 / s < / p > < / t d > < t d s t y l e = v e r t i c a l A l i g n: \\\" t o p \\\" > < p > 0.152639/s</p></td><td style={{verticalAlign: \\\"top\\\"}}><p> 0.152639/ s < / p >< / t d >< t d s t y l e = v er t i c a l A l i g n: \\\" t o p \\\" >< p > 0.254399/s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Germany (Frankfurt)\"}",
+    "table: {\"cells\":[\"1080P\",\"0.152639 / s < / p > < / t d > < t d s t y l e = v e r t i c a l A l i g n: \\\" t o p \\\" > < p > 0.152639/s</p></td><td style={{verticalAlign: \\\"top\\\"}}><p> 0.152639/ s < / p >< / t d >< t d s t y l e = v er t i c a l A l i g n: \\\" t o p \\\" >< p > 0.254399/s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Hong Kong (China)\"}",
+    "table: {\"cells\":[\"1080P\",\"0.152639 / s < / p > < / t d > < t d s t y l e = v e r t i c a l A l i g n: \\\" t o p \\\" > < p > 0.152639/s</p></td><td style={{verticalAlign: \\\"top\\\"}}><p> 0.152639/ s < / p >< / t d >< t d s t y l e = v er t i c a l A l i g n: \\\" t o p \\\" >< p > 0.254399/s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Japan (Tokyo)\"}",
+    "table: {\"cells\":[\"1080P\",\"0.152639 / s < / p > < / t d > < t d s t y l e = v e r t i c a l A l i g n: \\\" t o p \\\" > < p > 0.152639/s</p></td><td style={{verticalAlign: \\\"top\\\"}}><p> 0.152639/ s < / p >< / t d >< t d s t y l e = v er t i c a l A l i g n: \\\" t o p \\\" >< p > 0.254399/s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / United States (Virginia)\"}",
+    "table: {\"cells\":[\"1080P\",\"0.165025 / s < / p > < / t d > < t d s t y l e = v e r t i c a l A l i g n: \\\" t o p \\\" > < p > 0.165025/s</p></td><td style={{verticalAlign: \\\"top\\\"}}><p> 0.165025/ s < / p >< / t d >< t d s t y l e = v er t i c a l A l i g n: \\\" t o p \\\" >< p > 0.165025/s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / China (Beijing)\"}",
+    "table: {\"cells\":[\"1080P\",\"0.165025 / s < / p > < / t d > < t d s t y l e = v e r t i c a l A l i g n: \\\" t o p \\\" > < p > 0.165025/s</p></td><td style={{verticalAlign: \\\"top\\\"}}><p> 0.165025/ s < / p >< / t d >< t d s t y l e = v er t i c a l A l i g n: \\\" t o p \\\" >< p > 0.165025/s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Germany (Frankfurt)\"}",
+    "table: {\"cells\":[\"1080P\",\"0.165025 / s < / p > < / t d > < t d s t y l e = v e r t i c a l A l i g n: \\\" t o p \\\" > < p > 0.165025/s</p></td><td style={{verticalAlign: \\\"top\\\"}}><p> 0.165025/ s < / p >< / t d >< t d s t y l e = v er t i c a l A l i g n: \\\" t o p \\\" >< p > 0.165025/s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Hong Kong (China)\"}",
+    "table: {\"cells\":[\"1080P\",\"0.165025 / s < / p > < / t d > < t d s t y l e = v e r t i c a l A l i g n: \\\" t o p \\\" > < p > 0.165025/s</p></td><td style={{verticalAlign: \\\"top\\\"}}><p> 0.165025/ s < / p >< / t d >< t d s t y l e = v er t i c a l A l i g n: \\\" t o p \\\" >< p > 0.165025/s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Japan (Tokyo)\"}",
+    "table: {\"cells\":[\"1080P\",\"0.165025 / s < / p > < / t d > < t d s t y l e = v e r t i c a l A l i g n: \\\" t o p \\\" > < p > 0.165025/s</p></td><td style={{verticalAlign: \\\"top\\\"}}><p> 0.165025/ s < / p >< / t d >< t d s t y l e = v er t i c a l A l i g n: \\\" t o p \\\" >< p > 0.165025/s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / United States (Virginia)\"}",
     "table: {\"cells\":[\"2k\",\"$0.024754/image\"],\"heading\":\"Image Generation / Qwen Image Generation and Editing / Singapore\"}",
-    "table: {\"cells\":[\"720P\",\"$0.076319/ s\",\"$0.127199/ s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / China (Beijing)\"}",
-    "table: {\"cells\":[\"720P\",\"$0.076319/ s\",\"$0.127199/ s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Germany (Frankfurt)\"}",
-    "table: {\"cells\":[\"720P\",\"$0.076319/ s\",\"$0.127199/ s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Hong Kong (China)\"}",
-    "table: {\"cells\":[\"720P\",\"$0.076319/ s\",\"$0.127199/ s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Japan (Tokyo)\"}",
-    "table: {\"cells\":[\"720P\",\"$0.076319/ s\",\"$0.127199/ s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / United States (Virginia)\"}",
-    "table: {\"cells\":[\"720P\",\"$0.082513/ s\",\"$0.082513/ s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / China (Beijing)\"}",
-    "table: {\"cells\":[\"720P\",\"$0.082513/ s\",\"$0.082513/ s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Germany (Frankfurt)\"}",
-    "table: {\"cells\":[\"720P\",\"$0.082513/ s\",\"$0.082513/ s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Hong Kong (China)\"}",
-    "table: {\"cells\":[\"720P\",\"$0.082513/ s\",\"$0.082513/ s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Japan (Tokyo)\"}",
-    "table: {\"cells\":[\"720P\",\"$0.082513/ s\",\"$0.082513/ s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / United States (Virginia)\"}",
-    "table: {\"cells\":[\"720P\",\"$0.084/ s\",\"$0.14/ s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Singapore\"}",
-    "table: {\"cells\":[\"720P\",\"$0.1/ s\",\"$0.1/ s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Singapore\"}",
+    "table: {\"cells\":[\"2k\",\"$0.068761/image\"],\"heading\":\"Image Generation / Qwen Image Generation and Editing / Singapore\"}",
+    "table: {\"cells\":[\"32K<Token≤166K\",\"$0.860\",\"$3.154\"],\"heading\":\"Text Generation-Third-Party Models / GLM / China (Beijing)\"}",
+    "table: {\"cells\":[\"32K<Token≤200K\",\"$1.100\",\"$3.851\"],\"heading\":\"Text Generation-Third-Party Models / GLM / China (Beijing)\"}",
+    "table: {\"cells\":[\"32K<Token≤200K\",\"$1.100\",\"$3.851\"],\"heading\":\"Text Generation-Third-Party Models / GLM / Germany (Frankfurt)\"}",
+    "table: {\"cells\":[\"32K<Token≤200K\",\"$1.100\",\"$3.851\"],\"heading\":\"Text Generation-Third-Party Models / GLM / Japan (Tokyo)\"}",
+    "table: {\"cells\":[\"32K<Token≤200K\",\"$1.100\",\"$3.851\"],\"heading\":\"Text Generation-Third-Party Models / GLM / United States (Virginia)\"}",
+    "table: {\"cells\":[\"540P\",\"$0.032/ s\"],\"heading\":\"Video Generation / Aishi-I2V-Based on First Frame / Singapore\"}",
+    "table: {\"cells\":[\"540P\",\"$0.032/ s\"],\"heading\":\"Video Generation / Aishi-I2V-Based on First and Last Frame / Singapore\"}",
+    "table: {\"cells\":[\"540P\",\"$0.04/ s\"],\"heading\":\"Video Generation / Aishi-I2V-Based on First Frame / Singapore\"}",
+    "table: {\"cells\":[\"540P\",\"$0.04/ s\"],\"heading\":\"Video Generation / Aishi-I2V-Based on First and Last Frame / Singapore\"}",
+    "table: {\"cells\":[\"720P\",\"$0.028671/s\"],\"heading\":\"Video Generation / Wanx-I2V based on first and last frames / China (Beijing)\"}",
+    "table: {\"cells\":[\"720P\",\"$0.034405/s\"],\"heading\":\"Video Generation / Wanx-I2V based on first frame / China (Beijing)\"}",
+    "table: {\"cells\":[\"720P\",\"$0.036/s\"],\"heading\":\"Video Generation / Wanx-I2V based on first and last frames / Singapore\"}",
+    "table: {\"cells\":[\"720P\",\"$0.036/s\"],\"heading\":\"Video Generation / Wanx-I2V based on first frame / Singapore\"}",
+    "table: {\"cells\":[\"720P\",\"$0.04/ s\"],\"heading\":\"Video Generation / Aishi-I2V-Based on First Frame / Singapore\"}",
+    "table: {\"cells\":[\"720P\",\"$0.04/ s\"],\"heading\":\"Video Generation / Aishi-I2V-Based on First and Last Frame / Singapore\"}",
+    "table: {\"cells\":[\"720P\",\"$0.054/ s\"],\"heading\":\"Video Generation / Aishi-I2V-Based on First Frame / Singapore\"}",
+    "table: {\"cells\":[\"720P\",\"$0.054/ s\"],\"heading\":\"Video Generation / Aishi-I2V-Based on First and Last Frame / Singapore\"}",
+    "table: {\"cells\":[\"720P\",\"$0.071677/s\"],\"heading\":\"Video Generation / Video Style Repainting / China (Beijing)\"}",
+    "table: {\"cells\":[\"720P\",\"$0.076319/s\",\"$0.127199/s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / China (Beijing)\"}",
+    "table: {\"cells\":[\"720P\",\"$0.076319/s\",\"$0.127199/s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Germany (Frankfurt)\"}",
+    "table: {\"cells\":[\"720P\",\"$0.076319/s\",\"$0.127199/s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Hong Kong (China)\"}",
+    "table: {\"cells\":[\"720P\",\"$0.076319/s\",\"$0.127199/s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Japan (Tokyo)\"}",
+    "table: {\"cells\":[\"720P\",\"$0.076319/s\",\"$0.127199/s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / United States (Virginia)\"}",
+    "table: {\"cells\":[\"720P\",\"$0.084/s\",\"$0.14/s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Singapore\"}",
+    "table: {\"cells\":[\"720P\",\"$0.084/s\",\"$0.14/s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / United States (Virginia)\"}",
+    "table: {\"cells\":[\"720P\",\"$0.086012/s\"],\"heading\":\"Video Generation / Wanx-I2V based on first frame / China (Beijing)\"}",
+    "table: {\"cells\":[\"720P\",\"$0.1/s\",\"$0.1/s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Singapore\"}",
+    "table: {\"cells\":[\"720P\",\"$0.12/s\"],\"heading\":\"Video Generation / Vidu-Reference-to-Video / Singapore\"}",
+    "table: {\"cells\":[\"720P\",\"0.082513 / s < / p > < / t d > < t d s t y l e = v e r t i c a l A l i g n: \\\" t o p \\\" > < p > 0.082513/s</p></td><td style={{verticalAlign: \\\"top\\\"}}><p> 0.082513/ s < / p >< / t d >< t d s t y l e = v er t i c a l A l i g n: \\\" t o p \\\" >< p > 0.082513/s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / China (Beijing)\"}",
+    "table: {\"cells\":[\"720P\",\"0.082513 / s < / p > < / t d > < t d s t y l e = v e r t i c a l A l i g n: \\\" t o p \\\" > < p > 0.082513/s</p></td><td style={{verticalAlign: \\\"top\\\"}}><p> 0.082513/ s < / p >< / t d >< t d s t y l e = v er t i c a l A l i g n: \\\" t o p \\\" >< p > 0.082513/s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Germany (Frankfurt)\"}",
+    "table: {\"cells\":[\"720P\",\"0.082513 / s < / p > < / t d > < t d s t y l e = v e r t i c a l A l i g n: \\\" t o p \\\" > < p > 0.082513/s</p></td><td style={{verticalAlign: \\\"top\\\"}}><p> 0.082513/ s < / p >< / t d >< t d s t y l e = v er t i c a l A l i g n: \\\" t o p \\\" >< p > 0.082513/s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Hong Kong (China)\"}",
+    "table: {\"cells\":[\"720P\",\"0.082513 / s < / p > < / t d > < t d s t y l e = v e r t i c a l A l i g n: \\\" t o p \\\" > < p > 0.082513/s</p></td><td style={{verticalAlign: \\\"top\\\"}}><p> 0.082513/ s < / p >< / t d >< t d s t y l e = v er t i c a l A l i g n: \\\" t o p \\\" >< p > 0.082513/s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Japan (Tokyo)\"}",
+    "table: {\"cells\":[\"720P\",\"0.082513 / s < / p > < / t d > < t d s t y l e = v e r t i c a l A l i g n: \\\" t o p \\\" > < p > 0.082513/s</p></td><td style={{verticalAlign: \\\"top\\\"}}><p> 0.082513/ s < / p >< / t d >< t d s t y l e = v er t i c a l A l i g n: \\\" t o p \\\" >< p > 0.082513/s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / United States (Virginia)\"}",
+    "table: {\"cells\":[\"Instruction injection\",\"$0.007067/Times\"],\"heading\":\"World Model / HappyOyster-Acting / United States (Virginia)\"}",
+    "table: {\"cells\":[\"Instruction injection\",\"$0.0077/Times\"],\"heading\":\"World Model / HappyOyster-Acting / Singapore\"}",
+    "table: {\"cells\":[\"Instruction injection\",\"$0.014133/Times\"],\"heading\":\"World Model / HappyOyster-Real-time Directing / United States (Virginia)\"}",
+    "table: {\"cells\":[\"Instruction injection\",\"$0.0154/Times\"],\"heading\":\"World Model / HappyOyster-Real-time Directing / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Input unit price (per million tokens)\",\"Free quota (Note) Validity: Within 90 days from the date of Bailian activation/model release/application approval (whichever is later)\"],\"heading\":\"Multimodal Embedding / China (Beijing)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Input unit price (per million tokens)\",\"Free quota\"],\"heading\":\"Industry Models / Decision Models / China (Beijing)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Input unit price (per million tokens)\",\"Free quota\"],\"heading\":\"Industry Models / Decision Models / Germany (Frankfurt)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Input unit price (per million tokens)\",\"Free quota\"],\"heading\":\"Industry Models / Decision Models / Hong Kong (China)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Input unit price (per million tokens)\",\"Free quota\"],\"heading\":\"Industry Models / Decision Models / Japan (Tokyo)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Input unit price (per million tokens)\",\"Free quota\"],\"heading\":\"Industry Models / Decision Models / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Input unit price (per million tokens)\",\"Free quota\"],\"heading\":\"Industry Models / Decision Models / United States (Virginia)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens)\",\"Free quota (Note) Validity: Within 90 days from the date of Bailian activation/model release/application approval (whichever is later)\"],\"heading\":\"Text Generation-Third-Party Models / Kimi / China (Beijing)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens)\",\"Free quota (Note)\"],\"heading\":\"Text Generation-Third-Party Models / DeepSeek / China (Beijing)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Mode\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens) Chain-of-thought and response\"],\"heading\":\"Text Generation-Third-Party Models / MiniMax / China (Beijing)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Mode\",\"Number of input tokens per request\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens) Chain-of-thought and response\"],\"heading\":\"Text Generation-Third-Party Models / GLM / China (Beijing)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Output unit price\",\"Free quota (Note)\"],\"heading\":\"Image Generation / Qwen image translation / China (Beijing)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Output unit price\"],\"heading\":\"Image Generation / Qwen text-to-image Z-Image / China (Beijing)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Output unit price\"],\"heading\":\"Image Generation / Wan text-to-image / China (Beijing)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Output video mode\",\"Output unit price\"],\"heading\":\"Video Generation / Wan-Image-to-Action / China (Beijing)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Output video mode\",\"Output unit price\"],\"heading\":\"Video Generation / Wan-Video Person Replacement / China (Beijing)\"}",
     "table: {\"cells\":[\"Model ID\",\"Output video resolution\",\"Input unit price\",\"Output unit price\"],\"heading\":\"Video Generation / HappyWan-Video Generation / China (Beijing)\"}",
-    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Output video resolution\",\"Input unit price\",\"Output unit price\",\"Free quota (Note) Validity: 90 days from the date you activate Model Studio, the model is released, or your application is approved (whichever is later)\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Output video resolution\",\"Output unit price\"],\"heading\":\"Video Generation / Wanx-I2V based on first and last frames / China (Beijing)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Output video type\",\"Output video resolution\",\"Input and output unit prices\"],\"heading\":\"Video Generation / Wanx-reference-to-video / China (Beijing)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Output video type\",\"Output video resolution\",\"Output unit price\",\"Free quota (Note)\"],\"heading\":\"Video Generation / Aishi-I2V-Based on First Frame / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Output video type\",\"Output video resolution\",\"Output unit price\",\"Free quota (Note)\"],\"heading\":\"Video Generation / Aishi-I2V-Based on First and Last Frame / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Output video type\",\"Output video resolution\",\"Output unit price\"],\"heading\":\"Video Generation / Wanx-I2V / China (Beijing)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Output video type\",\"Output video resolution\",\"Output unit price\"],\"heading\":\"Video Generation / Wanx-I2V based on first frame / China (Beijing)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Billing item\",\"Unit price\"],\"heading\":\"World Model / HappyOyster-Acting / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Billing item\",\"Unit price\"],\"heading\":\"World Model / HappyOyster-Acting / United States (Virginia)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Billing item\",\"Unit price\"],\"heading\":\"World Model / HappyOyster-Real-time Directing / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Billing item\",\"Unit price\"],\"heading\":\"World Model / HappyOyster-Real-time Directing / United States (Virginia)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price (per 1 million input tokens)\",\"Free quota (Note) Validity: Within 90 days from the date of Bailian activation/model release/application approval (whichever is later)\"],\"heading\":\"Multimodal Embedding / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price (per 10,000 characters)\",\"Free quota (Note) Validity: Within 90 days from the date of Bailian activation/model release/application approval (whichever is later)\"],\"heading\":\"Speech Synthesis / CosyVoice / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price (per million tokens)\",\"Free quota (Note) Validity: Within 90 days from the date of Bailian activation/model release/application approval (whichever is later)\"],\"heading\":\"Reranking Model / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price (per million tokens)\",\"Free quota (Note) Validity: Within 90 days from the date of Bailian activation/model release/application approval (whichever is later)\"],\"heading\":\"Text Embedding / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens)\",\"Free quota (Note) Validity: Within 90 days from the date of Bailian activation/model release/application approval (whichever is later)\"],\"heading\":\"Audio and Video Translation / Qwen-LiveTranslate-Flash / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens)\",\"Free quota (Note) Validity: Within 90 days from the date of Bailian activation/model release/application approval (whichever is later)\"],\"heading\":\"Text Generation - Qwen / Qwen translation models / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens)\",\"Free quota (Note) Validity: within 90 days from the date you activate Model Studio, the model is released, or your application is approved (whichever is later)\"],\"heading\":\"Audio and Video Translation / Qwen-LiveTranslate-Flash-Realtime / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens)\",\"Free quota (Note) Validity: within 90 days from the date you activate Model Studio, the model is released, or your application is approved (whichever is later)\"],\"heading\":\"Industry Models / Role Assumption / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens)\",\"Free quota (Note) Validity: within 90 days from the date you activate Model Studio, the model is released, or your application is approved (whichever is later)\"],\"heading\":\"Text Generation - Qwen / Qwen OCR / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens)\",\"Free quota (Note) Validity: within 90 days from the date you activate Model Studio, the model is released, or your application is approved (whichever is later)\"],\"heading\":\"Text Generation-Third-Party Models / DeepSeek / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens)\",\"Free quota (Note) Validity: within 90 days from the date you activate Model Studio, the model is released, or your application is approved (whichever is later)\"],\"heading\":\"Text Generation-Third-Party Models / MindLab / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens)\"],\"heading\":\"Text Generation-Third-Party Models / DeepSeek / Germany (Frankfurt)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens)\"],\"heading\":\"Text Generation-Third-Party Models / DeepSeek / Hong Kong (China)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens)\"],\"heading\":\"Text Generation-Third-Party Models / DeepSeek / Japan (Tokyo)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens)\"],\"heading\":\"Text Generation-Third-Party Models / DeepSeek / United States (Virginia)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens)\"],\"heading\":\"Text Generation-Third-Party Models / Kimi / Germany (Frankfurt)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens)\"],\"heading\":\"Text Generation-Third-Party Models / Kimi / Hong Kong (China)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens)\"],\"heading\":\"Text Generation-Third-Party Models / Kimi / Japan (Tokyo)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens)\"],\"heading\":\"Text Generation-Third-Party Models / Kimi / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens)\"],\"heading\":\"Text Generation-Third-Party Models / Kimi / United States (Virginia)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price\",\"Free quota (Note) Validity: Within 90 days from the date of Bailian activation/model release/application approval (whichever is later)\"],\"heading\":\"Speech recognition / Fun-ASR / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price\",\"Free quota (Note) Validity: within 90 days from the date you activate Model Studio, the model is released, or your application is approved (whichever is later)\"],\"heading\":\"Speech recognition / Fun-ASR / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price\",\"Free quota (Note) Validity: within 90 days from the date you activate Model Studio, the model is released, or your application is approved (whichever is later)\"],\"heading\":\"Speech recognition / Qwen ASR / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price\",\"Free quota (Note) Validity: within 90 days from the date you activate Model Studio, the model is released, or your application is approved (whichever is later)\"],\"heading\":\"Speech recognition / Qwen ASR-Realtime / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Mode\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens) Chain-of-thought and response\",\"Free quota (Note) Validity: within 90 days from the date you activate Model Studio, the model is released, or your application is approved (whichever is later)\"],\"heading\":\"Text Generation-Third-Party Models / GLM-Zhipu / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Mode\",\"Number of input tokens per request\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens) Chain-of-thought and response\",\"Free quota (Note) Validity: within 90 days from the date you activate Model Studio, the model is released, or your application is approved (whichever is later)\"],\"heading\":\"Text Generation-Third-Party Models / GLM / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Mode\",\"Number of input tokens per request\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens) Chain-of-thought and response\"],\"heading\":\"Text Generation-Third-Party Models / GLM / Germany (Frankfurt)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Mode\",\"Number of input tokens per request\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens) Chain-of-thought and response\"],\"heading\":\"Text Generation-Third-Party Models / GLM / Hong Kong (China)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Mode\",\"Number of input tokens per request\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens) Chain-of-thought and response\"],\"heading\":\"Text Generation-Third-Party Models / GLM / Japan (Tokyo)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Mode\",\"Number of input tokens per request\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens) Chain-of-thought and response\"],\"heading\":\"Text Generation-Third-Party Models / GLM / United States (Virginia)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Output image resolution\",\"Input unit price\",\"Output unit price\",\"Free quota (Note) Validity: Within 90 days from the date of Bailian activation/model release/application approval (whichever is later)\"],\"heading\":\"Image Generation / Qwen Image Generation and Editing / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Output unit price\",\"Free quota (Note) Validity: Within 90 days from the date of Bailian activation/model release/application approval (whichever is later)\"],\"heading\":\"Image Generation / Qwen text-to-image Z-Image / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Output unit price\",\"Free quota (Note) Validity: Within 90 days from the date of Bailian activation/model release/application approval (whichever is later)\"],\"heading\":\"Image Generation / Wan text-to-image / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Output unit price\",\"Free quota (Note) Validity: Within 90 days from the date of Bailian activation/model release/application approval (whichever is later)\"],\"heading\":\"Image Generation / Wanx General Image Editing / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Output unit price\",\"Free quota (Note) Validity: Within 90 days from the date of Bailian activation/model release/application approval (whichever is later)\"],\"heading\":\"Image Generation / Wanx Image Generation and Editing / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Output unit price\",\"Free quota (Note)\"],\"heading\":\"Image Generation / Qwen image translation / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Output unit price\"],\"heading\":\"Image Generation / Wan text-to-image / Germany (Frankfurt)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Output unit price\"],\"heading\":\"Image Generation / Wan text-to-image / United States (Virginia)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Output video mode\",\"Output unit price\",\"Free quota (Note) Validity: Within 90 days from the date of Bailian activation/model release/application approval (whichever is later)\"],\"heading\":\"Video Generation / Wan-Image-to-Action / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Output video mode\",\"Output unit price\",\"Free quota (Note) Validity: Within 90 days from the date of Bailian activation/model release/application approval (whichever is later)\"],\"heading\":\"Video Generation / Wan-Video Person Replacement / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Output video resolution\",\"Input and output unit prices\",\"Free quota (Note) Validity: Within 90 days from the date of Bailian activation/model release/application approval (whichever is later)\"],\"heading\":\"Video Generation / Wan-Video Editing / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Output video resolution\",\"Input unit price\",\"Output unit price\",\"Free quota (Note) Validity: Within 90 days from the date of Bailian activation/model release/application approval (whichever is later)\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Singapore\"}",
     "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Output video resolution\",\"Input unit price\",\"Output unit price\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Germany (Frankfurt)\"}",
     "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Output video resolution\",\"Input unit price\",\"Output unit price\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Hong Kong (China)\"}",
     "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Output video resolution\",\"Input unit price\",\"Output unit price\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Japan (Tokyo)\"}",
     "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Output video resolution\",\"Input unit price\",\"Output unit price\"],\"heading\":\"Video Generation / HappyWan-Video Generation / United States (Virginia)\"}",
-    "table: {\"cells\":[\"happywan\",\"480P\",\"$0.041256/ s\",\"$0.041256/ s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / China (Beijing)\"}",
-    "table: {\"cells\":[\"happywan\",\"Global\",\"480P\",\"$0.041256/ s\",\"$0.041256/ s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Germany (Frankfurt)\"}",
-    "table: {\"cells\":[\"happywan\",\"Global\",\"480P\",\"$0.041256/ s\",\"$0.041256/ s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Hong Kong (China)\"}",
-    "table: {\"cells\":[\"happywan\",\"Global\",\"480P\",\"$0.041256/ s\",\"$0.041256/ s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Japan (Tokyo)\"}",
-    "table: {\"cells\":[\"happywan\",\"Global\",\"480P\",\"$0.041256/ s\",\"$0.041256/ s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / United States (Virginia)\"}",
-    "table: {\"cells\":[\"happywan\",\"International\",\"480P\",\"$0.05/ s\",\"$0.05/ s\",\"None\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Singapore\"}",
-    "table: {\"cells\":[\"happywan-prime\",\"480P\",\"$0.03816/ s\",\"$0.0636/ s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / China (Beijing)\"}",
-    "table: {\"cells\":[\"happywan-prime\",\"Global\",\"480P\",\"$0.03816/ s\",\"$0.0636/ s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Germany (Frankfurt)\"}",
-    "table: {\"cells\":[\"happywan-prime\",\"Global\",\"480P\",\"$0.03816/ s\",\"$0.0636/ s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Hong Kong (China)\"}",
-    "table: {\"cells\":[\"happywan-prime\",\"Global\",\"480P\",\"$0.03816/ s\",\"$0.0636/ s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Japan (Tokyo)\"}",
-    "table: {\"cells\":[\"happywan-prime\",\"Global\",\"480P\",\"$0.03816/ s\",\"$0.0636/ s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / United States (Virginia)\"}",
-    "table: {\"cells\":[\"happywan-prime\",\"International\",\"480P\",\"$0.0408/ s\",\"$0.068/ s\",\"None\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Singapore\"}"
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Output video resolution\",\"Output unit price\",\"Free quota (Note) Validity: Within 90 days from the date of Bailian activation/model release/application approval (whichever is later)\"],\"heading\":\"Video Generation / Wan-Video Editing / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Output video resolution\",\"Output unit price\",\"Free quota (Note) Validity: Within 90 days from the date of Bailian activation/model release/application approval (whichever is later)\"],\"heading\":\"Video Generation / Wanx-I2V based on first and last frames / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Output video type\",\"Output video resolution\",\"Input and output unit prices\",\"Free quota (Note) Validity: Within 90 days from the date of Bailian activation/model release/application approval (whichever is later)\"],\"heading\":\"Video Generation / Wanx-reference-to-video / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Output video type\",\"Output video resolution\",\"Input and output unit prices\"],\"heading\":\"Video Generation / Wanx-reference-to-video / Germany (Frankfurt)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Output video type\",\"Output video resolution\",\"Input and output unit prices\"],\"heading\":\"Video Generation / Wanx-reference-to-video / United States (Virginia)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Output video type\",\"Output video resolution\",\"Output unit price\",\"Free quota (Note) Validity: Within 90 days from the date of Bailian activation/model release/application approval (whichever is later)\"],\"heading\":\"Video Generation / Wanx-I2V / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Output video type\",\"Output video resolution\",\"Output unit price\",\"Free quota (Note) Validity: Within 90 days from the date of Bailian activation/model release/application approval (whichever is later)\"],\"heading\":\"Video Generation / Wanx-I2V based on first frame / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Output video type\",\"Output video resolution\",\"Output unit price\"],\"heading\":\"Video Generation / Wanx-I2V based on first frame / Germany (Frankfurt)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Output video type\",\"Output video resolution\",\"Output unit price\"],\"heading\":\"Video Generation / Wanx-I2V based on first frame / United States (Virginia)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Unit price (per voice)\",\"Free quota (Note) Validity: Within 90 days from the date of Bailian activation/model release/application approval (whichever is later)\"],\"heading\":\"Voice Cloning/Design / Qwen-TTS Voice Cloning / Singapore\"}",
+    "table: {\"cells\":[\"Professional mode wan-pro\",\"$0.09/s\"],\"heading\":\"Video Generation / Wan-Image-to-Action / China (Beijing)\"}",
+    "table: {\"cells\":[\"Professional mode wan-pro\",\"$0.13/s\"],\"heading\":\"Video Generation / Wan-Video Person Replacement / China (Beijing)\"}",
+    "table: {\"cells\":[\"Professional mode wan-pro\",\"$0.18/s\"],\"heading\":\"Video Generation / Wan-Image-to-Action / Singapore\"}",
+    "table: {\"cells\":[\"Professional mode wan-pro\",\"$0.26/s\"],\"heading\":\"Video Generation / Wan-Video Person Replacement / Singapore\"}",
+    "table: {\"cells\":[\"Video without audio audio=false\",\"360P\",\"$0.023/ s\"],\"heading\":\"Video Generation / Aishi-I2V-Based on First Frame / Singapore\"}",
+    "table: {\"cells\":[\"Video without audio audio=false\",\"360P\",\"$0.023/ s\"],\"heading\":\"Video Generation / Aishi-I2V-Based on First and Last Frame / Singapore\"}",
+    "table: {\"cells\":[\"Video without audio audio=false\",\"360P\",\"$0.023/ s\"],\"heading\":\"Video Generation / Aishi-Reference-to-Video / Singapore\"}",
+    "table: {\"cells\":[\"Video without audio audio=false\",\"360P\",\"$0.023/ s\"],\"heading\":\"Video Generation / Aishi-T2V / Singapore\"}",
+    "table: {\"cells\":[\"Video without audio audio=false\",\"720P\",\"$0.021503/s\"],\"heading\":\"Video Generation / Wanx-I2V based on first frame / China (Beijing)\"}",
+    "table: {\"cells\":[\"Video without audio audio=false\",\"720P\",\"$0.021503/s\"],\"heading\":\"Video Generation / Wanx-reference-to-video / China (Beijing)\"}",
+    "table: {\"cells\":[\"Video without audio audio=false\",\"720P\",\"$0.025/s\"],\"heading\":\"Video Generation / Wanx-I2V based on first frame / Singapore\"}",
+    "table: {\"cells\":[\"Video without audio audio=false\",\"720P\",\"$0.025/s\"],\"heading\":\"Video Generation / Wanx-reference-to-video / Singapore\"}",
+    "table: {\"cells\":[\"World Experience (720P)\",\"$0.0424/second\"],\"heading\":\"World Model / HappyOyster-Acting / United States (Virginia)\"}",
+    "table: {\"cells\":[\"World Experience (720P)\",\"$0.0462/second\"],\"heading\":\"World Model / HappyOyster-Acting / Singapore\"}",
+    "table: {\"cells\":[\"World Experience (720P)\",\"$0.077733/second\"],\"heading\":\"World Model / HappyOyster-Real-time Directing / United States (Virginia)\"}",
+    "table: {\"cells\":[\"World Experience (720P)\",\"$0.0858/second\"],\"heading\":\"World Model / HappyOyster-Real-time Directing / Singapore\"}",
+    "table: {\"cells\":[\"World creation (with reference image)\",\"$0.007067/Times\"],\"heading\":\"World Model / HappyOyster-Real-time Directing / United States (Virginia)\"}",
+    "table: {\"cells\":[\"World creation (with reference image)\",\"$0.0077/Times\"],\"heading\":\"World Model / HappyOyster-Real-time Directing / Singapore\"}",
+    "table: {\"cells\":[\"World experience (480P)\",\"$0.028267/ s\"],\"heading\":\"World Model / HappyOyster-Acting / United States (Virginia)\"}",
+    "table: {\"cells\":[\"World experience (480P)\",\"$0.0308/ s\"],\"heading\":\"World Model / HappyOyster-Acting / Singapore\"}",
+    "table: {\"cells\":[\"World experience (480P)\",\"$0.049466/second\"],\"heading\":\"World Model / HappyOyster-Real-time Directing / United States (Virginia)\"}",
+    "table: {\"cells\":[\"World experience (480P)\",\"$0.0539/ s\"],\"heading\":\"World Model / HappyOyster-Real-time Directing / Singapore\"}",
+    "table: {\"cells\":[\"decision-model\",\"$0.042\",\"1 million tokens\"],\"heading\":\"Industry Models / Decision Models / Singapore\"}",
+    "table: {\"cells\":[\"decision-model\",\"$0.042\",\"No free quota\"],\"heading\":\"Industry Models / Decision Models / China (Beijing)\"}",
+    "table: {\"cells\":[\"decision-model\",\"$0.042\",\"No free quota\"],\"heading\":\"Industry Models / Decision Models / Germany (Frankfurt)\"}",
+    "table: {\"cells\":[\"decision-model\",\"$0.042\",\"No free quota\"],\"heading\":\"Industry Models / Decision Models / Hong Kong (China)\"}",
+    "table: {\"cells\":[\"decision-model\",\"$0.042\",\"No free quota\"],\"heading\":\"Industry Models / Decision Models / Japan (Tokyo)\"}",
+    "table: {\"cells\":[\"decision-model\",\"$0.042\",\"No free quota\"],\"heading\":\"Industry Models / Decision Models / United States (Virginia)\"}",
+    "table: {\"cells\":[\"decision-model-preview (discontinued on December 14, 2026)\",\"Limited Time Free\"],\"heading\":\"Industry Models / Decision Models / China (Beijing)\"}",
+    "table: {\"cells\":[\"decision-model-preview (discontinued on December 14, 2026)\",\"Limited Time Free\"],\"heading\":\"Industry Models / Decision Models / Singapore\"}",
+    "table: {\"cells\":[\"fun-asr\",\"International\",\"$0.000035/s\",\"36,000 s (10 hours)\"],\"heading\":\"Speech recognition / Fun-ASR / Singapore\"}",
+    "table: {\"cells\":[\"fun-asr-flash-2026-06-15\",\"International\",\"$0.000035/s\",\"36,000 s (10 hours)\"],\"heading\":\"Speech recognition / Fun-ASR / Singapore\"}",
+    "table: {\"cells\":[\"fun-asr-flash-8k-realtime The current capability is the same as fun-asr-flash-8k-realtime-2026-01-28\",\"$0.000032/s\"],\"heading\":\"Speech recognition / Fun-ASR / China (Beijing)\"}",
+    "table: {\"cells\":[\"fun-asr-realtime\",\"International\",\"$0.00009/second\",\"36,000 s (10 hours)\"],\"heading\":\"Speech recognition / Fun-ASR / Singapore\"}",
+    "table: {\"cells\":[\"gte-rerank-v2\",\"Text Input: $0.115\"],\"heading\":\"Reranking Model / China (Beijing)\"}",
+    "table: {\"cells\":[\"happyoyster-1.0-acting (Invite-only beta)\",\"Global\",\"World creation\",\"$0.007067/Times\"],\"heading\":\"World Model / HappyOyster-Acting / United States (Virginia)\"}",
+    "table: {\"cells\":[\"happyoyster-1.0-acting (Invite-only beta)\",\"International\",\"World creation\",\"$0.0077/Times\"],\"heading\":\"World Model / HappyOyster-Acting / Singapore\"}",
+    "table: {\"cells\":[\"happyoyster-1.0-directing\",\"Global\",\"World creation (without reference image)\",\"$0.282666/Times\"],\"heading\":\"World Model / HappyOyster-Real-time Directing / United States (Virginia)\"}",
+    "table: {\"cells\":[\"happyoyster-1.0-directing\",\"International\",\"World creation (without reference image)\",\"$0.3113/Times\"],\"heading\":\"World Model / HappyOyster-Real-time Directing / Singapore\"}",
+    "table: {\"cells\":[\"happywan\",\"480P\",\"0.041256 / s < / p > < / t d > < t d s t y l e = v e r t i c a l A l i g n: \\\" t o p \\\" > < p > 0.041256/s</p></td><td style={{verticalAlign: \\\"top\\\"}}><p> 0.041256/ s < / p >< / t d >< t d s t y l e = v er t i c a l A l i g n: \\\" t o p \\\" >< p > 0.041256/s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / China (Beijing)\"}",
+    "table: {\"cells\":[\"happywan\",\"Global\",\"480P\",\"0.041256 / s < / p > < / t d > < t d s t y l e = v e r t i c a l A l i g n: \\\" t o p \\\" > < p > 0.041256/s</p></td><td style={{verticalAlign: \\\"top\\\"}}><p> 0.041256/ s < / p >< / t d >< t d s t y l e = v er t i c a l A l i g n: \\\" t o p \\\" >< p > 0.041256/s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Germany (Frankfurt)\"}",
+    "table: {\"cells\":[\"happywan\",\"Global\",\"480P\",\"0.041256 / s < / p > < / t d > < t d s t y l e = v e r t i c a l A l i g n: \\\" t o p \\\" > < p > 0.041256/s</p></td><td style={{verticalAlign: \\\"top\\\"}}><p> 0.041256/ s < / p >< / t d >< t d s t y l e = v er t i c a l A l i g n: \\\" t o p \\\" >< p > 0.041256/s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Hong Kong (China)\"}",
+    "table: {\"cells\":[\"happywan\",\"Global\",\"480P\",\"0.041256 / s < / p > < / t d > < t d s t y l e = v e r t i c a l A l i g n: \\\" t o p \\\" > < p > 0.041256/s</p></td><td style={{verticalAlign: \\\"top\\\"}}><p> 0.041256/ s < / p >< / t d >< t d s t y l e = v er t i c a l A l i g n: \\\" t o p \\\" >< p > 0.041256/s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Japan (Tokyo)\"}",
+    "table: {\"cells\":[\"happywan\",\"Global\",\"480P\",\"0.041256 / s < / p > < / t d > < t d s t y l e = v e r t i c a l A l i g n: \\\" t o p \\\" > < p > 0.041256/s</p></td><td style={{verticalAlign: \\\"top\\\"}}><p> 0.041256/ s < / p >< / t d >< t d s t y l e = v er t i c a l A l i g n: \\\" t o p \\\" >< p > 0.041256/s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / United States (Virginia)\"}",
+    "table: {\"cells\":[\"happywan\",\"International\",\"480P\",\"$0.05/s\",\"$0.05/s\",\"None\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Singapore\"}",
+    "table: {\"cells\":[\"happywan-prime\",\"480P\",\"$0.03816/s\",\"$0.0636/s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / China (Beijing)\"}",
+    "table: {\"cells\":[\"happywan-prime\",\"Global\",\"480P\",\"$0.03816/s\",\"$0.0636/s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Germany (Frankfurt)\"}",
+    "table: {\"cells\":[\"happywan-prime\",\"Global\",\"480P\",\"$0.03816/s\",\"$0.0636/s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Hong Kong (China)\"}",
+    "table: {\"cells\":[\"happywan-prime\",\"Global\",\"480P\",\"$0.03816/s\",\"$0.0636/s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Japan (Tokyo)\"}",
+    "table: {\"cells\":[\"happywan-prime\",\"Global\",\"480P\",\"$0.03816/s\",\"$0.0636/s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / United States (Virginia)\"}",
+    "table: {\"cells\":[\"happywan-prime\",\"International\",\"480P\",\"$0.0408/s\",\"$0.068/s\",\"None\"],\"heading\":\"Video Generation / HappyWan-Video Generation / Singapore\"}",
+    "table: {\"cells\":[\"happywan-prime-us\",\"United States\",\"480P\",\"$0.0408/s\",\"$0.068/s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / United States (Virginia)\"}",
+    "table: {\"cells\":[\"mindlab/macaron-v1-tall\",\"International\",\"$0.45\",\"$2.60\",\"None\"],\"heading\":\"Text Generation-Third-Party Models / MindLab / Singapore\"}",
+    "table: {\"cells\":[\"mindlab/macaron-v1.1-coding-venti\",\"International\",\"$1.19\",\"$3.74\",\"None\"],\"heading\":\"Text Generation-Third-Party Models / MindLab / Singapore\"}",
+    "table: {\"cells\":[\"mindlab/macaron-v1.1-venti\",\"International\",\"$1.19\",\"$3.74\",\"None\"],\"heading\":\"Text Generation-Third-Party Models / MindLab / Singapore\"}",
+    "table: {\"cells\":[\"mindlab/macaron-v1.1-venti-pro\",\"International\",\"$2\",\"$10\",\"None\"],\"heading\":\"Text Generation-Third-Party Models / MindLab / Singapore\"}",
+    "table: {\"cells\":[\"paraformer-realtime-8k-v2\",\"$0.000035/second\",\"None\"],\"heading\":\"Speech recognition / Paraformer / China (Beijing)\"}",
+    "table: {\"cells\":[\"paraformer-realtime-v2\",\"$0.000035/second\",\"None\"],\"heading\":\"Speech recognition / Paraformer / China (Beijing)\"}",
+    "table: {\"cells\":[\"qwen-voice-enrollment\",\"International\",\"$0.01\",\"1000 voices/account\"],\"heading\":\"Voice Cloning/Design / Qwen-TTS Voice Cloning / Singapore\"}",
+    "table: {\"cells\":[\"text-embedding-v4\",\"International\",\"$0.07\",\"1 million tokens\"],\"heading\":\"Text Embedding / Singapore\"}",
+    "table: {\"cells\":[\"tongyi-embedding-vision-flash\",\"International\",\"Image/Video: $0.03 Text: $0.09\",\"1 million tokens\"],\"heading\":\"Multimodal Embedding / Singapore\"}",
+    "table: {\"cells\":[\"tongyi-embedding-vision-plus\",\"International\",\"$0.09\",\"1 million tokens\"],\"heading\":\"Multimodal Embedding / Singapore\"}",
+    "table: {\"cells\":[\"video-style-transform\",\"540P\",\"$0.028671/s\",\"None\"],\"heading\":\"Video Generation / Video Style Repainting / China (Beijing)\"}",
+    "table: {\"cells\":[\"videoretalk\",\"$0.011469/s\",\"None\"],\"heading\":\"Video Generation / Talking Portrait VideoRetalk / China (Beijing)\"}",
+    "table: {\"cells\":[\"vidu/viduq3-ad_reference2video\",\"720P\",\"$0.125/s\",\"None\"],\"heading\":\"Video Generation / Vidu-Reference-to-Video / Singapore\"}",
+    "table: {\"cells\":[\"vidu/viduq3-mix_reference2video\",\"540P\",\"$0.08/s\",\"None\"],\"heading\":\"Video Generation / Vidu-Reference-to-Video / Singapore\"}",
+    "table: {\"cells\":[\"wanx2.0-t2i-turbo\",\"$0.005735/image\"],\"heading\":\"Image Generation / Wan text-to-image / China (Beijing)\"}",
+    "table: {\"cells\":[\"wanx2.1-kf2v-plus\",\"720P\",\"$0.100347/s\"],\"heading\":\"Video Generation / Wanx-I2V based on first and last frames / China (Beijing)\"}",
+    "table: {\"cells\":[\"wanx2.1-t2i-plus\",\"$0.028671/image\"],\"heading\":\"Image Generation / Wan text-to-image / China (Beijing)\"}",
+    "table: {\"cells\":[\"wanx2.1-t2i-turbo\",\"$0.020070/image\"],\"heading\":\"Image Generation / Wan text-to-image / China (Beijing)\"}",
+    "table: {\"cells\":[\"wanx2.1-t2v-plus\",\"Video without audio\",\"720P\",\"$0.100347/s\"],\"heading\":\"Video Generation / Wanx-I2V based on first frame / China (Beijing)\"}",
+    "table: {\"cells\":[\"wanx2.1-t2v-turbo\",\"Video without audio\",\"480P\",\"$0.034405/s\"],\"heading\":\"Video Generation / Wanx-I2V based on first frame / China (Beijing)\"}",
+    "table: {\"cells\":[\"wanx2.1-vace-plus\",\"the Chinese mainland\",\"720P\",\"$0.100347/s\"],\"heading\":\"Video Generation / Wan-Video Editing / China (Beijing)\"}",
+    "table: {\"cells\":[\"z-image-turbo\",\"International\",\"Prompt rewriting disabled (prompt_extend=false): $0.015/image Prompt rewriting enabled (prompt_extend=true): $0.03/image\",\"100 images\"],\"heading\":\"Image Generation / Qwen text-to-image Z-Image / Singapore\"}",
+    "table: {\"cells\":[\"z-image-turbo\",\"Prompt rewriting disabled (prompt_extend=false): $0.01434/image Prompt rewriting enabled (prompt_extend=true): $0.02868/image\"],\"heading\":\"Image Generation / Qwen text-to-image Z-Image / China (Beijing)\"}"
    ],
-   "removed_all": [],
+   "removed_all": [
+    "notice: Billing factors: If the model supports context cache, only input tokens are eligible for the discount.",
+    "notice: Context cache enjoys a discount",
+    "notice: Context cache offers a discount",
+    "notice: Factors that affect billing: If the model supports Batch calls, the unit prices of both input and output tokens are billed at 50% of the real-time inference price; if the model supports context caching, only input tokens enjoy a discount. The two cannot take effect at the same time.",
+    "notice: Note Some models support context caching (Explicit Cache and implicit cache). Input tokens that hit the cache and tokens used to create an Explicit Cache are billed at unit prices different from standard input (for example, Explicit Cache creation is billed at 125% of the standard input unit price, and cache hits are billed at 10%). The input unit prices in the price tables of this page do not include cache prices. For the billing rules, unit price discounts, and supported models of caching, see Context cache.",
+    "notice: Note The following table shows the original prices. Some models have limited-time off-peak discounts (see the label next to the price). Off-peak hours are 22:00 to 8:00 the next day in UTC+8, and all other hours are peak hours, based on the billing time.",
+    "notice: Note This model will be retired soon. For details, see the retirement notice.",
+    "notice: Note This page shows only the Original prices of model invocation. Go to the Model Studio console to view promotional offers; the actual discount is subject to the bill.",
+    "notice: Session Cache is eligible for a discount",
+    "notice: decision-model-preview (retires on December 14, 2026)",
+    "table: {\"cells\":[\"1080P\",\"$0.035838/ s\"],\"heading\":\"Video Generation / Wan-reference-to-video / China (Beijing)\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.0375/ s\"],\"heading\":\"Video Generation / Wan-reference-to-video / Singapore\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.071676/ s\"],\"heading\":\"Video Generation / Wan-reference-to-video / China (Beijing)\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.075/ s\"],\"heading\":\"Video Generation / Wan-reference-to-video / Singapore\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.08/ s\"],\"heading\":\"Video Generation / Aishi-I2V-First-Frame / Singapore\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.08/ s\"],\"heading\":\"Video Generation / Aishi-I2V-First-and-Last-Frame / Singapore\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.08/ s\"],\"heading\":\"Video Generation / Aishi-Reference-to-Video / Singapore\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.08/ s\"],\"heading\":\"Video Generation / Aishi-T2V / Singapore\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.103/ s\"],\"heading\":\"Video Generation / Aishi-I2V-First-Frame / Singapore\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.103/ s\"],\"heading\":\"Video Generation / Aishi-I2V-First-and-Last-Frame / Singapore\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.143353/ s\"],\"heading\":\"Video Generation / Wan-Video Editing / China (Beijing)\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.143353/ s\"],\"heading\":\"Video Generation / Wan-reference-to-video / China (Beijing)\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.143353/ s\"],\"heading\":\"Video Generation / Wan-reference-to-video / Germany (Frankfurt)\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.143353/ s\"],\"heading\":\"Video Generation / Wan-reference-to-video / United States (Virginia)\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.145/ s\"],\"heading\":\"Video Generation / Vidu-Reference-to-Video / Singapore\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.15/ s\"],\"heading\":\"Video Generation / Vidu-Reference-to-Video / Singapore\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.15/ s\"],\"heading\":\"Video Generation / Wan-Video Editing / Singapore\"}",
+    "table: {\"cells\":[\"1080P\",\"$0.15/ s\"],\"heading\":\"Video Generation / Wan-reference-to-video / Singapore\"}",
+    "table: {\"cells\":[\"32K<Token≤166K\",\"$0.860\",\"$3.154\"],\"heading\":\"Text generation - third-party models / GLM / China (Beijing)\"}",
+    "table: {\"cells\":[\"32K<Token≤200K\",\"$1.100\",\"$3.851\"],\"heading\":\"Text generation - third-party models / GLM / China (Beijing)\"}",
+    "table: {\"cells\":[\"32K<Token≤200K\",\"$1.100\",\"$3.851\"],\"heading\":\"Text generation - third-party models / GLM / Germany (Frankfurt)\"}",
+    "table: {\"cells\":[\"32K<Token≤200K\",\"$1.100\",\"$3.851\"],\"heading\":\"Text generation - third-party models / GLM / Japan (Tokyo)\"}",
+    "table: {\"cells\":[\"32K<Token≤200K\",\"$1.100\",\"$3.851\"],\"heading\":\"Text generation - third-party models / GLM / United States (Virginia)\"}",
+    "table: {\"cells\":[\"540P\",\"$0.032/ s\"],\"heading\":\"Video Generation / Aishi-I2V-First-Frame / Singapore\"}",
+    "table: {\"cells\":[\"540P\",\"$0.032/ s\"],\"heading\":\"Video Generation / Aishi-I2V-First-and-Last-Frame / Singapore\"}",
+    "table: {\"cells\":[\"540P\",\"$0.04/ s\"],\"heading\":\"Video Generation / Aishi-I2V-First-Frame / Singapore\"}",
+    "table: {\"cells\":[\"540P\",\"$0.04/ s\"],\"heading\":\"Video Generation / Aishi-I2V-First-and-Last-Frame / Singapore\"}",
+    "table: {\"cells\":[\"720P\",\"$0.04/ s\"],\"heading\":\"Video Generation / Aishi-I2V-First-Frame / Singapore\"}",
+    "table: {\"cells\":[\"720P\",\"$0.04/ s\"],\"heading\":\"Video Generation / Aishi-I2V-First-and-Last-Frame / Singapore\"}",
+    "table: {\"cells\":[\"720P\",\"$0.054/ s\"],\"heading\":\"Video Generation / Aishi-I2V-First-Frame / Singapore\"}",
+    "table: {\"cells\":[\"720P\",\"$0.054/ s\"],\"heading\":\"Video Generation / Aishi-I2V-First-and-Last-Frame / Singapore\"}",
+    "table: {\"cells\":[\"720P\",\"$0.071677/ s\"],\"heading\":\"Video Generation / Video Style Repainting / China (Beijing)\"}",
+    "table: {\"cells\":[\"720P\",\"$0.12/ s\"],\"heading\":\"Video Generation / Vidu-Reference-to-Video / Singapore\"}",
+    "table: {\"cells\":[\"Instruction injection\",\"$0.007067/Times\"],\"heading\":\"World Model / HappyOyster-Role Acting / United States (Virginia)\"}",
+    "table: {\"cells\":[\"Instruction injection\",\"$0.0077/Times\"],\"heading\":\"World Model / HappyOyster-Role Acting / Singapore\"}",
+    "table: {\"cells\":[\"Instruction injection\",\"$0.014133/Times\"],\"heading\":\"World Model / HappyOyster-Real-Time Directing (Directing) / United States (Virginia)\"}",
+    "table: {\"cells\":[\"Instruction injection\",\"$0.0154/Times\"],\"heading\":\"World Model / HappyOyster-Real-Time Directing (Directing) / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Input unit price (per million tokens)\",\"Free quota (Note) Validity: 90 days from the date you activate Model Studio, the model is released, or your application is approved (whichever is later)\"],\"heading\":\"Multimodal Embedding / China (Beijing)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Input unit price (per million tokens)\",\"Free quota\"],\"heading\":\"Industry Models / Decision Model / China (Beijing)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Input unit price (per million tokens)\",\"Free quota\"],\"heading\":\"Industry Models / Decision Model / Germany (Frankfurt)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Input unit price (per million tokens)\",\"Free quota\"],\"heading\":\"Industry Models / Decision Model / Hong Kong (China)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Input unit price (per million tokens)\",\"Free quota\"],\"heading\":\"Industry Models / Decision Model / Japan (Tokyo)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Input unit price (per million tokens)\",\"Free quota\"],\"heading\":\"Industry Models / Decision Model / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Input unit price (per million tokens)\",\"Free quota\"],\"heading\":\"Industry Models / Decision Model / US (Virginia)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens)\",\"Free quota (Note) Validity: 90 days from the date you activate Model Studio, the model is released, or your application is approved (whichever is later)\"],\"heading\":\"Text generation - third-party models / Kimi / China (Beijing)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens)\",\"Free quota (Note)\"],\"heading\":\"Text generation - third-party models / DeepSeek / China (Beijing)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Output unit price\",\"Free quota (Note)\"],\"heading\":\"Image Generation / Qwen Image Translation / China (Beijing)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Output unit price\"],\"heading\":\"Image Generation / Qwen-Text-to-Image-Z-Image / China (Beijing)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Output unit price\"],\"heading\":\"Image Generation / Wanx text-to-image / China (Beijing)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Output video mode\",\"Output unit price\"],\"heading\":\"Video Generation / Wanx-Image-to-Action / China (Beijing)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Output video mode\",\"Output unit price\"],\"heading\":\"Video Generation / Wanx-Video Face Swap / China (Beijing)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Output video type\",\"Output video resolution\",\"Input and output unit prices\"],\"heading\":\"Video Generation / Wan-reference-to-video / China (Beijing)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Output video type\",\"Output video resolution\",\"Output unit price\",\"Free quota (Note)\"],\"heading\":\"Video Generation / Aishi-I2V-First-Frame / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Output video type\",\"Output video resolution\",\"Output unit price\",\"Free quota (Note)\"],\"heading\":\"Video Generation / Aishi-I2V-First-and-Last-Frame / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Pattern\",\"Input tokens per request\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens) Chain-of-thought and response\"],\"heading\":\"Text generation - third-party models / GLM / China (Beijing)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Pattern\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens) Chain-of-thought and response\"],\"heading\":\"Text generation - third-party models / MiniMax / China (Beijing)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Billing item\",\"Unit price\"],\"heading\":\"World Model / HappyOyster-Real-Time Directing (Directing) / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Billing item\",\"Unit price\"],\"heading\":\"World Model / HappyOyster-Real-Time Directing (Directing) / United States (Virginia)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Billing item\",\"Unit price\"],\"heading\":\"World Model / HappyOyster-Role Acting / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Billing item\",\"Unit price\"],\"heading\":\"World Model / HappyOyster-Role Acting / United States (Virginia)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price (per 10,000 characters)\",\"Free quota (Note) Validity: 90 days from the date you activate Model Studio, the model is released, or your application is approved (whichever is later)\"],\"heading\":\"Speech Synthesis / CosyVoice / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price (per million input tokens)\",\"Free quota (Note) Validity: 90 days from the date you activate Model Studio, the model is released, or your application is approved (whichever is later)\"],\"heading\":\"Multimodal Embedding / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price (per million tokens)\",\"Free quota (Note) Validity: 90 days from the date you activate Model Studio, the model is released, or your application is approved (whichever is later)\"],\"heading\":\"Reranking Model / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price (per million tokens)\",\"Free quota (Note) Validity: 90 days from the date you activate Model Studio, the model is released, or your application is approved (whichever is later)\"],\"heading\":\"Text Embedding / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens)\",\"Free quota (Note) Validity: 90 days from the date you activate Model Studio, the model is released, or your application is approved (whichever is later)\"],\"heading\":\"Audio and Video Translation / Qwen-LiveTranslate-Flash / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens)\",\"Free quota (Note) Validity: 90 days from the date you activate Model Studio, the model is released, or your application is approved (whichever is later)\"],\"heading\":\"Text Generation - Qwen / Qwen translation models / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens)\",\"Free quota (Note) Validity: Within 90 days from the date of Model Studio activation/model release/application approval (whichever is later)\"],\"heading\":\"Audio and Video Translation / Qwen-LiveTranslate-Flash-Realtime / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens)\",\"Free quota (Note) Validity: Within 90 days from the date of Model Studio activation/model release/application approval (whichever is later)\"],\"heading\":\"Industry Models / Role Assumption / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens)\",\"Free quota (Note) Validity: Within 90 days from the date of Model Studio activation/model release/application approval (whichever is later)\"],\"heading\":\"Text Generation - Qwen / Qwen OCR / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens)\",\"Free quota (Note) Validity: Within 90 days from the date of Model Studio activation/model release/application approval (whichever is later)\"],\"heading\":\"Text generation - third-party models / DeepSeek / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens)\",\"Free quota (Note) Validity: Within 90 days from the date of Model Studio activation/model release/application approval (whichever is later)\"],\"heading\":\"Text generation - third-party models / MindLab / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens)\"],\"heading\":\"Text generation - third-party models / DeepSeek / Germany (Frankfurt)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens)\"],\"heading\":\"Text generation - third-party models / DeepSeek / Hong Kong (China)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens)\"],\"heading\":\"Text generation - third-party models / DeepSeek / Japan (Tokyo)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens)\"],\"heading\":\"Text generation - third-party models / DeepSeek / United States (Virginia)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens)\"],\"heading\":\"Text generation - third-party models / Kimi / Germany (Frankfurt)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens)\"],\"heading\":\"Text generation - third-party models / Kimi / Hong Kong (China)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens)\"],\"heading\":\"Text generation - third-party models / Kimi / Japan (Tokyo)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens)\"],\"heading\":\"Text generation - third-party models / Kimi / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens)\"],\"heading\":\"Text generation - third-party models / Kimi / United States (Virginia)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price\",\"Free quota (Note) Validity: 90 days from the date you activate Model Studio, the model is released, or your application is approved (whichever is later)\"],\"heading\":\"Speech recognition / Fun-ASR / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price\",\"Free quota (Note) Validity: Within 90 days from the date of Model Studio activation/model release/application approval (whichever is later)\"],\"heading\":\"Speech recognition / Fun-ASR / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price\",\"Free quota (Note) Validity: Within 90 days from the date of Model Studio activation/model release/application approval (whichever is later)\"],\"heading\":\"Speech recognition / Qwen ASR / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Input unit price\",\"Free quota (Note) Validity: Within 90 days from the date of Model Studio activation/model release/application approval (whichever is later)\"],\"heading\":\"Speech recognition / Qwen ASR-Realtime / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Output image resolution\",\"Input unit price\",\"Output unit price\",\"Free quota (Note) Validity: 90 days from the date you activate Model Studio, the model is released, or your application is approved (whichever is later)\"],\"heading\":\"Image Generation / Qwen Image Generation and Editing / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Output unit price\",\"Free quota (Note) Validity: 90 days from the date you activate Model Studio, the model is released, or your application is approved (whichever is later)\"],\"heading\":\"Image Generation / Qwen-Text-to-Image-Z-Image / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Output unit price\",\"Free quota (Note) Validity: 90 days from the date you activate Model Studio, the model is released, or your application is approved (whichever is later)\"],\"heading\":\"Image Generation / Wanx General Image Editing / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Output unit price\",\"Free quota (Note) Validity: 90 days from the date you activate Model Studio, the model is released, or your application is approved (whichever is later)\"],\"heading\":\"Image Generation / Wanx Image Generation and Editing / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Output unit price\",\"Free quota (Note) Validity: 90 days from the date you activate Model Studio, the model is released, or your application is approved (whichever is later)\"],\"heading\":\"Image Generation / Wanx text-to-image / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Output unit price\",\"Free quota (Note)\"],\"heading\":\"Image Generation / Qwen Image Translation / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Output unit price\"],\"heading\":\"Image Generation / Wanx text-to-image / Germany (Frankfurt)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Output unit price\"],\"heading\":\"Image Generation / Wanx text-to-image / United States (Virginia)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Output video mode\",\"Output unit price\",\"Free quota (Note) Validity: 90 days from the date you activate Model Studio, the model is released, or your application is approved (whichever is later)\"],\"heading\":\"Video Generation / Wanx-Image-to-Action / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Output video mode\",\"Output unit price\",\"Free quota (Note) Validity: 90 days from the date you activate Model Studio, the model is released, or your application is approved (whichever is later)\"],\"heading\":\"Video Generation / Wanx-Video Face Swap / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Output video resolution\",\"Input and output unit prices\",\"Free quota (Note) Validity: 90 days from the date you activate Model Studio, the model is released, or your application is approved (whichever is later)\"],\"heading\":\"Video Generation / Wan-Video Editing / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Output video resolution\",\"Output unit price\",\"Free quota (Note) Validity: 90 days from the date you activate Model Studio, the model is released, or your application is approved (whichever is later)\"],\"heading\":\"Video Generation / Wan-Video Editing / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Output video type\",\"Output video resolution\",\"Input and output unit prices\",\"Free quota (Note) Validity: 90 days from the date you activate Model Studio, the model is released, or your application is approved (whichever is later)\"],\"heading\":\"Video Generation / Wan-reference-to-video / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Output video type\",\"Output video resolution\",\"Input and output unit prices\"],\"heading\":\"Video Generation / Wan-reference-to-video / Germany (Frankfurt)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Output video type\",\"Output video resolution\",\"Input and output unit prices\"],\"heading\":\"Video Generation / Wan-reference-to-video / United States (Virginia)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Pattern\",\"Input tokens per request\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens) Chain-of-thought and response\",\"Free quota (Note) Validity: Within 90 days from the date of Model Studio activation/model release/application approval (whichever is later)\"],\"heading\":\"Text generation - third-party models / GLM / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Pattern\",\"Input tokens per request\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens) Chain-of-thought and response\"],\"heading\":\"Text generation - third-party models / GLM / Germany (Frankfurt)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Pattern\",\"Input tokens per request\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens) Chain-of-thought and response\"],\"heading\":\"Text generation - third-party models / GLM / Hong Kong (China)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Pattern\",\"Input tokens per request\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens) Chain-of-thought and response\"],\"heading\":\"Text generation - third-party models / GLM / Japan (Tokyo)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Pattern\",\"Input tokens per request\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens) Chain-of-thought and response\"],\"heading\":\"Text generation - third-party models / GLM / United States (Virginia)\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Pattern\",\"Input unit price (per million tokens)\",\"Output unit price (per million tokens) Chain-of-thought and response\",\"Free quota (Note) Validity: Within 90 days from the date of Model Studio activation/model release/application approval (whichever is later)\"],\"heading\":\"Text generation - third-party models / GLM-Zhipu / Singapore\"}",
+    "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Unit price (per voice)\",\"Free quota (Note) Validity: 90 days from the date you activate Model Studio, the model is released, or your application is approved (whichever is later)\"],\"heading\":\"Voice Cloning/Design / Qwen-TTS Voice Cloning / Singapore\"}",
+    "table: {\"cells\":[\"Professional mode wan-pro\",\"$0.09/ s\"],\"heading\":\"Video Generation / Wanx-Image-to-Action / China (Beijing)\"}",
+    "table: {\"cells\":[\"Professional mode wan-pro\",\"$0.13/ s\"],\"heading\":\"Video Generation / Wanx-Video Face Swap / China (Beijing)\"}",
+    "table: {\"cells\":[\"Professional mode wan-pro\",\"$0.18/s\"],\"heading\":\"Video Generation / Wanx-Image-to-Action / Singapore\"}",
+    "table: {\"cells\":[\"Professional mode wan-pro\",\"$0.26/ s\"],\"heading\":\"Video Generation / Wanx-Video Face Swap / Singapore\"}",
+    "table: {\"cells\":[\"Silent video audio=false\",\"360P\",\"$0.023/ s\"],\"heading\":\"Video Generation / Aishi-I2V-First-Frame / Singapore\"}",
+    "table: {\"cells\":[\"Silent video audio=false\",\"360P\",\"$0.023/ s\"],\"heading\":\"Video Generation / Aishi-I2V-First-and-Last-Frame / Singapore\"}",
+    "table: {\"cells\":[\"Silent video audio=false\",\"360P\",\"$0.023/ s\"],\"heading\":\"Video Generation / Aishi-Reference-to-Video / Singapore\"}",
+    "table: {\"cells\":[\"Silent video audio=false\",\"360P\",\"$0.023/ s\"],\"heading\":\"Video Generation / Aishi-T2V / Singapore\"}",
+    "table: {\"cells\":[\"Silent video audio=false\",\"720P\",\"$0.021503/ s\"],\"heading\":\"Video Generation / Wan-reference-to-video / China (Beijing)\"}",
+    "table: {\"cells\":[\"Silent video audio=false\",\"720P\",\"$0.025/ s\"],\"heading\":\"Video Generation / Wan-reference-to-video / Singapore\"}",
+    "table: {\"cells\":[\"World creation (with reference image)\",\"$0.007067/Times\"],\"heading\":\"World Model / HappyOyster-Real-Time Directing (Directing) / United States (Virginia)\"}",
+    "table: {\"cells\":[\"World creation (with reference image)\",\"$0.0077/Times\"],\"heading\":\"World Model / HappyOyster-Real-Time Directing (Directing) / Singapore\"}",
+    "table: {\"cells\":[\"World experience (480P)\",\"$0.028267/ s\"],\"heading\":\"World Model / HappyOyster-Role Acting / United States (Virginia)\"}",
+    "table: {\"cells\":[\"World experience (480P)\",\"$0.0308/ s\"],\"heading\":\"World Model / HappyOyster-Role Acting / Singapore\"}",
+    "table: {\"cells\":[\"World experience (480P)\",\"$0.049466/ s\"],\"heading\":\"World Model / HappyOyster-Real-Time Directing (Directing) / United States (Virginia)\"}",
+    "table: {\"cells\":[\"World experience (480P)\",\"$0.0539/ s\"],\"heading\":\"World Model / HappyOyster-Real-Time Directing (Directing) / Singapore\"}",
+    "table: {\"cells\":[\"World experience (720P)\",\"$0.0424/s\"],\"heading\":\"World Model / HappyOyster-Role Acting / United States (Virginia)\"}",
+    "table: {\"cells\":[\"World experience (720P)\",\"$0.0462/s\"],\"heading\":\"World Model / HappyOyster-Role Acting / Singapore\"}",
+    "table: {\"cells\":[\"World experience (720P)\",\"$0.077733/ s\"],\"heading\":\"World Model / HappyOyster-Real-Time Directing (Directing) / United States (Virginia)\"}",
+    "table: {\"cells\":[\"World experience (720P)\",\"$0.0858/ s\"],\"heading\":\"World Model / HappyOyster-Real-Time Directing (Directing) / Singapore\"}",
+    "table: {\"cells\":[\"decision-model\",\"$0.042\",\"1 million tokens\"],\"heading\":\"Industry Models / Decision Model / Singapore\"}",
+    "table: {\"cells\":[\"decision-model\",\"$0.042\",\"No free quota\"],\"heading\":\"Industry Models / Decision Model / China (Beijing)\"}",
+    "table: {\"cells\":[\"decision-model\",\"$0.042\",\"No free quota\"],\"heading\":\"Industry Models / Decision Model / Germany (Frankfurt)\"}",
+    "table: {\"cells\":[\"decision-model\",\"$0.042\",\"No free quota\"],\"heading\":\"Industry Models / Decision Model / Hong Kong (China)\"}",
+    "table: {\"cells\":[\"decision-model\",\"$0.042\",\"No free quota\"],\"heading\":\"Industry Models / Decision Model / Japan (Tokyo)\"}",
+    "table: {\"cells\":[\"decision-model\",\"$0.042\",\"No free quota\"],\"heading\":\"Industry Models / Decision Model / US (Virginia)\"}",
+    "table: {\"cells\":[\"decision-model-preview (retires on December 14, 2026)\",\"Limited Time Free\"],\"heading\":\"Industry Models / Decision Model / China (Beijing)\"}",
+    "table: {\"cells\":[\"decision-model-preview (retires on December 14, 2026)\",\"Limited Time Free\"],\"heading\":\"Industry Models / Decision Model / Singapore\"}",
+    "table: {\"cells\":[\"fun-asr\",\"International\",\"$0.000035/s\",\"36,000 seconds (10 hours)\"],\"heading\":\"Speech recognition / Fun-ASR / Singapore\"}",
+    "table: {\"cells\":[\"fun-asr-flash-2026-06-15\",\"International\",\"$0.000035/s\",\"36,000 seconds (10 hours)\"],\"heading\":\"Speech recognition / Fun-ASR / Singapore\"}",
+    "table: {\"cells\":[\"fun-asr-flash-8k-realtime The current capability is equivalent to fun-asr-flash-8k-realtime-2026-01-28\",\"$0.000032/s\"],\"heading\":\"Speech recognition / Fun-ASR / China (Beijing)\"}",
+    "table: {\"cells\":[\"fun-asr-realtime\",\"International\",\"$0.00009/s\",\"36,000 seconds (10 hours)\"],\"heading\":\"Speech recognition / Fun-ASR / Singapore\"}",
+    "table: {\"cells\":[\"gte-rerank-v2\",\"Text input: $0.115\"],\"heading\":\"Reranking Model / China (Beijing)\"}",
+    "table: {\"cells\":[\"happyoyster-1.0-acting (invite-only beta)\",\"Global\",\"World creation\",\"$0.007067/Times\"],\"heading\":\"World Model / HappyOyster-Role Acting / United States (Virginia)\"}",
+    "table: {\"cells\":[\"happyoyster-1.0-acting (invite-only beta)\",\"International\",\"World creation\",\"$0.0077/Times\"],\"heading\":\"World Model / HappyOyster-Role Acting / Singapore\"}",
+    "table: {\"cells\":[\"happyoyster-1.0-directing\",\"Global\",\"World creation (without reference image)\",\"$0.282666/Times\"],\"heading\":\"World Model / HappyOyster-Real-Time Directing (Directing) / United States (Virginia)\"}",
+    "table: {\"cells\":[\"happyoyster-1.0-directing\",\"International\",\"World creation (without reference image)\",\"$0.3113/Times\"],\"heading\":\"World Model / HappyOyster-Real-Time Directing (Directing) / Singapore\"}",
+    "table: {\"cells\":[\"mindlab/macaron-v1-tall\",\"International\",\"$0.45\",\"$2.60\",\"None\"],\"heading\":\"Text generation - third-party models / MindLab / Singapore\"}",
+    "table: {\"cells\":[\"mindlab/macaron-v1.1-coding-venti\",\"International\",\"$1.19\",\"$3.74\",\"None\"],\"heading\":\"Text generation - third-party models / MindLab / Singapore\"}",
+    "table: {\"cells\":[\"mindlab/macaron-v1.1-venti\",\"International\",\"$1.19\",\"$3.74\",\"None\"],\"heading\":\"Text generation - third-party models / MindLab / Singapore\"}",
+    "table: {\"cells\":[\"mindlab/macaron-v1.1-venti-pro\",\"International\",\"$2\",\"$10\",\"None\"],\"heading\":\"Text generation - third-party models / MindLab / Singapore\"}",
+    "table: {\"cells\":[\"paraformer-realtime-8k-v2\",\"$0.000035/s\",\"None\"],\"heading\":\"Speech recognition / Paraformer / China (Beijing)\"}",
+    "table: {\"cells\":[\"paraformer-realtime-v2\",\"$0.000035/s\",\"None\"],\"heading\":\"Speech recognition / Paraformer / China (Beijing)\"}",
+    "table: {\"cells\":[\"qwen-voice-enrollment\",\"International\",\"$0.01\",\"1,000 voices/account\"],\"heading\":\"Voice Cloning/Design / Qwen-TTS Voice Cloning / Singapore\"}",
+    "table: {\"cells\":[\"text-embedding-v4\",\"International\",\"$0.07\",\"1 million Tokens\"],\"heading\":\"Text Embedding / Singapore\"}",
+    "table: {\"cells\":[\"tongyi-embedding-vision-flash\",\"International\",\"Image/Video: $0.03 Text: $0.09\",\"1 million Tokens\"],\"heading\":\"Multimodal Embedding / Singapore\"}",
+    "table: {\"cells\":[\"tongyi-embedding-vision-plus\",\"International\",\"$0.09\",\"1 million Tokens\"],\"heading\":\"Multimodal Embedding / Singapore\"}",
+    "table: {\"cells\":[\"video-style-transform\",\"540P\",\"$0.028671/ s\",\"None\"],\"heading\":\"Video Generation / Video Style Repainting / China (Beijing)\"}",
+    "table: {\"cells\":[\"videoretalk\",\"$0.011469/ s\",\"None\"],\"heading\":\"Video Generation / Talking Portrait VideoRetalk / China (Beijing)\"}",
+    "table: {\"cells\":[\"vidu/viduq3-ad_reference2video\",\"720P\",\"$0.125/ s\",\"None\"],\"heading\":\"Video Generation / Vidu-Reference-to-Video / Singapore\"}",
+    "table: {\"cells\":[\"vidu/viduq3-mix_reference2video\",\"540P\",\"$0.08/ s\",\"None\"],\"heading\":\"Video Generation / Vidu-Reference-to-Video / Singapore\"}",
+    "table: {\"cells\":[\"wanx2.0-t2i-turbo\",\"$0.005735/image\"],\"heading\":\"Image Generation / Wanx text-to-image / China (Beijing)\"}",
+    "table: {\"cells\":[\"wanx2.1-t2i-plus\",\"$0.028671/image\"],\"heading\":\"Image Generation / Wanx text-to-image / China (Beijing)\"}",
+    "table: {\"cells\":[\"wanx2.1-t2i-turbo\",\"$0.020070/image\"],\"heading\":\"Image Generation / Wanx text-to-image / China (Beijing)\"}",
+    "table: {\"cells\":[\"wanx2.1-vace-plus\",\"the Chinese mainland\",\"720P\",\"$0.100347/ s\"],\"heading\":\"Video Generation / Wan-Video Editing / China (Beijing)\"}",
+    "table: {\"cells\":[\"z-image-turbo\",\"International\",\"With prompt rewriting disabled (prompt_extend=false): $0.015/image With prompt rewriting enabled (prompt_extend=true): $0.03/image\",\"100 images\"],\"heading\":\"Image Generation / Qwen-Text-to-Image-Z-Image / Singapore\"}",
+    "table: {\"cells\":[\"z-image-turbo\",\"With prompt rewriting disabled (prompt_extend=false): $0.01434/image With prompt rewriting enabled (prompt_extend=true): $0.02868/image\"],\"heading\":\"Image Generation / Qwen-Text-to-Image-Z-Image / China (Beijing)\"}"
+   ],
    "baseline_digest": "91891c71b8ac335775ba49fb29e99585693c00bbb966e44c5389b92edd893f5b"
   },
   {
    "source": "alibaba-regions",
    "url": "https://www.alibabacloud.com/help/en/model-studio/regions/",
    "risk": "high",
-   "reason": "a price, rate, multiplier or context limit and a region or its availability changed",
+   "reason": "a price, rate, multiplier or context limit changed",
    "added": [
     "table: {\"cells\":[\"Alerts\",\"Supported\",\"Not supported\",\"Supported\",\"Not supported\",\"Not supported\",\"Not supported\"],\"heading\":\"Feature support by region\"}",
-    "table: {\"cells\":[\"Applicable Scenario\",\"Recommended for production environments. It offers higher concurrency capacity and network isolation, ensuring stable, low-latency access under high-traffic workloads.\",\"Compatible with existing workloads. We recommend migrating to the Dedicated Workspace Host. The DashScope domain (dashscope.aliyuncs.com) no longer supports new features as of September 30, 2026.\",\"For quick trials and feature validation; not recommended for production environments.\"],\"heading\":\"Select an access domain\"}",
-    "table: {\"cells\":[\"Authentication Method\",\"Accesses only the current workspace\",\"Can access all workspaces\",\"Can access all workspaces\"],\"heading\":\"Select an access domain\"}",
+    "table: {\"cells\":[\"Applicable Scenario\",\"Recommended for production environments: it delivers higher concurrency capacity and network isolation, ensuring stable, low-latency access under high traffic.\",\"Compatible with existing workloads. We recommend migrating to the dedicated workspace host. The DashScope domain (dashscope.aliyuncs.com) no longer supports new features as of September 30, 2026.\",\"For quick evaluation and feature verification; not recommended for production environments.\"],\"heading\":\"Select an access domain\"}",
+    "table: {\"cells\":[\"Authentication Method\",\"Can access only the current workspace\",\"Can access all workspaces\",\"Can access all workspaces\"],\"heading\":\"Select an access domain\"}",
     "table: {\"cells\":[\"Batch inference\",\"Supported\",\"Not supported\",\"Supported\",\"Not supported\",\"Not supported\",\"Not supported\"],\"heading\":\"Feature support by region\"}",
-    "table: {\"cells\":[\"China (Beijing)\",\"cn-beijing\",\"{WorkspaceId}.cn-beijing.maas.aliyuncs.com\",\"dashscope.aliyuncs.com\",\"trial.cn-beijing.maas.aliyuncs.com\",\"API Key\",\"Available models\"],\"heading\":\"Access information by region\"}",
-    "table: {\"cells\":[\"Comparison item\",\"Dedicated Workspace Host (recommended)\",\"DashScope domain (existing domain)\",\"Trial domain\"],\"heading\":\"Select an access domain\"}",
-    "table: {\"cells\":[\"Domain format\",\"{WorkspaceId}.{region}.maas.aliyuncs.com\",\"dashscope-intl.aliyuncs.com Take the Singapore region as an example\",\"trial.{region}.maas.aliyuncs.com\"],\"heading\":\"Select an access domain\"}",
-    "table: {\"cells\":[\"Feature\",\"Singapore\",\"United States (Virginia)\",\"China (Beijing)\",\"Hong Kong (China)\",\"Germany (Frankfurt)\",\"Japan (Tokyo)\"],\"heading\":\"Feature support by region\"}",
-    "table: {\"cells\":[\"Germany (Frankfurt)\",\"eu-central-1\",\"{WorkspaceId}.eu-central-1.maas.aliyuncs.com\",\"Not supported\",\"Not supported yet\",\"API Key\",\"Available models\"],\"heading\":\"Access information by region\"}",
-    "table: {\"cells\":[\"Hong Kong (China)\",\"cn-hongkong\",\"{WorkspaceId}.cn-hongkong.maas.aliyuncs.com\",\"cn-hongkong.dashscope.aliyuncs.com\",\"trial.cn-hongkong.maas.aliyuncs.com\",\"API Key\",\"Available models\"],\"heading\":\"Access information by region\"}",
-    "table: {\"cells\":[\"Japan (Tokyo)\",\"ap-northeast-1\",\"{WorkspaceId}.ap-northeast-1.maas.aliyuncs.com\",\"Not supported\",\"Not supported yet\",\"API Key\",\"Available models\"],\"heading\":\"Access information by region\"}",
+    "table: {\"cells\":[\"China (Beijing)\",\"cn-beijing\",\"{WorkspaceId}.cn-beijing.maas.aliyuncs.com\",\"dashscope.aliyuncs.com\",\"trial.cn-beijing.maas.aliyuncs.com\",\"API Key\",\"Available models\"],\"heading\":\"Access information for each region\"}",
+    "table: {\"cells\":[\"Comparison\",\"Dedicated Workspace Host (recommended)\",\"DashScope domain (existing domain)\",\"Trial domain\"],\"heading\":\"Select an access domain\"}",
+    "table: {\"cells\":[\"Domain format\",\"{WorkspaceId}.{region}.maas.aliyuncs.com\",\"dashscope-intl.aliyuncs.com The Singapore region is used as an example.\",\"trial.{region}.maas.aliyuncs.com\"],\"heading\":\"Select an access domain\"}",
+    "table: {\"cells\":[\"Feature\",\"Singapore\",\"US (Virginia)\",\"China (Beijing)\",\"Hong Kong (China)\",\"Germany (Frankfurt)\",\"Japan (Tokyo)\"],\"heading\":\"Feature support by region\"}",
+    "table: {\"cells\":[\"Germany (Frankfurt)\",\"eu-central-1\",\"{WorkspaceId}.eu-central-1.maas.aliyuncs.com\",\"Not supported\",\"Not supported yet\",\"API Key\",\"Available models\"],\"heading\":\"Access information for each region\"}",
+    "table: {\"cells\":[\"Hong Kong (China)\",\"cn-hongkong\",\"{WorkspaceId}.cn-hongkong.maas.aliyuncs.com\",\"cn-hongkong.dashscope.aliyuncs.com\",\"trial.cn-hongkong.maas.aliyuncs.com\",\"API Key\",\"Available models\"],\"heading\":\"Access information for each region\"}",
+    "table: {\"cells\":[\"Japan (Tokyo)\",\"ap-northeast-1\",\"{WorkspaceId}.ap-northeast-1.maas.aliyuncs.com\",\"Not supported\",\"Not supported yet\",\"API Key\",\"Available models\"],\"heading\":\"Access information for each region\"}",
     "table: {\"cells\":[\"Model fine-tuning\",\"Supported\",\"Not supported\",\"Supported\",\"Not supported\",\"Not supported\",\"Not supported\"],\"heading\":\"Feature support by region\"}"
    ],
    "removed": [
@@ -234,68 +660,69 @@
    ],
    "added_all": [
     "table: {\"cells\":[\"Alerts\",\"Supported\",\"Not supported\",\"Supported\",\"Not supported\",\"Not supported\",\"Not supported\"],\"heading\":\"Feature support by region\"}",
-    "table: {\"cells\":[\"Applicable Scenario\",\"Recommended for production environments. It offers higher concurrency capacity and network isolation, ensuring stable, low-latency access under high-traffic workloads.\",\"Compatible with existing workloads. We recommend migrating to the Dedicated Workspace Host. The DashScope domain (dashscope.aliyuncs.com) no longer supports new features as of September 30, 2026.\",\"For quick trials and feature validation; not recommended for production environments.\"],\"heading\":\"Select an access domain\"}",
-    "table: {\"cells\":[\"Authentication Method\",\"Accesses only the current workspace\",\"Can access all workspaces\",\"Can access all workspaces\"],\"heading\":\"Select an access domain\"}",
+    "table: {\"cells\":[\"Applicable Scenario\",\"Recommended for production environments: it delivers higher concurrency capacity and network isolation, ensuring stable, low-latency access under high traffic.\",\"Compatible with existing workloads. We recommend migrating to the dedicated workspace host. The DashScope domain (dashscope.aliyuncs.com) no longer supports new features as of September 30, 2026.\",\"For quick evaluation and feature verification; not recommended for production environments.\"],\"heading\":\"Select an access domain\"}",
+    "table: {\"cells\":[\"Authentication Method\",\"Can access only the current workspace\",\"Can access all workspaces\",\"Can access all workspaces\"],\"heading\":\"Select an access domain\"}",
     "table: {\"cells\":[\"Batch inference\",\"Supported\",\"Not supported\",\"Supported\",\"Not supported\",\"Not supported\",\"Not supported\"],\"heading\":\"Feature support by region\"}",
-    "table: {\"cells\":[\"China (Beijing)\",\"cn-beijing\",\"{WorkspaceId}.cn-beijing.maas.aliyuncs.com\",\"dashscope.aliyuncs.com\",\"trial.cn-beijing.maas.aliyuncs.com\",\"API Key\",\"Available models\"],\"heading\":\"Access information by region\"}",
-    "table: {\"cells\":[\"Comparison item\",\"Dedicated Workspace Host (recommended)\",\"DashScope domain (existing domain)\",\"Trial domain\"],\"heading\":\"Select an access domain\"}",
-    "table: {\"cells\":[\"Domain format\",\"{WorkspaceId}.{region}.maas.aliyuncs.com\",\"dashscope-intl.aliyuncs.com Take the Singapore region as an example\",\"trial.{region}.maas.aliyuncs.com\"],\"heading\":\"Select an access domain\"}",
-    "table: {\"cells\":[\"Feature\",\"Singapore\",\"United States (Virginia)\",\"China (Beijing)\",\"Hong Kong (China)\",\"Germany (Frankfurt)\",\"Japan (Tokyo)\"],\"heading\":\"Feature support by region\"}",
-    "table: {\"cells\":[\"Germany (Frankfurt)\",\"eu-central-1\",\"{WorkspaceId}.eu-central-1.maas.aliyuncs.com\",\"Not supported\",\"Not supported yet\",\"API Key\",\"Available models\"],\"heading\":\"Access information by region\"}",
-    "table: {\"cells\":[\"Hong Kong (China)\",\"cn-hongkong\",\"{WorkspaceId}.cn-hongkong.maas.aliyuncs.com\",\"cn-hongkong.dashscope.aliyuncs.com\",\"trial.cn-hongkong.maas.aliyuncs.com\",\"API Key\",\"Available models\"],\"heading\":\"Access information by region\"}",
-    "table: {\"cells\":[\"Japan (Tokyo)\",\"ap-northeast-1\",\"{WorkspaceId}.ap-northeast-1.maas.aliyuncs.com\",\"Not supported\",\"Not supported yet\",\"API Key\",\"Available models\"],\"heading\":\"Access information by region\"}",
+    "table: {\"cells\":[\"China (Beijing)\",\"cn-beijing\",\"{WorkspaceId}.cn-beijing.maas.aliyuncs.com\",\"dashscope.aliyuncs.com\",\"trial.cn-beijing.maas.aliyuncs.com\",\"API Key\",\"Available models\"],\"heading\":\"Access information for each region\"}",
+    "table: {\"cells\":[\"Comparison\",\"Dedicated Workspace Host (recommended)\",\"DashScope domain (existing domain)\",\"Trial domain\"],\"heading\":\"Select an access domain\"}",
+    "table: {\"cells\":[\"Domain format\",\"{WorkspaceId}.{region}.maas.aliyuncs.com\",\"dashscope-intl.aliyuncs.com The Singapore region is used as an example.\",\"trial.{region}.maas.aliyuncs.com\"],\"heading\":\"Select an access domain\"}",
+    "table: {\"cells\":[\"Feature\",\"Singapore\",\"US (Virginia)\",\"China (Beijing)\",\"Hong Kong (China)\",\"Germany (Frankfurt)\",\"Japan (Tokyo)\"],\"heading\":\"Feature support by region\"}",
+    "table: {\"cells\":[\"Germany (Frankfurt)\",\"eu-central-1\",\"{WorkspaceId}.eu-central-1.maas.aliyuncs.com\",\"Not supported\",\"Not supported yet\",\"API Key\",\"Available models\"],\"heading\":\"Access information for each region\"}",
+    "table: {\"cells\":[\"Hong Kong (China)\",\"cn-hongkong\",\"{WorkspaceId}.cn-hongkong.maas.aliyuncs.com\",\"cn-hongkong.dashscope.aliyuncs.com\",\"trial.cn-hongkong.maas.aliyuncs.com\",\"API Key\",\"Available models\"],\"heading\":\"Access information for each region\"}",
+    "table: {\"cells\":[\"Japan (Tokyo)\",\"ap-northeast-1\",\"{WorkspaceId}.ap-northeast-1.maas.aliyuncs.com\",\"Not supported\",\"Not supported yet\",\"API Key\",\"Available models\"],\"heading\":\"Access information for each region\"}",
     "table: {\"cells\":[\"Model fine-tuning\",\"Supported\",\"Not supported\",\"Supported\",\"Not supported\",\"Not supported\",\"Not supported\"],\"heading\":\"Feature support by region\"}",
     "table: {\"cells\":[\"Monitoring (Advanced)\",\"Supported\",\"Supported\",\"Supported\",\"Not supported\",\"Not supported\",\"Not supported\"],\"heading\":\"Feature support by region\"}",
     "table: {\"cells\":[\"Monitoring (General)\",\"Supported\",\"Supported\",\"Supported\",\"Supported\",\"Supported\",\"Supported\"],\"heading\":\"Feature support by region\"}",
     "table: {\"cells\":[\"Permission management\",\"Supported\",\"Supported\",\"Supported\",\"Supported\",\"Supported\",\"Supported\"],\"heading\":\"Feature support by region\"}",
     "table: {\"cells\":[\"Playground\",\"Supported\",\"Supported\",\"Supported\",\"Supported\",\"Supported\",\"Supported\"],\"heading\":\"Feature support by region\"}",
     "table: {\"cells\":[\"Protocol support\",\"HTTP、SSE、WebSocket、WebRTC、AOQ(AI over QUIC)\",\"HTTP、SSE、WebSocket\",\"HTTP、SSE\"],\"heading\":\"Select an access domain\"}",
-    "table: {\"cells\":[\"Rate limit quota\",\"RPM and TPM are specific to each model and combined at the primary account level\",\"RPM and TPM are specific to each model and combined at the primary account level\",\"RPM is 1000 (at the primary account level), and TPM is specific to each model\"],\"heading\":\"Select an access domain\"}",
+    "table: {\"cells\":[\"Rate limit quota\",\"RPM and TPM are distinguished by model, and aggregated at the primary account level.\",\"RPM and TPM are distinguished by model, and aggregated at the primary account level.\",\"RPM is 1000 (at the primary account level), and TPM is distinguished by model\"],\"heading\":\"Select an access domain\"}",
     "table: {\"cells\":[\"Real-time\",\"Supported\",\"Supported\",\"Supported\",\"Supported\",\"Supported\",\"Supported\"],\"heading\":\"Feature support by region\"}",
-    "table: {\"cells\":[\"Region\",\"Region ID\",\"Dedicated Workspace Host\",\"DashScope domain\",\"Trial domain\",\"API Key entry\",\"Models\"],\"heading\":\"Access information by region\"}",
+    "table: {\"cells\":[\"Region\",\"Region ID\",\"Dedicated Workspace Host\",\"DashScope domain\",\"Trial domain\",\"API Key entry\",\"Models\"],\"heading\":\"Access information for each region\"}",
     "table: {\"cells\":[\"Request timeout\",\"3600 s\",\"600 s\",\"600 s\"],\"heading\":\"Select an access domain\"}",
     "table: {\"cells\":[\"SLA\",\"99.9%\",\"99.9%\",\"Not provided\"],\"heading\":\"Select an access domain\"}",
-    "table: {\"cells\":[\"Singapore\",\"ap-southeast-1\",\"{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com\",\"dashscope-intl.aliyuncs.com\",\"trial.ap-southeast-1.maas.aliyuncs.com\",\"API Key\",\"Available models\"],\"heading\":\"Access information by region\"}",
+    "table: {\"cells\":[\"Singapore\",\"ap-southeast-1\",\"{WorkspaceId}.ap-southeast-1.maas.aliyuncs.com\",\"dashscope-intl.aliyuncs.com\",\"trial.ap-southeast-1.maas.aliyuncs.com\",\"API Key\",\"Available models\"],\"heading\":\"Access information for each region\"}",
     "table: {\"cells\":[\"Transport security\",\"Supported\",\"Supported\",\"Supported\",\"Supported\",\"Supported\",\"Supported\"],\"heading\":\"Feature support by region\"}",
-    "table: {\"cells\":[\"United States (Virginia)\",\"us-east-1\",\"{WorkspaceId}.us-east-1.maas.aliyuncs.com\",\"Not supported\",\"Not supported yet\",\"API Key\",\"Available models\"],\"heading\":\"Access information by region\"}",
-    "text: A complete model invocation involves the following steps:",
-    "text: Access domain: affects service guarantees such as concurrency limits and timeouts. Each region has its own access domain.",
-    "text: Accesses only the current workspace",
+    "table: {\"cells\":[\"US (Virginia)\",\"us-east-1\",\"{WorkspaceId}.us-east-1.maas.aliyuncs.com\",\"Not supported\",\"Not supported yet\",\"API Key\",\"Available models\"],\"heading\":\"Access information for each region\"}",
+    "text: A complete model call workflow is as follows:",
+    "text: Access domain: affects service guarantees such as concurrency limits and timeouts; each region has an independent access domain.",
     "text: Alibaba Cloud Model Studio:Region and service deployment scope",
     "text: Anthropic-compatible API: replace https://dashscope.aliyuncs.com/apps/anthropic with https://llm-xxx.cn-beijing.maas.aliyuncs.com/apps/anthropic",
     "text: Authentication Method",
     "text: Base URL overview — Endpoints for calling model services",
     "text: Before calling Model Studio, determine the region and service deployment scope based on your data storage location and inference scope requirements, and then select the access domain of that region.",
     "text: Can access all workspaces",
-    "text: Compatible with existing workloads. We recommend migrating to the Dedicated Workspace Host. The DashScope domain (dashscope.aliyuncs.com) no longer supports new features as of September 30, 2026.",
+    "text: Can access only the current workspace",
+    "text: Compatible with existing workloads. We recommend migrating to the dedicated workspace host. The DashScope domain (dashscope.aliyuncs.com) no longer supports new features as of September 30, 2026.",
     "text: DashScope API: replace https://dashscope.aliyuncs.com/api/v1 with https://llm-xxx.cn-beijing.maas.aliyuncs.com/api/v1",
-    "text: Different regions support different service deployment scopes, and Model Studio schedules inference within the selected scope. For example, United States (Virginia) supports Global and United States, and Germany (Frankfurt) supports Global and European Union. For the service deployment scopes and access methods supported by each region, see North China 2 (Beijing), Singapore, United States (Virginia), Germany (Frankfurt), Japan (Tokyo), and Hong Kong (China).",
+    "text: Different regions support different service deployment scopes, and Model Studio performs inference scheduling within the selected scope. For example, US (Virginia) supports Global and United States, and Germany (Frankfurt) supports Global and European Union. For the service deployment scopes and access methods supported by each region, see North China 2 (Beijing), Singapore, US (Virginia), Germany (Frankfurt), Japan (Tokyo), Hong Kong (China).",
     "text: Each region has its own access domain, API Key, and model list, which cannot be used across regions.",
-    "text: For quick trials and feature validation; not recommended for production environments.",
-    "text: Get and configure an API Key — Create and manage keys",
+    "text: For quick evaluation and feature verification; not recommended for production environments.",
     "text: HTTP、SSE、WebSocket、WebRTC、AOQ(AI over QUIC)",
-    "text: Method 1: In the dialog displayed after API Key creation, copy the API Host.",
+    "text: Inference results return to the access region for storage and are then returned to the application (user static data always remains in the selected region).",
+    "text: Method 1: In the dialog box displayed after API Key creation, copy the API Host.",
     "text: Method 2: On the Workspaces page, copy the value in the API Host column.",
-    "text: Migrating from the DashScope domain or trial domain to the dedicated workspace host takes only two steps and requires no changes to your business logic code:",
-    "text: Model Studio provides three types of access domains for model inference APIs: Dedicated Workspace Host, DashScope, and trial, covering scenarios from trial experience to enterprise-grade production. We recommend using the Dedicated Workspace Host. The core differences between these domains are as follows:",
-    "text: Model billing — Prices by region",
-    "text: Note The Global deployment scope in Singapore does not support batch inference, transmission security, or model fine-tuning.",
-    "text: Note The deployment mode of the United States (Virginia) region has been upgraded. If you are using models with the -us suffix, complete the switch as soon as possible. For details, see the upgrade notice.",
-    "text: Obtain the dedicated workspace host:",
+    "text: Migrating from the DashScope domain or trial domain to the dedicated workspace domain takes only two steps, with no need to modify your business logic code:",
+    "text: Model Studio provides three types of access domains for model inference APIs: dedicated workspace host, DashScope, and trial, covering scenarios from trial experience to enterprise-grade production. We recommend using the Dedicated Workspace Host. The core differences between the domains are as follows:",
+    "text: Model invocation billing — Prices by region",
+    "text: Note The Global deployment mode of Singapore does not support batch inference, transport security, or model fine-tuning.",
+    "text: Note The deployment mode of the US (Virginia) region has been upgraded. If you are using models with the -us suffix, complete the switch as soon as possible. For more information, see the upgrade announcement.",
+    "text: Obtain and configure an API Key — Create and manage keys",
+    "text: Obtain the dedicated workspace domain:",
     "text: OpenAI-compatible API: replace https://dashscope.aliyuncs.com/compatible-mode/v1 with https://llm-xxx.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
-    "text: RPM and TPM are specific to each model and combined at the primary account level",
-    "text: RPM is 1000 (at the primary account level), and TPM is specific to each model",
-    "text: Recommended for production environments. It offers higher concurrency capacity and network isolation, ensuring stable, low-latency access under high-traffic workloads.",
+    "text: RPM and TPM are distinguished by model, and aggregated at the primary account level.",
+    "text: RPM is 1000 (at the primary account level), and TPM is distinguished by model",
+    "text: Rate limits — RPM and TPM limits",
+    "text: Recommended for production environments: it delivers higher concurrency capacity and network isolation, ensuring stable, low-latency access under high traffic.",
     "text: Region and service deployment scope",
-    "text: Replace the domain in the Base URL: Replace the original domain with the dedicated workspace host. Taking the China (Beijing) region as an example, llm-xxx is the workspace ID:",
+    "text: Replace the domain in the Base URL: Replace the original domain with the dedicated workspace domain. Take the China (Beijing) region as an example, where llm-xxx is the workspace ID:",
     "text: Select Model — Models and context lengths by region",
-    "text: Service deployment scope: determines where inference runs. If you have data compliance requirements, choose a deployment scope with a specific geographic boundary; if you have no compliance requirements, choose the Global deployment scope (with a larger inference resource pool);",
-    "text: Take the Singapore region as an example",
-    "text: The Singapore, Germany (Frankfurt), Japan (Tokyo), Hong Kong (China), and United States (Virginia) regions use Workspaces to distinguish service deployment scopes. Before you start making calls, go to the Workspaces page to create a workspace and select a service deployment scope: Singapore (International/Global), Germany (Frankfurt) (Global/European Union), Japan (Tokyo) (Global/Japan), Hong Kong (China) (Global/Hong Kong (China)), United States (Virginia) (Global/United States).",
-    "text: The access region forwards the request to inference nodes within the service deployment scope for computation (the transmission is encrypted throughout);",
-    "text: The application sends the request to the selected region through the access domain, and the request data is stored in that region;",
-    "text: The inference result returns to the access region for storage and is then returned to the application (users' static data always remains in the selected region).",
-    "text: The region determines the access point and data storage location. Choosing a nearby region reduces latency."
+    "text: Service deployment scope: determines where inference is executed. Choose a deployment scope with a specific geographic boundary if you have data compliance requirements, or the global deployment scope if you do not (larger inference resource pool);",
+    "text: The Singapore region is used as an example.",
+    "text: The Singapore, Germany (Frankfurt), Japan (Tokyo), Hong Kong (China), and US (Virginia) regions use Workspaces to distinguish service deployment scopes. Before you start making calls, go to the Workspaces page to create a workspace and select a service deployment scope: Singapore (International/Global), Germany (Frankfurt) (Global/European Union), Japan (Tokyo) (Global/Japan), Hong Kong (China) (Global/Hong Kong (China)), US (Virginia) (Global/United States).",
+    "text: The access region forwards the request to inference nodes within the service deployment scope for computation (transmission is encrypted throughout);",
+    "text: The application sends requests to the selected region through the access domain, and the request data is stored in that region;",
+    "text: The region determines the access point and data storage location; choosing a nearby region reduces latency."
    ],
    "removed_all": [
     "table: {\"cells\":[\"Alerting\",\"Supported\",\"Not supported\",\"Supported\",\"Not supported\",\"Not supported\",\"Not supported\"],\"heading\":\"Feature availability by region\"}",
@@ -351,6 +778,7 @@
     "text: Quick trial and feature validation. Not recommended for production environments.",
     "text: RPM and TPM vary by model and are aggregated at the Alibaba Cloud account level",
     "text: RPM is 1000 (at the Alibaba Cloud account level); TPM varies by model",
+    "text: Rate limiting — RPM and TPM limits",
     "text: Recommended for production environments. Offers higher concurrency capacity and network isolation, ensuring stable and low-latency access under heavy traffic.",
     "text: Recommended models — Models and context lengths by region",
     "text: Regions and service deployment scopes",
@@ -479,8 +907,8 @@
  ],
  "ranking": {
   "schema": 1,
-  "checked_at": "2026-12-08",
-  "last_successful_read": "2026-12-08",
+  "checked_at": "2026-12-09",
+  "last_successful_read": "2026-12-09",
   "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/webdev/latest-00000-of-00001.parquet",
   "board_id": "webdev",
   "published_at": "2026-12-04"
@@ -511,8 +939,59 @@
   }
  ],
  "review": [
+  "Claude Fable 5.1 · databricks",
+  "Claude Fable 5.1 · gcloud",
+  "Claude Fable 5.2 · databricks",
+  "Claude Fable 5 · databricks",
+  "Claude Fable 5 · gcloud",
+  "Claude Haiku 5.5 · databricks",
+  "Claude Haiku 5.5 · gcloud",
+  "Claude Opus 5.5 · databricks",
+  "Claude Opus 5.5 · gcloud",
+  "Claude Opus 5 · databricks",
+  "Claude Opus 5 · gcloud",
+  "Claude Sonnet 5.5 · databricks",
+  "Claude Sonnet 5.5 · gcloud",
+  "DeepSeek V4.1 Flash · alicloud",
+  "DeepSeek V4.1 Flash · databricks",
+  "DeepSeek V4.1 Flash · gcloud",
+  "Gemini 3.7 Flash · databricks",
+  "Gemini 3.7 Flash · gcloud",
+  "Gemini 3.8 Flash · databricks",
+  "Gemini 3.8 Flash · gcloud",
+  "Gemini 4 Argon · databricks",
+  "Gemini 4 Argon · gcloud",
+  "Gemini 4 Carbon · databricks",
+  "Gemini 4 Hydrogen · databricks",
+  "Gemini 4 Neon · databricks",
+  "Kimi K3.1 Pro · databricks",
+  "Kimi K3 · alicloud",
+  "Kimi K3 · databricks",
+  "Kimi K3 · fireworks",
+  "GPT-5.6 Sol · databricks",
+  "GPT-6 Astra · databricks",
+  "GPT-6 Sol · databricks",
+  "GPT-6.1 Sol · databricks",
+  "GPT-6.1 Terra · databricks",
+  "GPT-6.2 Astra · databricks",
+  "GPT-6.2 Sol · databricks",
+  "Qwen3.8 27B · alicloud",
+  "Qwen3.8 27B · official",
+  "Qwen3.8 Flash · alicloud",
+  "Qwen3.8 Flash · official",
+  "Qwen3.8 Max · alicloud",
+  "Qwen3.8 Max · official",
   "Qwen4 Max · alicloud",
-  "Qwen4 Max · official"
+  "Qwen4 Max · official",
+  "Grok 4.6 · gcloud",
+  "Grok 4.7 · gcloud",
+  "GLM 5.2 · alicloud",
+  "GLM 5.2 · databricks",
+  "GLM 5.2 · gcloud",
+  "GLM 5.3 Flash · databricks",
+  "GLM 5.3 Flash · fireworks",
+  "GLM 5.3 · alicloud",
+  "GLM 5.3 · databricks"
  ],
  "issue_url": "https://github.com/peteragility/demo/issues?q=is%3Aopen+label%3Allm-pricing-review",
  "cells": {
@@ -523,10 +1002,10 @@
    ]
   },
   "amazon/ergo-1.0|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "amazon/ergo-1.0|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "amazon/ergo-1.0|databricks": {
    "verified": "2026-12-07",
@@ -537,10 +1016,13 @@
    "quiet": true
   },
   "amazon/ergo-1.0|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "unchecked": [
+    "fireworks-pricing"
+   ]
   },
   "amazon/ergo-1.0|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-fable-5.1|alicloud": {
    "verified": "2026-12-07",
@@ -549,25 +1031,30 @@
    ]
   },
   "anthropic/claude-fable-5.1|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-fable-5.1|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-fable-5.1|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "dbx-models"
+   ]
   },
   "anthropic/claude-fable-5.1|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-fable-5.1|gcloud": {
    "verified": "2026-12-08",
-   "accepted": [
-    "gcp-claude-fable-5-1"
+   "changed_at": "2026-12-09",
+   "sources": [
+    "vertex-partner-pricing"
    ]
   },
   "anthropic/claude-fable-5.1|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-fable-5.2|alicloud": {
    "verified": "2026-12-07",
@@ -576,25 +1063,26 @@
    ]
   },
   "anthropic/claude-fable-5.2|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-fable-5.2|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-fable-5.2|databricks": {
-   "verified": "2026-12-08"
-  },
-  "anthropic/claude-fable-5.2|fireworks": {
-   "verified": "2026-12-08"
-  },
-  "anthropic/claude-fable-5.2|gcloud": {
    "verified": "2026-12-08",
-   "accepted": [
-    "gcp-claude-fable-5-2"
+   "changed_at": "2026-12-09",
+   "sources": [
+    "dbx-models"
    ]
   },
+  "anthropic/claude-fable-5.2|fireworks": {
+   "verified": "2026-12-09"
+  },
+  "anthropic/claude-fable-5.2|gcloud": {
+   "verified": "2026-12-09"
+  },
   "anthropic/claude-fable-5.2|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-fable-5|alicloud": {
    "verified": "2026-12-07",
@@ -603,25 +1091,30 @@
    ]
   },
   "anthropic/claude-fable-5|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-fable-5|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-fable-5|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "dbx-models"
+   ]
   },
   "anthropic/claude-fable-5|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-fable-5|gcloud": {
    "verified": "2026-12-08",
-   "accepted": [
-    "gcp-claude-fable-5"
+   "changed_at": "2026-12-09",
+   "sources": [
+    "vertex-partner-pricing"
    ]
   },
   "anthropic/claude-fable-5|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-haiku-4.5|alicloud": {
    "verified": "2026-12-07",
@@ -630,22 +1123,30 @@
    ]
   },
   "anthropic/claude-haiku-4.5|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-haiku-4.5|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-haiku-4.5|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "dbx-models"
+   ]
   },
   "anthropic/claude-haiku-4.5|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-haiku-4.5|gcloud": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "vertex-partner-pricing"
+   ]
   },
   "anthropic/claude-haiku-4.5|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-haiku-5.5|alicloud": {
    "verified": "2026-12-07",
@@ -654,22 +1155,30 @@
    ]
   },
   "anthropic/claude-haiku-5.5|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-haiku-5.5|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-haiku-5.5|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "dbx-models"
+   ]
   },
   "anthropic/claude-haiku-5.5|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-haiku-5.5|gcloud": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "vertex-partner-pricing"
+   ]
   },
   "anthropic/claude-haiku-5.5|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-opus-4.6|alicloud": {
    "verified": "2026-12-07",
@@ -678,25 +1187,30 @@
    ]
   },
   "anthropic/claude-opus-4.6|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-opus-4.6|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-opus-4.6|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "dbx-models"
+   ]
   },
   "anthropic/claude-opus-4.6|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-opus-4.6|gcloud": {
    "verified": "2026-12-08",
-   "accepted": [
-    "gcp-claude-opus-4-6"
+   "changed_at": "2026-12-09",
+   "sources": [
+    "vertex-partner-pricing"
    ]
   },
   "anthropic/claude-opus-4.6|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-opus-4.7|alicloud": {
    "verified": "2026-12-07",
@@ -705,25 +1219,30 @@
    ]
   },
   "anthropic/claude-opus-4.7|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-opus-4.7|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-opus-4.7|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "dbx-models"
+   ]
   },
   "anthropic/claude-opus-4.7|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-opus-4.7|gcloud": {
    "verified": "2026-12-08",
-   "accepted": [
-    "gcp-claude-opus-4-7"
+   "changed_at": "2026-12-09",
+   "sources": [
+    "vertex-partner-pricing"
    ]
   },
   "anthropic/claude-opus-4.7|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-opus-4.8|alicloud": {
    "verified": "2026-12-07",
@@ -732,25 +1251,30 @@
    ]
   },
   "anthropic/claude-opus-4.8|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-opus-4.8|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-opus-4.8|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "dbx-models"
+   ]
   },
   "anthropic/claude-opus-4.8|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-opus-4.8|gcloud": {
    "verified": "2026-12-08",
-   "accepted": [
-    "gcp-claude-opus-4-8"
+   "changed_at": "2026-12-09",
+   "sources": [
+    "vertex-partner-pricing"
    ]
   },
   "anthropic/claude-opus-4.8|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-opus-5.5|alicloud": {
    "verified": "2026-12-07",
@@ -759,25 +1283,30 @@
    ]
   },
   "anthropic/claude-opus-5.5|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-opus-5.5|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-opus-5.5|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "dbx-models"
+   ]
   },
   "anthropic/claude-opus-5.5|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-opus-5.5|gcloud": {
    "verified": "2026-12-08",
-   "accepted": [
-    "gcp-claude-opus-5-5"
+   "changed_at": "2026-12-09",
+   "sources": [
+    "vertex-partner-pricing"
    ]
   },
   "anthropic/claude-opus-5.5|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-opus-5|alicloud": {
    "verified": "2026-12-07",
@@ -786,25 +1315,30 @@
    ]
   },
   "anthropic/claude-opus-5|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-opus-5|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-opus-5|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "dbx-models"
+   ]
   },
   "anthropic/claude-opus-5|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-opus-5|gcloud": {
    "verified": "2026-12-08",
-   "accepted": [
-    "gcp-claude-opus-5"
+   "changed_at": "2026-12-09",
+   "sources": [
+    "vertex-partner-pricing"
    ]
   },
   "anthropic/claude-opus-5|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-sonnet-4.6|alicloud": {
    "verified": "2026-12-07",
@@ -813,22 +1347,30 @@
    ]
   },
   "anthropic/claude-sonnet-4.6|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-sonnet-4.6|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-sonnet-4.6|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "dbx-models"
+   ]
   },
   "anthropic/claude-sonnet-4.6|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-sonnet-4.6|gcloud": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "vertex-partner-pricing"
+   ]
   },
   "anthropic/claude-sonnet-4.6|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-sonnet-5.5|alicloud": {
    "verified": "2026-12-07",
@@ -837,28 +1379,30 @@
    ]
   },
   "anthropic/claude-sonnet-5.5|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-sonnet-5.5|bedrock": {
-   "verified": "2026-12-08",
-   "accepted": [
-    "aws-card-claude-sonnet-5-5"
-   ]
+   "verified": "2026-12-09"
   },
   "anthropic/claude-sonnet-5.5|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "dbx-models"
+   ]
   },
   "anthropic/claude-sonnet-5.5|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-sonnet-5.5|gcloud": {
    "verified": "2026-12-08",
-   "accepted": [
-    "gcp-claude-sonnet-5-5"
+   "changed_at": "2026-12-09",
+   "sources": [
+    "vertex-partner-pricing"
    ]
   },
   "anthropic/claude-sonnet-5.5|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-sonnet-5|alicloud": {
    "verified": "2026-12-07",
@@ -867,25 +1411,30 @@
    ]
   },
   "anthropic/claude-sonnet-5|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-sonnet-5|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-sonnet-5|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "dbx-models"
+   ]
   },
   "anthropic/claude-sonnet-5|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "anthropic/claude-sonnet-5|gcloud": {
    "verified": "2026-12-08",
-   "accepted": [
-    "gcp-claude-sonnet-5"
+   "changed_at": "2026-12-09",
+   "sources": [
+    "vertex-partner-pricing"
    ]
   },
   "anthropic/claude-sonnet-5|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "deepseek/deepseek-v4-flash|alicloud": {
    "verified": "2026-12-07",
@@ -894,10 +1443,10 @@
    ]
   },
   "deepseek/deepseek-v4-flash|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "deepseek/deepseek-v4-flash|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "deepseek/deepseek-v4-flash|databricks": {
    "verified": "2026-12-07",
@@ -906,10 +1455,10 @@
    ]
   },
   "deepseek/deepseek-v4-flash|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "deepseek/deepseek-v4-flash|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "deepseek/deepseek-v4-pro|alicloud": {
    "verified": "2026-12-07",
@@ -919,10 +1468,14 @@
    ]
   },
   "deepseek/deepseek-v4-pro|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09",
+   "accepted": [
+    "az-deepseek-pricing",
+    "az-fw-pricing"
+   ]
   },
   "deepseek/deepseek-v4-pro|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "deepseek/deepseek-v4-pro|databricks": {
    "verified": "2026-12-07",
@@ -931,38 +1484,50 @@
    ]
   },
   "deepseek/deepseek-v4-pro|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "deepseek/deepseek-v4-pro|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "deepseek/deepseek-v4.1-flash|alicloud": {
    "verified": "2026-12-07",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "alibaba-pricing"
+   ],
    "unchecked": [
     "alibaba-pricing",
     "alibaba-regions"
    ]
   },
   "deepseek/deepseek-v4.1-flash|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "deepseek/deepseek-v4.1-flash|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "deepseek/deepseek-v4.1-flash|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "dbx-models"
+   ]
   },
   "deepseek/deepseek-v4.1-flash|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "unchecked": [
+    "fireworks-pricing"
+   ]
   },
   "deepseek/deepseek-v4.1-flash|gcloud": {
    "verified": "2026-12-08",
-   "accepted": [
-    "gcp-deepseek-v4-1-flash"
+   "changed_at": "2026-12-09",
+   "sources": [
+    "vertex-partner-pricing"
    ]
   },
   "deepseek/deepseek-v4.1-flash|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "google/gemini-3.1-flash-lite|alicloud": {
    "verified": "2026-12-07",
@@ -971,22 +1536,26 @@
    ]
   },
   "google/gemini-3.1-flash-lite|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "google/gemini-3.1-flash-lite|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "google/gemini-3.1-flash-lite|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "google/gemini-3.1-flash-lite|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "google/gemini-3.1-flash-lite|gcloud": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "vertex-pricing"
+   ]
   },
   "google/gemini-3.1-flash-lite|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "google/gemini-3.1-pro|alicloud": {
    "verified": "2026-12-07",
@@ -995,25 +1564,36 @@
    ]
   },
   "google/gemini-3.1-pro|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "google/gemini-3.1-pro|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "google/gemini-3.1-pro|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "dbx-models"
+   ]
   },
   "google/gemini-3.1-pro|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "google/gemini-3.1-pro|gcloud": {
    "verified": "2026-12-08",
-   "accepted": [
-    "gcp-gemini-3-1-pro"
+   "changed_at": "2026-12-09",
+   "sources": [
+    "vertex-pricing"
+   ],
+   "unchecked": [
+    "gcp-locations"
    ]
   },
   "google/gemini-3.1-pro|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "unchecked": [
+    "google-pricing"
+   ]
   },
   "google/gemini-3.5-flash-lite|alicloud": {
    "verified": "2026-12-07",
@@ -1022,22 +1602,26 @@
    ]
   },
   "google/gemini-3.5-flash-lite|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "google/gemini-3.5-flash-lite|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "google/gemini-3.5-flash-lite|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "google/gemini-3.5-flash-lite|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "google/gemini-3.5-flash-lite|gcloud": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "vertex-pricing"
+   ]
   },
   "google/gemini-3.5-flash-lite|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "google/gemini-3.6-flash|alicloud": {
    "verified": "2026-12-07",
@@ -1046,10 +1630,10 @@
    ]
   },
   "google/gemini-3.6-flash|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "google/gemini-3.6-flash|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "google/gemini-3.6-flash|databricks": {
    "verified": "2026-12-07",
@@ -1058,16 +1642,17 @@
    ]
   },
   "google/gemini-3.6-flash|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "google/gemini-3.6-flash|gcloud": {
    "verified": "2026-12-08",
-   "accepted": [
-    "gcp-gemini-3-6-flash"
+   "changed_at": "2026-12-09",
+   "sources": [
+    "vertex-pricing"
    ]
   },
   "google/gemini-3.6-flash|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "google/gemini-3.7-flash|alicloud": {
    "verified": "2026-12-07",
@@ -1076,25 +1661,33 @@
    ]
   },
   "google/gemini-3.7-flash|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "google/gemini-3.7-flash|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "google/gemini-3.7-flash|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "dbx-models"
+   ]
   },
   "google/gemini-3.7-flash|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "google/gemini-3.7-flash|gcloud": {
    "verified": "2026-12-08",
-   "accepted": [
-    "gcp-gemini-3-7-flash"
+   "changed_at": "2026-12-09",
+   "sources": [
+    "vertex-pricing"
    ]
   },
   "google/gemini-3.7-flash|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "unchecked": [
+    "google-pricing"
+   ]
   },
   "google/gemini-3.8-flash|alicloud": {
    "verified": "2026-12-07",
@@ -1103,25 +1696,30 @@
    ]
   },
   "google/gemini-3.8-flash|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "google/gemini-3.8-flash|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "google/gemini-3.8-flash|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "dbx-models"
+   ]
   },
   "google/gemini-3.8-flash|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "google/gemini-3.8-flash|gcloud": {
    "verified": "2026-12-08",
-   "accepted": [
-    "gcp-gemini-3-8-flash"
+   "changed_at": "2026-12-09",
+   "sources": [
+    "vertex-pricing"
    ]
   },
   "google/gemini-3.8-flash|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "google/gemini-4-argon|alicloud": {
    "verified": "2026-12-07",
@@ -1130,25 +1728,30 @@
    ]
   },
   "google/gemini-4-argon|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "google/gemini-4-argon|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "google/gemini-4-argon|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "dbx-models"
+   ]
   },
   "google/gemini-4-argon|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "google/gemini-4-argon|gcloud": {
    "verified": "2026-12-08",
-   "accepted": [
-    "gcp-gemini-4-argon"
+   "changed_at": "2026-12-09",
+   "sources": [
+    "vertex-pricing"
    ]
   },
   "google/gemini-4-argon|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "google/gemini-4-carbon|alicloud": {
    "verified": "2026-12-07",
@@ -1157,22 +1760,26 @@
    ]
   },
   "google/gemini-4-carbon|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "google/gemini-4-carbon|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "google/gemini-4-carbon|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "dbx-models"
+   ]
   },
   "google/gemini-4-carbon|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "google/gemini-4-carbon|gcloud": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "google/gemini-4-carbon|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "google/gemini-4-hydrogen|alicloud": {
    "verified": "2026-12-07",
@@ -1181,22 +1788,26 @@
    ]
   },
   "google/gemini-4-hydrogen|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "google/gemini-4-hydrogen|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "google/gemini-4-hydrogen|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "dbx-models"
+   ]
   },
   "google/gemini-4-hydrogen|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "google/gemini-4-hydrogen|gcloud": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "google/gemini-4-hydrogen|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "google/gemini-4-neon|alicloud": {
    "verified": "2026-12-07",
@@ -1205,22 +1816,26 @@
    ]
   },
   "google/gemini-4-neon|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "google/gemini-4-neon|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "google/gemini-4-neon|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "dbx-models"
+   ]
   },
   "google/gemini-4-neon|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "google/gemini-4-neon|gcloud": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "google/gemini-4-neon|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "google/gemma-3-12b|alicloud": {
    "verified": "2026-12-07",
@@ -1229,18 +1844,17 @@
    ]
   },
   "google/gemma-3-12b|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "google/gemma-3-12b|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "google/gemma-3-12b|databricks": {
    "verified": "2026-12-01",
    "changed_at": "2026-12-02",
    "sources": [
-    "dbx-prices"
-   ],
-   "quiet": true
+    "dbx-models"
+   ]
   },
   "meta/llama-3.1-8b|alicloud": {
    "verified": "2026-12-07",
@@ -1249,18 +1863,17 @@
    ]
   },
   "meta/llama-3.1-8b|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "meta/llama-3.1-8b|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "meta/llama-3.1-8b|databricks": {
    "verified": "2026-12-01",
    "changed_at": "2026-12-02",
    "sources": [
-    "dbx-prices"
-   ],
-   "quiet": true
+    "dbx-models"
+   ]
   },
   "meta/llama-3.3-70b|alicloud": {
    "verified": "2026-12-07",
@@ -1269,21 +1882,24 @@
    ]
   },
   "meta/llama-3.3-70b|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "meta/llama-3.3-70b|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "meta/llama-3.3-70b|databricks": {
    "verified": "2026-12-01",
    "changed_at": "2026-12-02",
    "sources": [
-    "dbx-prices"
-   ],
-   "quiet": true
+    "dbx-models"
+   ]
   },
   "meta/llama-3.3-70b|gcloud": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "vertex-partner-pricing"
+   ]
   },
   "meta/llama-4-maverick|alicloud": {
    "verified": "2026-12-07",
@@ -1292,21 +1908,24 @@
    ]
   },
   "meta/llama-4-maverick|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "meta/llama-4-maverick|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "meta/llama-4-maverick|databricks": {
    "verified": "2026-12-01",
    "changed_at": "2026-12-02",
    "sources": [
-    "dbx-prices"
-   ],
-   "quiet": true
+    "dbx-models"
+   ]
   },
   "meta/llama-4-maverick|gcloud": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "vertex-partner-pricing"
+   ]
   },
   "meta/muse-ember|alicloud": {
    "verified": "2026-12-07",
@@ -1315,16 +1934,19 @@
    ]
   },
   "meta/muse-ember|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "meta/muse-ember|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "meta/muse-ember|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "meta/muse-ember|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "unchecked": [
+    "fireworks-pricing"
+   ]
   },
   "meta/muse-spark-1.3|alicloud": {
    "verified": "2026-12-07",
@@ -1333,16 +1955,19 @@
    ]
   },
   "meta/muse-spark-1.3|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "meta/muse-spark-1.3|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "meta/muse-spark-1.3|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "meta/muse-spark-1.3|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "unchecked": [
+    "fireworks-pricing"
+   ]
   },
   "meta/muse-wonder|alicloud": {
    "verified": "2026-12-07",
@@ -1351,16 +1976,19 @@
    ]
   },
   "meta/muse-wonder|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "meta/muse-wonder|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "meta/muse-wonder|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "meta/muse-wonder|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "unchecked": [
+    "fireworks-pricing"
+   ]
   },
   "minimax/minimax-m3|alicloud": {
    "verified": "2026-12-07",
@@ -1369,19 +1997,22 @@
    ]
   },
   "minimax/minimax-m3|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "minimax/minimax-m3|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "minimax/minimax-m3|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "minimax/minimax-m3|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "unchecked": [
+    "fireworks-pricing"
+   ]
   },
   "minimax/minimax-m3|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "mistral/mistral-large-4|alicloud": {
    "verified": "2026-12-07",
@@ -1390,16 +2021,19 @@
    ]
   },
   "mistral/mistral-large-4|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "mistral/mistral-large-4|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "mistral/mistral-large-4|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "mistral/mistral-large-4|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "unchecked": [
+    "fireworks-pricing"
+   ]
   },
   "mistral/mistral-medium-3.5|alicloud": {
    "verified": "2026-12-07",
@@ -1408,40 +2042,50 @@
    ]
   },
   "mistral/mistral-medium-3.5|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09",
+   "accepted": [
+    "az-mistral-pricing"
+   ]
   },
   "mistral/mistral-medium-3.5|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "mistral/mistral-medium-3.5|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "mistral/mistral-medium-3.5|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "unchecked": [
+    "fireworks-pricing"
+   ]
   },
   "mistral/mistral-medium-3.5|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "moonshot/kimi-k2.7|alicloud": {
    "verified": "2026-12-07",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "alibaba-pricing"
+   ],
    "unchecked": [
     "alibaba-pricing"
    ]
   },
   "moonshot/kimi-k2.7|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "moonshot/kimi-k2.7|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "moonshot/kimi-k2.7|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "moonshot/kimi-k2.7|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "moonshot/kimi-k2.7|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "moonshot/kimi-k3.1-pro|alicloud": {
    "verified": "2026-12-07",
@@ -1450,41 +2094,63 @@
    ]
   },
   "moonshot/kimi-k3.1-pro|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "moonshot/kimi-k3.1-pro|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "moonshot/kimi-k3.1-pro|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "dbx-models"
+   ]
   },
   "moonshot/kimi-k3.1-pro|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "unchecked": [
+    "fireworks-pricing"
+   ]
   },
   "moonshot/kimi-k3.1-pro|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "moonshot/kimi-k3|alicloud": {
    "verified": "2026-12-07",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "alibaba-pricing"
+   ],
    "unchecked": [
     "alibaba-pricing",
     "alibaba-regions"
    ]
   },
   "moonshot/kimi-k3|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "moonshot/kimi-k3|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "moonshot/kimi-k3|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "dbx-models"
+   ]
   },
   "moonshot/kimi-k3|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "fireworks-pricing"
+   ],
+   "unchecked": [
+    "fireworks-pricing"
+   ]
   },
   "moonshot/kimi-k3|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "openai/gpt-5.4|alicloud": {
    "verified": "2026-12-07",
@@ -1493,19 +2159,29 @@
    ]
   },
   "openai/gpt-5.4|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09",
+   "accepted": [
+    "az-aoai-pricing"
+   ]
   },
   "openai/gpt-5.4|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09",
+   "accepted": [
+    "aws-card-gpt-5-4"
+   ]
   },
   "openai/gpt-5.4|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "dbx-models"
+   ]
   },
   "openai/gpt-5.4|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "openai/gpt-5.4|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "openai/gpt-5.5|alicloud": {
    "verified": "2026-12-07",
@@ -1514,19 +2190,29 @@
    ]
   },
   "openai/gpt-5.5|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09",
+   "accepted": [
+    "az-aoai-pricing"
+   ]
   },
   "openai/gpt-5.5|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09",
+   "accepted": [
+    "aws-card-gpt-5-5"
+   ]
   },
   "openai/gpt-5.5|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "dbx-models"
+   ]
   },
   "openai/gpt-5.5|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "openai/gpt-5.5|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "openai/gpt-5.6-luna|alicloud": {
    "verified": "2026-12-07",
@@ -1535,19 +2221,26 @@
    ]
   },
   "openai/gpt-5.6-luna|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "openai/gpt-5.6-luna|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09",
+   "accepted": [
+    "aws-card-gpt-5-6-luna"
+   ]
   },
   "openai/gpt-5.6-luna|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "dbx-models"
+   ]
   },
   "openai/gpt-5.6-luna|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "openai/gpt-5.6-luna|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "openai/gpt-5.6-sol|alicloud": {
    "verified": "2026-12-07",
@@ -1556,19 +2249,26 @@
    ]
   },
   "openai/gpt-5.6-sol|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "openai/gpt-5.6-sol|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09",
+   "accepted": [
+    "aws-card-gpt-5-6-sol"
+   ]
   },
   "openai/gpt-5.6-sol|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "dbx-models"
+   ]
   },
   "openai/gpt-5.6-sol|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "openai/gpt-5.6-sol|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "openai/gpt-5.6-terra|alicloud": {
    "verified": "2026-12-07",
@@ -1577,19 +2277,26 @@
    ]
   },
   "openai/gpt-5.6-terra|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "openai/gpt-5.6-terra|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09",
+   "accepted": [
+    "aws-card-gpt-5-6-terra"
+   ]
   },
   "openai/gpt-5.6-terra|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "dbx-models"
+   ]
   },
   "openai/gpt-5.6-terra|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "openai/gpt-5.6-terra|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "openai/gpt-6-astra|alicloud": {
    "verified": "2026-12-07",
@@ -1598,19 +2305,26 @@
    ]
   },
   "openai/gpt-6-astra|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "openai/gpt-6-astra|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09",
+   "accepted": [
+    "aws-card-gpt-6-astra"
+   ]
   },
   "openai/gpt-6-astra|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "dbx-models"
+   ]
   },
   "openai/gpt-6-astra|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "openai/gpt-6-astra|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "openai/gpt-6-luna|alicloud": {
    "verified": "2026-12-07",
@@ -1619,19 +2333,26 @@
    ]
   },
   "openai/gpt-6-luna|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "openai/gpt-6-luna|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09",
+   "accepted": [
+    "aws-gpt6luna"
+   ]
   },
   "openai/gpt-6-luna|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "dbx-models"
+   ]
   },
   "openai/gpt-6-luna|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "openai/gpt-6-luna|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "openai/gpt-6-sol|alicloud": {
    "verified": "2026-12-07",
@@ -1640,19 +2361,26 @@
    ]
   },
   "openai/gpt-6-sol|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "openai/gpt-6-sol|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09",
+   "accepted": [
+    "aws-gpt6sol"
+   ]
   },
   "openai/gpt-6-sol|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "dbx-models"
+   ]
   },
   "openai/gpt-6-sol|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "openai/gpt-6-sol|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "openai/gpt-6.1-sol|alicloud": {
    "verified": "2026-12-07",
@@ -1661,19 +2389,29 @@
    ]
   },
   "openai/gpt-6.1-sol|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09",
+   "accepted": [
+    "az-aoai-pricing"
+   ]
   },
   "openai/gpt-6.1-sol|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09",
+   "accepted": [
+    "aws-gpt61"
+   ]
   },
   "openai/gpt-6.1-sol|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "dbx-models"
+   ]
   },
   "openai/gpt-6.1-sol|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "openai/gpt-6.1-sol|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "openai/gpt-6.1-terra|alicloud": {
    "verified": "2026-12-07",
@@ -1682,19 +2420,26 @@
    ]
   },
   "openai/gpt-6.1-terra|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "openai/gpt-6.1-terra|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09",
+   "accepted": [
+    "aws-card-gpt-6-1-terra"
+   ]
   },
   "openai/gpt-6.1-terra|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "dbx-models"
+   ]
   },
   "openai/gpt-6.1-terra|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "openai/gpt-6.1-terra|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "openai/gpt-6.2-astra|alicloud": {
    "verified": "2026-12-07",
@@ -1703,19 +2448,26 @@
    ]
   },
   "openai/gpt-6.2-astra|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "openai/gpt-6.2-astra|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09",
+   "accepted": [
+    "aws-card-gpt-6-2-astra"
+   ]
   },
   "openai/gpt-6.2-astra|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "dbx-models"
+   ]
   },
   "openai/gpt-6.2-astra|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "openai/gpt-6.2-astra|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "openai/gpt-6.2-sol|alicloud": {
    "verified": "2026-12-07",
@@ -1724,19 +2476,26 @@
    ]
   },
   "openai/gpt-6.2-sol|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "openai/gpt-6.2-sol|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09",
+   "accepted": [
+    "aws-card-gpt-6-2-sol"
+   ]
   },
   "openai/gpt-6.2-sol|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "dbx-models"
+   ]
   },
   "openai/gpt-6.2-sol|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "openai/gpt-6.2-sol|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "openai/gpt-oss-120b|alicloud": {
    "verified": "2026-12-07",
@@ -1745,27 +2504,33 @@
    ]
   },
   "openai/gpt-oss-120b|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "openai/gpt-oss-120b|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "openai/gpt-oss-120b|databricks": {
    "verified": "2026-12-01",
    "changed_at": "2026-12-02",
    "sources": [
-    "dbx-prices"
-   ],
-   "quiet": true
+    "dbx-models"
+   ]
   },
   "openai/gpt-oss-120b|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "unchecked": [
+    "fireworks-pricing"
+   ]
   },
   "openai/gpt-oss-120b|gcloud": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "vertex-partner-pricing"
+   ]
   },
   "openai/gpt-oss-120b|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "openai/gpt-oss-20b|alicloud": {
    "verified": "2026-12-07",
@@ -1774,24 +2539,27 @@
    ]
   },
   "openai/gpt-oss-20b|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "openai/gpt-oss-20b|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "openai/gpt-oss-20b|databricks": {
    "verified": "2026-12-01",
    "changed_at": "2026-12-02",
    "sources": [
-    "dbx-prices"
-   ],
-   "quiet": true
+    "dbx-models"
+   ]
   },
   "openai/gpt-oss-20b|gcloud": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "vertex-partner-pricing"
+   ]
   },
   "openai/gpt-oss-20b|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "qwen/qwen3-next-80b-instruct|alicloud": {
    "verified": "2026-12-07",
@@ -1800,21 +2568,24 @@
    ]
   },
   "qwen/qwen3-next-80b-instruct|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "qwen/qwen3-next-80b-instruct|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "qwen/qwen3-next-80b-instruct|databricks": {
    "verified": "2026-12-01",
    "changed_at": "2026-12-02",
    "sources": [
-    "dbx-prices"
-   ],
-   "quiet": true
+    "dbx-models"
+   ]
   },
   "qwen/qwen3-next-80b-instruct|gcloud": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "vertex-partner-pricing"
+   ]
   },
   "qwen/qwen3-next-80b-instruct|official": {
    "verified": "2026-12-07",
@@ -1824,49 +2595,70 @@
   },
   "qwen/qwen3.5-122b|alicloud": {
    "verified": "2026-12-07",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "alibaba-pricing"
+   ],
    "unchecked": [
     "alibaba-pricing"
    ]
   },
   "qwen/qwen3.5-122b|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "qwen/qwen3.5-122b|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "qwen/qwen3.5-122b|databricks": {
    "verified": "2026-12-07",
-   "unchecked": [
+   "changed_at": "2026-12-09",
+   "sources": [
     "dbx-models"
-   ]
+   ],
+   "quiet": true
   },
   "qwen/qwen3.5-122b|official": {
    "verified": "2026-12-07",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "alibaba-pricing"
+   ],
    "unchecked": [
     "alibaba-pricing"
    ]
   },
   "qwen/qwen3.7-max|alicloud": {
    "verified": "2026-12-07",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "alibaba-pricing"
+   ],
    "unchecked": [
     "alibaba-pricing",
     "alibaba-regions"
    ]
   },
   "qwen/qwen3.7-max|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "qwen/qwen3.7-max|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "qwen/qwen3.7-max|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "qwen/qwen3.7-max|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "unchecked": [
+    "fireworks-pricing"
+   ]
   },
   "qwen/qwen3.7-max|official": {
    "verified": "2026-12-07",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "alibaba-pricing"
+   ],
    "unchecked": [
     "alibaba-pricing",
     "alibaba-regions"
@@ -1874,25 +2666,36 @@
   },
   "qwen/qwen3.7-plus|alicloud": {
    "verified": "2026-12-07",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "alibaba-pricing"
+   ],
    "unchecked": [
     "alibaba-pricing",
     "alibaba-regions"
    ]
   },
   "qwen/qwen3.7-plus|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "qwen/qwen3.7-plus|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "qwen/qwen3.7-plus|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "qwen/qwen3.7-plus|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "unchecked": [
+    "fireworks-pricing"
+   ]
   },
   "qwen/qwen3.7-plus|official": {
    "verified": "2026-12-07",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "alibaba-pricing"
+   ],
    "unchecked": [
     "alibaba-pricing",
     "alibaba-regions"
@@ -1900,25 +2703,36 @@
   },
   "qwen/qwen3.8-27b|alicloud": {
    "verified": "2026-12-07",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "alibaba-pricing"
+   ],
    "unchecked": [
     "alibaba-pricing",
     "alibaba-regions"
    ]
   },
   "qwen/qwen3.8-27b|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "qwen/qwen3.8-27b|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "qwen/qwen3.8-27b|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "qwen/qwen3.8-27b|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "unchecked": [
+    "fireworks-pricing"
+   ]
   },
   "qwen/qwen3.8-27b|official": {
    "verified": "2026-12-07",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "alibaba-pricing"
+   ],
    "unchecked": [
     "alibaba-pricing",
     "alibaba-regions"
@@ -1926,25 +2740,36 @@
   },
   "qwen/qwen3.8-flash|alicloud": {
    "verified": "2026-12-07",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "alibaba-pricing"
+   ],
    "unchecked": [
     "alibaba-pricing",
     "alibaba-regions"
    ]
   },
   "qwen/qwen3.8-flash|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "qwen/qwen3.8-flash|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "qwen/qwen3.8-flash|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "qwen/qwen3.8-flash|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "unchecked": [
+    "fireworks-pricing"
+   ]
   },
   "qwen/qwen3.8-flash|official": {
    "verified": "2026-12-07",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "alibaba-pricing"
+   ],
    "unchecked": [
     "alibaba-pricing",
     "alibaba-regions"
@@ -1952,25 +2777,36 @@
   },
   "qwen/qwen3.8-max|alicloud": {
    "verified": "2026-12-07",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "alibaba-pricing"
+   ],
    "unchecked": [
     "alibaba-pricing",
     "alibaba-regions"
    ]
   },
   "qwen/qwen3.8-max|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "qwen/qwen3.8-max|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "qwen/qwen3.8-max|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "qwen/qwen3.8-max|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "unchecked": [
+    "fireworks-pricing"
+   ]
   },
   "qwen/qwen3.8-max|official": {
    "verified": "2026-12-07",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "alibaba-pricing"
+   ],
    "unchecked": [
     "alibaba-pricing",
     "alibaba-regions"
@@ -1988,16 +2824,19 @@
    ]
   },
   "qwen/qwen4-max|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "qwen/qwen4-max|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "qwen/qwen4-max|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "qwen/qwen4-max|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "unchecked": [
+    "fireworks-pricing"
+   ]
   },
   "qwen/qwen4-max|official": {
    "verified": "2026-12-07",
@@ -2017,10 +2856,10 @@
    ]
   },
   "tml/inkling|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "tml/inkling|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "tml/inkling|databricks": {
    "verified": "2026-11-07",
@@ -2034,10 +2873,10 @@
    ]
   },
   "tml/inkling|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "tml/inkling|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "xai/grok-4.6|alicloud": {
    "verified": "2026-12-07",
@@ -2046,22 +2885,23 @@
    ]
   },
   "xai/grok-4.6|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "xai/grok-4.6|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "xai/grok-4.6|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "xai/grok-4.6|gcloud": {
    "verified": "2026-12-08",
-   "accepted": [
-    "gcp-grok-4-6"
+   "changed_at": "2026-12-09",
+   "sources": [
+    "vertex-partner-pricing"
    ]
   },
   "xai/grok-4.6|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "xai/grok-4.7|alicloud": {
    "verified": "2026-12-07",
@@ -2070,47 +2910,59 @@
    ]
   },
   "xai/grok-4.7|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "xai/grok-4.7|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "xai/grok-4.7|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "xai/grok-4.7|gcloud": {
    "verified": "2026-12-08",
-   "accepted": [
-    "gcp-grok-4-7"
+   "changed_at": "2026-12-09",
+   "sources": [
+    "vertex-partner-pricing"
    ]
   },
   "xai/grok-4.7|official": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "zai/glm-5.2|alicloud": {
    "verified": "2026-12-07",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "alibaba-pricing"
+   ],
    "unchecked": [
     "alibaba-pricing",
     "alibaba-regions"
    ]
   },
   "zai/glm-5.2|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "zai/glm-5.2|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "zai/glm-5.2|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "dbx-models"
+   ]
   },
   "zai/glm-5.2|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "unchecked": [
+    "fireworks-pricing"
+   ]
   },
   "zai/glm-5.2|gcloud": {
    "verified": "2026-12-08",
-   "accepted": [
-    "gcp-glm",
-    "gcp-glm-5-2"
+   "changed_at": "2026-12-09",
+   "sources": [
+    "vertex-partner-pricing"
    ]
   },
   "zai/glm-5.2|official": {
@@ -2126,16 +2978,27 @@
    ]
   },
   "zai/glm-5.3-flash|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "zai/glm-5.3-flash|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "zai/glm-5.3-flash|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "dbx-models"
+   ]
   },
   "zai/glm-5.3-flash|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "fireworks-pricing"
+   ],
+   "unchecked": [
+    "fireworks-pricing"
+   ]
   },
   "zai/glm-5.3-flash|official": {
    "verified": "2026-12-07",
@@ -2145,22 +3008,33 @@
   },
   "zai/glm-5.3|alicloud": {
    "verified": "2026-12-07",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "alibaba-pricing"
+   ],
    "unchecked": [
     "alibaba-pricing",
     "alibaba-regions"
    ]
   },
   "zai/glm-5.3|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "zai/glm-5.3|bedrock": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "zai/glm-5.3|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "changed_at": "2026-12-09",
+   "sources": [
+    "dbx-models"
+   ]
   },
   "zai/glm-5.3|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "unchecked": [
+    "fireworks-pricing"
+   ]
   },
   "zai/glm-5.3|official": {
    "verified": "2026-12-07",
@@ -2175,19 +3049,19 @@
    ]
   },
   "zai/glm-5.4|azure_foundry": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "zai/glm-5.4|bedrock": {
-   "verified": "2026-12-08",
-   "accepted": [
-    "aws-card-glm-5-4"
-   ]
+   "verified": "2026-12-09"
   },
   "zai/glm-5.4|databricks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-09"
   },
   "zai/glm-5.4|fireworks": {
-   "verified": "2026-12-08"
+   "verified": "2026-12-08",
+   "unchecked": [
+    "fireworks-pricing"
+   ]
   },
   "zai/glm-5.4|official": {
    "verified": "2026-12-07",
