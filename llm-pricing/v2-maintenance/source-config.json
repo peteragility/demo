@@ -535,7 +535,8 @@
       "api_other_tml_privacy"
     ],
     "models": [
-      "tml/inkling"
+      "tml/inkling",
+      "tml/inkling-2-small"
     ]
   },
   {
@@ -547,7 +548,8 @@
       "api_other_tml_serverless_json"
     ],
     "models": [
-      "tml/inkling"
+      "tml/inkling",
+      "tml/inkling-2-small"
     ]
   },
   {
@@ -559,7 +561,8 @@
       "api_other_tml_tinker_pricing"
     ],
     "models": [
-      "tml/inkling"
+      "tml/inkling",
+      "tml/inkling-2-small"
     ]
   },
   {
@@ -1002,6 +1005,18 @@
     ],
     "models": [
       "tml/inkling"
+    ]
+  },
+  {
+    "id": "fw-fw-m-inkling-2-small",
+    "url": "https://fireworks.ai/models/fireworks/inkling-2-small",
+    "kind": "text",
+    "cache_file": "fw_fw_m_inkling_2_small.html",
+    "meta": [
+      "fw_fw_m_inkling_2_small"
+    ],
+    "models": [
+      "tml/inkling-2-small"
     ]
   },
   {

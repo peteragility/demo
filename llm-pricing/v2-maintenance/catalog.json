@@ -1316,6 +1316,11 @@
    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-zai-glm-5-4.html",
    "label": "Bedrock GLM 5.4 model card",
    "short": "model page"
+  },
+  "fw_fw_m_inkling_2_small": {
+   "url": "https://fireworks.ai/models/fireworks/inkling-2-small",
+   "label": "Fireworks model page: Inkling 2 Small",
+   "short": "model page"
   }
  },
  "platform_meta": {
@@ -1385,11 +1390,21 @@
   "oss": [
    {
     "text": "Inkling, DeepSeek V4 Pro (0813) and Kimi K2.7 retire on Databricks on 30 Oct 2026. Replacement models appear in the row details.",
-    "until": "2026-10-29"
+    "until": "2026-10-29",
+    "models": [
+     "tml/inkling",
+     "deepseek/deepseek-v4-pro",
+     "moonshot/kimi-k2.7"
+    ]
    },
    {
     "text": "Inkling, DeepSeek V4 Pro (0813) and Kimi K2.7 retired on Databricks on 30 Oct 2026. Their rows list the replacements.",
-    "from": "2026-10-30"
+    "from": "2026-10-30",
+    "models": [
+     "tml/inkling",
+     "deepseek/deepseek-v4-pro",
+     "moonshot/kimi-k2.7"
+    ]
    },
    "Same model, same list price on Fireworks and the maker's own API. Azure's Fireworks-hosted GLM 5.3, GLM 5.3 Flash and DeepSeek V4.1 Flash cost +25%.",
    {
@@ -7921,60 +7936,14 @@
      "endpoint": "Default"
     },
     "official": {
-     "in": 1.0,
-     "out": 4.05,
-     "cache_read": 0.17,
+     "status": "unavailable",
      "src": "api_other_tml_serverless_json",
-     "tier": "Tinker serverless inference (beta)",
-     "model_id": "thinkingmachines/Inkling:peft:262144:sampling-nvfp4",
-     "note": null,
-     "status": "priced",
-     "pricing_checked_at": "2026-10-04",
-     "availability_checked_at": "2026-10-04",
-     "comparison_scope": "unverified",
-     "service_tier": "standard",
+     "note": "Removed from Tinker's Serving table and serverless.json (read 11 Dec 2026); its training table still lists Inkling as retiring 14 Dec 2026. No per-token serverless rate is published for it.",
+     "pricing_checked_at": null,
+     "availability_checked_at": "2026-12-11",
+     "model_id": null,
      "model_match": "confirmed",
-     "url": "https://tinker-docs.thinkingmachines.ai/tinker/serverless.json",
-     "endpoint": "Tinker serverless (beta)",
-     "endpoints": {
-      "checked_at": "2026-10-04",
-      "src": [
-       "api_other_tml_tinker_pricing",
-       "api_other_tml_privacy"
-      ],
-      "regions": [],
-      "hk": [
-       "unknown",
-       "Thinking Machines does not publish Tinker hosting regions"
-      ],
-      "tw": [
-       "unknown",
-       "Thinking Machines does not publish Tinker hosting regions"
-      ],
-      "notes": [
-       [
-        "Beta",
-        "Serverless inference is in beta and not recommended for heavy production use; production access is by waitlist."
-       ],
-       [
-        "Context",
-        "Serverless context is 256K, although Inkling supports 1M."
-       ],
-       [
-        "Residency",
-        "Thinking Machines is US-based; data may be stored and processed in the United States or other countries."
-       ],
-       [
-        "Retirement",
-        "Thinking Machines Tinker lists Inkling (64K and 256K) as retiring 14 Dec 2026."
-       ]
-      ],
-      "ids": [
-       "thinkingmachines/Inkling:peft:262144:sampling-nvfp4 (Tinker serverless ID)"
-      ],
-      "cache_write": "input-rate"
-     },
-     "model_id_checked_at": "2026-10-09"
+     "url": "https://tinker-docs.thinkingmachines.ai/tinker/serverless.json"
     },
     "bedrock": {
      "note": "Not in the Bedrock price list.",
@@ -29127,7 +29096,7 @@
    "badges": [
     "Added"
    ],
-   "note": "Sold on Bedrock and the Z.ai API at the same list price; no Databricks price, so no Δ.",
+   "note": "Sold on Bedrock and the Z.ai API at the same list price; Databricks lists it without a published price, so no Δ.",
    "in": 1.4,
    "out": 4.4,
    "cache_read": 0.26,
@@ -29311,12 +29280,21 @@
      }
     },
     "databricks": {
-     "status": "unavailable",
+     "status": "unverified",
+     "available": true,
      "src": "dbx_models",
-     "note": "Not in the Databricks supported-models catalog; no DBU table row.",
+     "note": "Listed in the Databricks supported-models catalog; no Databricks DBU price is published for it.",
      "pricing_checked_at": null,
-     "availability_checked_at": "2026-12-07",
-     "model_id": null,
+     "availability_checked_at": "2026-12-11",
+     "model_id": "databricks-glm-5-4",
+     "model_id_source": "dbx_models",
+     "model_id_checked_at": "2026-12-11",
+     "curated_notes": [
+      [
+       "Offer",
+       "Databricks hosts GLM 5.4 itself: endpoint databricks-glm-5-4, Unity Gateway model service name system.ai.glm-5-4. Text and image input; 1,048,576-token context and up to 262,144 output tokens; reasoning is always enabled (reasoning_effort low, high or max; high by default)."
+      ]
+     ],
      "url": "https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models"
     },
     "azure_foundry": {
@@ -29353,6 +29331,201 @@
      "pricing_checked_at": null,
      "availability_checked_at": "2026-12-07",
      "model_id": null,
+     "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
+    }
+   }
+  },
+  "tml/inkling-2-small": {
+   "name": "Inkling 2 Small",
+   "short": "Inkling 2 Small",
+   "maker": "Thinking Machines",
+   "group": "oss",
+   "oss": true,
+   "ctx": "1M",
+   "about": "594B · 17B active · text + image",
+   "badges": [
+    "Added"
+   ],
+   "note": "Fireworks serverless and Tinker publish the same rates; no Databricks price, so no Δ.",
+   "in": 0.3,
+   "out": 1.0,
+   "cache_read": 0.03,
+   "cache_write": null,
+   "unit": "USD/1M",
+   "platforms": {
+    "databricks": {
+     "status": "unavailable",
+     "pricing_checked_at": null,
+     "availability_checked_at": "2026-12-11",
+     "model_id": null,
+     "src": "dbx_models",
+     "note": "Not in the Databricks supported-models catalog; no DBU table row.",
+     "url": "https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models"
+    },
+    "official": {
+     "in": 0.3,
+     "out": 1.0,
+     "cache_read": 0.03,
+     "src": "api_other_tml_serverless_json",
+     "tier": "Tinker serverless inference (beta)",
+     "model_id": "thinkingmachines/Inkling-2-Small:peft:262144:serving",
+     "note": null,
+     "status": "priced",
+     "pricing_checked_at": "2026-12-11",
+     "availability_checked_at": "2026-12-11",
+     "comparison_scope": "unverified",
+     "service_tier": "standard",
+     "model_match": "confirmed",
+     "url": "https://tinker-docs.thinkingmachines.ai/tinker/serverless.json",
+     "endpoint": "Tinker serverless (beta)",
+     "endpoints": {
+      "checked_at": "2026-12-11",
+      "src": [
+       "api_other_tml_tinker_pricing",
+       "api_other_tml_privacy"
+      ],
+      "regions": [],
+      "hk": [
+       "unknown",
+       "Thinking Machines does not publish Tinker hosting regions"
+      ],
+      "tw": [
+       "unknown",
+       "Thinking Machines does not publish Tinker hosting regions"
+      ],
+      "notes": [
+       [
+        "Serving",
+        "Tinker Serving (Beta) is open to all Tinker customers for serverless production traffic."
+       ],
+       [
+        "Context",
+        "Tinker serverless serves a 256K context; the model samples up to 1M tokens on Tinker's paid training options."
+       ],
+       [
+        "Caching",
+        "Cached prefill (prompt-cache hits) bills at the smaller price under the prefill price."
+       ],
+       [
+        "Residency",
+        "Thinking Machines is US-based; data may be stored and processed in the United States or other countries."
+       ]
+      ],
+      "ids": [
+       "thinkingmachines/Inkling-2-Small:peft:262144:serving (Tinker serverless ID)"
+      ],
+      "cache_write": "input-rate"
+     },
+     "model_id_checked_at": "2026-12-11"
+    },
+    "bedrock": {
+     "status": "unavailable",
+     "pricing_checked_at": null,
+     "availability_checked_at": "2026-12-11",
+     "model_id": null,
+     "note": "Not in the Bedrock price list or model-card index.",
+     "src": "aws",
+     "model_match": "unverified",
+     "comparison_scope": "global",
+     "service_tier": "standard",
+     "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json"
+    },
+    "azure_foundry": {
+     "status": "unavailable",
+     "pricing_checked_at": null,
+     "availability_checked_at": "2026-12-11",
+     "model_id": null,
+     "src": "azure",
+     "note": "Not in the Azure Foundry catalog or the retail prices; its Fireworks catalog lists only the original FW-Inkling (pay-per-token retired 25 Sep 2026).",
+     "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability"
+    },
+    "fireworks": {
+     "in": 0.3,
+     "out": 1.0,
+     "cache_read": 0.03,
+     "src": "fireworks",
+     "tier": "Serverless Standard",
+     "model_id": "accounts/fireworks/models/inkling-2-small",
+     "note": null,
+     "status": "priced",
+     "pricing_checked_at": "2026-12-11",
+     "availability_checked_at": "2026-12-11",
+     "comparison_scope": "global",
+     "service_tier": "standard",
+     "model_match": "confirmed",
+     "url": "https://docs.fireworks.ai/serverless/pricing",
+     "endpoint": "Serverless",
+     "variants": [
+      {
+       "in": 0.375,
+       "out": 1.25,
+       "cache_read": 0.0375,
+       "label": "Serverless · Priority",
+       "comparison_scope": "unverified",
+       "service_tier": "priority",
+       "pricing_checked_at": "2026-12-11",
+       "endpoint": "Serverless",
+       "model_match": "confirmed"
+      }
+     ],
+     "endpoints": {
+      "checked_at": "2026-12-11",
+      "src": [
+       "fw_fw_pricing",
+       "fw_fw_m_inkling_2_small",
+       "fw_fw_residency"
+      ],
+      "regions": [
+       [
+        "Global",
+        "unknown",
+        "Serverless",
+        "Location of the default endpoint is not published"
+       ]
+      ],
+      "hk": [
+       "none",
+       "No Hong Kong endpoint; the default endpoint's location is not published"
+      ],
+      "tw": [
+       "none",
+       "No Taiwan endpoint; the default endpoint's location is not published"
+      ],
+      "notes": [
+       [
+        "Input limits",
+        "Fireworks serves a 1,040K-token context with text and image input; function calling and LoRA fine-tuning are supported."
+       ]
+      ],
+      "ids": [
+       "accounts/fireworks/models/inkling-2-small (serverless)"
+      ],
+      "cache_write": "input-rate"
+     },
+     "model_id_checked_at": "2026-12-11"
+    },
+    "gcloud": {
+     "status": "unavailable",
+     "pricing_checked_at": null,
+     "availability_checked_at": "2026-12-11",
+     "model_id": null,
+     "note": "Not in Vertex partner pricing.",
+     "src": "vertex",
+     "model_match": "unverified",
+     "comparison_scope": "global",
+     "service_tier": "standard",
+     "url": "https://cloud.google.com/model-garden/partner-models/pricing"
+    },
+    "alicloud": {
+     "status": "unavailable",
+     "pricing_checked_at": null,
+     "availability_checked_at": "2026-12-11",
+     "model_id": null,
+     "src": "ali",
+     "note": "Not in Alibaba Model Studio pricing.",
+     "model_match": "unverified",
+     "comparison_scope": "global",
+     "service_tier": "standard",
      "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
     }
    }

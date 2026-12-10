@@ -527,9 +527,39 @@ test('GLM 5.4 uses its own published Z.ai and Bedrock rates, with no Databricks 
   }
   assert.equal(bedrock.variants.length, 4);
   assert.equal(bedrock.variants.some(v => v.service_tier === 'batch'), false);
-  for (const platform of ['databricks', 'azure_foundry', 'fireworks', 'gcloud', 'alicloud']) {
+  for (const platform of ['azure_foundry', 'fireworks', 'gcloud', 'alicloud']) {
     assert.equal(model.platforms[platform].status, 'unavailable', platform);
   }
+});
+
+test('GLM 5.4 is listed on Databricks without a published DBU price, so it supplies no delta', () => {
+  const cell = published.models['zai/glm-5.4'].platforms.databricks;
+  assert.equal(cell.status, 'unverified'); assert.equal(cell.available, true);
+  assert.equal(cell.in, undefined); assert.equal(cell.out, undefined); assert.equal(cell.pricing_checked_at, null);
+  assert.equal(cell.model_id, 'databricks-glm-5-4');
+  assert.ok(cell.endpoints.notes.some(([, text]) => text.includes('system.ai.glm-5-4')), 'Unity Gateway service name is listed');
+  assert.equal(cell.endpoints.notes.some(([kind]) => kind === 'Billing'), false, 'no DBU billing line without a published DBU price');
+  assert.equal(M.calculate(cell, {asOf: '2026-12-11'}).complete, false, 'an offered model with no price is not a comparison source');
+});
+
+test('Inkling 2 Small uses its own Fireworks and Tinker rates and is not the original Inkling', () => {
+  const model = published.models['tml/inkling-2-small'];
+  assert.ok(model, 'arena top-50 model must have its own offers');
+  const fireworks = M.resolveOffer(model.platforms.fireworks, {asOf: '2026-12-11'});
+  close(fireworks.in, 0.3); close(fireworks.out, 1); close(fireworks.cache_read, 0.03);
+  assert.equal(model.platforms.fireworks.model_id, 'accounts/fireworks/models/inkling-2-small');
+  const priority = model.platforms.fireworks.variants.find(v => v.service_tier === 'priority');
+  close(priority.in, 0.375); close(priority.out, 1.25); close(priority.cache_read, 0.0375);
+  assert.equal(priority.comparison_scope, 'unverified', 'Priority is listed, not compared');
+  const tinker = M.resolveOffer(model.platforms.official, {asOf: '2026-12-11'});
+  close(tinker.in, 0.3); close(tinker.out, 1); close(tinker.cache_read, 0.03);
+  assert.equal(model.platforms.official.model_id, 'thinkingmachines/Inkling-2-Small:peft:262144:serving');
+  for (const platform of ['databricks', 'bedrock', 'azure_foundry', 'gcloud', 'alicloud']) {
+    assert.equal(model.platforms[platform].status, 'unavailable', platform);
+  }
+  const original = published.models['tml/inkling'].platforms;
+  assert.equal(original.official.status, 'unavailable', 'Tinker no longer lists the original Inkling for serverless inference');
+  assert.equal(original.official.in, undefined); assert.equal(original.official.pricing_checked_at, null);
 });
 
 test('Amazon Ergo 1.0 is offered on Databricks through Unity Gateway, with no inferred price', () => {

@@ -220,6 +220,18 @@ class RankingTests(unittest.TestCase):
         self.assertNotIn("deepseek/deepseek-v4-flash", models)
         self.assertEqual([e["modelDisplayName"] for e in unmatched], ["Inkling Small"])
 
+    def test_a_numbered_successor_is_its_own_model_not_the_original(self):
+        # Arena's "Inkling 2 Small" is a different model from the reviewed Inkling; from 8 Nov 2026 the
+        # loose pattern put the original model's 975B card and prices under that name.
+        entries = [entry(31, "Inkling 2 Small"), entry(44, "GLM-5.2 (Max)"), entry(50, "Inkling 2 Mini")]
+        models, unmatched = ranking.rank_models(entries, CONFIG["models"])
+        self.assertEqual(models["tml/inkling-2-small"], {"rank": 31, "arena": "Inkling 2 Small"})
+        self.assertNotIn("tml/inkling", models, "the original Inkling is not in the list")
+        self.assertNotIn("zai/glm-5.3", models, "a sibling version does not match")
+        self.assertEqual([e["modelDisplayName"] for e in unmatched], ["Inkling 2 Mini"])
+        alone, _ = ranking.rank_models([entry(31, "Inkling 2 Small")], {"tml/inkling": CONFIG["models"]["tml/inkling"]})
+        self.assertEqual(alone, {}, "the original's pattern alone does not claim the successor")
+
     def test_an_entry_matching_two_models_is_an_error(self):
         with self.assertRaises(ValueError):
             ranking.rank_models([entry(1, "Claude Opus 5")], {"a": "^claude opus", "b": "^claude"})

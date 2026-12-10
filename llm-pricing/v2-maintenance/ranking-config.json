@@ -40,7 +40,7 @@
     "deepseek/deepseek-v4-pro": "^deepseek v4 pro\\b",
     "deepseek/deepseek-v4.1-flash": "^deepseek v4[. ]1 flash\\b",
     "deepseek/deepseek-v4-flash": "^deepseek v4 flash\\b",
-    "tml/inkling": "^inkling\\b(?! small)",
+    "tml/inkling": "^inkling\\b(?! small)(?![._ -]?\\d)",
     "qwen/qwen3.5-122b": "^qwen ?3[. ]5 122b\\b",
     "qwen/qwen3-next-80b-instruct": "^qwen ?3 next 80b\\b",
     "openai/gpt-oss-120b": "^gpt oss 120b\\b",
@@ -76,7 +76,8 @@
     "openai/gpt-6.2-astra": "^gpt 6[. ]2 astra\\b",
     "openai/gpt-6.2-sol": "^gpt 6[. ]2 sol\\b",
     "google/gemini-4-neon": "^gemini 4 neon\\b(?! cyber)",
-    "amazon/ergo-1.0": "^ergo\\b"
+    "amazon/ergo-1.0": "^ergo\\b",
+    "tml/inkling-2-small": "^inkling 2 small\\b"
   },
   "top": 50,
   "not_sold_note": "Top-50 models that a compared platform's page names but that it does not sell with general access (a gated or on-request preview). Any other top-50 model with no reviewed prices that a platform page names opens the review issue. Reviewed 2026-10-20: Muse Spark Open is a limited serverless preview through 2026-10-29 on US-only capacity; production uses dedicated capacity, not a general-access per-token offer (https://fireworks.ai/models/fireworks/muse-spark-open). Recheck after the preview ends. Reviewed 2026-12-05: Fireworks sells HY4 Flash (accounts/fireworks/models/hy4-flash), not Tencent's #25 Hy4; no compared platform sells Hy4 with general access.",
