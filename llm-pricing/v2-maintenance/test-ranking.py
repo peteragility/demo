@@ -232,6 +232,18 @@ class RankingTests(unittest.TestCase):
         alone, _ = ranking.rank_models([entry(31, "Inkling 2 Small")], {"tml/inkling": CONFIG["models"]["tml/inkling"]})
         self.assertEqual(alone, {}, "the original's pattern alone does not claim the successor")
 
+    def test_a_point_release_or_another_flash_is_not_the_reviewed_model(self):
+        # "MiniMax-M3.1-Flash" took the MiniMax M3 row from 21 Oct 2026, and "Muse Ember 1.1 (Max)" took the
+        # Muse Ember 1.0 row from 10 Dec 2026; each newer model needs its own reviewed prices.
+        patterns = {k: CONFIG["models"][k] for k in ("minimax/minimax-m3", "meta/muse-ember", "meta/muse-ember-1.1")}
+        models, unmatched = ranking.rank_models(
+            [entry(29, "Muse Ember 1.1 (Max)"), entry(41, "Muse Ember (Max)"), entry(48, "Muse Ember 1.0 (High)"),
+             entry(50, "MiniMax-M3.1-Flash"), entry(37, "MiniMax-M3"), entry(45, "MiniMax-M3.2")], patterns)
+        self.assertEqual(models["meta/muse-ember-1.1"], {"rank": 29, "arena": "Muse Ember 1.1 (Max)"})
+        self.assertEqual(models["meta/muse-ember"], {"rank": 41, "arena": "Muse Ember (Max)"}, "an unversioned name stays the 1.0 offer")
+        self.assertEqual(models["minimax/minimax-m3"], {"rank": 37, "arena": "MiniMax-M3"})
+        self.assertEqual(sorted(e["modelDisplayName"] for e in unmatched), ["MiniMax-M3.1-Flash", "MiniMax-M3.2"])
+
     def test_an_entry_matching_two_models_is_an_error(self):
         with self.assertRaises(ValueError):
             ranking.rank_models([entry(1, "Claude Opus 5")], {"a": "^claude opus", "b": "^claude"})

@@ -562,6 +562,22 @@ test('Inkling 2 Small uses its own Fireworks and Tinker rates and is not the ori
   assert.equal(original.official.in, undefined); assert.equal(original.official.pricing_checked_at, null);
 });
 
+test('Muse Ember 1.1 is priced from Vertex partner pricing and leaves its $0 introduction on 16 Dec 2026', () => {
+  const cell = published.models['meta/muse-ember-1.1'].platforms.gcloud;
+  const volumes = {inputM: 3, outputM: 1, cacheHit: 50};
+  for (const asOf of ['2026-12-11', '2026-12-15']) {
+    const free = M.calculate(cell, {...volumes, asOf});
+    assert.equal(free.complete, true); close(free.total, 0);
+  }
+  const paid = M.calculate(cell, {...volumes, asOf: '2026-12-16'});
+  assert.equal(paid.complete, true); close(paid.total, 1.5 * 0.07 + 1.5 * 0.002 + 0.35);
+  assert.equal(cell.context_threshold, undefined, 'one price in both context columns'); assert.equal(cell.long_context, undefined);
+  close(published.models['meta/muse-ember'].platforms.gcloud.in, 0.1, 'Muse Ember 1.0 keeps its own rates');
+  for (const platform of ['databricks', 'bedrock', 'azure_foundry', 'fireworks', 'alicloud', 'official']) {
+    assert.equal(published.models['meta/muse-ember-1.1'].platforms[platform].status, 'unavailable', platform);
+  }
+});
+
 test('Amazon Ergo 1.0 is offered on Databricks through Unity Gateway, with no inferred price', () => {
   const cell = published.models['amazon/ergo-1.0'].platforms.databricks;
   assert.equal(cell.status, 'unverified'); assert.equal(cell.available, true);
