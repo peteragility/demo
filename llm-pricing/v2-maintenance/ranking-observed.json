@@ -1,18 +1,18 @@
 {
  "schema": 1,
- "checked_at": "2026-12-09",
+ "checked_at": "2026-12-10",
  "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/webdev/latest-00000-of-00001.parquet",
- "published_at": "2026-12-04",
+ "published_at": "2026-12-08",
  "board_id": "webdev",
  "entries": [
   {
    "rank": 1,
-   "modelDisplayName": "Claude Opus 5.5 (Max)",
+   "modelDisplayName": "Claude Fable 5.2 (xHigh)",
    "modelOrganization": "anthropic"
   },
   {
    "rank": 2,
-   "modelDisplayName": "Claude Fable 5.2 (xHigh)",
+   "modelDisplayName": "Claude Opus 5.5 (Max)",
    "modelOrganization": "anthropic"
   },
   {
@@ -32,12 +32,12 @@
   },
   {
    "rank": 6,
-   "modelDisplayName": "Gemini 4 Carbon (High)",
+   "modelDisplayName": "Gemini 4 Neon (xHigh)",
    "modelOrganization": "google"
   },
   {
    "rank": 7,
-   "modelDisplayName": "Gemini 4 Neon (xHigh)",
+   "modelDisplayName": "Gemini 4 Carbon (High)",
    "modelOrganization": "google"
   },
   {
@@ -47,13 +47,13 @@
   },
   {
    "rank": 9,
-   "modelDisplayName": "Qwen4-Max (xHigh)",
-   "modelOrganization": "alibaba"
+   "modelDisplayName": "GPT-6.1 Sol (Max)",
+   "modelOrganization": "openai"
   },
   {
    "rank": 10,
-   "modelDisplayName": "GPT-6.1 Sol (Max)",
-   "modelOrganization": "openai"
+   "modelDisplayName": "Qwen4-Max (xHigh)",
+   "modelOrganization": "alibaba"
   },
   {
    "rank": 11,
@@ -82,13 +82,13 @@
   },
   {
    "rank": 16,
-   "modelDisplayName": "GLM-5.4 (Max)",
-   "modelOrganization": "zai"
+   "modelDisplayName": "GPT-6.1 Terra (Max)",
+   "modelOrganization": "openai"
   },
   {
    "rank": 17,
-   "modelDisplayName": "GPT-6.1 Terra (Max)",
-   "modelOrganization": "openai"
+   "modelDisplayName": "GLM-5.4 (Max)",
+   "modelOrganization": "zai"
   },
   {
    "rank": 18,
@@ -117,23 +117,23 @@
   },
   {
    "rank": 23,
-   "modelDisplayName": "DeepSeek-V4.1-Flash-20261017 (Max)",
-   "modelOrganization": "deepseek"
-  },
-  {
-   "rank": 24,
    "modelDisplayName": "Kimi K3 (Max)",
    "modelOrganization": "moonshot"
   },
   {
+   "rank": 24,
+   "modelDisplayName": "DeepSeek-V4.1-Flash-20261017 (Max)",
+   "modelOrganization": "deepseek"
+  },
+  {
    "rank": 25,
-   "modelDisplayName": "Hy4",
-   "modelOrganization": "tencent"
+   "modelDisplayName": "Claude Opus 5 (High)",
+   "modelOrganization": "anthropic"
   },
   {
    "rank": 26,
-   "modelDisplayName": "Claude Opus 5 (High)",
-   "modelOrganization": "anthropic"
+   "modelDisplayName": "Hy4",
+   "modelOrganization": "tencent"
   },
   {
    "rank": 27,
@@ -147,113 +147,113 @@
   },
   {
    "rank": 29,
+   "modelDisplayName": "Muse Ember 1.1 (Max)",
+   "modelOrganization": "meta"
+  },
+  {
+   "rank": 30,
    "modelDisplayName": "Grok 4.7 (xHigh)",
    "modelOrganization": "xai"
   },
   {
-   "rank": 30,
+   "rank": 31,
    "modelDisplayName": "Inkling 2 Small",
    "modelOrganization": "thinky"
   },
   {
-   "rank": 31,
+   "rank": 32,
    "modelDisplayName": "MiMo-V2.6-Flash",
    "modelOrganization": "xiaomi"
   },
   {
-   "rank": 32,
+   "rank": 33,
    "modelDisplayName": "Hy4 preview",
    "modelOrganization": "tencent"
   },
   {
-   "rank": 33,
-   "modelDisplayName": "Qwen3.8-Flash-Next",
-   "modelOrganization": "alibaba"
-  },
-  {
    "rank": 34,
-   "modelDisplayName": "Claude Fable 5 (High)",
-   "modelOrganization": "anthropic"
-  },
-  {
-   "rank": 35,
    "modelDisplayName": "MiMo-V2.6-Pro",
    "modelOrganization": "xiaomi"
   },
   {
+   "rank": 35,
+   "modelDisplayName": "Claude Fable 5 (High)",
+   "modelOrganization": "anthropic"
+  },
+  {
    "rank": 36,
+   "modelDisplayName": "Qwen3.8-Flash-Next",
+   "modelOrganization": "alibaba"
+  },
+  {
+   "rank": 37,
    "modelDisplayName": "GLM-5.3 (Max)",
    "modelOrganization": "zai"
   },
   {
-   "rank": 37,
+   "rank": 38,
    "modelDisplayName": "Muse Spark 1.3 (xHigh)",
    "modelOrganization": "meta"
   },
   {
-   "rank": 38,
+   "rank": 39,
    "modelDisplayName": "Grok 4.6 (High)",
    "modelOrganization": "xai"
   },
   {
-   "rank": 39,
+   "rank": 40,
    "modelDisplayName": "Ergo",
    "modelOrganization": "amazon"
   },
   {
-   "rank": 40,
+   "rank": 41,
    "modelDisplayName": "GPT-5.6 Sol (xHigh, Codex Harness)",
    "modelOrganization": "openai"
   },
   {
-   "rank": 41,
+   "rank": 42,
    "modelDisplayName": "Ernie 5.5 Flash Preview",
    "modelOrganization": "baidu"
   },
   {
-   "rank": 42,
+   "rank": 43,
    "modelDisplayName": "GLM-5.3-Flash",
    "modelOrganization": "zai"
   },
   {
-   "rank": 43,
+   "rank": 44,
    "modelDisplayName": "GLM-5.2 (Max)",
    "modelOrganization": "zai"
   },
   {
-   "rank": 44,
+   "rank": 45,
    "modelDisplayName": "U2 Flash",
    "modelOrganization": "unisound"
   },
   {
-   "rank": 45,
+   "rank": 46,
    "modelDisplayName": "Claude Haiku 5.5 (High)",
    "modelOrganization": "anthropic"
   },
   {
-   "rank": 46,
+   "rank": 47,
    "modelDisplayName": "Qwen3.8-27B",
    "modelOrganization": "alibaba"
   },
   {
-   "rank": 47,
+   "rank": 48,
    "modelDisplayName": "Gemini 3.7 Flash (High)",
    "modelOrganization": "google"
   },
   {
-   "rank": 48,
-   "modelDisplayName": "Muse Ember (Max)",
-   "modelOrganization": "meta"
-  },
-  {
    "rank": 49,
-   "modelDisplayName": "MiniMax-M3.1-Flash",
-   "modelOrganization": "minimax"
+   "modelDisplayName": "Gemini 3.8 Flash (High)",
+   "modelOrganization": "google"
   },
   {
    "rank": 50,
-   "modelDisplayName": "Gemini 3.8 Flash (High)",
-   "modelOrganization": "google"
+   "modelDisplayName": "MiniMax-M3.1-Flash",
+   "modelOrganization": "minimax"
   }
  ]
 }

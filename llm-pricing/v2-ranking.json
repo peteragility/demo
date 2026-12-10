@@ -3,17 +3,17 @@
  "source": "https://arena.ai/leaderboard/",
  "board": "Best WebDev (Code | Overall)",
  "board_url": "https://arena.ai/leaderboard/code/webdev",
- "ranked_at": "2026-12-07",
+ "ranked_at": "2026-12-10",
  "top": 50,
  "entries": 50,
  "models": {
-  "anthropic/claude-opus-5.5": {
-   "rank": 1,
-   "arena": "Claude Opus 5.5 (Max)"
-  },
   "anthropic/claude-fable-5.2": {
-   "rank": 2,
+   "rank": 1,
    "arena": "Claude Fable 5.2 (xHigh)"
+  },
+  "anthropic/claude-opus-5.5": {
+   "rank": 2,
+   "arena": "Claude Opus 5.5 (Max)"
   },
   "anthropic/claude-sonnet-5.5": {
    "rank": 3,
@@ -27,25 +27,25 @@
    "rank": 5,
    "arena": "GPT-6 Astra (Max)"
   },
-  "google/gemini-4-carbon": {
-   "rank": 6,
-   "arena": "Gemini 4 Carbon (High)"
-  },
   "google/gemini-4-neon": {
-   "rank": 7,
+   "rank": 6,
    "arena": "Gemini 4 Neon (xHigh)"
+  },
+  "google/gemini-4-carbon": {
+   "rank": 7,
+   "arena": "Gemini 4 Carbon (High)"
   },
   "openai/gpt-6.2-sol": {
    "rank": 8,
    "arena": "GPT-6.2 Sol (Max)"
   },
-  "qwen/qwen4-max": {
-   "rank": 9,
-   "arena": "Qwen4-Max (xHigh)"
-  },
   "openai/gpt-6.1-sol": {
-   "rank": 10,
+   "rank": 9,
    "arena": "GPT-6.1 Sol (Max)"
+  },
+  "qwen/qwen4-max": {
+   "rank": 10,
+   "arena": "Qwen4-Max (xHigh)"
   },
   "anthropic/claude-fable-5.1": {
    "rank": 11,
@@ -59,13 +59,13 @@
    "rank": 15,
    "arena": "Claude Opus 5 (Max)"
   },
-  "zai/glm-5.4": {
-   "rank": 16,
-   "arena": "GLM-5.4 (Max)"
-  },
   "openai/gpt-6.1-terra": {
-   "rank": 17,
+   "rank": 16,
    "arena": "GPT-6.1 Terra (Max)"
+  },
+  "zai/glm-5.4": {
+   "rank": 17,
+   "arena": "GLM-5.4 (Max)"
   },
   "google/gemini-4-argon": {
    "rank": 18,
@@ -83,13 +83,13 @@
    "rank": 21,
    "arena": "Qwen3.8-Max"
   },
-  "deepseek/deepseek-v4.1-flash": {
-   "rank": 23,
-   "arena": "DeepSeek-V4.1-Flash-20261017 (Max)"
-  },
   "moonshot/kimi-k3": {
-   "rank": 24,
+   "rank": 23,
    "arena": "Kimi K3 (Max)"
+  },
+  "deepseek/deepseek-v4.1-flash": {
+   "rank": 24,
+   "arena": "DeepSeek-V4.1-Flash-20261017 (Max)"
   },
   "meta/muse-spark-1.3": {
    "rank": 27,
@@ -99,69 +99,69 @@
    "rank": 28,
    "arena": "Muse Wonder (Max)"
   },
-  "xai/grok-4.7": {
+  "meta/muse-ember": {
    "rank": 29,
+   "arena": "Muse Ember 1.1 (Max)"
+  },
+  "xai/grok-4.7": {
+   "rank": 30,
    "arena": "Grok 4.7 (xHigh)"
   },
   "tml/inkling": {
-   "rank": 30,
+   "rank": 31,
    "arena": "Inkling 2 Small"
   },
-  "qwen/qwen3.8-flash": {
-   "rank": 33,
-   "arena": "Qwen3.8-Flash-Next"
-  },
   "anthropic/claude-fable-5": {
-   "rank": 34,
+   "rank": 35,
    "arena": "Claude Fable 5 (High)"
   },
-  "zai/glm-5.3": {
+  "qwen/qwen3.8-flash": {
    "rank": 36,
+   "arena": "Qwen3.8-Flash-Next"
+  },
+  "zai/glm-5.3": {
+   "rank": 37,
    "arena": "GLM-5.3 (Max)"
   },
   "xai/grok-4.6": {
-   "rank": 38,
+   "rank": 39,
    "arena": "Grok 4.6 (High)"
   },
   "amazon/ergo-1.0": {
-   "rank": 39,
+   "rank": 40,
    "arena": "Ergo"
   },
   "openai/gpt-5.6-sol": {
-   "rank": 40,
+   "rank": 41,
    "arena": "GPT-5.6 Sol (xHigh, Codex Harness)"
   },
   "zai/glm-5.3-flash": {
-   "rank": 42,
+   "rank": 43,
    "arena": "GLM-5.3-Flash"
   },
   "zai/glm-5.2": {
-   "rank": 43,
+   "rank": 44,
    "arena": "GLM-5.2 (Max)"
   },
   "anthropic/claude-haiku-5.5": {
-   "rank": 45,
+   "rank": 46,
    "arena": "Claude Haiku 5.5 (High)"
   },
   "qwen/qwen3.8-27b": {
-   "rank": 46,
+   "rank": 47,
    "arena": "Qwen3.8-27B"
   },
   "google/gemini-3.7-flash": {
-   "rank": 47,
+   "rank": 48,
    "arena": "Gemini 3.7 Flash (High)"
   },
-  "meta/muse-ember": {
-   "rank": 48,
-   "arena": "Muse Ember (Max)"
+  "google/gemini-3.8-flash": {
+   "rank": 49,
+   "arena": "Gemini 3.8 Flash (High)"
   },
   "minimax/minimax-m3": {
-   "rank": 49,
-   "arena": "MiniMax-M3.1-Flash"
-  },
-  "google/gemini-3.8-flash": {
    "rank": 50,
-   "arena": "Gemini 3.8 Flash (High)"
+   "arena": "MiniMax-M3.1-Flash"
   }
  }
 }
