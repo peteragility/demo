@@ -28590,7 +28590,7 @@
       "notes": [
        [
         "Billing",
-        "Standard/Priority are DBU per million tokens at $0.07/DBU; the separate Batch table is DBU/hour, not a token rate."
+        "Standard/Priority are DBU per million tokens at $0.07/DBU; the separate Batch table is DBU per hour per 50 model units (column heading read 12 Dec 2026), not a token rate."
        ],
        [
         "Context",
@@ -32221,7 +32221,7 @@
       "notes": [
        [
         "Billing",
-        "Standard/Priority are DBU per million tokens at $0.07/DBU; the separate Batch table is DBU/hour, not a token rate."
+        "Standard/Priority are DBU per million tokens at $0.07/DBU; the separate Batch table is DBU per hour per 50 model units (column heading read 12 Dec 2026), not a token rate."
        ],
        [
         "Context",
@@ -32931,7 +32931,7 @@
       "notes": [
        [
         "Billing",
-        "Standard/Priority are DBU per million tokens at $0.07/DBU; the separate Batch table is DBU/hour, not a token rate. The DBU table prices GPT-6.2 Sol in the shared 'GPT-6.1 Sol, 6.2 Sol' row, so the Databricks rates equal GPT-6.1 Sol's; no GPT-6 Sol price is copied."
+        "Standard/Priority are DBU per million tokens at $0.07/DBU; the separate Batch table is DBU per hour per 50 model units (column heading read 12 Dec 2026), not a token rate. The DBU table prices GPT-6.2 Sol in the shared 'GPT-6.1 Sol, 6.2 Sol' row, so the Databricks rates equal GPT-6.1 Sol's; no GPT-6 Sol price is copied."
        ],
        [
         "Context",
@@ -34026,7 +34026,7 @@
    "badges": [
     "Added"
    ],
-   "note": "Sold on Bedrock and the Z.ai API at the same list price, and on Alibaba Model Studio from $1.131 / $3.957; Databricks lists it without a published price, so no Δ.",
+   "note": "Databricks, Bedrock and the Z.ai API list $1.40 / $4.40; Alibaba Model Studio is lower at $1.131 / $3.957 (Global scope).",
    "in": 1.4,
    "out": 4.4,
    "cache_read": 0.26,
@@ -34234,16 +34234,24 @@
      }
     },
     "databricks": {
-     "status": "unverified",
-     "available": true,
-     "src": "dbx_models",
-     "note": "Listed in the Databricks supported-models catalog; no Databricks DBU price is published for it.",
-     "pricing_checked_at": null,
-     "availability_checked_at": "2026-12-11",
+     "in": 1.4,
+     "out": 4.4,
+     "cache_read": 0.26,
+     "tier": "Standard pay-per-token",
+     "note": "Databricks lists GLM 5.4 with GLM 5.2 and 5.3 at the same rates; no Priority or regional-processing (⌖) rate is published for it.",
+     "src": "dbx_oss",
+     "status": "priced",
      "model_id": "databricks-glm-5-4",
+     "model_match": "confirmed",
+     "comparison_scope": "global",
+     "service_tier": "standard",
+     "pricing_checked_at": "2026-12-12",
+     "availability_checked_at": "2026-12-12",
      "model_id_source": "dbx_models",
-     "model_id_checked_at": "2026-12-11",
-     "url": "https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models",
+     "model_id_checked_at": "2026-12-12",
+     "dbu_rate_basis": 0.07,
+     "url": "https://www.databricks.com/product/pricing/foundation-model-serving",
+     "endpoint": "Default",
      "endpoints": {
       "checked_at": "2026-10-09",
       "src": [
@@ -34266,14 +34274,22 @@
         "Databricks hosts GLM 5.4 itself: endpoint databricks-glm-5-4, Unity Gateway model service name system.ai.glm-5-4. Text and image input; 1,048,576-token context and up to 262,144 output tokens; reasoning is always enabled (reasoning_effort low, high or max; high by default)."
        ],
        [
+        "Tiers",
+        "Standard pay-per-token only: 20.000 / 62.857 / 3.714 DBU per million input / output / cache-read tokens at $0.07 per DBU. Databricks' Priority table names GLM-5.2 and 5.3 but not 5.4, and the row has no ⌖ marker, so no Priority or regional-processing price is shown."
+       ],
+       [
         "Regions",
         "The endpoint is in the supported-models catalog but not yet in Databricks' region tables."
+       ],
+       [
+        "Billing",
+        "DBU list rate $0.07 per DBU; committed-use discounts lower it."
        ]
       ],
       "ids": [
        "databricks-glm-5-4"
       ],
-      "cache_write": "not-listed"
+      "cache_write": "input-rate"
      }
     },
     "azure_foundry": {
@@ -34744,7 +34760,7 @@
  },
  "reviewed_at": "2026-10-28",
  "changes": [
-  "2026-12-12: GLM 5.4 added on Alibaba Model Studio at its own published rates: Global scope $1.131 / $3.957 (Frankfurt, Hong Kong, Tokyo, Virginia and Beijing), International (Singapore) $1.40 / $4.40; cache hits 20% / 25% of input (issue #81).",
+  "2026-12-12: GLM 5.4 added on Alibaba Model Studio at its own published rates: Global scope $1.131 / $3.957 (Frankfurt, Hong Kong, Tokyo, Virginia and Beijing), International (Singapore) $1.40 / $4.40; cache hits 20% / 25% of input. Databricks' pay-per-token table now prices it at $1.40 / $4.40 Standard, with no Priority or ⌖ rate (issue #81).",
   "2026-12-07: GLM 5.4 (arena #16) added at its own published list price: Z.ai API and Amazon Bedrock Global CRIS $1.40 / $4.40 with $0.26 cache reads; US CRIS +10%.",
   "2026-12-05: Gemini 3.7 Flash on Databricks retires on 14 Jan 2027 (recommended replacement Gemini 4 Hydrogen) per the official retirement table; the supported-models page carries the notice. Inkling on Tinker: section heading rename only, prices unchanged (issue #73).",
   "2026-10-26: Databricks now prices Gemini 4 Argon at $2.5 / $12.5 per its DBU table, added by the daily check.",

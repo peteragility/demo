@@ -509,7 +509,7 @@ test('Databricks Gemini 4 Carbon / Hydrogen / Neon and DeepSeek 1017 are priced 
   close(M.resolveOffer(published.models['openai/gpt-5.6-sol'].platforms.official, {asOf: '2026-12-04'}).in, 5);
 });
 
-test('GLM 5.4 uses its own published Z.ai and Bedrock rates, with no Databricks delta source', () => {
+test('GLM 5.4 uses its own published Z.ai, Bedrock and Alibaba rates', () => {
   const model = published.models['zai/glm-5.4'];
   assert.ok(model, 'arena top-50 model must have its own offers');
   const maker = M.resolveOffer(model.platforms.official, {asOf: '2026-12-07'});
@@ -540,14 +540,25 @@ test('GLM 5.4 uses its own published Z.ai and Bedrock rates, with no Databricks 
   assert.deepEqual(model.platforms.alicloud.variants.map((v) => v.service_tier), ['standard', 'standard']);
 });
 
-test('GLM 5.4 is listed on Databricks without a published DBU price, so it supplies no delta', () => {
-  const cell = published.models['zai/glm-5.4'].platforms.databricks;
-  assert.equal(cell.status, 'unverified'); assert.equal(cell.available, true);
-  assert.equal(cell.in, undefined); assert.equal(cell.out, undefined); assert.equal(cell.pricing_checked_at, null);
-  assert.equal(cell.model_id, 'databricks-glm-5-4');
+test('GLM 5.4 on Databricks is priced at its own DBU-table Standard rates, with no Priority or regional tier', () => {
+  // Databricks' pay-per-token table added GLM 5.4 beside 5.2 and 5.3 on 11 Dec 2026: 20.000 / 62.857 / 3.714 DBU at $0.07.
+  // Its Priority table still names only GLM-5.2 and 5.3, and the row has no regional-processing marker.
+  const model = published.models['zai/glm-5.4'];
+  const cell = model.platforms.databricks;
+  assert.equal(cell.status, 'priced');
+  assert.equal(cell.in, 1.4); assert.equal(cell.out, 4.4); assert.equal(cell.cache_read, 0.26);
+  assert.equal(cell.cache_write, undefined, 'no cache-write rate is published for GLM 5.4');
+  assert.equal((cell.variants || []).length, 0, 'no Priority or regional-processing tier is published for GLM 5.4');
+  assert.equal(cell.model_id, 'databricks-glm-5-4'); assert.equal(cell.dbu_rate_basis, 0.07);
+  assert.deepEqual([20.000, 62.857, 3.714].map((dbu) => Math.round(dbu * cell.dbu_rate_basis * 100) / 100), [cell.in, cell.out, cell.cache_read]);
+  assert.equal(cell.endpoints.cache_write, 'input-rate', 'a miss bills at the input rate; no write premium is published');
   assert.ok(cell.endpoints.notes.some(([, text]) => text.includes('system.ai.glm-5-4')), 'Unity Gateway service name is listed');
-  assert.equal(cell.endpoints.notes.some(([kind]) => kind === 'Billing'), false, 'no DBU billing line without a published DBU price');
-  assert.equal(M.calculate(cell, {asOf: '2026-12-11'}).complete, false, 'an offered model with no price is not a comparison source');
+  const baseline = M.calculate(cell, {asOf: '2026-12-12'});
+  assert.equal(baseline.complete, true, 'the priced Databricks offer is the delta baseline');
+  const ali = M.cheapest(model.platforms.alicloud, {asOf: '2026-12-12'});
+  assert.ok(M.delta(ali, baseline.offer).value < -0.1, "Alibaba's Global-scope price is below Databricks");
+  const maker = M.cheapest(model.platforms.official, {asOf: '2026-12-12'});
+  close(M.delta(maker, baseline.offer).value, 0);
 });
 
 test('Inkling 2 Small uses its own Fireworks and Tinker rates and is not the original Inkling', () => {
