@@ -131,61 +131,7 @@
   "aws-card-amazon-ergo-1-0": "2026-12-12",
   "aws-card-glm-5-4": "2026-12-12"
  },
- "pending_general": [
-  {
-   "source": "openai-pricing",
-   "url": "https://developers.openai.com/api/docs/pricing.md",
-   "risk": "high",
-   "reason": "a price, rate, multiplier or context limit changed",
-   "added": [
-    "item: {\"heading\":\"Grouped Pricing Table data\",\"text\":\"[Google Vertex pricing](https://cloud.google.com/model-garden/partner-models/pricing#openais-models)\"}",
-    "notice: For GPT‑6.3 Astra, GPT‑6.2 Astra, GPT‑6.2 Sol, GPT‑6.1 Terra, and GPT‑6 Luna, model token rates for [eligible background requests](https://developers.openai.com/api/docs/guides/background.md#use-discounted-completion-windows) are 30% below Standard for the 2‑hour completion window and 40% below Standard for the 8‑hour completion window.",
-    "table: {\"cells\":[\"Model\",\"Details\",\"Input\",\"Output\",\"Estimated cost\"],\"heading\":\"Grouped Pricing Table data\"}",
-    "table: {\"cells\":[\"Model\",\"Input\",\"Output\",\"Cached input\"],\"heading\":\"Batch\"}",
-    "table: {\"cells\":[\"Model\",\"Input\",\"Output\",\"Cached input\"],\"heading\":\"Flex\"}",
-    "table: {\"cells\":[\"Model\",\"Modality\",\"Input\",\"Cached input\"],\"heading\":\"Grouped Pricing Table data\"}",
-    "table: {\"cells\":[\"Model\",\"Short context input\",\"Short context output\",\"Short context cached input\",\"Short context 30m write\",\"Short context 12h write\",\"Long context input\",\"Long context output\",\"Long context cached input\",\"Long context 30m write\",\"Long context 12h write\"],\"heading\":\"Batch\"}",
-    "table: {\"cells\":[\"Model\",\"Short context input\",\"Short context output\",\"Short context cached input\",\"Short context 30m write\",\"Short context 12h write\",\"Long context input\",\"Long context output\",\"Long context cached input\",\"Long context 30m write\",\"Long context 12h write\"],\"heading\":\"Flex\"}",
-    "table: {\"cells\":[\"Video understanding\",\"Frames and audio\",\"Model input rates No additional fee per call\"],\"heading\":\"Grouped Pricing Table data\"}"
-   ],
-   "removed": [
-    "notice: ### Ultrafast promotion pricing data",
-    "notice: For GPT‑6.2 Astra, GPT‑6.2 Sol, GPT‑6.1 Terra, and GPT‑6 Luna, model token rates for [eligible background requests](https://developers.openai.com/api/docs/guides/background.md#use-discounted-completion-windows) are 30% below Standard for the 2‑hour completion window and 40% below Standard for the 8‑hour completion window.",
-    "notice: \\* Flex remains available on the models listed here as we wind down the beta. We won’t be adding Flex to new models. We’ll publish the retirement date in the [Flex processing guide](https://developers.openai.com/api/docs/guides/flex-processing.md) once confirmed.",
-    "table: {\"cells\":[\"Model\",\"Input\",\"Output\",\"Cached input\"],\"heading\":\"Batch pricing data\"}",
-    "table: {\"cells\":[\"Model\",\"Input\",\"Output\",\"Cached input\"],\"heading\":\"Flex pricing data\"}",
-    "table: {\"cells\":[\"Model\",\"Short context input\",\"Short context output\",\"Short context cached input\",\"Short context 30m write\",\"Short context 12h write\",\"Long context input\",\"Long context output\",\"Long context cached input\",\"Long context 30m write\",\"Long context 12h write\"],\"heading\":\"Batch pricing data\"}",
-    "table: {\"cells\":[\"Model\",\"Short context input\",\"Short context output\",\"Short context cached input\",\"Short context 30m write\",\"Short context 12h write\",\"Long context input\",\"Long context output\",\"Long context cached input\",\"Long context 30m write\",\"Long context 12h write\"],\"heading\":\"Flex pricing data\"}",
-    "table: {\"cells\":[\"Model\",\"Short context input\",\"Short context output\",\"Short context cached input\",\"Short context 30m write\",\"Short context 12h write\",\"Long context input\",\"Long context output\",\"Long context cached input\",\"Long context 30m write\",\"Long context 12h write\"],\"heading\":\"Ultrafast list pricing data\"}",
-    "table: {\"cells\":[\"Model\",\"Short context input\",\"Short context output\",\"Short context cached input\",\"Short context 30m write\",\"Short context 12h write\",\"Long context input\",\"Long context output\",\"Long context cached input\",\"Long context 30m write\",\"Long context 12h write\"],\"heading\":\"Ultrafast promotion pricing data\"}",
-    "table: {\"cells\":[\"Model\",\"Use case\",\"Input\",\"Output\",\"Estimated cost\"],\"heading\":\"Grouped Pricing Table data\"}"
-   ],
-   "added_all": [
-    "item: {\"heading\":\"Grouped Pricing Table data\",\"text\":\"[Google Vertex pricing](https://cloud.google.com/model-garden/partner-models/pricing#openais-models)\"}",
-    "notice: For GPT‑6.3 Astra, GPT‑6.2 Astra, GPT‑6.2 Sol, GPT‑6.1 Terra, and GPT‑6 Luna, model token rates for [eligible background requests](https://developers.openai.com/api/docs/guides/background.md#use-discounted-completion-windows) are 30% below Standard for the 2‑hour completion window and 40% below Standard for the 8‑hour completion window.",
-    "table: {\"cells\":[\"Model\",\"Details\",\"Input\",\"Output\",\"Estimated cost\"],\"heading\":\"Grouped Pricing Table data\"}",
-    "table: {\"cells\":[\"Model\",\"Input\",\"Output\",\"Cached input\"],\"heading\":\"Batch\"}",
-    "table: {\"cells\":[\"Model\",\"Input\",\"Output\",\"Cached input\"],\"heading\":\"Flex\"}",
-    "table: {\"cells\":[\"Model\",\"Modality\",\"Input\",\"Cached input\"],\"heading\":\"Grouped Pricing Table data\"}",
-    "table: {\"cells\":[\"Model\",\"Short context input\",\"Short context output\",\"Short context cached input\",\"Short context 30m write\",\"Short context 12h write\",\"Long context input\",\"Long context output\",\"Long context cached input\",\"Long context 30m write\",\"Long context 12h write\"],\"heading\":\"Batch\"}",
-    "table: {\"cells\":[\"Model\",\"Short context input\",\"Short context output\",\"Short context cached input\",\"Short context 30m write\",\"Short context 12h write\",\"Long context input\",\"Long context output\",\"Long context cached input\",\"Long context 30m write\",\"Long context 12h write\"],\"heading\":\"Flex\"}",
-    "table: {\"cells\":[\"Video understanding\",\"Frames and audio\",\"Model input rates No additional fee per call\"],\"heading\":\"Grouped Pricing Table data\"}"
-   ],
-   "removed_all": [
-    "notice: ### Ultrafast promotion pricing data",
-    "notice: For GPT‑6.2 Astra, GPT‑6.2 Sol, GPT‑6.1 Terra, and GPT‑6 Luna, model token rates for [eligible background requests](https://developers.openai.com/api/docs/guides/background.md#use-discounted-completion-windows) are 30% below Standard for the 2‑hour completion window and 40% below Standard for the 8‑hour completion window.",
-    "notice: \\* Flex remains available on the models listed here as we wind down the beta. We won’t be adding Flex to new models. We’ll publish the retirement date in the [Flex processing guide](https://developers.openai.com/api/docs/guides/flex-processing.md) once confirmed.",
-    "table: {\"cells\":[\"Model\",\"Input\",\"Output\",\"Cached input\"],\"heading\":\"Batch pricing data\"}",
-    "table: {\"cells\":[\"Model\",\"Input\",\"Output\",\"Cached input\"],\"heading\":\"Flex pricing data\"}",
-    "table: {\"cells\":[\"Model\",\"Short context input\",\"Short context output\",\"Short context cached input\",\"Short context 30m write\",\"Short context 12h write\",\"Long context input\",\"Long context output\",\"Long context cached input\",\"Long context 30m write\",\"Long context 12h write\"],\"heading\":\"Batch pricing data\"}",
-    "table: {\"cells\":[\"Model\",\"Short context input\",\"Short context output\",\"Short context cached input\",\"Short context 30m write\",\"Short context 12h write\",\"Long context input\",\"Long context output\",\"Long context cached input\",\"Long context 30m write\",\"Long context 12h write\"],\"heading\":\"Flex pricing data\"}",
-    "table: {\"cells\":[\"Model\",\"Short context input\",\"Short context output\",\"Short context cached input\",\"Short context 30m write\",\"Short context 12h write\",\"Long context input\",\"Long context output\",\"Long context cached input\",\"Long context 30m write\",\"Long context 12h write\"],\"heading\":\"Ultrafast list pricing data\"}",
-    "table: {\"cells\":[\"Model\",\"Short context input\",\"Short context output\",\"Short context cached input\",\"Short context 30m write\",\"Short context 12h write\",\"Long context input\",\"Long context output\",\"Long context cached input\",\"Long context 30m write\",\"Long context 12h write\"],\"heading\":\"Ultrafast promotion pricing data\"}",
-    "table: {\"cells\":[\"Model\",\"Use case\",\"Input\",\"Output\",\"Estimated cost\"],\"heading\":\"Grouped Pricing Table data\"}"
-   ],
-   "baseline_digest": "841c541f5c77862ef29c8ef7dec9c40b7a7b4153891d98e332cd429addf7deee"
-  }
- ],
+ "pending_general": [],
  "ranking": {
   "schema": 1,
   "checked_at": "2026-12-12",
@@ -195,18 +141,7 @@
   "published_at": "2026-12-10"
  },
  "databricks_coverage": [],
- "review": [
-  "Amazon Ergo 1.0 · bedrock",
-  "Amazon Ergo 1.0 · official",
-  "GPT-5.6 Sol · official",
-  "GPT-6 Astra · official",
-  "GPT-6 Sol · official",
-  "GPT-6.1 Sol · official",
-  "GPT-6.1 Terra · official",
-  "GPT-6.2 Astra · official",
-  "GPT-6.2 Sol · official",
-  "Inkling 2 Small · official"
- ],
+ "review": [],
  "issue_url": "https://github.com/peteragility/demo/issues?q=is%3Aopen+label%3Allm-pricing-review",
  "cells": {
   "amazon/ergo-1.0|alicloud": {
@@ -216,11 +151,7 @@
    "verified": "2026-12-12"
   },
   "amazon/ergo-1.0|bedrock": {
-   "verified": "2026-12-11",
-   "changed_at": "2026-12-11",
-   "sources": [
-    "aws-card-amazon-ergo-1-0"
-   ]
+   "verified": "2026-12-12"
   },
   "amazon/ergo-1.0|databricks": {
    "verified": "2026-12-12"
@@ -229,11 +160,7 @@
    "verified": "2026-12-12"
   },
   "amazon/ergo-1.0|official": {
-   "verified": "2026-12-11",
-   "changed_at": "2026-12-11",
-   "sources": [
-    "aws-card-amazon-ergo-1-0"
-   ]
+   "verified": "2026-12-12"
   },
   "anthropic/claude-fable-5.1|alicloud": {
    "verified": "2026-12-12"
@@ -509,10 +436,7 @@
    "verified": "2026-12-12"
   },
   "deepseek/deepseek-v4-flash|alicloud": {
-   "verified": "2026-12-11",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-12"
   },
   "deepseek/deepseek-v4-flash|azure_foundry": {
    "verified": "2026-12-12"
@@ -530,10 +454,7 @@
    "verified": "2026-12-12"
   },
   "deepseek/deepseek-v4-pro|alicloud": {
-   "verified": "2026-12-11",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-12"
   },
   "deepseek/deepseek-v4-pro|azure_foundry": {
    "verified": "2026-12-12"
@@ -970,11 +891,7 @@
    "verified": "2026-12-12"
   },
   "mistral/mistral-medium-3.5|official": {
-   "verified": "2026-12-11",
-   "changed_at": "2026-12-12",
-   "sources": [
-    "api-other-mistral-limits"
-   ]
+   "verified": "2026-12-12"
   },
   "moonshot/kimi-k2.7|alicloud": {
    "verified": "2026-12-12"
@@ -1046,14 +963,7 @@
    "verified": "2026-12-12"
   },
   "openai/gpt-5.4|official": {
-   "verified": "2026-12-11",
-   "changed_at": "2026-12-12",
-   "sources": [
-    "openai-pricing"
-   ],
-   "unchecked": [
-    "openai-pricing"
-   ]
+   "verified": "2026-12-12"
   },
   "openai/gpt-5.5|alicloud": {
    "verified": "2026-12-12"
@@ -1071,14 +981,7 @@
    "verified": "2026-12-12"
   },
   "openai/gpt-5.5|official": {
-   "verified": "2026-12-11",
-   "changed_at": "2026-12-12",
-   "sources": [
-    "openai-pricing"
-   ],
-   "unchecked": [
-    "openai-pricing"
-   ]
+   "verified": "2026-12-12"
   },
   "openai/gpt-5.6-luna|alicloud": {
    "verified": "2026-12-12"
@@ -1096,14 +999,7 @@
    "verified": "2026-12-12"
   },
   "openai/gpt-5.6-luna|official": {
-   "verified": "2026-12-11",
-   "changed_at": "2026-12-12",
-   "sources": [
-    "openai-pricing"
-   ],
-   "unchecked": [
-    "openai-pricing"
-   ]
+   "verified": "2026-12-12"
   },
   "openai/gpt-5.6-sol|alicloud": {
    "verified": "2026-12-12"
@@ -1121,14 +1017,7 @@
    "verified": "2026-12-12"
   },
   "openai/gpt-5.6-sol|official": {
-   "verified": "2026-12-11",
-   "changed_at": "2026-12-12",
-   "sources": [
-    "openai-pricing"
-   ],
-   "unchecked": [
-    "openai-pricing"
-   ]
+   "verified": "2026-12-12"
   },
   "openai/gpt-5.6-terra|alicloud": {
    "verified": "2026-12-12"
@@ -1146,14 +1035,7 @@
    "verified": "2026-12-12"
   },
   "openai/gpt-5.6-terra|official": {
-   "verified": "2026-12-11",
-   "changed_at": "2026-12-12",
-   "sources": [
-    "openai-pricing"
-   ],
-   "unchecked": [
-    "openai-pricing"
-   ]
+   "verified": "2026-12-12"
   },
   "openai/gpt-6-astra|alicloud": {
    "verified": "2026-12-12"
@@ -1171,14 +1053,7 @@
    "verified": "2026-12-12"
   },
   "openai/gpt-6-astra|official": {
-   "verified": "2026-12-11",
-   "changed_at": "2026-12-12",
-   "sources": [
-    "openai-pricing"
-   ],
-   "unchecked": [
-    "openai-pricing"
-   ]
+   "verified": "2026-12-12"
   },
   "openai/gpt-6-luna|alicloud": {
    "verified": "2026-12-12"
@@ -1196,14 +1071,7 @@
    "verified": "2026-12-12"
   },
   "openai/gpt-6-luna|official": {
-   "verified": "2026-12-11",
-   "changed_at": "2026-12-12",
-   "sources": [
-    "openai-pricing"
-   ],
-   "unchecked": [
-    "openai-pricing"
-   ]
+   "verified": "2026-12-12"
   },
   "openai/gpt-6-sol|alicloud": {
    "verified": "2026-12-12"
@@ -1221,14 +1089,7 @@
    "verified": "2026-12-12"
   },
   "openai/gpt-6-sol|official": {
-   "verified": "2026-12-11",
-   "changed_at": "2026-12-12",
-   "sources": [
-    "openai-pricing"
-   ],
-   "unchecked": [
-    "openai-pricing"
-   ]
+   "verified": "2026-12-12"
   },
   "openai/gpt-6.1-sol|alicloud": {
    "verified": "2026-12-12"
@@ -1246,14 +1107,7 @@
    "verified": "2026-12-12"
   },
   "openai/gpt-6.1-sol|official": {
-   "verified": "2026-12-11",
-   "changed_at": "2026-12-12",
-   "sources": [
-    "openai-pricing"
-   ],
-   "unchecked": [
-    "openai-pricing"
-   ]
+   "verified": "2026-12-12"
   },
   "openai/gpt-6.1-terra|alicloud": {
    "verified": "2026-12-12"
@@ -1271,14 +1125,7 @@
    "verified": "2026-12-12"
   },
   "openai/gpt-6.1-terra|official": {
-   "verified": "2026-12-11",
-   "changed_at": "2026-12-12",
-   "sources": [
-    "openai-pricing"
-   ],
-   "unchecked": [
-    "openai-pricing"
-   ]
+   "verified": "2026-12-12"
   },
   "openai/gpt-6.2-astra|alicloud": {
    "verified": "2026-12-12"
@@ -1296,14 +1143,7 @@
    "verified": "2026-12-12"
   },
   "openai/gpt-6.2-astra|official": {
-   "verified": "2026-12-11",
-   "changed_at": "2026-12-12",
-   "sources": [
-    "openai-pricing"
-   ],
-   "unchecked": [
-    "openai-pricing"
-   ]
+   "verified": "2026-12-12"
   },
   "openai/gpt-6.2-sol|alicloud": {
    "verified": "2026-12-12"
@@ -1321,14 +1161,7 @@
    "verified": "2026-12-12"
   },
   "openai/gpt-6.2-sol|official": {
-   "verified": "2026-12-11",
-   "changed_at": "2026-12-12",
-   "sources": [
-    "openai-pricing"
-   ],
-   "unchecked": [
-    "openai-pricing"
-   ]
+   "verified": "2026-12-12"
   },
   "openai/gpt-oss-120b|alicloud": {
    "verified": "2026-12-12"
@@ -1354,10 +1187,7 @@
    "verified": "2026-12-12"
   },
   "openai/gpt-oss-120b|official": {
-   "verified": "2026-12-11",
-   "unchecked": [
-    "openai-pricing"
-   ]
+   "verified": "2026-12-12"
   },
   "openai/gpt-oss-20b|alicloud": {
    "verified": "2026-12-12"
@@ -1380,16 +1210,10 @@
    "verified": "2026-12-12"
   },
   "openai/gpt-oss-20b|official": {
-   "verified": "2026-12-11",
-   "unchecked": [
-    "openai-pricing"
-   ]
+   "verified": "2026-12-12"
   },
   "qwen/qwen3-next-80b-instruct|alicloud": {
-   "verified": "2026-12-11",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-12"
   },
   "qwen/qwen3-next-80b-instruct|azure_foundry": {
    "verified": "2026-12-12"
@@ -1409,10 +1233,7 @@
    "verified": "2026-12-12"
   },
   "qwen/qwen3-next-80b-instruct|official": {
-   "verified": "2026-12-11",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-12"
   },
   "qwen/qwen3.5-122b|alicloud": {
    "verified": "2026-12-12"
@@ -1553,11 +1374,7 @@
    "verified": "2026-12-12"
   },
   "tml/inkling-2-small|official": {
-   "verified": "2026-12-11",
-   "changed_at": "2026-12-12",
-   "sources": [
-    "api-other-tml-tinker-pricing"
-   ]
+   "verified": "2026-12-12"
   },
   "tml/inkling|alicloud": {
    "verified": "2026-12-12"
@@ -1671,12 +1488,7 @@
    "verified": "2026-12-12"
   },
   "zai/glm-5.4|alicloud": {
-   "verified": "2026-12-11",
-   "changed_at": "2026-12-11",
-   "sources": [
-    "alibaba-pricing"
-   ],
-   "quiet": true
+   "verified": "2026-12-12"
   },
   "zai/glm-5.4|azure_foundry": {
    "verified": "2026-12-12"
