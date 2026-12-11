@@ -7,21 +7,21 @@
  "top": 50,
  "entries": 50,
  "models": {
-  "anthropic/claude-fable-5.2": {
-   "rank": 1,
-   "arena": "Claude Fable 5.2 (xHigh)"
-  },
   "anthropic/claude-opus-5.5": {
-   "rank": 2,
+   "rank": 1,
    "arena": "Claude Opus 5.5 (Max)"
   },
-  "anthropic/claude-sonnet-5.5": {
-   "rank": 3,
-   "arena": "Claude Sonnet 5.5 (xHigh)"
+  "anthropic/claude-fable-5.2": {
+   "rank": 2,
+   "arena": "Claude Fable 5.2 (xHigh)"
   },
   "openai/gpt-6.2-astra": {
-   "rank": 4,
+   "rank": 3,
    "arena": "GPT-6.2 Astra (Max)"
+  },
+  "anthropic/claude-sonnet-5.5": {
+   "rank": 4,
+   "arena": "Claude Sonnet 5.5 (xHigh)"
   },
   "openai/gpt-6-astra": {
    "rank": 5,
@@ -43,120 +43,120 @@
    "rank": 9,
    "arena": "GPT-6.1 Sol (Max)"
   },
-  "qwen/qwen4-max": {
-   "rank": 10,
-   "arena": "Qwen4-Max (xHigh)"
-  },
   "anthropic/claude-fable-5.1": {
-   "rank": 11,
+   "rank": 10,
    "arena": "Claude Fable 5.1 (Max)"
   },
+  "qwen/qwen4-max": {
+   "rank": 11,
+   "arena": "Qwen4-Max (xHigh)"
+  },
   "google/gemini-4-hydrogen": {
-   "rank": 14,
+   "rank": 15,
    "arena": "Gemini 4 Hydrogen (xHigh)"
   },
   "anthropic/claude-opus-5": {
-   "rank": 15,
+   "rank": 16,
    "arena": "Claude Opus 5 (Max)"
   },
   "openai/gpt-6.1-terra": {
-   "rank": 16,
+   "rank": 17,
    "arena": "GPT-6.1 Terra (Max)"
   },
   "zai/glm-5.4": {
-   "rank": 17,
+   "rank": 18,
    "arena": "GLM-5.4 (Max)"
   },
   "google/gemini-4-argon": {
-   "rank": 18,
+   "rank": 19,
    "arena": "Gemini 4 Argon (High)"
   },
   "moonshot/kimi-k3.1-pro": {
-   "rank": 19,
+   "rank": 20,
    "arena": "Kimi K3.1 Pro (Max)"
   },
   "openai/gpt-6-sol": {
-   "rank": 20,
+   "rank": 21,
    "arena": "GPT-6 Sol (Max)"
   },
   "qwen/qwen3.8-max": {
-   "rank": 21,
+   "rank": 22,
    "arena": "Qwen3.8-Max"
   },
   "moonshot/kimi-k3": {
-   "rank": 23,
+   "rank": 24,
    "arena": "Kimi K3 (Max)"
   },
   "deepseek/deepseek-v4.1-flash": {
-   "rank": 24,
+   "rank": 25,
    "arena": "DeepSeek-V4.1-Flash-20261017 (Max)"
   },
   "meta/muse-spark-1.3": {
-   "rank": 27,
-   "arena": "Muse Spark 1.3 (Max)"
-  },
-  "meta/muse-wonder": {
    "rank": 28,
-   "arena": "Muse Wonder (Max)"
+   "arena": "Muse Spark 1.3 (Max)"
   },
   "meta/muse-ember-1.1": {
    "rank": 29,
    "arena": "Muse Ember 1.1 (Max)"
   },
-  "xai/grok-4.7": {
+  "meta/muse-wonder": {
    "rank": 30,
+   "arena": "Muse Wonder (Max)"
+  },
+  "xai/grok-4.7": {
+   "rank": 31,
    "arena": "Grok 4.7 (xHigh)"
   },
   "tml/inkling-2-small": {
-   "rank": 31,
+   "rank": 32,
    "arena": "Inkling 2 Small"
   },
   "anthropic/claude-fable-5": {
-   "rank": 35,
+   "rank": 36,
    "arena": "Claude Fable 5 (High)"
   },
   "qwen/qwen3.8-flash": {
-   "rank": 36,
+   "rank": 37,
    "arena": "Qwen3.8-Flash-Next"
   },
   "zai/glm-5.3": {
-   "rank": 37,
+   "rank": 38,
    "arena": "GLM-5.3 (Max)"
   },
   "xai/grok-4.6": {
    "rank": 39,
    "arena": "Grok 4.6 (High)"
   },
-  "amazon/ergo-1.0": {
-   "rank": 40,
-   "arena": "Ergo"
-  },
   "openai/gpt-5.6-sol": {
-   "rank": 41,
+   "rank": 42,
    "arena": "GPT-5.6 Sol (xHigh, Codex Harness)"
   },
-  "zai/glm-5.3-flash": {
+  "amazon/ergo-1.0": {
    "rank": 43,
+   "arena": "Ergo"
+  },
+  "zai/glm-5.3-flash": {
+   "rank": 44,
    "arena": "GLM-5.3-Flash"
   },
   "zai/glm-5.2": {
-   "rank": 44,
+   "rank": 45,
    "arena": "GLM-5.2 (Max)"
   },
   "anthropic/claude-haiku-5.5": {
-   "rank": 46,
+   "rank": 47,
    "arena": "Claude Haiku 5.5 (High)"
   },
   "qwen/qwen3.8-27b": {
-   "rank": 47,
+   "rank": 48,
    "arena": "Qwen3.8-27B"
   },
   "google/gemini-3.7-flash": {
-   "rank": 48,
+   "rank": 49,
    "arena": "Gemini 3.7 Flash (High)"
   },
   "google/gemini-3.8-flash": {
-   "rank": 49,
+   "rank": 50,
    "arena": "Gemini 3.8 Flash (High)"
   }
  }

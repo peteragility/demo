@@ -138,10 +138,13 @@
   "last_successful_read": "2026-12-11",
   "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/webdev/latest-00000-of-00001.parquet",
   "board_id": "webdev",
-  "published_at": "2026-12-08"
+  "published_at": "2026-12-10"
  },
  "databricks_coverage": [],
- "review": [],
+ "review": [
+  "Amazon Ergo 1.0 · bedrock",
+  "Amazon Ergo 1.0 · official"
+ ],
  "issue_url": "https://github.com/peteragility/demo/issues?q=is%3Aopen+label%3Allm-pricing-review",
  "cells": {
   "amazon/ergo-1.0|alicloud": {
@@ -151,7 +154,11 @@
    "verified": "2026-12-11"
   },
   "amazon/ergo-1.0|bedrock": {
-   "verified": "2026-12-11"
+   "verified": "2026-12-11",
+   "changed_at": "2026-12-11",
+   "sources": [
+    "aws-card-amazon-ergo-1-0"
+   ]
   },
   "amazon/ergo-1.0|databricks": {
    "verified": "2026-12-11"
@@ -160,7 +167,11 @@
    "verified": "2026-12-11"
   },
   "amazon/ergo-1.0|official": {
-   "verified": "2026-12-11"
+   "verified": "2026-12-11",
+   "changed_at": "2026-12-11",
+   "sources": [
+    "aws-card-amazon-ergo-1-0"
+   ]
   },
   "anthropic/claude-fable-5.1|alicloud": {
    "verified": "2026-12-11"
@@ -436,7 +447,10 @@
    "verified": "2026-12-11"
   },
   "deepseek/deepseek-v4-flash|alicloud": {
-   "verified": "2026-12-11"
+   "verified": "2026-12-11",
+   "unchecked": [
+    "alibaba-pricing"
+   ]
   },
   "deepseek/deepseek-v4-flash|azure_foundry": {
    "verified": "2026-12-11"
@@ -454,7 +468,10 @@
    "verified": "2026-12-11"
   },
   "deepseek/deepseek-v4-pro|alicloud": {
-   "verified": "2026-12-11"
+   "verified": "2026-12-11",
+   "unchecked": [
+    "alibaba-pricing"
+   ]
   },
   "deepseek/deepseek-v4-pro|azure_foundry": {
    "verified": "2026-12-11"
@@ -1213,7 +1230,10 @@
    "verified": "2026-12-11"
   },
   "qwen/qwen3-next-80b-instruct|alicloud": {
-   "verified": "2026-12-11"
+   "verified": "2026-12-11",
+   "unchecked": [
+    "alibaba-pricing"
+   ]
   },
   "qwen/qwen3-next-80b-instruct|azure_foundry": {
    "verified": "2026-12-11"
@@ -1233,7 +1253,10 @@
    "verified": "2026-12-11"
   },
   "qwen/qwen3-next-80b-instruct|official": {
-   "verified": "2026-12-11"
+   "verified": "2026-12-11",
+   "unchecked": [
+    "alibaba-pricing"
+   ]
   },
   "qwen/qwen3.5-122b|alicloud": {
    "verified": "2026-12-11"
@@ -1431,7 +1454,10 @@
    "verified": "2026-12-11"
   },
   "zai/glm-5.2|alicloud": {
-   "verified": "2026-12-11"
+   "verified": "2026-12-11",
+   "accepted": [
+    "ali-ali-prime"
+   ]
   },
   "zai/glm-5.2|azure_foundry": {
    "verified": "2026-12-11"
@@ -1488,7 +1514,12 @@
    "verified": "2026-12-11"
   },
   "zai/glm-5.4|alicloud": {
-   "verified": "2026-12-11"
+   "verified": "2026-12-11",
+   "changed_at": "2026-12-11",
+   "sources": [
+    "alibaba-pricing"
+   ],
+   "quiet": true
   },
   "zai/glm-5.4|azure_foundry": {
    "verified": "2026-12-11"

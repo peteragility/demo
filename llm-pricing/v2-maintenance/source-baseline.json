@@ -313,7 +313,7 @@
   "ali-ali-prime": {
    "url": "https://www.alibabacloud.com/help/en/model-studio/prime-mode",
    "kind": "text",
-   "digest": "4a1946b5bb6471af0bd3205c2dc2a5c180d80bbc8bdfe5c8a18519a73ce5eaa8",
+   "digest": "9b48779fac36012319acf332c2dcdc2843a9fcfcf21356147b6d647cb021076d",
    "records": [
     "table: {\"cells\":[\"1080P\",\"$0.152639/ s\",\"$0.254399/ s\"],\"heading\":\"Supported models / China (Beijing)\"}",
     "table: {\"cells\":[\"1080P\",\"$0.168/ s\",\"$0.28/second\"],\"heading\":\"Supported models / Singapore\"}",
@@ -360,7 +360,8 @@
     "table: {\"cells\":[\"wan3.0-video-prime\",\"480P\",\"$0.068/second\",\"$0.068/second\"],\"heading\":\"Supported models / Singapore\"}",
     "text: Alibaba Cloud Model Studio",
     "text: Alibaba Cloud Model Studio:Fast mode",
-    "text: Both the input video and output video of wan3.0-video-prime are billed by the number of seconds, and the price is determined by the resolution of the output video. Billable duration = input video duration + output video duration.",
+    "text: Billing formula: Fee = Input video duration × input unit price + output video duration × output unit price.",
+    "text: Billing rule: Both input videos and output videos are billed by video seconds. The input unit price and output unit price are determined by the resolution of the output video. When there is no input video, only the output video duration is billed. No fee is incurred for failed requests.",
     "text: Fast mode provides higher TPS for latency-sensitive scenarios.",
     "text: Fast mode provides the following key features:",
     "text: For the billing rules and pricing of Fast mode, see Model inference pricing.",
@@ -370,17 +371,15 @@
     "text: No text generation prime models are currently available in this region; only the following video generation prime models. happywan-prime-us is a region-exclusive model available only in the United States (Virginia) region.",
     "text: Output video resolution",
     "text: Pricing (per million tokens)",
+    "text: Prime models have the same capabilities and usage limits as the original models. happywan-prime-us is available only in the United States (Virginia) region, with the same capabilities and prices as happywan-prime. For more information, see Model invocation billing.",
     "text: Streaming call example:",
     "text: Text generation model",
-    "text: The capabilities supported by the model, as well as usage limits, are the same as those of the original model",
-    "text: The capabilities supported by the model, as well as usage limits, are the same as those of the original model Both the input video and output video of wan3.0-video-prime are billed by the number of seconds, and the price is determined by the resolution of the output video. Billable duration = input video duration + output video duration. happywan-prime / happywan-prime-us share the same billing rules: both the input video and output video are billed by the number of seconds, and the input unit price and output unit price are determined by the resolution of the output video.",
     "text: The model name for the prime mode of glm 5.2 is still glm-5.2-fast-preview.",
     "text: The model supports the same capabilities and usage limits as the original model",
     "text: To enable Fast mode, set the model parameter to the model ID of Supported models. No additional parameters are required. The endpoint is in the format https://{workspace_id}.cn-beijing.maas.aliyuncs.com/compatible-mode/v1, where {workspace_id} can be found on the Business Space Management page after you switch to the corresponding region.",
     "text: Token-based billing: The billing logic is the same as the standard API, with charges based on input and output tokens.",
     "text: Video generation model",
-    "text: glm-5.2-fast-preview",
-    "text: happywan-prime / happywan-prime-us share the same billing rules: both the input video and output video are billed by the number of seconds, and the input unit price and output unit price are determined by the resolution of the output video."
+    "text: glm-5.2-fast-preview"
    ]
   },
   "alibaba-pricing": {
@@ -18125,7 +18124,7 @@
   "openai-pricing": {
    "url": "https://developers.openai.com/api/docs/pricing.md",
    "kind": "markdown",
-   "digest": "149293f808946bd0625101c27769a21face97aab1e9591b72336a97210b21b68",
+   "digest": "dd8ed3f0a11ae87652acf22df24b6448911def6774cd54b70fba4ed1d57ee500",
    "records": [
     "item: {\"heading\":\"Grouped Pricing Table data\",\"text\":\"[Amazon Bedrock pricing](https://aws.amazon.com/bedrock/pricing/)\"}",
     "item: {\"heading\":\"Grouped Pricing Table data\",\"text\":\"[Microsoft Azure pricing](https://azure.microsoft.com/en-us/pricing/details/azure-openai/)\"}",
@@ -18228,19 +18227,6 @@
     "table: {\"cells\":[\"gpt-4o-mini-tts\",\"Text\",\"$0.60\",\"-\",\"-\"],\"heading\":\"Grouped Pricing Table data\"}",
     "table: {\"cells\":[\"gpt-4o-transcribe\",\"Transcription\",\"$2.50\",\"$10.00\",\"$0.006 / minute\"],\"heading\":\"Grouped Pricing Table data\"}",
     "table: {\"cells\":[\"gpt-4o-transcribe-diarize\",\"Transcription + diarization\",\"$2.50\",\"$10.00\",\"$0.006 / minute\"],\"heading\":\"Grouped Pricing Table data\"}",
-    "table: {\"cells\":[\"gpt-5\",\"$0.625\",\"$5.00\",\"$0.0625\"],\"heading\":\"Batch pricing data\"}",
-    "table: {\"cells\":[\"gpt-5\",\"$0.625\",\"$5.00\",\"$0.0625\"],\"heading\":\"Flex pricing data\"}",
-    "table: {\"cells\":[\"gpt-5\",\"$1.25\",\"$10.00\",\"$0.125\"],\"heading\":\"Standard pricing data\"}",
-    "table: {\"cells\":[\"gpt-5\",\"$2.50\",\"$20.00\",\"$0.25\"],\"heading\":\"Fast pricing data\"}",
-    "table: {\"cells\":[\"gpt-5-mini\",\"$0.125\",\"$1.00\",\"$0.0125\"],\"heading\":\"Batch pricing data\"}",
-    "table: {\"cells\":[\"gpt-5-mini\",\"$0.125\",\"$1.00\",\"$0.0125\"],\"heading\":\"Flex pricing data\"}",
-    "table: {\"cells\":[\"gpt-5-mini\",\"$0.25\",\"$2.00\",\"$0.025\"],\"heading\":\"Standard pricing data\"}",
-    "table: {\"cells\":[\"gpt-5-mini\",\"$0.45\",\"$3.60\",\"$0.045\"],\"heading\":\"Fast pricing data\"}",
-    "table: {\"cells\":[\"gpt-5-nano\",\"$0.025\",\"$0.20\",\"$0.0025\"],\"heading\":\"Batch pricing data\"}",
-    "table: {\"cells\":[\"gpt-5-nano\",\"$0.025\",\"$0.20\",\"$0.0025\"],\"heading\":\"Flex pricing data\"}",
-    "table: {\"cells\":[\"gpt-5-nano\",\"$0.05\",\"$0.40\",\"$0.005\"],\"heading\":\"Standard pricing data\"}",
-    "table: {\"cells\":[\"gpt-5-pro\",\"$15.00\",\"$120.00\",\"-\"],\"heading\":\"Standard pricing data\"}",
-    "table: {\"cells\":[\"gpt-5-pro\",\"$7.50\",\"$60.00\",\"-\"],\"heading\":\"Batch pricing data\"}",
     "table: {\"cells\":[\"gpt-5.1\",\"$0.625\",\"$5.00\",\"$0.0625\"],\"heading\":\"Batch pricing data\"}",
     "table: {\"cells\":[\"gpt-5.1\",\"$0.625\",\"$5.00\",\"$0.0625\"],\"heading\":\"Flex pricing data\"}",
     "table: {\"cells\":[\"gpt-5.1\",\"$1.25\",\"$10.00\",\"$0.125\"],\"heading\":\"Standard pricing data\"}",
@@ -18366,12 +18352,6 @@
     "table: {\"cells\":[\"gpt-realtime-translate\",\"Live translation\",\"-\",\"-\",\"$0.034 / minute\"],\"heading\":\"Grouped Pricing Table data\"}",
     "table: {\"cells\":[\"gpt-realtime-whisper\",\"Live transcription\",\"-\",\"-\",\"$0.017 / minute\"],\"heading\":\"Grouped Pricing Table data\"}",
     "table: {\"cells\":[\"gpt-transcribe\",\"Transcription\",\"-\",\"-\",\"$0.0045 / minute\"],\"heading\":\"Grouped Pricing Table data\"}",
-    "table: {\"cells\":[\"o3\",\"$1.00\",\"$4.00\",\"$0.25\"],\"heading\":\"Flex pricing data\"}",
-    "table: {\"cells\":[\"o3\",\"$1.00\",\"$4.00\",\"-\"],\"heading\":\"Batch pricing data\"}",
-    "table: {\"cells\":[\"o3\",\"$2.00\",\"$8.00\",\"$0.50\"],\"heading\":\"Standard pricing data\"}",
-    "table: {\"cells\":[\"o3\",\"$3.50\",\"$14.00\",\"$0.875\"],\"heading\":\"Fast pricing data\"}",
-    "table: {\"cells\":[\"o3-pro\",\"$10.00\",\"$40.00\",\"-\"],\"heading\":\"Batch pricing data\"}",
-    "table: {\"cells\":[\"o3-pro\",\"$20.00\",\"$80.00\",\"-\"],\"heading\":\"Standard pricing data\"}",
     "table: {\"cells\":[\"tts-1\",\"Text\",\"$15.00 / 1M characters\",\"-\",\"-\"],\"heading\":\"Grouped Pricing Table data\"}",
     "table: {\"cells\":[\"tts-1-hd\",\"Text\",\"$30.00 / 1M characters\",\"-\",\"-\"],\"heading\":\"Grouped Pricing Table data\"}"
    ]
