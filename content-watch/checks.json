@@ -1,96 +1,23 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-11",
+  "checkedAt": "2026-12-12",
   "pages": {
     "databricks-sizing/": {
-      "checkedAt": "2026-12-11",
-      "lastSuccess": "2026-12-11",
+      "checkedAt": "2026-12-12",
+      "lastSuccess": "2026-12-12",
       "errors": 0,
       "review": 0,
       "sources": 4,
       "status": "ok"
     },
     "sandbox-compare/": {
-      "checkedAt": "2026-12-11",
-      "lastSuccess": "2026-12-11",
+      "checkedAt": "2026-12-12",
+      "lastSuccess": "2026-12-12",
       "errors": 0,
-      "review": 3,
+      "review": 0,
       "sources": 10,
-      "status": "review"
+      "status": "ok"
     }
   },
-  "findings": [
-    {
-      "id": "sandbox-docker",
-      "url": "https://docs.docker.com/ai/sandboxes/security/isolation/",
-      "page": "sandbox-compare/",
-      "error": null,
-      "changes": [
-        "Removed record: 2256f532201100788ec6927581c18e43abf2bae93b3efaf3ea0101f04a77cf74",
-        "Added record: 16a3c043ca8ca442e34450a6cc67cee612dc4d8379d14bb0a9f03b7a3e917042: sandbox as input. You can also select and copy sandbox output in the terminal",
-        "Added record: 635d5b9b2169a88f39db089bbc4a32b795c8cbf0934febd96d83f4241dd8df14: [`clipboard.textCopy`](https://docs.docker.com/ai/sandboxes/configuration/settings/#clipboardtextcopy). While",
-        "Added record: 6401e00c1c5f9dd74aff572f15ab125d18da518e2359c05af56b767a506d4424: [image paste](https://docs.docker.com/ai/sandboxes/faq/#can-i-paste-images-into-an-agent).",
-        "Added record: 6ff37d3e5763fa9d3661da67fde649b323a9a42a3c45ead311caa4d931708278: Sandboxed processes can't read your host clipboard text directly.",
-        "Added record: 8a929488b3f8671b6772e63fac2715d7586b8bac654e405b7d6854c88be5ca2f",
-        "Added record: e6ea735c74ff7a1f1bbb92ea5f34a6281dcc7ef06602f057c928cb1f7a364bc9"
-      ]
-    },
-    {
-      "id": "sandbox-databricks-limits",
-      "url": "https://docs.databricks.com/aws/en/compute/serverless/sandbox",
-      "page": "sandbox-compare/",
-      "error": null,
-      "changes": [
-        "Removed record: 074e74a91bcdf430437dbf98ecf060d1b5d70f83eda8a861ad0258f86ebe2b4d",
-        "Removed record: 198c6af3db2c57379de6a2f5fc755fe314c817ee39262fdcf02d6064caca1223",
-        "Removed record: 1d51be5c091999c413bb2844b6698d3da49a0ca98eecee59082342aa89aeddee",
-        "Removed record: 377a2b84334bd2fe9c3b2518406654da16138e5c6b5fffffea74ba1612ffa12a",
-        "Removed record: 412e3f4f109971e816ade6bbf183204cf8424d033bf50cc22d62e62952fc13e5",
-        "Removed record: 444ef9bb66e99154c3e1c25e327af70288cd95be2b046279acc52c4f37aae086",
-        "Removed record: 456d9ff7068dac17d41f9224fbbb960e4cfb8e1fca26b3a1024aceefa574fd74",
-        "Removed record: 5b35c70cb979f339ea66c40b15da89c4d36bc3c81c6190290bd7f8355601a245",
-        "Removed record: 5facec754576ba3be9baac6e427faba1a3a65715d82ec7bf1d93c124a89ed21c",
-        "Removed record: 85b58890f1568409ce39a2f2d0b90979bf38f3c26e6e9dd34053eae9ff69acd5",
-        "Removed record: 862ce258b073b6c2c609dcfc41ad40fe9d59c48434061442e59c4d6fddb0c127",
-        "Removed record: a137514f5186927a74dd96d437056132c2ae095784bc68fcac9948d583042d5f",
-        "Removed record: a619adc7b047a1a387b51af9f6a0bd2be41ccc125ad773d5d28d751ce6895127",
-        "Removed record: aa49dd9d6834f91e27e9ab55c54fb867893cb813bfcdbfe9c3f707673a613663",
-        "Removed record: b47b512d45c1cbb2df9e6cf93f25784b7aefb2a655c7d986f6b0c27c006fe284",
-        "Removed record: b79629e0e3dbbf60d814752f16fc23f25ffbec405effb72e6b47daf3f0561922",
-        "Removed record: ba414d97fc4829bccdb85e9f5a23d717cf0903b7c83feae99d0a33eb81b47228",
-        "Removed record: fd0578d633d811e346ed12dc8708737016ada7b32e265edf1957ba4c6881561f",
-        "Added record: 0f667f3c5bc36141c27c41a3e7133c69a82cc91e89405e5f687f541cb2c83ac0: Each sandbox is provisioned with a Databricks credential so code in it can call Databricks APIs. The credential authenticates as the sandbox's identit",
-        "Added record: 1ee3180c79c76120ab902662659fe80f12f441323d976e9eec5ccace9e827fa5: Ephemeral storage is the default and suits stateless tasks that save outputs to workspace files or volumes. Sandbox-local files are discarded when the",
-        "Added record: 2dccea9b0738a8b13a57dc328271e9a7356f2d869055dd04d2e65f718b334a98: By default, you can have at most 500 active sandboxes per user (800 total), and a workspace can have at most 1,000 active sandboxes (2,000 total). To ",
-        "Added record: 3073e3adf7067576999aa309594d3452cf6fa81f6f0901220ea40657085c76b4: To reach a web server, notebook, or API running in a sandbox from your machine, use port forwarding through your workspace. Only the sandbox owner can",
-        "Added record: 41ac2c80862ec0f7b1b0f7a1846317c2863c4b6e63aacea4dc218da6bcdb9b4e",
-        "Added record: 4474aa25d7ef1fd82353413800314120a26a494491c598c5256b486f95c435ef",
-        "Added record: 4b6852e169e731907fd282d3c4099dda74d1482789fc62d6badb4660221c3b21",
-        "Added record: 542c08082316b5287199d1fa59a0872b72c8607ab0548068f1c4c3a174945d53",
-        "Added record: 54484f85be8e5dea7f8991cec0318b9aab8ac471ec9156ef1e3460d66c78b1e3",
-        "Added record: 5c6c89646fbb6a732bf0a0bfe05eb4f7712247ebcbb41217fe856393763d5bb6",
-        "Added record: 5ee6dfa7c4501ccdaf924773074b16ad42be40f26921c4c154ecfdf2a42e5808",
-        "Added record: 64d6649a2b220e0e74b426c0a283bb7522e51ce4531547442745f1bb233e73b5",
-        "Added record: 7164165031da888976c0311631f3a7a6a1046b2adb418b59e1b986ccfedbd9dc",
-        "Added record: 8f519a3b285046a42db4f98d19a7ae726f4c9407c1214a16d6d0662a7e321dfc",
-        "Added record: 9887ca96a06c40d90fee3eb200144b16111916fed1e248e0a41ab430f148fd3a",
-        "Added record: aa8d82b50af83df02eb0a3253a96980e0cf105ba1b41964619c42ee72ef04d27",
-        "Added record: af0c8370cd9ad8c4d6e3ffd5fc9d3f2a38d5a36f73937714634f962b34be4177",
-        "Added record: cb399392d05a7bc74d5ebe4a94727c3ca229092aa8ca2220c76e3fcc973bfe42",
-        "Added record: e437079b209521ba6ebd62276e44b70a662c151648231fdf217846e535d14239",
-        "Added record: fd84ea1240a6b42737c83cf53157da372d37c2b2e14da3d080f8337a40ec694e",
-        "Added record: fe5ee761b79b7b0937c4fd825a6a840836a67a9c18d209c717858a760db2dc67"
-      ]
-    },
-    {
-      "id": "sandbox-databricks",
-      "url": "https://docs.databricks.com/aws/en/compute/serverless/sandbox-quickstart",
-      "page": "sandbox-compare/",
-      "error": null,
-      "changes": [
-        "Removed record: d44c0cd5354f0490a33d013952ee7777e32f0214ddc26dfd1c1b8c155b34055b",
-        "Added record: e907df6b178695d3b3335affd2b77b5535a2f2d8b617c0038256326b4df33fe0: See Sandbox prerequisites."
-      ]
-    }
-  ]
+  "findings": []
 }
