@@ -527,9 +527,17 @@ test('GLM 5.4 uses its own published Z.ai and Bedrock rates, with no Databricks 
   }
   assert.equal(bedrock.variants.length, 4);
   assert.equal(bedrock.variants.some(v => v.service_tier === 'batch'), false);
-  for (const platform of ['azure_foundry', 'fireworks', 'gcloud', 'alicloud']) {
+  for (const platform of ['azure_foundry', 'fireworks', 'gcloud']) {
     assert.equal(model.platforms[platform].status, 'unavailable', platform);
   }
+  // Added 12 Dec 2026 from Alibaba's own table and cache guide: below the Z.ai / Bedrock list price, so it is the row's cheapest standard offer.
+  const ali = M.resolveOffer(model.platforms.alicloud, {asOf: '2026-12-12'});
+  close(ali.in, 1.131); close(ali.out, 3.957); close(ali.cache_read, 0.28275);
+  close(ali.cache_read, ali.in * 0.25);
+  assert.equal(model.platforms.alicloud.endpoints.cache_write, 'input-rate');
+  const singapore = model.platforms.alicloud.variants.find((v) => v.endpoint === 'International (Singapore)');
+  close(singapore.in, 1.4); close(singapore.out, 4.4); close(singapore.cache_read, singapore.in * 0.2);
+  assert.deepEqual(model.platforms.alicloud.variants.map((v) => v.service_tier), ['standard', 'standard']);
 });
 
 test('GLM 5.4 is listed on Databricks without a published DBU price, so it supplies no delta', () => {
@@ -618,5 +626,15 @@ test('Alibaba cards list Singapore under the Global scope for Qwen4 Max, Qwen3.8
       const places = cell.endpoints.regions.filter(r => r[2] === 'Global').map(r => r[3]).join(' · ');
       assert.ok(places.includes('Singapore'), key + ' Global scope lists Singapore');
     }
+  }
+});
+
+test('Gemini 4 maker cards carry the 12 Jan 2027 cache-write notice without pricing a write before then', () => {
+  // The Gemini API pricing page announced on or before 12 Dec 2026: cache writes on all Gemini 4 models cost 1.25x input from 12 Jan 2027.
+  for (const key of ['google/gemini-4-argon', 'google/gemini-4-carbon', 'google/gemini-4-hydrogen', 'google/gemini-4-neon']) {
+    const cell = published.models[key].platforms.official;
+    assert.equal(cell.cache_write, undefined, key + ' publishes no cache-write charge before 12 Jan 2027');
+    const caching = cell.endpoints.notes.find(([kind]) => kind === 'Caching')[1];
+    assert.ok(caching.includes('From 12 Jan 2027, cache writes cost 1.25x'), key + ' notes the dated charge');
   }
 });

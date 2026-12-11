@@ -1553,6 +1553,7 @@
   ]
  },
  "changes": [
+  "2026-12-12: GLM 5.4 added on Alibaba Model Studio at its own published rates: Global scope $1.131 / $3.957 (Frankfurt, Hong Kong, Tokyo, Virginia and Beijing), International (Singapore) $1.40 / $4.40; cache hits 20% / 25% of input (issue #81).",
   "2026-12-07: GLM 5.4 (arena #16) added at its own published list price: Z.ai API and Amazon Bedrock Global CRIS $1.40 / $4.40 with $0.26 cache reads; US CRIS +10%.",
   "2026-12-05: Gemini 3.7 Flash on Databricks retires on 14 Jan 2027 (recommended replacement Gemini 4 Hydrogen) per the official retirement table; the supported-models page carries the notice. Inkling on Tinker: section heading rename only, prices unchanged (issue #73).",
   "2026-10-26: Databricks now prices Gemini 4 Argon at $2.5 / $12.5 per its DBU table, added by the daily check.",
@@ -23899,7 +23900,7 @@
        ],
        [
         "Caching",
-        "Implicit caching only; explicit cache writes and storage are not supported."
+        "Implicit caching only; explicit cache writes and storage are not supported. From 12 Jan 2027, cache writes cost 1.25x the tier's input rate (Gemini API pricing notice); no cache-write charge is published before then."
        ],
        [
         "Promotion",
@@ -25371,7 +25372,7 @@
        ],
        [
         "Caching",
-        "Implicit caching only (explicit cache writes and storage are not supported); cache reads cost 5% of the tier's input price."
+        "Implicit caching only (explicit cache writes and storage are not supported); cache reads cost 5% of the tier's input price. From 12 Jan 2027, cache writes cost 1.25x the tier's input rate (Gemini API pricing notice); no cache-write charge is published before then."
        ],
        [
         "Promotion",
@@ -25783,7 +25784,7 @@
        ],
        [
         "Caching",
-        "Implicit caching only on the Gemini API (explicit cache writes are not supported); cache reads cost 5% of the tier's input price."
+        "Implicit caching only on the Gemini API (explicit cache writes are not supported); cache reads cost 5% of the tier's input price. From 12 Jan 2027, cache writes cost 1.25x the tier's input rate (Gemini API pricing notice); no cache-write charge is published before then."
        ],
        [
         "Version",
@@ -28702,7 +28703,7 @@
        ],
        [
         "Caching",
-        "Implicit caching only on the Gemini API (explicit cache writes are not supported); cache reads cost 5% of the tier's input price."
+        "Implicit caching only on the Gemini API (explicit cache writes are not supported); cache reads cost 5% of the tier's input price. From 12 Jan 2027, cache writes cost 1.25x the tier's input rate (Gemini API pricing notice); no cache-write charge is published before then."
        ],
        [
         "Version",
@@ -29108,7 +29109,7 @@
    "badges": [
     "Added"
    ],
-   "note": "Sold on Bedrock and the Z.ai API at the same list price; Databricks lists it without a published price, so no Δ.",
+   "note": "Sold on Bedrock and the Z.ai API at the same list price, and on Alibaba Model Studio from $1.131 / $3.957; Databricks lists it without a published price, so no Δ.",
    "in": 1.4,
    "out": 4.4,
    "cache_read": 0.26,
@@ -29337,13 +29338,108 @@
      "url": "https://cloud.google.com/model-garden/partner-models/pricing"
     },
     "alicloud": {
-     "status": "unavailable",
+     "in": 1.131,
+     "out": 3.957,
+     "tier": "Global scope",
+     "variants": [
+      {
+       "in": 1.4,
+       "out": 4.4,
+       "cache_read": 0.28,
+       "label": "International (Singapore) · Standard",
+       "comparison_scope": "global",
+       "service_tier": "standard",
+       "pricing_checked_at": "2026-12-12",
+       "endpoint": "International (Singapore)",
+       "id": "variant-0",
+       "model_match": "confirmed"
+      },
+      {
+       "in": 1.131,
+       "out": 3.957,
+       "cache_read": 0.28275,
+       "label": "Chinese mainland (Beijing) · Standard",
+       "comparison_scope": "geographic",
+       "service_tier": "standard",
+       "pricing_checked_at": "2026-12-12",
+       "endpoint": "Chinese mainland (Beijing)",
+       "id": "variant-1",
+       "model_match": "confirmed"
+      }
+     ],
      "src": "ali",
-     "note": "Not in Alibaba Model Studio pricing.",
-     "pricing_checked_at": null,
-     "availability_checked_at": "2026-12-07",
+     "status": "priced",
      "model_id": null,
-     "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
+     "model_match": "confirmed",
+     "comparison_scope": "global",
+     "service_tier": "standard",
+     "pricing_checked_at": "2026-12-12",
+     "availability_checked_at": "2026-12-12",
+     "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+     "endpoint": "Global",
+     "cache_read": 0.28275,
+     "endpoints": {
+      "checked_at": "2026-12-12",
+      "src": [
+       "ali_ali_pricing",
+       "ali_ali_regions",
+       "ali_ali_cache"
+      ],
+      "regions": [
+       [
+        "Americas",
+        "global",
+        "Global",
+        "US (Virginia)"
+       ],
+       [
+        "Europe",
+        "global",
+        "Global",
+        "Germany (Frankfurt)"
+       ],
+       [
+        "APAC",
+        "global",
+        "International",
+        "Singapore"
+       ],
+       [
+        "APAC",
+        "global",
+        "Global",
+        "Hong Kong, Tokyo"
+       ],
+       [
+        "APAC",
+        "geo",
+        "Chinese mainland",
+        "Beijing"
+       ]
+      ],
+      "hk": [
+       "routed",
+       "Hong Kong endpoint (cn-hongkong), Global scope only: data stays in Hong Kong, inference may run in any region"
+      ],
+      "tw": [
+       "none",
+       "No Taiwan region"
+      ],
+      "notes": [
+       [
+        "Pricing",
+        "Flat-rate pricing (no input-length tiers), in thinking and non-thinking modes: Global scope (Frankfurt, Hong Kong, Tokyo and Virginia) and Beijing cost $1.131/$3.957 per million input/output tokens; Singapore International costs $1.40/$4.40. No free quota."
+       ],
+       [
+        "Caching",
+        "Implicit cache writes use the input rate. The cache billing guide gives glm-5.4 hits at 20% of input in Singapore ($0.28 per million tokens) and 25% in other regions ($0.28275)."
+       ]
+      ],
+      "ids": [
+       "glm-5.4 (model ID)"
+      ],
+      "cache_write": "input-rate"
+     }
     }
    }
   },
