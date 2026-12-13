@@ -1601,6 +1601,90 @@ class SourceReviewTests(unittest.TestCase):
                                          "cells": ["Embeddings for Text (price/1,000 chars)", "", "", "Batch", "$0.00002"]})
         self.assertTrue(review.names_a_model(emb, []))
 
+    @staticmethod
+    def aws_row(model, description, usd, unit="1M tokens"):
+        return review.packed({"attributes": {"model": model, "inferenceType": "Input tokens"}, "unit": unit,
+                              "begin": "0", "end": "Inf", "price": {"USD": str(usd)}, "description": description})
+
+    def test_bedrock_feed_price_change_is_flagged_even_when_the_model_card_is_unchanged(self):
+        # 13 Dec 2026: AWS moved GPT-5.6 Sol to $5 / $30 in its price feed while the page still showed $4 / $20.
+        rows = [self.aws_row("OpenAI GPT-5.6 Sol", "AWS Marketplace software usage|us-east-1|input_tokens_global_standard", 5),
+                self.aws_row("OpenAI GPT-5.6 Sol", "AWS Marketplace software usage|us-east-1|output_tokens_global_standard", 30),
+                self.aws_row("OpenAI GPT-5.6 Sol", "AWS Marketplace software usage|us-east-1|input_tokens_long_ctx_global_standard", 10),
+                self.aws_row("OpenAI GPT-5.6 Sol", "AWS Marketplace software usage|us-east-1|input_tokens_standard", 5.5),
+                self.aws_row("OpenAI GPT-Daybreak-5.6-Sol", "AWS Marketplace software usage|us-east-1|input_tokens_global_standard", 7),
+                self.aws_row("Kimi K3", "$0.003 per 1K token for moonshotai.kimi-k3-mantle-input-tokens-global-standard in US East", 0.003, "1K tokens"),
+                self.aws_row("Claude Opus 5.5", "AWS Marketplace software usage|us-east-1|Input Tokens - Standard, Global", 4)]
+        cell = lambda i, o, **extra: dict(status="priced", comparison_scope="global", src="aws_openai", **{"in": i, "out": o}, **extra)
+        data = {"models": {"o/sol": {"name": "GPT-5.6 Sol", "platforms": {"bedrock": cell(4, 20)}},
+                           "m/k3": {"name": "Kimi K3", "platforms": {"bedrock": cell(3, 15)}},
+                           "a/opus": {"name": "Claude Opus 5.5", "platforms": {"bedrock": cell(3.5, 20, promotion={"ends_on": "2026-12-01", "after": {"in": 4, "out": 20}})}}}}
+        current = {"aws-marketplace": {"records": rows}}
+        issues = review.feed_check(data, current, dt.date(2026, 12, 13))
+        self.assertEqual(set(issues), {"o/sol|bedrock"})
+        self.assertIn("input $5 in the price feed, $4 on the page", issues["o/sol|bedrock"])
+        self.assertIn("output $30 in the price feed, $20 on the page", issues["o/sol|bedrock"])
+        # The Daybreak edition and the long-context and US CRIS rows are other rates, not the base.
+        self.assertEqual(review.bedrock_feed_rates(rows)["gpt56sol"]["in"], {5.0})
+        # Two different base rates for one model are ambiguous and not compared.
+        current["aws-marketplace"]["records"].append(self.aws_row("Kimi K3", "Input Tokens - Standard, Global", 9))
+        self.assertNotIn("m/k3|bedrock", review.feed_check(data, current, dt.date(2026, 12, 13)))
+
+    def test_azure_openai_meters_are_matched_to_the_global_standard_short_context_rate(self):
+        meter = lambda sku, usd: review.packed({"armRegionName": "eastus", "productName": "Azure OpenAI GPT6", "skuName": sku,
+                                                "meterName": sku + " 1M Tokens", "retailPrice": usd, "unitOfMeasure": "1M"})
+        records = [meter("6.2-sol ShCo Inp Std Gl", 2), meter("6.2-sol ShCo Opt Std Gl", 10), meter("6.2-sol ShCo Cd Inp Std Gl", 0.1),
+                   meter("6.2-sol ShCo Inp Std DZ", 2.2), meter("6.2-sol LoCo Inp Std Gl", 4), meter("6.2-sol ShCo Inp Flex Gl", 1),
+                   meter("6.2-sol ShCo Cd Wr Std Gl", 2.5)]
+        self.assertEqual(review.azure_feed_rates(records), {"in": {2.0}, "out": {10.0}, "cache_read": {0.1}})
+        data = {"models": {"openai/gpt-6.2-sol": {"name": "GPT-6.2 Sol", "platforms": {
+            "azure_foundry": {"status": "priced", "comparison_scope": "global", "in": 2.5, "out": 10, "cache_read": 0.1}}}}}
+        issues = review.feed_check(data, {"azure-prices": {"records": records}}, dt.date(2026, 12, 13))
+        self.assertEqual(issues, {"openai/gpt-6.2-sol|azure_foundry": ["input $2 in the price feed, $2.5 on the page"]})
+
+    def test_bedrock_offers_depend_on_the_aws_price_feed_that_names_them(self):
+        old = self.aws_row("OpenAI GPT-5.6 Sol", "AWS Marketplace software usage|us-east-1|input_tokens_global_standard", 4)
+        new = self.aws_row("OpenAI GPT-5.6 Sol", "AWS Marketplace software usage|us-east-1|input_tokens_global_standard", 5)
+        config = [{"id": "card", "url": "u", "kind": "text", "meta": ["aws_card"], "models": ["o/sol"]},
+                  {"id": "aws-marketplace", "url": "f", "kind": "aws", "meta": ["aws_fm"]}]
+        data = {"models": {"o/sol": {"name": "GPT-5.6 Sol", "platforms": {"bedrock": {"status": "priced", "src": "aws_card", "in": 4, "out": 20}}}}}
+        baseline = {"sources": {"card": {"records": ["text: GPT-5.6 Sol on Bedrock"]}, "aws-marketplace": {"records": [old]}}}
+        current = {"card": {"url": "u", "records": ["text: GPT-5.6 Sol on Bedrock"]}, "aws-marketplace": {"url": "f", "records": [new]}}
+        cells, changes = review.cell_checks(data, config, baseline, current, {}, {}, None, dt.date(2026, 12, 13))
+        self.assertEqual(cells["o/sol|bedrock"]["sources"], ["aws-marketplace"])
+        self.assertEqual((changes[0]["source"], changes[0]["risk"]), ("aws-marketplace", "high"))
+        cells, _ = review.cell_checks(data, config, baseline, dict(current, **{"aws-marketplace": {"url": "f", "records": [old]}}), {}, {}, None,
+                                      dt.date(2026, 12, 13), feed_issues={"o/sol|bedrock": ["input $5 in the price feed, $4 on the page"]})
+        self.assertEqual(cells["o/sol|bedrock"]["sources"], ["price-feed"])
+
+    def test_a_new_flagship_on_databricks_or_bedrock_is_flagged_before_arena_ranks_it(self):
+        config = [{"id": "dbx-models", "url": "c", "kind": "catalog"}, {"id": "aws-model-cards", "url": "t", "kind": "aws-toc"}]
+        data = {"models": {"o/astra": {"name": "GPT-6.2 Astra", "platforms": {"databricks": {"model_id": "system.ai.gpt-6-2-astra"}}},
+                           "z/glm": {"name": "GLM 5.4", "platforms": {}}}}
+        baseline = {"sources": {"dbx-models": {"records": ["endpoint: databricks-gpt-6-2-astra"]}, "aws-model-cards": {"records": []}}}
+        current = {"dbx-models": {"url": "c", "records": ["endpoint: databricks-gpt-6-2-astra", "endpoint: databricks-gpt-6-3-astra",
+                                                          "endpoint: databricks-gpt-6-3-embedding", "endpoint: databricks-bge-large-en"]},
+                   "aws-model-cards": {"url": "t", "records": ["card: GPT-6.3 Astra | model-card-openai-gpt-6-3-astra.html",
+                                                               "card: GLM 5.4 | model-card-zai-glm-5-4.html",
+                                                               "card: Stable Image Ultra 2 | model-card-stability-ultra-2.html",
+                                                               "card: Amazon Nova 3 Pro | model-card-amazon-nova-3-pro.html"]}}
+        found = review.launch_candidates(data, config, baseline, current)
+        self.assertEqual([(c["source"], c["name"]) for c in found],
+                         [("dbx-models", "gpt-6-3-astra"), ("aws-model-cards", "GPT-6.3 Astra")])
+        # Until reviewed, the new lines stay out of the baseline, so the launch is listed again tomorrow.
+        kept = review.accept_low_risk(baseline, current, [], {}, [], found)
+        self.assertNotIn("endpoint: databricks-gpt-6-3-astra", kept["sources"]["dbx-models"]["records"])
+        self.assertIn("endpoint: databricks-bge-large-en", kept["sources"]["dbx-models"]["records"])
+        # Once the model is in the dataset, it is no longer a launch candidate.
+        data["models"]["o/astra63"] = {"name": "GPT-6.3 Astra", "platforms": {"databricks": {"model_id": "system.ai.gpt-6-3-astra"}}}
+        self.assertEqual(review.launch_candidates(data, config, baseline, current), [])
+
+    def test_a_newly_priced_unity_gateway_offer_keeps_its_reviewed_service_name(self):
+        cell = {"status": "unverified", "available": True, "src": "dbx_prop", "model_id": "system.ai.gpt-6-3-astra"}
+        edit = {"date": "2026-12-20", "rates": {"in": 8, "out": 40}, "model_id": "databricks-gpt-6-3-astra", "regional": True}
+        review.build_data.new_offer(cell, edit, "GPT-6.3 Astra", {"dbx_prop": {"url": "https://example.com"}})
+        self.assertEqual((cell["status"], cell["model_id"], cell["in"]), ("priced", "system.ai.gpt-6-3-astra", 8))
+
 
 if __name__ == "__main__":
     unittest.main()

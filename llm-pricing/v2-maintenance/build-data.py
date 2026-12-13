@@ -120,13 +120,15 @@ def new_offer(cell, e, name, source_meta):
     """A Databricks offer that its DBU tables now price (prices-auto.json offer "new"): the listed rates and its
     Priority tier; for a ⌖ model, dbx_endpoints derives the +10% regional tiers."""
     r, src = e["rates"], cell.get("src") or "dbx_prop"
+    # Keep a reviewed endpoint or Unity Gateway service name; the catalog slug is only a fallback.
+    model_id = cell.get("model_id") or e.get("model_id")
     curated_notes = cell.get("curated_notes")
     post_notes = cell.get("post_notes")
     curated_cw = cell.get("curated_cache_write")
     gw_id = cell.get("gateway_only_id")
     cell.clear()
     cell.update(offer(r["in"], r["out"], r.get("cache_read"), r.get("cache_write"), r.get("cache_write_1h"), src=src, tier="Standard pay-per-token",
-                      model_id=e.get("model_id"), model_id_source="dbx_models", dbu_rate_basis=0.07))
+                      model_id=model_id, model_id_source="dbx_models", dbu_rate_basis=0.07))
     cell.update(pricing_checked_at=e["date"], availability_checked_at=e["date"], model_id_checked_at=e["date"], url=source_meta.get(src, {}).get("url"))
     if curated_notes:
         cell["curated_notes"] = curated_notes
@@ -187,7 +189,8 @@ def dbx_endpoints(cell, found):
             variants.append(dict(up, label="Regional processing ⌖ Priority", comparison_scope="regional", service_tier="priority",
                                  pricing_checked_at=p["pricing_checked_at"], derived="Priority × 1.1 (Databricks regional-processing uplift)", **extra))
         for v in variants:
-            v["endpoint"] = "Regional processing ⌖" if v.get("comparison_scope") == "regional" else "Default"
+            # A reviewed endpoint label (a separate Fast endpoint, say) is kept.
+            v.setdefault("endpoint", "Regional processing ⌖" if v.get("comparison_scope") == "regional" else "Default")
         if not variants:
             del cell["variants"]
     regions = (found or {}).get("regions", [])

@@ -613,6 +613,15 @@ def dbx_check(data, facts, today, complete=True):
         elif priority:
             v = priority[0]
             found += check_offer(v, row["priority"], "variant:" + v["label"], "Priority", "Priority long-context")
+        fast = [v for v in variants if v.get("tier_label") == "Fast"]
+        if fast:
+            # A Fast endpoint has its own DBU row ("DeepSeek V4.1 Flash (1017) Fast").
+            fast_row = next((r for name, r in facts.items() if official.compact(name) in {n + "fast" for n in names}), None)
+            if not fast_row:
+                if complete:
+                    found.append(("Fast tier on the page but not in the table", None))
+            else:
+                found += check_offer(fast[0], fast_row.get("standard", {}), "variant:" + fast[0]["label"], "Fast", "Fast long-context")
         regional = any(v.get("comparison_scope") == "regional" for v in variants)
         if row["regional"] != regional:
             found.append(("regional processing (⌖) " + ("listed in the table but missing on the page" if row["regional"] else "on the page but not in the table"), None))
@@ -702,6 +711,159 @@ def dbx_fact_issues(data, facts, today, complete=True):
 def dbx_edits(data, facts, today, complete=True):
     """Rate edits the DBU tables prove, for models whose every finding is a plain rate difference."""
     return {key: [e for _, e in found] for key, found in dbx_check(data, facts, today, complete).items() if all(e for _, e in found)}
+
+
+# ---- Structured price feeds (Bedrock, Azure) checked number by number -------------------------------
+
+FEED_FIELDS = {"in": "input", "out": "output", "cache_read": "cache read"}
+# Bedrock feed rows that are not the base (Global CRIS, Standard, short context) rate.
+BEDROCK_NOT_BASE = {"long", "ctx", "batch", "flex", "priority", "reserved", "ultra", "ultrafast", "fast", "latency",
+                    "provisioned", "write", "1h", "5m", "30m"}
+# Azure SKU words that are not the base (Global Standard, short context) meter.
+AZURE_NOT_BASE = {"batch", "flex", "fl", "pp", "dz", "12hr", "wr", "loco", "longco", "ultra", "ultrafast", "fast",
+                  "priority", "regnl", "ft", "dev", "train", "training", "hosting"}
+
+
+def feed_name(name):
+    """A model name as both a dataset row and a price-feed row spell it: 'OpenAI GPT-5.6 Sol' = 'GPT-5.6 Sol',
+    'xai.grok-4.6' = 'Grok 4.6'. A different model ('GPT-Daybreak-5.6-Sol') keeps a different key."""
+    text = re.sub(r"^(?:openai|anthropic|amazon|xai)[\s.:]+", "", official.norm(name or ""))
+    return re.sub(r"[^a-z0-9]+", "", text)
+
+
+def bedrock_feed_rates(records):
+    """{feed_name: {field: {usd, ...}}} for the Global CRIS Standard rows of the AWS price feeds."""
+    out = {}
+    for record in records:
+        if not record.startswith("{"):
+            continue
+        row = json.loads(record)
+        model = (row.get("attributes") or {}).get("model")
+        price = (row.get("price") or {}).get("USD")
+        if not model or price is None:
+            continue
+        words = set(re.findall(r"[a-z0-9]+", official.norm(row.get("description") or "")))
+        if not {"global", "standard"} <= words or words & BEDROCK_NOT_BASE:
+            continue
+        if "cache" in words:
+            field = "cache_read" if "read" in words else None
+        else:
+            field = "in" if "input" in words and "output" not in words else "out" if "output" in words and "input" not in words else None
+        if not field:
+            continue
+        usd = float(price) * (1000 if "1k" in (row.get("unit") or "").lower() else 1)
+        out.setdefault(feed_name(model), {}).setdefault(field, set()).add(round(usd, 6))
+    return out
+
+
+def azure_feed_rates(records):
+    """{field: {usd, ...}} for one model's Azure OpenAI Global Standard, short-context meters."""
+    out = {}
+    for record in records:
+        if not record.startswith("{"):
+            continue
+        row = json.loads(record)
+        if not (row.get("productName") or "").startswith("Azure OpenAI") or row.get("retailPrice") is None:
+            continue
+        words = set(re.findall(r"[a-z0-9]+", (row.get("skuName") or "").lower()))
+        if not {"std", "gl"} <= words or words & AZURE_NOT_BASE:
+            continue
+        field = "cache_read" if {"cd", "inp"} <= words else "in" if "inp" in words else "out" if "opt" in words else None
+        if not field:
+            continue
+        usd = float(row["retailPrice"]) * (1000 if (row.get("unitOfMeasure") or "").lower().startswith("1k") else 1)
+        out.setdefault(field, set()).add(round(usd, 6))
+    return out
+
+
+def feed_check(data, current, today):
+    """Bedrock and Azure base prices that no longer match the platforms' own price feeds, as
+    {"model|platform": [finding, ...]}. Only an unambiguous feed row for a globally scoped base offer is
+    compared; a model the feed does not list, or lists twice at different rates, is skipped."""
+    families = name_families(data["models"])
+    bedrock = {}
+    for sid in ("aws-marketplace", "aws-prices"):
+        for key, fields in bedrock_feed_rates((current.get(sid) or {}).get("records", [])).items():
+            for field, values in fields.items():
+                bedrock.setdefault(key, {}).setdefault(field, set()).update(values)
+    azure_records = (current.get("azure-prices") or {}).get("records", [])
+    issues = {}
+    for key, model in data["models"].items():
+        for pl in ("bedrock", "azure_foundry"):
+            cell = model["platforms"].get(pl) or {}
+            if cell.get("status") != "priced" or cell.get("comparison_scope") != "global":
+                continue
+            if cell.get("retires_on") and today.isoformat() >= cell["retires_on"]:
+                continue
+            if pl == "bedrock":
+                feed = bedrock.get(feed_name(model.get("name")), {})
+            elif key.startswith("openai/gpt-") and "oss" not in key:
+                feed = azure_feed_rates(relevant(azure_records, model_regex(model, families)))
+            else:
+                continue
+            promo = cell.get("promotion") or {}
+            after = promo.get("after") or {}
+            found = []
+            for field, label in FEED_FIELDS.items():
+                values = feed.get(field) or set()
+                if len(values) != 1 or cell.get(field) is None:
+                    continue
+                value = next(iter(values))
+                if not any(close(value, o) for o in (cell[field], after.get(field)) if o is not None):
+                    found.append(f"{label} ${value:g} in the price feed, ${cell[field]:g} on the page")
+            if found:
+                issues[key + "|" + pl] = found
+    return issues
+
+
+# ---- New models on compared platforms, before Arena ranks them --------------------------------------
+
+LAUNCH_SOURCES = {"catalog", "aws-toc"}  # Databricks' supported-models catalog, Bedrock's model-card index
+LAUNCH_SKIP = re.compile(r"embed|rerank|image|video|vision|speech|tts|whisper|transcri|audio|realtime|guard|safeguard|"
+                         r"ocr|moderation|\bbge\b|\bgte\b|stable|titan|canvas|reel|sonic|marengo|pegasus|license|faq|coding tools")
+
+
+def launch_name(record):
+    """'endpoint: databricks-gpt-6-3-astra' -> 'gpt-6-3-astra'; 'card: GPT-6.3 Astra | model-card-...' -> 'GPT-6.3 Astra'."""
+    if record.startswith("endpoint: "):
+        return re.sub(r"^(?:databricks-|system\.ai\.)", "", record[len("endpoint: "):])
+    if record.startswith("card: "):
+        return record[len("card: "):].split(" | ")[0]
+    return None
+
+
+def launch_candidates(data, config, baseline, current):
+    """Models from a tracked family (GPT, Claude, Gemini, Kimi…) that Databricks' catalog or Bedrock's model-card
+    index added since the reviewed baseline and the page does not track yet. They need prices in catalog.json
+    before Arena ranks them; recording the reviewed baseline dismisses one the page does not need."""
+    words = lambda name: re.findall(r"[a-z]+", official.norm(name))
+    families = {w[0] for m in data["models"].values() if (w := words(m.get("name") or ""))}
+    families -= {"amazon"}  # Amazon's own Nova / Titan lines are not compared here; Ergo is matched by name
+    known = name_families(data["models"])
+    rxs = [rx for rx in (model_regex(m, known) for m in data["models"].values()) if rx]
+    ids = {official.dbx_endpoint(c["model_id"]) for m in data["models"].values()
+           for c in m["platforms"].values() if c.get("model_id")}
+    found = []
+    for source in config:
+        sid = source["id"]
+        if source.get("kind") not in LAUNCH_SOURCES or sid not in current:
+            continue
+        reviewed = (baseline.get("sources", {}).get(sid) or {}).get("records")
+        if reviewed is None:
+            continue
+        for record in sorted(set(current[sid]["records"]) - set(reviewed)):
+            name = launch_name(record)
+            if not name or LAUNCH_SKIP.search(name.lower()):
+                continue
+            first = words(name)[:1]
+            text = official.norm(name)
+            if not first or first[0] not in families or any(rx.search(text) for rx in rxs):
+                continue
+            if record.startswith("endpoint: ") and record[len("endpoint: "):] in ids:
+                continue
+            found.append(dict(source=sid, url=current[sid]["url"], record=record, name=name, risk="high",
+                              added_all=[record], removed_all=[]))
+    return found
 
 
 def cell_sources(cell, meta_index):
@@ -1185,7 +1347,7 @@ def accept_low_risk(baseline, current, changes, errors, alerts, general=()):
     return out
 
 
-def cell_checks(data, config, baseline, current, errors, fact_issues, previous, today, general=(), gone=(), applied=None, auto_regions=()):
+def cell_checks(data, config, baseline, current, errors, fact_issues, previous, today, general=(), gone=(), applied=None, auto_regions=(), feed_issues=None):
     """Per model and platform: verified today, or the sources whose lines about it changed. general =
     general_changes(); gone = Databricks endpoints missing from its region tables; applied = changes whose new
     rates the check applied itself, {(model, platform, source): reason}; auto_regions = (model, source) pairs whose
@@ -1196,6 +1358,8 @@ def cell_checks(data, config, baseline, current, errors, fact_issues, previous, 
     wording = {g["source"] for g in general if g["risk"] == "low"}
     families = name_families(data["models"])
     rxs = {key: model_regex(model, families) for key, model in data["models"].items()}
+    feed_issues = feed_issues or {}
+    aws_feeds = [s["id"] for s in config if s.get("kind") == "aws"]
     meta_index = {}
     for source in config:
         for meta in source.get("meta", []):
@@ -1212,6 +1376,11 @@ def cell_checks(data, config, baseline, current, errors, fact_issues, previous, 
             deps = [sid for sid in cell_sources(cell, meta_index) if key in by_id[sid].get("models", [key])]
             if pl == "databricks":
                 deps = sorted(set(deps) | {s["id"] for s in config if s.get("facts") == "dbx-prices"})
+            if pl == "bedrock" and cell.get("status") == "priced" and rx:
+                # A model card can stay unchanged while AWS reprices the model in its price feed.
+                deps = sorted(set(deps) | {sid for sid in aws_feeds
+                                           if relevant((baseline.get("sources", {}).get(sid) or {}).get("records", []), rx)
+                                           or relevant((current.get(sid) or {}).get("records", []), rx)})
             if not deps:
                 continue
             offered = cell.get("status") in ("priced", "dedicated") or cell.get("available")
@@ -1269,6 +1438,8 @@ def cell_checks(data, config, baseline, current, errors, fact_issues, previous, 
                 (quiet if all(dbx_availability(t) for t in fact_issues[key]) else changed).append("dbx-prices")
             if pl == "databricks" and key in gone:
                 quiet.append("dbx-regions")
+            if ref in feed_issues:
+                changed.append("price-feed")
             last = old.get(ref, {})
             # A failed read cannot resolve an earlier finding. Logical Databricks sources
             # cover several physical pages, so retain those flags when any such page fails.
@@ -1291,7 +1462,8 @@ def cell_checks(data, config, baseline, current, errors, fact_issues, previous, 
     return cells, changes
 
 
-def issue_markdown(report, cells, changes, fact_issues, data, listed, failing=None, general=(), unrecorded=(), gone=None, last_read=None, new_models=()):
+def issue_markdown(report, cells, changes, fact_issues, data, listed, failing=None, general=(), unrecorded=(), gone=None, last_read=None, new_models=(),
+                   feed_issues=None, launches=()):
     """The rolling GitHub issue: only what a person needs to act on. failing = sources not read for STALE_DAYS
     days or more (a single failed read is usually temporary)."""
     failing = report["sources_failed"] if failing is None else failing
@@ -1315,6 +1487,16 @@ def issue_markdown(report, cells, changes, fact_issues, data, listed, failing=No
                   "Each has no prices on the page yet. Ask Claude to add it; if no platform sells it with general access, add its name to "
                   "`not_sold` in `ranking-config.json`. The item clears once the model is added.", ""]
         lines += [f"- **#{m['rank']} {m['name']}** ({m['maker']}): named on " + ", ".join(m["sources"]) for m in new_models] + [""]
+    if launches:
+        lines += ["## New models on Databricks or Bedrock that the page does not track", "",
+                  "Arena has not ranked them, so they are not on the page. Add verified prices to `catalog.json` and a pattern to "
+                  "`ranking-config.json` so a model appears the day Arena ranks it; record the reviewed baseline to dismiss one the page does not need.", ""]
+        lines += [f"- **{c['name']}** · [{c['source']}]({c['url']}) · `{c['record']}`" for c in launches] + [""]
+    feed_issues = {ref: v for ref, v in (feed_issues or {}).items() if ref.split("|")[0] in listed}
+    if feed_issues:
+        lines += ["## Bedrock and Azure prices that differ from their price feeds", "",
+                  "The platform's own price feed lists a different base rate. Update `catalog.json` after checking the feed and the model card.", ""]
+        lines += [f"- **{name(ref.split('|')[0])}** · {ref.split('|')[1]}: " + "; ".join(v) for ref, v in sorted(feed_issues.items())] + [""]
     fact_issues = {k: [t for t in v if not dbx_availability(t)] for k, v in fact_issues.items() if k in listed}
     fact_issues = {k: v for k, v in fact_issues.items() if v}
     if fact_issues:
@@ -1371,7 +1553,7 @@ def issue_markdown(report, cells, changes, fact_issues, data, listed, failing=No
               "2. Run `python v2-maintenance/build-data.py` and the tests, then push to `main` with `(issue #<number>)` in the commit message.",
               "3. Pushing to `main` with the open review issue number automatically runs the refresh, records the reviewed baseline and closes this issue when nothing is left (or manually: Actions → *LLM pricing v2 daily refresh* → Run workflow, tick **Record the reviewed baseline**).",
               "",
-              "Price changes the check can prove from the official source (Databricks' DBU tables, or a table row where only the price moved) are applied automatically; changes that leave every price, rate, limit, date and region untouched, and lines about models the page does not track, are accepted. Both are listed in the run summary.", ""]
+              "Price changes the check can prove from the official source (Databricks' DBU tables, or a table row where only the price moved) are applied automatically; changes that leave every price, rate, limit, date and region untouched, and lines about models the page does not track, are accepted (a new model from a tracked family on Databricks or Bedrock stays listed above until reviewed). Both are listed in the run summary.", ""]
     return "\n".join(lines), review
 
 
@@ -1487,7 +1669,9 @@ def main():
                     if s["id"].startswith("aws-card-") and len(s.get("models", [])) == 1
                     and auto.get("bedrock", {}).get(s["models"][0], {}).get("read_at") == today.isoformat()}  # read today, so its regions are current
     general = general_changes(data, sources, baseline, current, errors, previous)
-    cells, changes = cell_checks(data, sources, baseline, current, errors, fact_issues, previous, today, general, gone, None, auto_regions)
+    feed_issues = feed_check(data, current, today)
+    launches = launch_candidates(data, sources, baseline, current)
+    cells, changes = cell_checks(data, sources, baseline, current, errors, fact_issues, previous, today, general, gone, None, auto_regions, feed_issues)
     applied = []
     if args.apply_proven:
         applied = apply_edits(proven_edits(data, changes, current, dbx_edits(data, facts, today, complete) if facts else {}, sources), today)
@@ -1495,11 +1679,12 @@ def main():
             # Check again against the rebuilt data: the applied rates now match their sources.
             data = json.loads((HERE.parent / "v2-data.json").read_text())
             fact_issues = dbx_fact_issues(data, facts, today, complete) if facts else {}
+            feed_issues = feed_check(data, current, today)
             done = {}
             for e in applied:
                 done.setdefault((e["model"], e["platform"], e["source"]), []).append(describe(e, data))
             done = {k: "applied automatically: " + "; ".join(v) for k, v in done.items()}
-            cells, changes = cell_checks(data, sources, baseline, current, errors, fact_issues, previous, today, general, gone, done, auto_regions)
+            cells, changes = cell_checks(data, sources, baseline, current, errors, fact_issues, previous, today, general, gone, done, auto_regions, feed_issues)
     report["databricks_coverage"] = dbx_coverage(data, current, facts, complete, previous)
     unpriced, ranking_status = ranking_discovery(args.unpriced, today)
     report["ranking"] = ranking_status
@@ -1509,24 +1694,28 @@ def main():
     last_read = sources_read(previous, sources, current, today)
     failing = stale(errors, last_read, today)
     unrecorded = sorted(sid for sid in current if sid not in baseline.get("sources", {}))
-    issue, review = issue_markdown(report, cells, changes, fact_issues, data, listed, failing, general, unrecorded, gone, last_read, new_models)
+    issue, review = issue_markdown(report, cells, changes, fact_issues, data, listed, failing, general, unrecorded, gone, last_read, new_models,
+                                   feed_issues, launches)
+    listed_feeds = {ref: v for ref, v in feed_issues.items() if ref.split("|")[0] in listed}
     listed_facts = {k: v for k, v in fact_issues.items() if k in listed and not all(dbx_availability(t) for t in v)}
     held = [g for g in general if g["risk"] == "high"]
     action = [a for a in report["lifecycle_due"] if needs_action(a)]
-    needs_review = bool(review or listed_facts or failing or held or unrecorded or action or new_models or report.get("ranking_error") or report["databricks_coverage"])
+    needs_review = bool(review or listed_facts or listed_feeds or launches or failing or held or unrecorded or action or new_models
+                        or report.get("ranking_error") or report["databricks_coverage"])
     pending_general = [dict(g) for g in held]
     quiet = [c for c in changes if c["risk"] == "quiet"] + [g for g in general if g["risk"] == "quiet"]
     accepted = [c for c in changes if c["risk"] == "low"] + [g for g in general if g["risk"] == "low"]
     if args.accept_low_risk:
-        updated = accept_low_risk(baseline, current, changes, errors, report["lifecycle_alerts"], general)
+        # A launch stays in the issue until reviewed: keep its new catalog / index line out of the baseline.
+        updated = accept_low_risk(baseline, current, changes, errors, report["lifecycle_alerts"], [*general, *launches])
         # The baseline is 3.6 MB: rewrite it only when something in it changed.
         if updated["sources"] != baseline.get("sources") or updated["acknowledged_lifecycle"] != baseline.get("acknowledged_lifecycle", []):
             updated["checked_at"] = today.isoformat()
             baseline_file.write_text(json.dumps(updated, ensure_ascii=False, indent=1) + "\n")
-    for c in [*changes, *general]:
+    for c in [*changes, *general, *launches]:
         c.pop("added_all", None)
         c.pop("removed_all", None)
-    report.update(dbx_price_issues=fact_issues, model_changes=changes, unattributed_changes=general)
+    report.update(dbx_price_issues=fact_issues, feed_price_issues=feed_issues, launches=launches, model_changes=changes, unattributed_changes=general)
     args.report_dir.mkdir(parents=True, exist_ok=True)
     stem = "source-review-" + today.isoformat()
     (args.report_dir / (stem + ".json")).write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
@@ -1549,6 +1738,7 @@ def main():
         names = lambda ref: data["models"][ref.split("|")[0]].get("name", ref) + " · " + ref.split("|")[1]
         checks = dict(schema=1, checked_at=today.isoformat(), sources_checked=len(current), sources_failed=sorted(errors), sources_read=last_read,
                       pending_general=pending_general, ranking=ranking_status, databricks_coverage=report["databricks_coverage"],
+                      launches=[dict(name=c["name"], source=c["source"]) for c in launches],
                       review=[names(ref) for ref in review],
                       issue_url=f"https://github.com/{repo}/issues?q=is%3Aopen+label%3Allm-pricing-review" if repo else None,
                       cells=dict(sorted(cells.items())))

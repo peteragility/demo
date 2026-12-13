@@ -1321,6 +1321,10 @@
    "url": "https://fireworks.ai/models/fireworks/inkling-2-small",
    "label": "Fireworks model page: Inkling 2 Small",
    "short": "model page"
+  },
+  "aws_gpt63": {
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-3-astra.html",
+   "label": "Bedrock GPT-6.3 Astra model card and pricing"
   }
  },
  "platform_meta": {
@@ -1431,10 +1435,15 @@
    },
    "Hong Kong: Databricks serves Kimi K3, DeepSeek V4.1 Flash and GLM 5.x from Azure East Asia (cross-geo); Alibaba has a Hong Kong endpoint with Global scope (data stays in Hong Kong, inference may run elsewhere). Bedrock, Azure, Vertex and Fireworks have none.",
    {
-    "text": "MiniMax M3, Mistral Medium 3.5 and Qwen3.8 27B are not on Databricks: MiniMax M3 is on Fireworks ($0.30 / $1.20) and Azure Data Zone, Mistral Medium 3.5 on Azure ($1.50 / $7.50), Qwen3.8 27B on Alibaba.",
+    "text": "MiniMax M3 and Mistral Medium 3.5 are not on Databricks: MiniMax M3 is on Fireworks ($0.30 / $1.20) and Azure Data Zone, Mistral Medium 3.5 on Azure ($1.50 / $7.50).",
     "models": [
      "minimax/minimax-m3",
-     "mistral/mistral-medium-3.5",
+     "mistral/mistral-medium-3.5"
+    ]
+   },
+   {
+    "text": "Qwen3.8 27B is not on Databricks; Alibaba Model Studio sells it at $0.50 / $3.",
+    "models": [
      "qwen/qwen3.8-27b"
     ]
    }
@@ -1472,7 +1481,12 @@
    },
    {
     "text": "Databricks lists GPT-5.6 Sol at $5 / $30 since its promotion ended 21 Nov 2026; OpenAI's promotional rates run until 30 Nov.",
-    "from": "2026-11-22"
+    "from": "2026-11-22",
+    "until": "2026-11-30"
+   },
+   {
+    "text": "GPT-5.6 Sol is $5 / $30 on Databricks, OpenAI and Bedrock Global since their promotions ended. Azure Global Standard still charges $4 / $20.",
+    "from": "2026-12-01"
    }
   ],
   "google": [
@@ -1502,18 +1516,43 @@
    },
    "Only Databricks, Vertex and the Gemini API sell Gemini; Bedrock, Azure and Alibaba do not.",
    {
-    "text": "Gemini 4 Carbon (arena #3) joined at Argon's rates: $2 / $10 with $0.10 cached input through 30 Nov 2026, then $4 / $20.",
+    "text": "Gemini 4 Carbon joined at Argon's rates: $2 / $10 with $0.10 cached input through 30 Nov 2026, then $4 / $20.",
     "models": [
      "google/gemini-4-carbon"
-    ]
+    ],
+    "until": "2026-11-30"
    },
    {
-    "text": "Gemini 4 Hydrogen (arena #10) joined at $1.50 / $7.50 with $0.075 cached input (Priority $2.70 / $13.50, Batch $0.75 / $3.75); list rates, no promotion.",
+    "text": "Gemini 4 Hydrogen joined at $1.50 / $7.50 with $0.075 cached input (Priority $2.70 / $13.50, Batch $0.75 / $3.75); list rates, no promotion.",
     "models": [
      "google/gemini-4-hydrogen"
     ]
    },
-   "Context storage is a separate charge on the Gemini API. Audio and image-output rates are outside this text-token comparison."
+   "Context storage is a separate charge on the Gemini API. Audio and image-output rates are outside this text-token comparison.",
+   {
+    "text": "Databricks lists the Gemini 4 models 25% above the Gemini API and Vertex: Carbon and Argon $5 / $25 vs $4 / $20, Neon $3.75 / $18.75 vs $3 / $15, Hydrogen $1.875 / $9.375 vs $1.50 / $7.50.",
+    "from": "2026-12-01",
+    "models": [
+     "google/gemini-4-carbon",
+     "google/gemini-4-argon",
+     "google/gemini-4-neon",
+     "google/gemini-4-hydrogen"
+    ]
+   },
+   {
+    "text": "The Gemini API retires Gemini 4 Argon on 15 Dec 2026 and routes its calls to Gemini 4 Carbon at Carbon's rates. Vertex keeps Argon until at least 13 Oct 2027, and Databricks still serves it.",
+    "until": "2026-12-14",
+    "models": [
+     "google/gemini-4-argon"
+    ]
+   },
+   {
+    "text": "Since 15 Dec 2026 the Gemini API routes Gemini 4 Argon calls to Gemini 4 Carbon at Carbon's rates. Vertex keeps Argon until at least 13 Oct 2027, and Databricks still serves it.",
+    "from": "2026-12-15",
+    "models": [
+     "google/gemini-4-argon"
+    ]
+   }
   ],
   "other": [
    "Qwen3.8 Max, Qwen3.7 Max and Qwen3.7 Plus are sold on Alibaba Model Studio (Qwen3.8 Max also on Fireworks); none is on Databricks, Bedrock, Azure or Vertex.",
@@ -1553,6 +1592,7 @@
   ]
  },
  "changes": [
+  "2026-12-13: Bedrock GPT-5.6 Sol corrected to $5 / $30 with $0.50 cache reads and $6.25 cache writes (US CRIS and in-region $5.50 / $33), from the AWS price feed. Added GPT-6.3 Astra (launched 11 Dec 2026) at $8 / $40 with $0.40 cached input on the OpenAI API and Bedrock Global CRIS (US CRIS +10%); Databricks serves it through Unity Gateway with no DBU price yet, on AWS and GCP only. It appears once Arena ranks it. The Gemini API retires Gemini 4 Argon on 15 Dec 2026, routing calls to Gemini 4 Carbon. Databricks' new Fast endpoints for DeepSeek V4.1 Flash (1017) ($0.60 / $2.40) and Kimi K3.1 Pro ($4 / $20) are listed as Fast tiers (AWS us-east-1 only).",
   "2026-12-12: GLM 5.4 added on Alibaba Model Studio at its own published rates: Global scope $1.131 / $3.957 (Frankfurt, Hong Kong, Tokyo, Virginia and Beijing), International (Singapore) $1.40 / $4.40; cache hits 20% / 25% of input. Databricks' pay-per-token table now prices it at $1.40 / $4.40 Standard, with no Priority or ⌖ rate (issue #81).",
   "2026-12-07: GLM 5.4 (arena #16) added at its own published list price: Z.ai API and Amazon Bedrock Global CRIS $1.40 / $4.40 with $0.26 cache reads; US CRIS +10%.",
   "2026-12-05: Gemini 3.7 Flash on Databricks retires on 14 Jan 2027 (recommended replacement Gemini 4 Hydrogen) per the official retirement table; the supported-models page carries the notice. Inkling on Tinker: section heading rename only, prices unchanged (issue #73).",
@@ -6376,6 +6416,18 @@
        "model_match": "confirmed",
        "endpoint": "Default",
        "id": "variant-0"
+      },
+      {
+       "in": 0.6,
+       "out": 2.4,
+       "cache_read": 0.014,
+       "label": "Fast endpoint (AWS us-east-1)",
+       "comparison_scope": "global",
+       "service_tier": "priority",
+       "tier_label": "Fast",
+       "endpoint": "Fast endpoint (AWS us-east-1)",
+       "pricing_checked_at": "2026-12-13",
+       "model_match": "confirmed"
       }
      ],
      "endpoint": "Default",
@@ -6383,6 +6435,12 @@
       [
        "Checkpoint review · 21 Oct 2026, updated 13 Nov",
        "Databricks lists a separate DeepSeek V4.1 Flash (1017) endpoint with text and image input. Since the 21 Oct review, the OSS DBU table prices it: Standard 4.286/17.143/0.100 and Priority 7.500/30.000/0.175 DBU per million tokens — at $0.07/DBU $0.30/$1.20/$0.007 Standard (the rates shown here) and $0.525/$2.10/$0.01225 Priority (shown as the Priority tier; the arena model is the 1017 snapshot). The original databricks-deepseek-v4-1-flash endpoint retires on 19 Nov 2026 in pay-per-token and provisioned-throughput modes; the 1017 endpoint is its published replacement."
+      ]
+     ],
+     "curated_notes": [
+      [
+       "Fast",
+       "DeepSeek V4.1 Flash 1017 Fast is the same model on a separate pay-per-token endpoint (databricks-deepseek-v4-1-flash-1017-fast), in AWS us-east-1 only, at 2x the Standard rate."
       ]
      ]
     },
@@ -14274,47 +14332,47 @@
      }
     },
     "bedrock": {
-     "in": 4.0,
-     "out": 20.0,
-     "cache_read": 0.4,
-     "cache_write": 5.0,
+     "in": 5.0,
+     "out": 30.0,
+     "cache_read": 0.5,
+     "cache_write": 6.25,
      "tier": "Global cross-region",
      "note": "No Priority / Flex tier on Bedrock.",
      "variants": [
       {
-       "in": 4.4,
-       "out": 22.0,
-       "cache_read": 0.44,
-       "cache_write": 5.5,
+       "in": 5.5,
+       "out": 33.0,
+       "cache_read": 0.55,
+       "cache_write": 6.875,
        "label": "In-region · Standard",
        "comparison_scope": "regional",
        "service_tier": "standard",
-       "pricing_checked_at": "2026-10-06",
+       "pricing_checked_at": "2026-12-13",
        "endpoint": "In-region",
        "long_context": {
-        "in": 8.8,
-        "out": 33.0,
-        "cache_read": 0.88,
-        "cache_write": 11.0
+        "in": 11.0,
+        "out": 49.5,
+        "cache_read": 1.1,
+        "cache_write": 13.75
        },
        "id": "variant-0",
        "model_match": "confirmed"
       },
       {
-       "in": 4.4,
-       "out": 22.0,
-       "cache_read": 0.44,
-       "cache_write": 5.5,
+       "in": 5.5,
+       "out": 33.0,
+       "cache_read": 0.55,
+       "cache_write": 6.875,
        "label": "US CRIS · Standard",
        "comparison_scope": "geographic",
        "service_tier": "standard",
-       "pricing_checked_at": "2026-10-06",
+       "pricing_checked_at": "2026-12-13",
        "endpoint": "US CRIS",
        "long_context": {
-        "in": 8.8,
-        "out": 33.0,
-        "cache_read": 0.88,
-        "cache_write": 11.0
+        "in": 11.0,
+        "out": 49.5,
+        "cache_read": 1.1,
+        "cache_write": 13.75
        },
        "id": "variant-1",
        "model_match": "confirmed"
@@ -14327,8 +14385,8 @@
      "model_match": "confirmed",
      "comparison_scope": "global",
      "service_tier": "standard",
-     "pricing_checked_at": "2026-10-06",
-     "availability_checked_at": "2026-10-06",
+     "pricing_checked_at": "2026-12-13",
+     "availability_checked_at": "2026-12-13",
      "model_id_source": "aws_openai",
      "model_id_checked_at": "2026-10-09",
      "context_threshold": 272000,
@@ -14338,7 +14396,8 @@
       "checked_at": "2026-10-06",
       "src": [
        "aws_card_gpt_5_6_sol",
-       "aws_endpoint_regions"
+       "aws_endpoint_regions",
+       "aws_fm"
       ],
       "regions": [],
       "hk": [
@@ -14356,7 +14415,7 @@
        ],
        [
         "Long context",
-        "Above 272K input tokens the full request is billed at long-context rates (Global $8.00/$30.00)."
+        "Above 272K input tokens the full request is billed at long-context rates (Global $10.00 / $45.00)."
        ],
        [
         "Endpoints",
@@ -14371,7 +14430,13 @@
       ],
       "cache_write": "priced"
      },
-     "regions_from_card": true
+     "regions_from_card": true,
+     "long_context": {
+      "in": 10.0,
+      "out": 45.0,
+      "cache_read": 1.0,
+      "cache_write": 12.5
+     }
     },
     "azure_foundry": {
      "in": 4.0,
@@ -23924,7 +23989,12 @@
       ],
       "cache_write": "input-rate"
      },
-     "url": "https://ai.google.dev/gemini-api/docs/pricing"
+     "url": "https://ai.google.dev/gemini-api/docs/pricing",
+     "retires_on": "2026-12-15",
+     "replacement": [
+      "Gemini 4 Carbon"
+     ],
+     "retirement_src": "google"
     },
     "bedrock": {
      "status": "unavailable",
@@ -24936,11 +25006,29 @@
        "endpoint": "Regional processing ⌖",
        "id": "variant-1",
        "model_match": "confirmed"
+      },
+      {
+       "in": 4.0,
+       "out": 20.0,
+       "cache_read": 0.4,
+       "label": "Fast endpoint (AWS us-east-1)",
+       "comparison_scope": "global",
+       "service_tier": "priority",
+       "tier_label": "Fast",
+       "endpoint": "Fast endpoint (AWS us-east-1)",
+       "pricing_checked_at": "2026-12-13",
+       "model_match": "confirmed"
       }
      ],
      "model_id_checked_at": "2026-12-04",
      "endpoint": "Default",
-     "url": "https://www.databricks.com/product/pricing/foundation-model-serving"
+     "url": "https://www.databricks.com/product/pricing/foundation-model-serving",
+     "curated_notes": [
+      [
+       "Fast",
+       "Kimi K3.1 Pro Fast is the same model on a separate pay-per-token endpoint (databricks-kimi-k3-1-pro-fast), in AWS us-east-1 only, at 2x the Standard rate; regional processing ⌖ adds 10%."
+      ]
+     ]
     },
     "bedrock": {
      "in": 4,
@@ -27956,6 +28044,313 @@
      "note": "No closed GPT offer in the reviewed Model Studio catalog.",
      "pricing_checked_at": null,
      "availability_checked_at": "2026-11-20",
+     "model_id": null,
+     "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
+    }
+   }
+  },
+  "openai/gpt-6.3-astra": {
+   "name": "GPT-6.3 Astra",
+   "short": "gpt-6.3-astra",
+   "maker": "OpenAI",
+   "group": "openai",
+   "oss": false,
+   "ctx": "1.05M",
+   "badges": [
+    "Added"
+   ],
+   "about": "OpenAI flagship for professional work, coding and computer use",
+   "platforms": {
+    "official": {
+     "in": 8,
+     "out": 40,
+     "cache_read": 0.4,
+     "cache_write": 10,
+     "src": "openai",
+     "tier": "Standard · ≤272K input",
+     "model_id": "gpt-6.3-astra",
+     "note": null,
+     "status": "priced",
+     "pricing_checked_at": "2026-12-13",
+     "availability_checked_at": "2026-12-13",
+     "comparison_scope": "global",
+     "service_tier": "standard",
+     "model_match": "confirmed",
+     "context_threshold": 272000,
+     "cache_write_12h": 20,
+     "long_context": {
+      "in": 16,
+      "out": 60,
+      "cache_read": 0.8,
+      "cache_write": 20,
+      "cache_write_12h": 40
+     },
+     "variants": [
+      {
+       "in": 16,
+       "out": 80,
+       "cache_read": 0.8,
+       "cache_write": 20,
+       "label": "Fast mode",
+       "comparison_scope": "global",
+       "service_tier": "priority",
+       "pricing_checked_at": "2026-12-13",
+       "endpoint": "Fast mode",
+       "cache_write_12h": 40,
+       "long_context": {
+        "in": 32,
+        "out": 120,
+        "cache_read": 1.6,
+        "cache_write": 40,
+        "cache_write_12h": 80
+       },
+       "id": "variant-0",
+       "model_match": "confirmed"
+      },
+      {
+       "in": 4.0,
+       "out": 20.0,
+       "cache_read": 0.2,
+       "cache_write": 5.0,
+       "label": "Batch",
+       "comparison_scope": "global",
+       "service_tier": "batch",
+       "pricing_checked_at": "2026-12-13",
+       "endpoint": "Batch API",
+       "cache_write_12h": 10.0,
+       "long_context": {
+        "in": 8.0,
+        "out": 30.0,
+        "cache_read": 0.4,
+        "cache_write": 10.0,
+        "cache_write_12h": 20.0
+       },
+       "id": "variant-1",
+       "model_match": "confirmed"
+      },
+      {
+       "in": 8.8,
+       "out": 44.0,
+       "cache_read": 0.44,
+       "cache_write": 11.0,
+       "label": "Regional processing +10%",
+       "comparison_scope": "regional",
+       "service_tier": "standard",
+       "pricing_checked_at": "2026-12-13",
+       "endpoint": "Regional processing",
+       "cache_write_12h": 22.0,
+       "long_context": {
+        "in": 17.6,
+        "out": 66.0,
+        "cache_read": 0.88,
+        "cache_write": 22.0,
+        "cache_write_12h": 44.0
+       },
+       "id": "variant-2",
+       "model_match": "confirmed"
+      }
+     ],
+     "model_id_checked_at": "2026-12-13",
+     "endpoint": "Global (api.openai.com)",
+     "endpoints": {
+      "checked_at": "2026-12-13",
+      "src": [
+       "openai"
+      ],
+      "regions": [
+       [
+        "Global",
+        "global",
+        "Global API",
+        "Regional processing carries +10% where available; exact processing locations require confirmation."
+       ]
+      ],
+      "hk": [
+       "unknown",
+       "No Hong Kong processing location verified for this model"
+      ],
+      "tw": [
+       "unknown",
+       "No Taiwan processing location verified for this model"
+      ],
+      "notes": [
+       [
+        "Caching",
+        "30m writes cost 1.25x input; 12h writes cost 2.5x input. These are total write rates, not surcharges. Reads cost the same for either lifetime."
+       ],
+       [
+        "Context",
+        "Short context is ≤272K input; above it input and cache rates double and output is 1.5x for the full request (API context window 1,050,000 tokens)."
+       ],
+       [
+        "Tiers",
+        "Fast mode costs 2x Standard and Batch 50% (Batch API only); no Flex or Ultrafast price is published. Regional processing adds 10% (10% in total when FedRAMP also applies)."
+       ]
+      ],
+      "ids": [
+       "gpt-6.3-astra"
+      ],
+      "cache_write": "priced"
+     },
+     "url": "https://developers.openai.com/api/docs/pricing"
+    },
+    "databricks": {
+     "status": "unverified",
+     "available": true,
+     "src": "dbx_prop",
+     "note": "Listed in the Databricks supported-models catalog through Unity Gateway only, pay-per-token including priority mode; no Databricks DBU price is published for it.",
+     "model_id": "system.ai.gpt-6-3-astra",
+     "model_id_source": "dbx_models",
+     "model_id_checked_at": "2026-12-13",
+     "pricing_checked_at": null,
+     "availability_checked_at": "2026-12-13",
+     "curated_notes": [
+      [
+       "Access",
+       "Query through Unity Gateway with the model service name system.ai.gpt-6-3-astra; text and image input; reasoning cannot be disabled. Not yet in Azure Databricks' region tables."
+      ]
+     ],
+     "url": "https://www.databricks.com/product/pricing/proprietary-foundation-model-serving"
+    },
+    "bedrock": {
+     "in": 8,
+     "out": 40,
+     "cache_read": 0.4,
+     "cache_write": 10,
+     "src": "aws_gpt63",
+     "tier": "Global CRIS · Standard",
+     "model_id": "openai.gpt-6.3-astra",
+     "note": null,
+     "status": "priced",
+     "pricing_checked_at": "2026-12-13",
+     "availability_checked_at": "2026-12-13",
+     "comparison_scope": "global",
+     "service_tier": "standard",
+     "model_match": "confirmed",
+     "context_threshold": 272000,
+     "long_context": {
+      "in": 16,
+      "out": 60,
+      "cache_read": 0.8,
+      "cache_write": 20
+     },
+     "variants": [
+      {
+       "in": 8.8,
+       "out": 44.0,
+       "cache_read": 0.44,
+       "cache_write": 11.0,
+       "label": "Mantle in-region (us-east-1)",
+       "comparison_scope": "regional",
+       "service_tier": "standard",
+       "pricing_checked_at": "2026-12-13",
+       "endpoint": "In-region",
+       "long_context": {
+        "in": 17.6,
+        "out": 66.0,
+        "cache_read": 0.88,
+        "cache_write": 22.0
+       },
+       "id": "variant-0",
+       "model_match": "confirmed"
+      },
+      {
+       "in": 8.8,
+       "out": 44.0,
+       "cache_read": 0.44,
+       "cache_write": 11.0,
+       "label": "US CRIS · Standard",
+       "comparison_scope": "geographic",
+       "service_tier": "standard",
+       "pricing_checked_at": "2026-12-13",
+       "endpoint": "US CRIS",
+       "long_context": {
+        "in": 17.6,
+        "out": 66.0,
+        "cache_read": 0.88,
+        "cache_write": 22.0
+       },
+       "id": "variant-1",
+       "model_match": "confirmed"
+      }
+     ],
+     "model_id_checked_at": "2026-12-13",
+     "endpoints": {
+      "checked_at": "2026-12-13",
+      "src": [
+       "aws_gpt63",
+       "aws_fm"
+      ],
+      "regions": [],
+      "hk": [
+       "none",
+       "No Bedrock endpoint in Hong Kong (ap-east-1)"
+      ],
+      "tw": [
+       "routed",
+       "Taipei (ap-east-2) through global cross-region inference only"
+      ],
+      "notes": [
+       [
+        "Endpoints",
+        "bedrock-mantle is in-region in N. Virginia only; bedrock-runtime needs the US or global cross-region profile."
+       ],
+       [
+        "Tiers",
+        "Only Standard rates are published. Global CRIS is $8 / $40; US CRIS and in-region cost 10% more."
+       ],
+       [
+        "Caching",
+        "Published write rates retain prefixes for 30 minutes; no 12h write price is inferred."
+       ],
+       [
+        "Long context",
+        "Above 272K input tokens the whole request moves to long-context rates (Global $16 / $60)."
+       ]
+      ],
+      "ids": [
+       "openai.gpt-6.3-astra (model ID; bedrock-mantle in us-east-1, bedrock-runtime via inference profiles)",
+       "us.openai.gpt-6.3-astra (US geo inference profile)",
+       "global.openai.gpt-6.3-astra (global inference profile)"
+      ],
+      "cache_write": "priced"
+     },
+     "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-3-astra.html",
+     "regions_from_card": true
+    },
+    "azure_foundry": {
+     "status": "unavailable",
+     "src": "az_learn_regions",
+     "note": "Not yet in Azure's sold-directly model list or its retail price meters (checked 13 Dec 2026).",
+     "pricing_checked_at": null,
+     "availability_checked_at": "2026-12-13",
+     "model_id": null,
+     "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability"
+    },
+    "gcloud": {
+     "status": "unavailable",
+     "src": "vertex",
+     "note": "No GPT offer verified in the reviewed Vertex catalog.",
+     "pricing_checked_at": null,
+     "availability_checked_at": "2026-12-13",
+     "model_id": null,
+     "url": "https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing"
+    },
+    "fireworks": {
+     "status": "unavailable",
+     "src": "fireworks_nexus",
+     "note": "Nexus uses your provider key; no Fireworks per-token offer verified.",
+     "pricing_checked_at": null,
+     "availability_checked_at": "2026-12-13",
+     "model_id": null,
+     "url": "https://docs.fireworks.ai/nexus/provider-keys"
+    },
+    "alicloud": {
+     "status": "unavailable",
+     "src": "ali",
+     "note": "No closed GPT offer in the reviewed Model Studio catalog.",
+     "pricing_checked_at": null,
+     "availability_checked_at": "2026-12-13",
      "model_id": null,
      "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
     }

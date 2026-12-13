@@ -1752,6 +1752,38 @@
    "adi": true,
    "changed_at": "2026-11-20"
   },
+  "openai/gpt-6.3-astra": {
+   "regions": [
+    [
+     "Americas",
+     "in-region",
+     "In-region",
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+    ],
+    [
+     "Europe",
+     "in-region",
+     "In-region",
+     "AWS Frankfurt, Ireland, London, Paris · GCP London, Frankfurt"
+    ],
+    [
+     "APAC",
+     "global",
+     "Cross-geo",
+     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney"
+    ]
+   ],
+   "hk": [
+    "none",
+    "No Hong Kong region in Databricks' model-serving tables"
+   ],
+   "tw": [
+    "none",
+    "No Taiwan region in Databricks' model-serving tables"
+   ],
+   "adi": false,
+   "changed_at": "2026-12-13"
+  },
   "openai/gpt-oss-120b": {
    "regions": [
     [
@@ -3219,6 +3251,50 @@
    ],
    "read_at": "2026-12-13",
    "changed_at": "2026-11-20"
+  },
+  "openai/gpt-6.3-astra": {
+   "regions": [
+    [
+     "Americas",
+     "in-region",
+     "In-region",
+     "N. Virginia"
+    ],
+    [
+     "Americas",
+     "geo",
+     "US CRIS",
+     "N. Virginia, Ohio, N. California, Oregon, Canada, Calgary"
+    ],
+    [
+     "Americas",
+     "global",
+     "Global CRIS",
+     "N. Virginia, Ohio, N. California, Oregon, Canada, Calgary, Mexico, São Paulo"
+    ],
+    [
+     "Europe",
+     "global",
+     "Global CRIS",
+     "Frankfurt, Zurich, Stockholm, Milan, Spain, Ireland, London, Paris"
+    ],
+    [
+     "APAC",
+     "global",
+     "Global CRIS",
+     "Taipei (ap-east-2), Tokyo, Seoul, Osaka, Mumbai, Hyderabad, Singapore, Sydney, Jakarta, Melbourne, Malaysia, New Zealand, Thailand"
+    ]
+   ],
+   "hk": [
+    "none",
+    "No Bedrock endpoint in Hong Kong (ap-east-1)"
+   ],
+   "tw": [
+    "routed",
+    "Taipei (ap-east-2) through global cross-region inference only"
+   ],
+   "read_at": "2026-12-13",
+   "changed_at": "2026-12-13"
   },
   "amazon/ergo-1.0": {
    "regions": [

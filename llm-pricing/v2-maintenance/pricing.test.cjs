@@ -491,6 +491,27 @@ test('GPT-6.1 Terra keeps exact platform tiers, context boundary and cache lifet
   close(azure.long_context.in, 2); close(azure.long_context.out, 7.5);
 });
 
+test('Bedrock GPT-5.6 Sol, GPT-6.3 Astra and the Gemini API Argon retirement follow their sources', () => {
+  const sol = M.resolveOffer(published.models['openai/gpt-5.6-sol'].platforms.bedrock, {asOf: '2026-12-13'});
+  close(sol.in, 5); close(sol.out, 30); close(sol.cache_read, 0.5); close(sol.cache_write, 6.25);
+  const astra = published.models['openai/gpt-6.3-astra'];
+  for (const platform of ['official', 'bedrock']) {
+    const c = astra.platforms[platform];
+    const short = M.resolveOffer(c, {asOf: '2026-12-13', promptTokens: 272000});
+    const long = M.resolveOffer(c, {asOf: '2026-12-13', promptTokens: 272001});
+    close(short.in, 8); close(short.out, 40); close(short.cache_read, 0.4);
+    close(long.in, 16); close(long.out, 60);
+    assert.ok(!c.variants.some(v => /ultrafast/i.test(v.label)), 'no Ultrafast price is published for GPT-6.3 Astra');
+  }
+  assert.equal(astra.platforms.databricks.status, 'unverified');
+  assert.equal(astra.platforms.databricks.available, true);
+  assert.equal(astra.platforms.azure_foundry.status, 'unavailable');
+  const argon = published.models['google/gemini-4-argon'].platforms;
+  assert.equal(M.status(argon.official, '2026-12-14'), 'priced');
+  assert.equal(M.status(argon.official, '2026-12-15'), 'retired');
+  assert.equal(M.status(argon.gcloud, '2026-12-15'), 'priced');
+});
+
 test('Databricks Gemini 4 Carbon / Hydrogen / Neon and DeepSeek 1017 are priced and live', () => {
   for (const [key, inp, out] of [
     ['google/gemini-4-carbon', 5, 25],
