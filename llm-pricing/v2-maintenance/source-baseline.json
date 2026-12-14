@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "checked_at": "2026-12-13",
+ "checked_at": "2026-12-14",
  "acknowledged_lifecycle": [
   "deepseek/deepseek-v4-flash|databricks|retirement|2026-11-05",
   "deepseek/deepseek-v4-pro|databricks|retirement|2026-10-30",
@@ -15291,12 +15291,13 @@
   "fireworks-nexus": {
    "url": "https://docs.fireworks.ai/nexus/provider-keys",
    "kind": "text",
-   "digest": "e70c76520bf29684ed43db4dd1dec7d200f52155c1cdf870b61e6a61f7aeb86e",
+   "digest": "f33282f61cfdf77cd88d56aaa1cf44655df70579d36db4c2f11199a9c558df44",
    "records": [
     "table: {\"cells\":[\"Amazon Bedrock\",\"API key or IAM role, plus a region and model ID for each model\"],\"heading\":\"Supported providers\"}",
     "table: {\"cells\":[\"Anthropic\",\"API key\"],\"heading\":\"Supported providers\"}",
     "table: {\"cells\":[\"Check status\",\"firectl provider-key-binding list\"],\"heading\":\"Manage keys with firectl\"}",
     "table: {\"cells\":[\"Make it active\",\"firectl provider-key-binding bind PROVIDER KEY_ID\"],\"heading\":\"Manage keys with firectl\"}",
+    "table: {\"cells\":[\"Microsoft Foundry (private preview)\",\"OIDC, no API key, plus a deployment for each model\"],\"heading\":\"Supported providers\"}",
     "table: {\"cells\":[\"OpenAI\",\"API key\"],\"heading\":\"Supported providers\"}",
     "table: {\"cells\":[\"Provider\",\"What you connect\"],\"heading\":\"Supported providers\"}",
     "table: {\"cells\":[\"Remove\",\"firectl provider-key-binding unbind PROVIDER, then firectl provider-key delete KEY_ID\"],\"heading\":\"Manage keys with firectl\"}",
@@ -18098,15 +18099,19 @@
   "kimi-pricing": {
    "url": "https://platform.kimi.ai/docs/pricing/chat.md",
    "kind": "markdown",
-   "digest": "23ccd113516f12358fdf52eaa6de73ff0cc1a5ed66b03bebb244a16fe63115c5",
+   "digest": "1bee335be6f73d78ee2f7a834bcb795063bf0ec42b340cd2a7bd58039bd6b482",
    "records": [
+    "item: {\"heading\":\"Billing Logic\",\"text\":\"File-related APIs (file content extraction and file storage) are **temporarily free**: uploading and extracting a document alone incurs no file API charges.\"}",
+    "item: {\"heading\":\"Billing Logic\",\"text\":\"If you upload a document, extract its content, and pass the extracted content as model input, that content is also billed by usage.\"}",
+    "item: {\"heading\":\"Billing Logic\",\"text\":\"Model inference APIs bill input and output tokens by usage.\"}",
+    "item: {\"heading\":\"Billing Logic\",\"text\":\"The Kimi API server enforces a 900-second timeout for non-streaming requests. Timed-out requests are still billed based on actual resource consumption, as they have already occupied cluster inference resources. If you frequently encounter timeouts, set `stream = true` to use streaming and receive the response incrementally, reducing the risk of receiving no response because a request timed out.\"}",
     "item: {\"heading\":\"Model Notes\",\"text\":\"[Kimi K3.1 Pro](https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart.md)\"}",
     "item: {\"heading\":\"Model Notes\",\"text\":\"[Kimi K3](https://platform.kimi.ai/docs/guide/kimi-k3-quickstart.md)\"}",
+    "notice: * For K3 series models, cache writes are billed separately by TTL (5min / 1h); cached input is billed at the cache-hit price only, with no additional cache write charge. For tips on improving cache hit rates and choosing a TTL tier, see [Best Practices for Context Caching](https://platform.kimi.ai/docs/guide/context-caching.md).",
     "notice: > Dear Kimi Users, starting October 31, 2026, K2 series models will no longer be available to newly registered users; existing users are not affected. We plan to retire all K2 series models by the end of December 2026, please [prepare your migration](https://platform.kimi.ai/docs/guide/kimi-k3-1-pro-quickstart.md) in advance.",
     "notice: > Understand token billing, input and output charges, cache discounts, and pricing links for Kimi model inference.",
     "notice: All K2 series models support a 262,144-token context window.",
     "notice: All K3 series models support a 1,048,576-token context window.",
-    "notice: Model inference APIs bill input and output tokens by usage. For K3 series models, cache writes are billed separately by TTL (5min / 1h); cached input is billed at the cache-hit price only, with no additional cache write charge. If you upload a document, extract its content, and pass the extracted content as model input, that content is also billed by usage. File-related APIs (file content extraction and file storage) are **temporarily free**: uploading and extracting a document alone incurs no file API charges. For tips on improving cache hit rates and choosing a TTL tier, see [Best Practices for Context Caching](https://platform.kimi.ai/docs/guide/context-caching.md).",
     "table: {\"cells\":[\"Model\",\"Input\",\"Output\",\"Cached Input\",\"5m writes\",\"1h writes\"],\"heading\":\"Model Notes\"}",
     "table: {\"cells\":[\"Model\",\"Input\",\"Output\",\"Cached Input\"],\"heading\":\"Model Notes\"}",
     "table: {\"cells\":[\"kimi-k2.6\",\"$0.95 / MTok\",\"$4.00 / MTok\",\"$0.16 / MTok\"],\"heading\":\"Model Notes\"}",
@@ -18120,7 +18125,7 @@
   "minimax-pricing": {
    "url": "https://platform.minimax.io/docs/pricing/overview",
    "kind": "text",
-   "digest": "4444d9878e582d56e05d47bc16dc534f38312d4a15a74de34bb086f0b87ab1eb",
+   "digest": "291c36de0d9a6babef9825efff5b311616c4719dfeae61269803b9bbd5d1914a",
    "records": [
     "product: {\"heading\":\"Video / H3 Series Extended Models\",\"text\":\"Audio input: Free for all extended models.\"}",
     "product: {\"heading\":\"Video / H3 Series Extended Models\",\"text\":\"Image input: The free quota applies per task; additional images are billed per image.\"}",
@@ -18207,6 +18212,7 @@
     "table: {\"cells\":[\"MiniMax-M3 ≤ 512k input tokens Permanent 50% off\",\"$0.90 $0.45\",\"$3.60 $1.80\",\"$0.18 $0.09\"],\"heading\":\"LLM\"}",
     "table: {\"cells\":[\"MiniMax-M3.1-Flash\",\"$0.15\",\"$0.60\",\"$0.015\"],\"heading\":\"LLM\"}",
     "table: {\"cells\":[\"MiniMax-M4\",\"$0.80\",\"$3.10\",\"$0.05\"],\"heading\":\"LLM\"}",
+    "table: {\"cells\":[\"MiniMax-M4-Highspeed\",\"$1.60\",\"$6.20\",\"$0.10\"],\"heading\":\"LLM\"}",
     "table: {\"cells\":[\"Model / API\",\"Input $ / M tokens\"],\"heading\":\"Image / H3-Image-Context-IR (Prompt Enhancement)\"}",
     "table: {\"cells\":[\"Model / API\",\"Input Price per M tokens\",\"Output Price per M tokens\"],\"heading\":\"Video / Context-IR\"}",
     "table: {\"cells\":[\"Model / API\",\"Spec\",\"Output Video per second\",\"Input Video per second\",\"Input Image per image beyond free quota\"],\"heading\":\"Video / Video Regeneration\"}",
