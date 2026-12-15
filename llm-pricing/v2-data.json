@@ -2119,7 +2119,7 @@
      "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json",
      "endpoint": "Global CRIS",
      "endpoints": {
-      "checked_at": "2026-12-08",
+      "checked_at": "2026-12-15",
       "src": [
        "aws_card_claude_sonnet_5_5",
        "aws_endpoint_regions",
@@ -2137,6 +2137,12 @@
         "global",
         "Global CRIS",
         "N. Virginia, Ohio, N. California, Oregon, Canada, Calgary, Mexico, São Paulo"
+       ],
+       [
+        "Europe",
+        "in-region",
+        "In-region",
+        "London"
        ],
        [
         "Europe",
@@ -13017,7 +13023,7 @@
      "url": "https://www.databricks.com/product/pricing/proprietary-foundation-model-serving",
      "endpoint": "Default",
      "endpoints": {
-      "checked_at": "2026-10-31",
+      "checked_at": "2026-12-15",
       "src": [
        "dbx_region",
        "dbx_region_azure",
@@ -13034,13 +13040,7 @@
         "Europe",
         "in-region",
         "In-region",
-        "AWS Frankfurt, Ireland, London, Paris"
-       ],
-       [
-        "Europe",
-        "global",
-        "Cross-geo",
-        "Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North · GCP London, Frankfurt"
+        "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North · GCP London, Frankfurt"
        ],
        [
         "APAC",
@@ -32851,7 +32851,7 @@
      "availability_checked_at": "2026-12-13",
      "url": "https://www.databricks.com/product/pricing/proprietary-foundation-model-serving",
      "endpoints": {
-      "checked_at": "2026-12-13",
+      "checked_at": "2026-12-15",
       "src": [
        "dbx_region",
        "dbx_region_azure",
@@ -32862,24 +32862,36 @@
         "Americas",
         "in-region",
         "In-region",
-        "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+        "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+       ],
+       [
+        "Americas",
+        "global",
+        "Cross-geo",
+        "Azure Canada Central, Brazil South"
        ],
        [
         "Europe",
         "in-region",
         "In-region",
-        "AWS Frankfurt, Ireland, London, Paris · GCP London, Frankfurt"
+        "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North · GCP London, Frankfurt"
+       ],
+       [
+        "Europe",
+        "global",
+        "Cross-geo",
+        "Azure UK South"
        ],
        [
         "APAC",
         "global",
         "Cross-geo",
-        "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney"
+        "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East"
        ]
       ],
       "hk": [
-       "none",
-       "No Hong Kong region in Databricks' model-serving tables"
+       "routed",
+       "Azure East Asia (Hong Kong) through cross-geo routing"
       ],
       "tw": [
        "none",
@@ -32893,6 +32905,10 @@
        [
         "Residency",
         "Cross-geo regions need cross-geography routing enabled; Databricks serves them based on GPU availability."
+       ],
+       [
+        "Azure",
+        "Azure Databricks provides access through ADI Services, provided by Databricks (†)."
        ]
       ],
       "ids": [
