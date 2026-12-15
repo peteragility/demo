@@ -1592,6 +1592,7 @@
   ]
  },
  "changes": [
+  "2026-12-15: DeepSeek's API now serves deepseek-flash with DeepSeek-V4.1-Flash-1214 (1017 before); prices are unchanged and the DeepSeek card records the new checkpoint. MiniMax's pricing page lists MiniMax-M3 under Legacy Models with its Standard and Priority rates unchanged. Alibaba removed the discontinued decision-model-preview rows; OpenAI split its speech and transcription table, adding an audio-input price for the transcribe models, and reworded its fine-tuning notice. None of those models is listed here. Bedrock's Claude Sonnet 5.5 card adds in-region inference in London (eu-west-2), applied from the model card (issue #84).",
   "2026-12-13: Bedrock GPT-5.6 Sol corrected to $5 / $30 with $0.50 cache reads and $6.25 cache writes (US CRIS and in-region $5.50 / $33), from the AWS price feed. Added GPT-6.3 Astra (launched 11 Dec 2026) at $8 / $40 with $0.40 cached input on the OpenAI API and Bedrock Global CRIS (US CRIS +10%); Databricks serves it through Unity Gateway with no DBU price yet, on AWS and GCP only. It appears once Arena ranks it. The Gemini API retires Gemini 4 Argon on 15 Dec 2026, routing calls to Gemini 4 Carbon. Databricks' new Fast endpoints for DeepSeek V4.1 Flash (1017) ($0.60 / $2.40) and Kimi K3.1 Pro ($4 / $20) are listed as Fast tiers (AWS us-east-1 only).",
   "2026-12-12: GLM 5.4 added on Alibaba Model Studio at its own published rates: Global scope $1.131 / $3.957 (Frankfurt, Hong Kong, Tokyo, Virginia and Beijing), International (Singapore) $1.40 / $4.40; cache hits 20% / 25% of input. Databricks' pay-per-token table now prices it at $1.40 / $4.40 Standard, with no Priority or ⌖ rate (issue #81).",
   "2026-12-07: GLM 5.4 (arena #16) added at its own published list price: Z.ai API and Amazon Bedrock Global CRIS $1.40 / $4.40 with $0.26 cache reads; US CRIS +10%.",
@@ -6471,9 +6472,9 @@
      "service_tier": "standard",
      "pricing_checked_at": "2026-10-04",
      "availability_checked_at": "2026-10-04",
-     "snapshot": "DeepSeek-V4.1-Flash-1017",
+     "snapshot": "DeepSeek-V4.1-Flash-1214",
      "model_id_source": "deepseek",
-     "model_id_checked_at": "2026-10-18",
+     "model_id_checked_at": "2026-12-15",
      "url": "https://api-docs.deepseek.com/quick_start/pricing",
      "endpoint": "DeepSeek API",
      "endpoints": {
@@ -6505,7 +6506,11 @@
        ],
        [
         "IDs",
-        "Call as deepseek-flash; legacy deepseek-v4-flash and deepseek-v4-flash-vision-exp names are served by DeepSeek-V4.1-Flash-1017 and billed at the Flash price."
+        "Call as deepseek-flash; legacy deepseek-v4-flash and deepseek-v4-flash-vision-exp names are served by DeepSeek-V4.1-Flash-1214 and billed at the Flash price."
+       ],
+       [
+        "Checkpoint",
+        "Reviewed 15 Dec 2026: DeepSeek's pricing page lists MODEL VERSION DeepSeek-V4.1-Flash-1214 for deepseek-flash (1017 before); the calling method and prices are unchanged. The Databricks, Fireworks and Vertex prices on this page are for the 1017 checkpoint, which those platforms list under separate model IDs."
        ],
        [
         "Residency",
@@ -6517,9 +6522,9 @@
        ]
       ],
       "ids": [
-       "deepseek-flash (model name; MODEL VERSION DeepSeek-V4.1-Flash-1017)",
-       "deepseek-v4-flash (legacy name, served by DeepSeek-V4.1-Flash-1017)",
-       "deepseek-v4-flash-vision-exp (legacy name, served by DeepSeek-V4.1-Flash-1017)"
+       "deepseek-flash (model name; MODEL VERSION DeepSeek-V4.1-Flash-1214)",
+       "deepseek-v4-flash (legacy name, served by DeepSeek-V4.1-Flash-1214)",
+       "deepseek-v4-flash-vision-exp (legacy name, served by DeepSeek-V4.1-Flash-1214)"
       ],
       "cache_write": "input-rate"
      }
@@ -23237,10 +23242,10 @@
      "src": "minimax",
      "tier": "Standard · ≤512K input",
      "model_id": "MiniMax-M3",
-     "note": "Permanent 50% off list ($0.60 / $2.40).",
+     "note": "Listed under Legacy Models on MiniMax's pricing page (reviewed 15 Dec 2026). Permanent 50% off list ($0.60 / $2.40).",
      "status": "priced",
      "pricing_checked_at": "2026-10-04",
-     "availability_checked_at": "2026-10-04",
+     "availability_checked_at": "2026-12-15",
      "comparison_scope": "global",
      "service_tier": "standard",
      "model_match": "confirmed",
@@ -23297,7 +23302,7 @@
       "notes": [
        [
         "Pricing",
-        "Published Standard rates are $0.30 / $1.20 / $0.06 cached per million tokens through 512k input; Priority costs 1.5x. Reviewed 2026-10-20; the former discount badge and struck-through list rates are no longer shown."
+        "Published Standard rates are $0.30 / $1.20 / $0.06 cached per million tokens through 512k input; Priority costs 1.5x. Reviewed 2026-10-20; the former discount badge and struck-through list rates are no longer shown. Reviewed 2026-12-15: the page lists M3 under Legacy Models (Standard and Priority tabs); both rates are unchanged."
        ],
        [
         "Long context",

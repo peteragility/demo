@@ -670,3 +670,22 @@ test('Gemini 4 maker cards carry the 12 Jan 2027 cache-write notice without pric
     assert.ok(caching.includes('From 12 Jan 2027, cache writes cost 1.25x'), key + ' notes the dated charge');
   }
 });
+
+test('DeepSeek API 1214 checkpoint and MiniMax M3 legacy listing follow their sources (issue #84)', () => {
+  // DeepSeek's pricing page, 15 Dec 2026: deepseek-flash is served by DeepSeek-V4.1-Flash-1214; rates are unchanged.
+  const ds = published.models['deepseek/deepseek-v4.1-flash'].platforms.official;
+  assert.equal(ds.snapshot, 'DeepSeek-V4.1-Flash-1214');
+  close(ds.in, 0.3); close(ds.out, 1.2); close(ds.cache_read, 0.006);
+  const offPeak = ds.variants.find(v => v.service_tier === 'off-peak');
+  close(offPeak.in, 0.15); close(offPeak.out, 0.6); close(offPeak.cache_read, 0.003);
+  assert.ok(ds.endpoints.ids.every(id => id.includes('Flash-1214') && !id.includes('1017')));
+  // Platforms that list 1017 as a separate model keep their own checkpoint.
+  for (const platform of ['databricks', 'fireworks', 'vertex']) {
+    assert.notEqual(published.models['deepseek/deepseek-v4.1-flash'].platforms[platform]?.snapshot, 'DeepSeek-V4.1-Flash-1214');
+  }
+  // MiniMax's pricing page, 15 Dec 2026: M3 sits under Legacy Models; Standard and Priority rates are unchanged.
+  const mm = published.models['minimax/minimax-m3'].platforms.official;
+  assert.match(mm.note, /Legacy Models/);
+  close(mm.in, 0.3); close(mm.out, 1.2); close(mm.cache_read, 0.06);
+  close(mm.variants.find(v => v.service_tier === 'priority').in, 0.45);
+});
