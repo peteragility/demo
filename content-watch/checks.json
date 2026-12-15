@@ -1,23 +1,38 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-14",
+  "checkedAt": "2026-12-15",
   "pages": {
     "databricks-sizing/": {
-      "checkedAt": "2026-12-14",
-      "lastSuccess": "2026-12-14",
+      "checkedAt": "2026-12-15",
+      "lastSuccess": "2026-12-15",
       "errors": 0,
       "review": 0,
       "sources": 4,
       "status": "ok"
     },
     "sandbox-compare/": {
-      "checkedAt": "2026-12-14",
-      "lastSuccess": "2026-12-14",
+      "checkedAt": "2026-12-15",
+      "lastSuccess": "2026-12-15",
       "errors": 0,
-      "review": 0,
+      "review": 1,
       "sources": 10,
-      "status": "ok"
+      "status": "review"
     }
   },
-  "findings": []
+  "findings": [
+    {
+      "id": "sandbox-strands",
+      "url": "https://raw.githubusercontent.com/strands-agents/box/main/docs/design/decisions.md",
+      "page": "sandbox-compare/",
+      "error": null,
+      "changes": [
+        "Added record: 0beb2e67802cf909a983bf314a0b6dc55cc0573c2f25356071a6d6d81136580a: with a source or a `secret.env` key still holds the key, so those builds can read a record that a",
+        "Added record: 102b5e7afde65587fa997a493cea8c850253696d391d96b94596b8ce95631865: `secret-sources = false`: a file that every build refused would start a host program with no",
+        "Added record: 1aee88ab58df8b5e57585a083da1f5f4012e6cb41fbe366467d6795009fc14c1: later build stored. `secret-sources = false` beside a table stays a refusal.",
+        "Added record: 2489e866165401f6223291d03ea7dde0d7e17abbd4bc929de891be0ab5722ed1: A `[secret-source.<scheme>]` table loads with no entry in `[experimental-features]`, and the",
+        "Added record: 25b22f8b32320d9a6ce210a9e5e84a308f770adb23ae8de194e7d7dfab18b09f",
+        "Added record: 924f58ec3854c05a229e83af85b8ac18e263a2d008dd160b039480440dcdd2fe"
+      ]
+    }
+  ]
 }
