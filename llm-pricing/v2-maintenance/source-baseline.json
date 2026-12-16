@@ -10898,7 +10898,7 @@
   "az-learn-fireworks": {
    "url": "https://learn.microsoft.com/en-us/azure/foundry/how-to/fireworks/fireworks-model-catalog",
    "kind": "text",
-   "digest": "e58df6919815eef6eee8c0b21708e8dd6570179a9772af9167a8da7522ef1ad2",
+   "digest": "2b7bc006076e2159f1fb88041a7c87cc4a9c15dcdb39b22c2ecd388b8d455b39",
    "records": [
     "notice: Customers receive 12 months' advance notice before a Fireworks PTU offering retires. The pay-per-token retirement dates in the previous section don't apply to PTU offerings.",
     "notice: Fireworks models on Standard (pay-per-token) inference offerings have a 15-day notice period before model retirement. Monitor retirement notifications and migrate before the listed retirement date.",
@@ -10992,6 +10992,7 @@
     "text: Customers receive 12 months' advance notice before a Fireworks PTU offering retires. The pay-per-token retirement dates in the previous section don't apply to PTU offerings.",
     "text: Data Zone Standard (US): Foundry pricing matches Fireworks Direct US Standard, while traffic still benefits from Priority serving.",
     "text: Data Zone Standard and Data Zone Provisioned currently support only the US data zone. These deployments are available in the following Azure regions:",
+    "text: Documentation index: https://learn.microsoft.com/llms.txt",
     "text: East US 2 (eastus2).",
     "text: Fireworks models on Standard (pay-per-token) inference offerings have a 15-day notice period before model retirement. Monitor retirement notifications and migrate before the listed retirement date.",
     "text: Fireworks models support pay-per-token and provisioned throughput offerings, depending on the model. Availability and retirement dates apply separately to each offering. For current prices, see Fireworks on Foundry pricing.",
@@ -11033,11 +11034,12 @@
   "az-learn-fireworks-faq": {
    "url": "https://learn.microsoft.com/en-us/azure/foundry/how-to/fireworks/privacy-compliance-faq",
    "kind": "text",
-   "digest": "286357d04f90df4cccabb9f5a568709e4a1de4fb389142d685cff64ad4477f9f",
+   "digest": "701ff1a0ad0421dab6ac0a6c0ca402d63182e2098edda7b140eb2631c4f593f6",
    "records": [
     "text: Access to this page requires authorization. You can try changing directories.",
     "text: Access to this page requires authorization. You can try signing in or changing directories.",
     "text: Customers can access Fireworks’ compliance certifications and audit reports at https://trust.fireworks.ai/.",
+    "text: Documentation index: https://learn.microsoft.com/llms.txt",
     "text: Fireworks holds ISO 42001 certification for its AI management system. ISO 42001 is a management-system standard covering governance process for how Fireworks develops and operates AI systems. It is not an evaluation of the behaviour of the models served. The certificate and its scope statement are available in the Fireworks Trust Center.",
     "text: Fireworks on Foundry is a first-party consumption service. It’s a Microsoft online service that's available as an Azure meter. Fireworks AI provides a high-performance inferencing engine for running optimized open-source and custom AI models. The Fireworks on Foundry service is a Microsoft service that enables customers to perform inference and model optimization in Microsoft Foundry using Fireworks AI's (\" Fireworks \") proprietary inference engine and GPU infrastructure.",
     "text: For clarity, the model providers do not get access to Customer Data via the Fireworks on Foundry service and are not involved in any data handling or processing undertaken by the service. Microsoft and Fireworks do not make representations regarding model quality, safety, or performance. Customers are responsible for evaluating model suitability.",
@@ -11057,7 +11059,7 @@
   "az-learn-partners": {
    "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-from-partners",
    "kind": "text",
-   "digest": "8241e26f27878a5b63711aaec684fc33c65586dd491d2a03634ca33bfa389502",
+   "digest": "1db07668fec60dc751a4f774852a5093d68634062337078eb43b2ded6c6297c4",
    "records": [
     "notice: Microsoft Foundry Models in the model catalog comprise two main categories, namely Foundry Models sold by Azure and Foundry Models from partners and community. This article lists a selection of Foundry Models from partners and community, along with their capabilities, deployment types, and regions of availability, excluding deprecated and retired models. Most Foundry Model providers are trusted third-party organizations, partners, research labs, and community contributors.",
     "notice: To use Claude models in Microsoft Foundry, you must have a paid Azure subscription with a billing account in a country or region where Anthropic offers the models for purchase. For a list of common subscription-related errors, see Common error messages and solutions. The following subscription types are currently not supported:",
@@ -11199,6 +11201,7 @@
     "text: Deploy Microsoft Foundry Models in the Foundry portal",
     "text: Deployment overview for Foundry Models",
     "text: Deployment types for Microsoft Foundry Models",
+    "text: Documentation index: https://learn.microsoft.com/llms.txt",
     "text: Enterprise Accounts located in South Korea",
     "text: Explore Foundry Models",
     "text: For Data Zone deployments, Microsoft processes prompts and responses anywhere within the specified data zone: United States (data processed anywhere within the US), European Union (data processed within any EU member nation), or Asia Pacific (data processed within any Asia Pacific nation).",
@@ -11258,7 +11261,7 @@
   "az-learn-region-support": {
    "url": "https://learn.microsoft.com/en-us/azure/foundry/reference/region-support",
    "kind": "text",
-   "digest": "9617f8acee8310857305c06e61eef8d7078488d8c06a21a31e7dee73778305c2",
+   "digest": "335178e3ab08a48e8cb682bf7a404be66d5c12754db7078fe2af6555be4ed68f",
    "records": [
     "text: Access to this page requires authorization. You can try changing directories.",
     "text: Access to this page requires authorization. You can try signing in or changing directories.",
@@ -11280,6 +11283,7 @@
     "text: Deployment types — compare Global Standard, Provisioned, DataZone, and other deployment types that affect where data is processed.",
     "text: Do you have enough quota in that region for your expected traffic?",
     "text: Do your compliance requirements require a sovereign cloud region?",
+    "text: Documentation index: https://learn.microsoft.com/llms.txt",
     "text: For Speech workloads, confirm that your app configuration uses the same region as your Speech resource.",
     "text: Foundry Agent Service: Agent Service supports Azure OpenAI model deployments, but exact model and tool availability varies by region. Agent Service region availability",
     "text: Foundry Models from partners and community — models from third-party providers available through the model catalog.",
@@ -11327,7 +11331,7 @@
   "az-learn-regions": {
    "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability",
    "kind": "text",
-   "digest": "26ed61b7b7669871714cc61198a7903d43c66992474709a29e79ca730949a64f",
+   "digest": "eb27817f1043da0aa7cb38968f02103af10feb521c948fede1be39560da7a57b",
    "records": [
     "notice: Model retirement schedule",
     "table: {\"cells\":[\"Cohere-command-a-plus-05-2026\",\"1\",\"✅\",\"✅\",\"✅\",\"✅\",\"✅\",\"✅\",\"✅\",\"✅\",\"✅\",\"✅\",\"✅\",\"✅\"],\"heading\":\"Region availability for Foundry Models sold by Azure / Global Standard / Availability for other Foundry Models sold by Azure\"}",
@@ -12312,6 +12316,7 @@
     "text: All deployments can perform the exact same inference operations, but the billing, scale, and performance are substantially different. To learn more about Microsoft Foundry deployment types, including batch deployment types, see Deployment types for Microsoft Foundry Models.",
     "text: Data Zone types: Processed anywhere within the Microsoft-specified data zone (US, EU, or Asia Pacific (APAC))",
     "text: Deployment types for Microsoft Foundry Models",
+    "text: Documentation index: https://learn.microsoft.com/llms.txt",
     "text: For Data Zone deployments, Microsoft processes prompts and responses anywhere within the specified data zone: United States (data processed anywhere within the US), European Union (data processed within any EU member nation), or Asia Pacific (data processed within any Asia Pacific nation).",
     "text: For Data Zone deployments, prompts and responses are processed anywhere within the Microsoft-specified data zone: United States (data processed anywhere within the US) or European Union (data processed within any EU member nation).",
     "text: For Global deployments, prompts and responses can be processed in any Azure region where the model is deployed.",
@@ -12379,7 +12384,7 @@
   "azure-partners": {
    "url": "https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/models-from-partners",
    "kind": "text",
-   "digest": "8241e26f27878a5b63711aaec684fc33c65586dd491d2a03634ca33bfa389502",
+   "digest": "1db07668fec60dc751a4f774852a5093d68634062337078eb43b2ded6c6297c4",
    "records": [
     "notice: Microsoft Foundry Models in the model catalog comprise two main categories, namely Foundry Models sold by Azure and Foundry Models from partners and community. This article lists a selection of Foundry Models from partners and community, along with their capabilities, deployment types, and regions of availability, excluding deprecated and retired models. Most Foundry Model providers are trusted third-party organizations, partners, research labs, and community contributors.",
     "notice: To use Claude models in Microsoft Foundry, you must have a paid Azure subscription with a billing account in a country or region where Anthropic offers the models for purchase. For a list of common subscription-related errors, see Common error messages and solutions. The following subscription types are currently not supported:",
@@ -12521,6 +12526,7 @@
     "text: Deploy Microsoft Foundry Models in the Foundry portal",
     "text: Deployment overview for Foundry Models",
     "text: Deployment types for Microsoft Foundry Models",
+    "text: Documentation index: https://learn.microsoft.com/llms.txt",
     "text: Enterprise Accounts located in South Korea",
     "text: Explore Foundry Models",
     "text: For Data Zone deployments, Microsoft processes prompts and responses anywhere within the specified data zone: United States (data processed anywhere within the US), European Union (data processed within any EU member nation), or Asia Pacific (data processed within any Asia Pacific nation).",
@@ -17709,7 +17715,7 @@
   "minimax-pricing": {
    "url": "https://platform.minimax.io/docs/pricing/overview",
    "kind": "text",
-   "digest": "a82028baab4ea0a584b1612ee6694f330711318cdec0fafb61106d6b05145311",
+   "digest": "e0cbee5df683efe09cdfb75257af980a9e80e7d6a5c44e0475c5455a101a6577",
    "records": [
     "product: {\"heading\":\"Video / H3 Series Extended Models\",\"text\":\"Audio input: Free for all extended models.\"}",
     "product: {\"heading\":\"Video / H3 Series Extended Models\",\"text\":\"Image input: The free quota applies per task; additional images are billed per image.\"}",
@@ -17747,6 +17753,7 @@
     "table: {\"cells\":[\"Get started\",\"Recharge Now\",\"View Audio Packages\"],\"heading\":\"Payment Methods / Compare Billing Options\"}",
     "table: {\"cells\":[\"H3-Image-Context-IR\",\"$2.30\"],\"heading\":\"Image / H3-Image-Context-IR (Prompt Enhancement)\"}",
     "table: {\"cells\":[\"How you pay\",\"Add funds to your account and pay for what you use\",\"Purchase an Audio Package\"],\"heading\":\"Payment Methods / Compare Billing Options\"}",
+    "table: {\"cells\":[\"I2V-01 / I2V-01-live / I2V-01-Director\",\"$0.43 per 720P, 6s video\"],\"heading\":\"Video / Context-IR\"}",
     "table: {\"cells\":[\"Image editing (1 reference image)\",\"1K (1024 × 1024)\",\"1K (1024 × 1024)\",\"$0.02654\"],\"heading\":\"Image / Example cost per generated image\"}",
     "table: {\"cells\":[\"Image editing (1 reference image)\",\"1K (1024 × 1024)\",\"1K (1024 × 1024)\",\"$0.04525\"],\"heading\":\"Image / Example cost per generated image\"}",
     "table: {\"cells\":[\"Image editing (1 reference image)\",\"1K (1024 × 1024)\",\"2K (2048 × 2048)\",\"$0.02658\"],\"heading\":\"Image / Example cost per generated image\"}",
@@ -17822,6 +17829,7 @@
     "table: {\"cells\":[\"Package duration\",\"1 month, 3 months (10% off), or 1 year (20% off)\"],\"heading\":\"Package Usage Rules / Coverage\"}",
     "table: {\"cells\":[\"Plan details\",\"Audio Packages\"],\"heading\":\"Package Usage Rules / Coverage\"}",
     "table: {\"cells\":[\"Rapid Voice Cloning\",\"LLM-powered voice cloning that produces a high-fidelity replica in seconds, without long high-quality reference audio.\",\"$1.5 per voice\",\"Charged when the cloned voice is first used for synthesis, not at cloning time. Preview characters are billed at the selected preview model’s rate.\"],\"heading\":\"Audio\"}",
+    "table: {\"cells\":[\"S2V-01\",\"$0.65 per 720P, 6s video\"],\"heading\":\"Video / Context-IR\"}",
     "table: {\"cells\":[\"Server Tool\",\"Description\",\"Price\"],\"heading\":\"Server Tools\"}",
     "table: {\"cells\":[\"Speech Recognition\",\"Speech-to-Text\",\"Audio-to-text transcription with streaming, speaker diarization, and subtitle (srt/vtt) export.\",\"$0.38 / hour\"],\"heading\":\"Audio\"}",
     "table: {\"cells\":[\"Supported APIs\",\"T2A v2 and T2A large v2\"],\"heading\":\"Package Usage Rules / Coverage\"}",
@@ -17832,6 +17840,7 @@
     "table: {\"cells\":[\"T2A Async\",\"speech-2.8-turbo\",\"Same capabilities as hd, optimized for speed and cost.\",\"$60 / M characters\"],\"heading\":\"Audio\"}",
     "table: {\"cells\":[\"T2A\",\"speech-2.6-hd / speech-02-hd\",\"$100/M characters\"],\"heading\":\"Audio\"}",
     "table: {\"cells\":[\"T2A\",\"speech-2.6-turbo / speech-02-turbo\",\"$60/M characters\"],\"heading\":\"Audio\"}",
+    "table: {\"cells\":[\"T2V-01 / T2V-01-Director\",\"$0.43 per 720P, 6s video\"],\"heading\":\"Video / Context-IR\"}",
     "table: {\"cells\":[\"Task\",\"Input image (each)\",\"Output image\",\"Example total cost $ / image\"],\"heading\":\"Image / Example cost per generated image\"}",
     "table: {\"cells\":[\"Text-to-image\",\"None\",\"1K (1024 × 1024)\",\"$0.02179\"],\"heading\":\"Image / Example cost per generated image\"}",
     "table: {\"cells\":[\"Text-to-image\",\"None\",\"1K (1024 × 1024)\",\"$0.03529\"],\"heading\":\"Image / Example cost per generated image\"}",

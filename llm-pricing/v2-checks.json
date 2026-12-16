@@ -132,14 +132,85 @@
   "aws-card-amazon-ergo-1-0": "2026-12-16",
   "aws-card-glm-5-4": "2026-12-16"
  },
- "pending_general": [],
+ "pending_general": [
+  {
+   "source": "minimax-pricing",
+   "url": "https://platform.minimax.io/docs/pricing/overview",
+   "risk": "high",
+   "reason": "a price, rate, multiplier or context limit changed",
+   "added": [
+    "notice: Monthly cycle & expiration: Audio points are granted per monthly billing cycle (including 3-month and yearly subscriptions). Unused audio points expire at the end of each monthly cycle and do not roll over.",
+    "table: {\"cells\":[\"Coverage\",\"All MiniMax models and tools\",\"All HD and Turbo speech models\"],\"heading\":\"Payment Methods / Compare Billing Options\"}",
+    "table: {\"cells\":[\"Functions\",\"• Voice slots: 10 • RPM: 10 • Faster speed of generating speech • Supports T2A v2 and T2A Async v2 API • Supports all HD and Turbo speech models\",\"• Voice slots: 100 • RPM: 50 • Faster speed of generating speech • Supports T2A v2 and T2A Async v2 API • Supports all HD and Turbo speech models\",\"• Voice slots: 250 • RPM: 200 • Faster speed of generating speech • Supports T2A v2 and T2A Async v2 API • Supports all HD and Turbo speech models\",\"• Voice slots: 500 • RPM: 500 • Faster speed of generating speech • Supports T2A v2 and T2A Async v2 API • Supports all HD and Turbo speech models\",\"• Voice slots: 800 • RPM: 800 • Faster speed of generating speech • Supports T2A v2 and T2A Async v2 API • Supports all HD and Turbo speech models\",\"• Unlimited RPM/TPM • Priority access to model updates • More voices and more cloning options • Exclusive security and stability guarantees\"],\"heading\":\"Audio\"}",
+    "table: {\"cells\":[\"Included points\",\"Audio points granted per monthly cycle\"],\"heading\":\"Package Usage Rules / Coverage\"}",
+    "table: {\"cells\":[\"Music-2.0 (Retired)\",\"$0.03 per track (up to 5 minutes)\"],\"heading\":\"FAQ / Billing and Usage\"}",
+    "table: {\"cells\":[\"Music-2.5 (Retired)\",\"$0.15 per track (up to 5 minutes)\"],\"heading\":\"FAQ / Billing and Usage\"}",
+    "table: {\"cells\":[\"Music-2.5+ (Retired)\",\"$0.15 per track (up to 5 minutes)\"],\"heading\":\"FAQ / Billing and Usage\"}",
+    "table: {\"cells\":[\"Rollover & expiration\",\"Unused points expire at the end of each monthly cycle and do not roll over\"],\"heading\":\"Package Usage Rules / Coverage\"}",
+    "table: {\"cells\":[\"Supported APIs\",\"T2A v2 (Sync) and T2A Async v2\"],\"heading\":\"Package Usage Rules / Coverage\"}",
+    "table: {\"cells\":[\"Supported models\",\"All speech models (HD and Turbo series)\"],\"heading\":\"Package Usage Rules / Coverage\"}",
+    "table: {\"cells\":[\"T2A / T2A Async\",\"speech-2.6-hd / speech-02-hd / speech-01-hd\",\"$100 / M characters\"],\"heading\":\"Audio\"}",
+    "table: {\"cells\":[\"T2A / T2A Async\",\"speech-2.6-turbo / speech-02-turbo / speech-01-turbo\",\"$60 / M characters\"],\"heading\":\"Audio\"}"
+   ],
+   "removed": [
+    "table: {\"cells\":[\"Coverage\",\"All MiniMax models and tools\",\"All speech models\"],\"heading\":\"Payment Methods / Compare Billing Options\"}",
+    "table: {\"cells\":[\"Functions\",\"• Voice slots: 10 • RPM: 10 • Faster speed of generating speech • Supports T2A v2, T2A large v2 API • Supports all speech models\",\"• Voice slots: 100 • RPM: 50 • Faster speed of generating speech • Supports T2A v2, T2A large v2 API • Supports all speech models\",\"• Voice slots: 250 • RPM: 200 • Faster speed of generating speech • Supports T2A v2, T2A large v2 API • Supports all speech models\",\"• Voice slots: 500 • RPM: 500 • Faster speed of generating speech • Supports T2A v2, T2A large v2 API • Supports all speech models\",\"• Voice slots: 800 • RPM: 800 • Faster speed of generating speech • Supports T2A v2, T2A large v2 API • Supports all speech models\",\"• Unlimited RPM/TPM • Priority access to model updates • More voices and more cloning options • Exclusive security and stability guarantees\"],\"heading\":\"Audio\"}",
+    "table: {\"cells\":[\"Included points\",\"Audio points per month\"],\"heading\":\"Package Usage Rules / Coverage\"}",
+    "table: {\"cells\":[\"Music-2.0\",\"$0.03 per track (up to 5 minutes)\"],\"heading\":\"FAQ / Billing and Usage\"}",
+    "table: {\"cells\":[\"Music-2.5\",\"$0.15 per track (up to 5 minutes)\"],\"heading\":\"FAQ / Billing and Usage\"}",
+    "table: {\"cells\":[\"Music-2.5+\",\"$0.15 per track (up to 5 minutes)\"],\"heading\":\"FAQ / Billing and Usage\"}",
+    "table: {\"cells\":[\"Supported APIs\",\"T2A v2 and T2A large v2\"],\"heading\":\"Package Usage Rules / Coverage\"}",
+    "table: {\"cells\":[\"Supported models\",\"All speech models\"],\"heading\":\"Package Usage Rules / Coverage\"}",
+    "table: {\"cells\":[\"T2A\",\"speech-2.6-hd / speech-02-hd\",\"$100/M characters\"],\"heading\":\"Audio\"}",
+    "table: {\"cells\":[\"T2A\",\"speech-2.6-turbo / speech-02-turbo\",\"$60/M characters\"],\"heading\":\"Audio\"}",
+    "table: {\"cells\":[\"Voice Design\",\"Generate a voice (voice_id) from a natural-language description; usable in both sync and async T2A endpoints.\",\"$3 per voice\",\"Charged when the designed voice is first used for synthesis, not at generation time. In-API preview synthesis is billed at $60 / M characters.\"],\"heading\":\"Audio\"}",
+    "text: Which models can I use with Audio Packages?"
+   ],
+   "added_all": [
+    "notice: Monthly cycle & expiration: Audio points are granted per monthly billing cycle (including 3-month and yearly subscriptions). Unused audio points expire at the end of each monthly cycle and do not roll over.",
+    "table: {\"cells\":[\"Coverage\",\"All MiniMax models and tools\",\"All HD and Turbo speech models\"],\"heading\":\"Payment Methods / Compare Billing Options\"}",
+    "table: {\"cells\":[\"Functions\",\"• Voice slots: 10 • RPM: 10 • Faster speed of generating speech • Supports T2A v2 and T2A Async v2 API • Supports all HD and Turbo speech models\",\"• Voice slots: 100 • RPM: 50 • Faster speed of generating speech • Supports T2A v2 and T2A Async v2 API • Supports all HD and Turbo speech models\",\"• Voice slots: 250 • RPM: 200 • Faster speed of generating speech • Supports T2A v2 and T2A Async v2 API • Supports all HD and Turbo speech models\",\"• Voice slots: 500 • RPM: 500 • Faster speed of generating speech • Supports T2A v2 and T2A Async v2 API • Supports all HD and Turbo speech models\",\"• Voice slots: 800 • RPM: 800 • Faster speed of generating speech • Supports T2A v2 and T2A Async v2 API • Supports all HD and Turbo speech models\",\"• Unlimited RPM/TPM • Priority access to model updates • More voices and more cloning options • Exclusive security and stability guarantees\"],\"heading\":\"Audio\"}",
+    "table: {\"cells\":[\"Included points\",\"Audio points granted per monthly cycle\"],\"heading\":\"Package Usage Rules / Coverage\"}",
+    "table: {\"cells\":[\"Music-2.0 (Retired)\",\"$0.03 per track (up to 5 minutes)\"],\"heading\":\"FAQ / Billing and Usage\"}",
+    "table: {\"cells\":[\"Music-2.5 (Retired)\",\"$0.15 per track (up to 5 minutes)\"],\"heading\":\"FAQ / Billing and Usage\"}",
+    "table: {\"cells\":[\"Music-2.5+ (Retired)\",\"$0.15 per track (up to 5 minutes)\"],\"heading\":\"FAQ / Billing and Usage\"}",
+    "table: {\"cells\":[\"Rollover & expiration\",\"Unused points expire at the end of each monthly cycle and do not roll over\"],\"heading\":\"Package Usage Rules / Coverage\"}",
+    "table: {\"cells\":[\"Supported APIs\",\"T2A v2 (Sync) and T2A Async v2\"],\"heading\":\"Package Usage Rules / Coverage\"}",
+    "table: {\"cells\":[\"Supported models\",\"All speech models (HD and Turbo series)\"],\"heading\":\"Package Usage Rules / Coverage\"}",
+    "table: {\"cells\":[\"T2A / T2A Async\",\"speech-2.6-hd / speech-02-hd / speech-01-hd\",\"$100 / M characters\"],\"heading\":\"Audio\"}",
+    "table: {\"cells\":[\"T2A / T2A Async\",\"speech-2.6-turbo / speech-02-turbo / speech-01-turbo\",\"$60 / M characters\"],\"heading\":\"Audio\"}",
+    "table: {\"cells\":[\"Voice Design\",\"Generate a voice (voice_id) from a natural-language description; usable in both sync and async T2A endpoints.\",\"$3 per voice\",\"Charged when the designed voice is first used for synthesis, not at generation time. In-API preview synthesis is billed at $30 / M characters.\"],\"heading\":\"Audio\"}",
+    "text: Character counting: Each Chinese character counts as 2 billable characters; Latin/Greek letters, digits, punctuation, symbols, spaces, and line breaks count as 1 billable character each.",
+    "text: HD models (speech-2.8-hd, speech-2.6-hd, speech-02-hd, speech-01-hd): 1 audio point per billable character.",
+    "text: Monthly cycle & expiration: Audio points are granted per monthly billing cycle (including 3-month and yearly subscriptions). Unused audio points expire at the end of each monthly cycle and do not roll over.",
+    "text: Point conversion: HD models (speech-2.8-hd, speech-2.6-hd, speech-02-hd, speech-01-hd) consume 1 audio point per billable character; Turbo models (speech-2.8-turbo, speech-2.6-turbo, speech-02-turbo, speech-01-turbo) consume 0.6 audio points per billable character (rounded down to whole points per request). Each Chinese character counts as 2 billable characters; other characters (letters, digits, punctuation, spaces, line breaks) count as 1 character each.",
+    "text: Turbo models (speech-2.8-turbo, speech-2.6-turbo, speech-02-turbo, speech-01-turbo): 0.6 audio points per billable character (rounded down to an integer number of points per request).",
+    "text: Which models can I use with Audio Packages, and do unused points roll over?"
+   ],
+   "removed_all": [
+    "table: {\"cells\":[\"Coverage\",\"All MiniMax models and tools\",\"All speech models\"],\"heading\":\"Payment Methods / Compare Billing Options\"}",
+    "table: {\"cells\":[\"Functions\",\"• Voice slots: 10 • RPM: 10 • Faster speed of generating speech • Supports T2A v2, T2A large v2 API • Supports all speech models\",\"• Voice slots: 100 • RPM: 50 • Faster speed of generating speech • Supports T2A v2, T2A large v2 API • Supports all speech models\",\"• Voice slots: 250 • RPM: 200 • Faster speed of generating speech • Supports T2A v2, T2A large v2 API • Supports all speech models\",\"• Voice slots: 500 • RPM: 500 • Faster speed of generating speech • Supports T2A v2, T2A large v2 API • Supports all speech models\",\"• Voice slots: 800 • RPM: 800 • Faster speed of generating speech • Supports T2A v2, T2A large v2 API • Supports all speech models\",\"• Unlimited RPM/TPM • Priority access to model updates • More voices and more cloning options • Exclusive security and stability guarantees\"],\"heading\":\"Audio\"}",
+    "table: {\"cells\":[\"Included points\",\"Audio points per month\"],\"heading\":\"Package Usage Rules / Coverage\"}",
+    "table: {\"cells\":[\"Music-2.0\",\"$0.03 per track (up to 5 minutes)\"],\"heading\":\"FAQ / Billing and Usage\"}",
+    "table: {\"cells\":[\"Music-2.5\",\"$0.15 per track (up to 5 minutes)\"],\"heading\":\"FAQ / Billing and Usage\"}",
+    "table: {\"cells\":[\"Music-2.5+\",\"$0.15 per track (up to 5 minutes)\"],\"heading\":\"FAQ / Billing and Usage\"}",
+    "table: {\"cells\":[\"Supported APIs\",\"T2A v2 and T2A large v2\"],\"heading\":\"Package Usage Rules / Coverage\"}",
+    "table: {\"cells\":[\"Supported models\",\"All speech models\"],\"heading\":\"Package Usage Rules / Coverage\"}",
+    "table: {\"cells\":[\"T2A\",\"speech-2.6-hd / speech-02-hd\",\"$100/M characters\"],\"heading\":\"Audio\"}",
+    "table: {\"cells\":[\"T2A\",\"speech-2.6-turbo / speech-02-turbo\",\"$60/M characters\"],\"heading\":\"Audio\"}",
+    "table: {\"cells\":[\"Voice Design\",\"Generate a voice (voice_id) from a natural-language description; usable in both sync and async T2A endpoints.\",\"$3 per voice\",\"Charged when the designed voice is first used for synthesis, not at generation time. In-API preview synthesis is billed at $60 / M characters.\"],\"heading\":\"Audio\"}",
+    "text: Which models can I use with Audio Packages?"
+   ],
+   "baseline_digest": "59d53368aa16e88d576e317fb47b905b970b288adaf92df5cfbfafc90e5f985b"
+  }
+ ],
  "ranking": {
   "schema": 1,
   "checked_at": "2026-12-16",
   "last_successful_read": "2026-12-16",
   "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/webdev/latest-00000-of-00001.parquet",
   "board_id": "webdev",
-  "published_at": "2026-12-13"
+  "published_at": "2026-12-15"
  },
  "databricks_coverage": [],
  "launches": [],
@@ -860,7 +931,10 @@
    "verified": "2026-12-16"
   },
   "minimax/minimax-m3|official": {
-   "verified": "2026-12-16"
+   "verified": "2026-12-16",
+   "unchecked": [
+    "minimax-pricing"
+   ]
   },
   "mistral/mistral-large-4|alicloud": {
    "verified": "2026-12-16"
@@ -1169,7 +1243,12 @@
    "verified": "2026-12-16"
   },
   "openai/gpt-6.3-astra|azure_foundry": {
-   "verified": "2026-12-16"
+   "verified": "2026-12-16",
+   "changed_at": "2026-12-16",
+   "sources": [
+    "az-learn-regions"
+   ],
+   "quiet": true
   },
   "openai/gpt-6.3-astra|bedrock": {
    "verified": "2026-12-16"
