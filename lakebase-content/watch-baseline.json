@@ -1,31 +1,27 @@
 {
-  "observed": "2026-12-13",
+  "observed": "2026-12-16",
   "sources": {
     "aws-rds-price-index": {
       "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonRDS/current/region_index.json",
       "records": [
-        "RDS price-list version · ap-east-1 · /offers/v1.0/aws/AmazonRDS/20261211215908/ap-east-1/index.json",
-        "RDS price-list version · ap-northeast-1 · /offers/v1.0/aws/AmazonRDS/20261211215908/ap-northeast-1/index.json",
-        "RDS price-list version · ap-southeast-1 · /offers/v1.0/aws/AmazonRDS/20261211215908/ap-southeast-1/index.json",
-        "RDS price-list version · us-east-1 · /offers/v1.0/aws/AmazonRDS/20261211215908/us-east-1/index.json",
-        "RDS price-list version · us-west-2 · /offers/v1.0/aws/AmazonRDS/20261211215908/us-west-2/index.json"
+        "RDS price-list version · ap-east-1 · /offers/v1.0/aws/AmazonRDS/20261215223155/ap-east-1/index.json",
+        "RDS price-list version · ap-northeast-1 · /offers/v1.0/aws/AmazonRDS/20261215223155/ap-northeast-1/index.json",
+        "RDS price-list version · ap-southeast-1 · /offers/v1.0/aws/AmazonRDS/20261215223155/ap-southeast-1/index.json",
+        "RDS price-list version · us-east-1 · /offers/v1.0/aws/AmazonRDS/20261215223155/us-east-1/index.json",
+        "RDS price-list version · us-west-2 · /offers/v1.0/aws/AmazonRDS/20261215223155/us-west-2/index.json"
       ]
     },
     "azure-postgres-pricing": {
       "url": "https://azure.microsoft.com/en-us/pricing/details/postgresql/flexible-server/",
       "records": [
         "constraint-table:[\"azure database for postgresql pricing / burstable\",[\"b12ms\",\"12\",\"48 gib\",\"$\"]]",
-        "constraint-table:[\"azure database for postgresql pricing / burstable\",[\"b16as v2\",\"16\",\"64 gib\",\"$\"]]",
-        "constraint-table:[\"azure database for postgresql pricing / burstable\",[\"b16ms\",\"16\",\"64 gib\",\"$\"]]",
         "constraint-table:[\"azure database for postgresql pricing / burstable\",[\"b1ms\",\"1\",\"2 gib\",\"$\"]]",
-        "constraint-table:[\"azure database for postgresql pricing / burstable\",[\"b20ms\",\"20\",\"80 gib\",\"$\"]]",
         "constraint-table:[\"azure database for postgresql pricing / burstable\",[\"b2afs v2\",\"2\",\"2 gib\",\"$\"]]",
         "constraint-table:[\"azure database for postgresql pricing / burstable\",[\"b2als v2\",\"2\",\"4 gib\",\"$\"]]",
         "constraint-table:[\"azure database for postgresql pricing / burstable\",[\"b2as v2\",\"2\",\"8 gib\",\"$\"]]",
         "constraint-table:[\"azure database for postgresql pricing / burstable\",[\"b2ats v2\",\"2\",\"1 gib\",\"$\"]]",
         "constraint-table:[\"azure database for postgresql pricing / burstable\",[\"b2ms\",\"2\",\"8 gib\",\"$\"]]",
         "constraint-table:[\"azure database for postgresql pricing / burstable\",[\"b2s\",\"2\",\"4 gib\",\"$\"]]",
-        "constraint-table:[\"azure database for postgresql pricing / burstable\",[\"b32as v2\",\"32\",\"128 gib\",\"$\"]]",
         "constraint-table:[\"azure database for postgresql pricing / burstable\",[\"b4as v2\",\"4\",\"16 gib\",\"$\"]]",
         "constraint-table:[\"azure database for postgresql pricing / burstable\",[\"b4ms\",\"4\",\"16 gib\",\"$\"]]",
         "constraint-table:[\"azure database for postgresql pricing / burstable\",[\"b8as v2\",\"8\",\"32 gib\",\"$\"]]",
@@ -282,7 +278,6 @@
         "limit:672 gib",
         "limit:768 gib",
         "limit:8 gib",
-        "limit:80 gib",
         "price:$200",
         "price:100%",
         "price:2x",
