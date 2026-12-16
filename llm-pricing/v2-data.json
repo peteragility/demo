@@ -7485,6 +7485,10 @@
        [
         "Checkpoint review · 21 Oct 2026, updated 13 Nov",
         "Databricks lists a separate DeepSeek V4.1 Flash (1017) endpoint with text and image input. Since the 21 Oct review, the OSS DBU table prices it: Standard 4.286/17.143/0.100 and Priority 7.500/30.000/0.175 DBU per million tokens — at $0.07/DBU $0.30/$1.20/$0.007 Standard (the rates shown here) and $0.525/$2.10/$0.01225 Priority (shown as the Priority tier; the arena model is the 1017 snapshot). The original databricks-deepseek-v4-1-flash endpoint retires on 19 Nov 2026 in pay-per-token and provisioned-throughput modes; the 1017 endpoint is its published replacement."
+       ],
+       [
+        "Checkpoint · 16 Dec 2026",
+        "Databricks lists DeepSeek V4.1 Flash (1214): endpoint databricks-deepseek-v4-1-flash-1214 (model service name system.ai.deepseek-v4-1-flash-1214), text and image input, pay-per-token in us-west-2 only, described as an update to the 1017 checkpoint. The pay-per-token DBU table publishes no rate for it yet, so no price is shown; the rates above remain the 1017 endpoint's."
        ]
       ],
       "ids": [
@@ -7567,6 +7571,10 @@
        [
         "Caching",
         "Disk cache is on by default and best-effort; misses bill at the normal input rate; unused entries clear within hours to days."
+       ],
+       [
+        "Checkpoint · 16 Dec 2026",
+        "Alibaba Model Studio, Databricks and Fireworks now list the 1214 checkpoint as well; each platform's note records what it publishes. Arena ranks DeepSeek-V4.1-Flash-20261017, so the 1017-based prices compared on this page are unchanged."
        ]
       ],
       "ids": [
@@ -7955,7 +7963,7 @@
        ],
        [
         "Tier semantics",
-        "No Fast variant; Priority and US-only are available. Ultra-fast (Preview) serves the 1017 checkpoint only, through its own router model ID, with no Priority tier."
+        "No Fast variant; Priority and US-only are available. Ultra-fast is offered per checkpoint through its own router model ID, with no Priority tier (1017: $1.20 / $4.80; 1214: Preview at $0.375 / $1.50)."
        ],
        [
         "Input limits",
@@ -7972,6 +7980,10 @@
        [
         "Spot & Flex",
         "Fireworks also offers best-effort Spot ($0.15 / $0.60 / $0.003 cached) on both checkpoints and Flex on 1017; Ultra-fast cut 50% to $1.20 / $4.80 / $0.024 and left Preview."
+       ],
+       [
+        "Checkpoint review · 16 Dec 2026",
+        "Fireworks lists DeepSeek V4.1 Flash 1214 at half the 1017 rates: Standard $0.15 / $0.60 with cached input $0.003 and Priority $0.1875 / $0.75 ($0.00375); a US-only 1214 row at $0.1875 / $0.75 ($0.00375) and Priority $0.234375 / $0.9375 ($0.0046875); and 1214 Ultra-fast (Preview) at $0.375 / $1.50 ($0.0075). No Spot or Flex is listed for 1214. Arena ranks DeepSeek-V4.1-Flash-20261017, so the 1214 rows are a newer checkpoint: they are recorded here, not compared on this page, and no model ID has been verified for them."
        ]
       ],
       "ids": [
@@ -8224,11 +8236,16 @@
        [
         "Checkpoint",
         "The separate deepseek-v4.1-flash-1017 model ID is priced in Singapore, Beijing, Hong Kong, Frankfurt, Tokyo and Virginia. The original alias remains listed; neither is confirmed as the Databricks checkpoint."
+       ],
+       [
+        "Checkpoint · 16 Dec 2026",
+        "Alibaba's pricing page also lists deepseek-v4.1-flash-1214 in the same six scopes at the same rates as the 1017 checkpoint: Peak $0.283 / $1.131 and off-peak $0.141 / $0.565 in Frankfurt, Tokyo, Virginia, Hong Kong and Beijing; Singapore (International) $0.30 / $1.20 and $0.15 / $0.60. The original alias and the 1017 rows remain listed."
        ]
       ],
       "ids": [
        "deepseek-v4.1-flash (model ID)",
-       "deepseek-v4.1-flash-1017 (separate 1017 checkpoint; reviewed 2026-10-20)"
+       "deepseek-v4.1-flash-1017 (separate 1017 checkpoint; reviewed 2026-10-20)",
+       "deepseek-v4.1-flash-1214 (separate 1214 checkpoint; reviewed 2026-12-16)"
       ],
       "cache_write": "input-rate"
      }
@@ -28087,11 +28104,11 @@
        ],
        [
         "Tiers",
-        "Gemini API Contributor is an invite-only private preview with data contribution; its discounted prices are excluded from the general-access comparison."
+        "Standard, Batch, Flex and Priority are listed. Since the 15 Dec 2026 deprecation the pricing page no longer lists a Contributor table for Argon (reviewed 16 Dec 2026). The Gemini API Contributor tier is an invite-only private preview with data contribution; its discounted prices are excluded from the general-access comparison."
        ],
        [
         "Deprecation",
-        "Gemini 4 Argon is deprecated on the Gemini API; effective 15 Dec 2026 requests automatically route to Gemini 4 Carbon at identical $4 / $20 list rates."
+        "Gemini 4 Argon is deprecated on the Gemini API. Since 15 Dec 2026, API requests to gemini-4-argon route automatically to Gemini 4 Carbon at Carbon's published rates ($4 / $20 list, the same as Argon's), and the model can no longer be selected in Google AI Studio (reviewed 16 Dec 2026)."
        ]
       ],
       "ids": [
@@ -35248,6 +35265,7 @@
  },
  "reviewed_at": "2026-10-28",
  "changes": [
+  "2026-12-16: DeepSeek V4.1 Flash's 1214 checkpoint is now listed by Alibaba Model Studio (six scopes at the 1017 rates), Databricks (endpoint databricks-deepseek-v4-1-flash-1214, pay-per-token in us-west-2, no DBU rate published yet) and Fireworks (Standard $0.15 / $0.60, half the 1017 rates; US-only and Ultra-fast (Preview) rows). Arena ranks DeepSeek-V4.1-Flash-20261017, so the 1214 offers are a newer checkpoint: each platform's note records the published facts and no compared price or tier changes. The Gemini API's Gemini 4 Argon deprecation took effect on 15 Dec 2026 (requests route to Gemini 4 Carbon, whose rates match Argon's list rates); the pricing page dropped Argon's Contributor table. Vertex's new 'No premium … flat up to 256K tokens' footnote belongs to Gemini Decision 2 (Preview), and the Gemini API caching lines that changed are Flash introductory prices already recorded or Robotics ER 2 rows, so no other offer changes.",
   "2026-12-15: DeepSeek's API now serves deepseek-flash with DeepSeek-V4.1-Flash-1214 (1017 before); prices are unchanged and the DeepSeek card records the new checkpoint. MiniMax's pricing page lists MiniMax-M3 under Legacy Models with its Standard and Priority rates unchanged. Alibaba removed the discontinued decision-model-preview rows; OpenAI split its speech and transcription table, adding an audio-input price for the transcribe models, and reworded its fine-tuning notice. None of those models is listed here. Bedrock's Claude Sonnet 5.5 card adds in-region inference in London (eu-west-2), applied from the model card (issue #84).",
   "2026-12-13: Bedrock GPT-5.6 Sol corrected to $5 / $30 with $0.50 cache reads and $6.25 cache writes (US CRIS and in-region $5.50 / $33), from the AWS price feed. Added GPT-6.3 Astra (launched 11 Dec 2026) at $8 / $40 with $0.40 cached input on the OpenAI API and Bedrock Global CRIS (US CRIS +10%); Databricks serves it through Unity Gateway with no DBU price yet, on AWS and GCP only. It appears once Arena ranks it. The Gemini API retires Gemini 4 Argon on 15 Dec 2026, routing calls to Gemini 4 Carbon. Databricks' new Fast endpoints for DeepSeek V4.1 Flash (1017) ($0.60 / $2.40) and Kimi K3.1 Pro ($4 / $20) are listed as Fast tiers (AWS us-east-1 only).",
   "2026-12-12: GLM 5.4 added on Alibaba Model Studio at its own published rates: Global scope $1.131 / $3.957 (Frankfurt, Hong Kong, Tokyo, Virginia and Beijing), International (Singapore) $1.40 / $4.40; cache hits 20% / 25% of input. Databricks' pay-per-token table now prices it at $1.40 / $4.40 Standard, with no Priority or ⌖ rate (issue #81).",
