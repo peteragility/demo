@@ -1,22 +1,22 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-16",
+  "checkedAt": "2026-12-17",
   "pages": {
     "databricks-sizing/": {
-      "checkedAt": "2026-12-16",
-      "lastSuccess": "2026-12-16",
+      "checkedAt": "2026-12-17",
+      "lastSuccess": "2026-12-17",
       "errors": 0,
       "review": 1,
       "sources": 4,
       "status": "review"
     },
     "sandbox-compare/": {
-      "checkedAt": "2026-12-16",
-      "lastSuccess": "2026-12-16",
+      "checkedAt": "2026-12-17",
+      "lastSuccess": "2026-12-17",
       "errors": 0,
-      "review": 0,
+      "review": 1,
       "sources": 10,
-      "status": "ok"
+      "status": "review"
     }
   },
   "findings": [
@@ -26,8 +26,39 @@
       "page": "databricks-sizing/",
       "error": null,
       "changes": [
-        "premium/Azure/lakebase_alwayson_azure_premium/IN West Jio: bundled 0.11 → source 0.217",
-        "premium/Azure/lakebase_azure_premium/IN West Jio: bundled 0.147 → source 0.289"
+        "models/Azure/GPT OSS 120B/Qatar Central/inputPrice: bundled 0.21 → source MISSING",
+        "models/Azure/GPT OSS 120B/Qatar Central/outputPrice: bundled 0.86 → source MISSING",
+        "models/Azure/GPT OSS 20B/Qatar Central/inputPrice: bundled 0.1 → source MISSING",
+        "models/Azure/GPT OSS 20B/Qatar Central/outputPrice: bundled 0.43 → source MISSING",
+        "models/Azure/Llama 3.3 70B/Qatar Central/inputPrice: bundled 0.71 → source MISSING",
+        "models/Azure/Llama 3.3 70B/Qatar Central/outputPrice: bundled 2.14 → source MISSING",
+        "models/Azure/Llama 4 Maverick/Qatar Central/inputPrice: bundled 0.71 → source MISSING",
+        "models/Azure/Llama 4 Maverick/Qatar Central/outputPrice: bundled 2.14 → source MISSING",
+        "premium/Azure/dlt_serverless/Qatar Central: bundled 0.5 → source MISSING",
+        "premium/Azure/jobs_serverless/Qatar Central: bundled 0.5 → source MISSING",
+        "premium/Azure/sql_serverless/Qatar Central: bundled 0.86 → source MISSING",
+        "premium/Azure/sql_serverless/Switzerland West: bundled 1.42 → source MISSING",
+        "premium/Azure/vector_search_standard/Qatar Central: bundled 0.4|0.25 → source MISSING"
+      ]
+    },
+    {
+      "id": "sandbox-databricks-limits",
+      "url": "https://docs.databricks.com/aws/en/compute/serverless/sandbox",
+      "page": "sandbox-compare/",
+      "error": null,
+      "changes": [
+        "Removed record: 0f667f3c5bc36141c27c41a3e7133c69a82cc91e89405e5f687f541cb2c83ac0",
+        "Removed record: ec69c7f653479498b873fe79572e585b3e2f54ca7529efe5cf42efe301776dea",
+        "Removed record: fe5ee761b79b7b0937c4fd825a6a840836a67a9c18d209c717858a760db2dc67",
+        "Added record: 0439cf84f0a735d523ebf7ca22180f78f54e8d4862f986a97a02d88cee035bc3: Limit or remove the credential",
+        "Added record: 0989f8cdd2a4c465d48945bc156933d909d55fc74613bc7d0e56ae9630ec52fe: Which paths are mounted depends on the sandbox's API scopes. /Workspace requires the workspace or workspace.workspace scope, and /Volumes requires the",
+        "Added record: 2895b334e0a6d5de714ee00f5a2237e7776dba02ca04e843f66e0d5d8e80cee2: By default, each sandbox mounts workspace files and Unity Catalog volumes as local directories. Code and agents in the sandbox can read and write thes",
+        "Added record: 37dd6b8212a3492c4dd2612632e63a687a0d09b33503b352f658749f7564b23e: By default, each sandbox is provisioned with a Databricks credential so code in it can call Databricks APIs. The credential authenticates as the sandb",
+        "Added record: 4bd435c68aaa3aa60c35014d540c71161becb4f8849cfbd53255cc83bb23697f",
+        "Added record: 6bd93c5cb9b7bc5e899519022188f3d7bd2f9e7cf4690e8e22584dc6658b431b",
+        "Added record: 7f1ab6f94b618fa4278b574a26bb01f8bddc0741befd8d66edd4b39ae8f88a8d",
+        "Added record: 860ba9789a5b93e4c4d9083c8048067dcbcb250a861e12625b3137e0462f9bd6",
+        "Added record: 9a03da18fa562ab5eca907d66d25aa7bd4b44f9ac7b0f6a99d4513cc89d87652"
       ]
     }
   ]
