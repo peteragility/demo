@@ -1592,6 +1592,7 @@
   ]
  },
  "changes": [
+  "2026-12-17: Kimi K3.1 Pro is priced on Alibaba Model Studio at its own published rates: Global scope $1.837 / $9.611 (Frankfurt, Hong Kong, Tokyo, Virginia and Beijing) and Singapore International / Virginia United States $2 / $10, with the rows' printed cache-hit input of $0.184 / $0.2. Fast mode (kimi-k3.1-pro-prime) costs $4 / $20 in Singapore and $3.674 / $19.222 in Beijing. The card had said Alibaba does not sell it since 5 Nov; Alibaba's table already carried most of these rows in the reviewed source baseline of 6 Nov and added the Singapore Global row now. Azure's Retail Prices API now lists Baseten-hosted meters for GLM 5.4 ($1.40 / $4.40 / $0.14 cached, its first Azure offer) and for Kimi K3.1 Pro ($2 / $10 / $0.20, against $2.50 / $12.50 / $0.25 for the Fireworks-hosted meter), both Global Standard only with no Data Zone meter. Azure lists GPT-6.3 Astra for Global Standard and Data Zone Standard with no published price, and its region table adds the APAC Data Zone for GPT-6 Luna, for which no Data Zone price is published. The Gemini API's Gemini 4 Argon page no longer publishes prices: requests from existing projects route to Gemini 4 Carbon and new projects cannot call the model. Vertex's 'Cached Input:' label, Alibaba's 'United States' scope label for GLM 5.2 in Virginia and the Gemini Live and HappyWan lines are wording changes at unchanged tracked prices.",
   "2026-12-16: DeepSeek V4.1 Flash's 1214 checkpoint is now listed by Alibaba Model Studio (six scopes at the 1017 rates), Databricks (endpoint databricks-deepseek-v4-1-flash-1214, pay-per-token in us-west-2, no DBU rate published yet) and Fireworks (Standard $0.15 / $0.60, half the 1017 rates; US-only and Ultra-fast (Preview) rows). Arena ranks DeepSeek-V4.1-Flash-20261017, so the 1214 offers are a newer checkpoint: each platform's note records the published facts and no compared price or tier changes. The Gemini API's Gemini 4 Argon deprecation took effect on 15 Dec 2026 (requests route to Gemini 4 Carbon, whose rates match Argon's list rates); the pricing page dropped Argon's Contributor table. Vertex's new 'No premium … flat up to 256K tokens' footnote belongs to Gemini Decision 2 (Preview), and the Gemini API caching lines that changed are Flash introductory prices already recorded or Robotics ER 2 rows, so no other offer changes.",
   "2026-12-15: DeepSeek's API now serves deepseek-flash with DeepSeek-V4.1-Flash-1214 (1017 before); prices are unchanged and the DeepSeek card records the new checkpoint. MiniMax's pricing page lists MiniMax-M3 under Legacy Models with its Standard and Priority rates unchanged. Alibaba removed the discontinued decision-model-preview rows; OpenAI split its speech and transcription table, adding an audio-input price for the transcribe models, and reworded its fine-tuning notice. None of those models is listed here. Bedrock's Claude Sonnet 5.5 card adds in-region inference in London (eu-west-2), applied from the model card (issue #84).",
   "2026-12-13: Bedrock GPT-5.6 Sol corrected to $5 / $30 with $0.50 cache reads and $6.25 cache writes (US CRIS and in-region $5.50 / $33), from the AWS price feed. Added GPT-6.3 Astra (launched 11 Dec 2026) at $8 / $40 with $0.40 cached input on the OpenAI API and Bedrock Global CRIS (US CRIS +10%); Databricks serves it through Unity Gateway with no DBU price yet, on AWS and GCP only. It appears once Arena ranks it. The Gemini API retires Gemini 4 Argon on 15 Dec 2026, routing calls to Gemini 4 Carbon. Databricks' new Fast endpoints for DeepSeek V4.1 Flash (1017) ($0.60 / $2.40) and Kimi K3.1 Pro ($4 / $20) are listed as Fast tiers (AWS us-east-1 only).",
@@ -13899,7 +13900,7 @@
      "comparison_scope": "global",
      "service_tier": "standard",
      "pricing_checked_at": "2026-10-04",
-     "availability_checked_at": "2026-10-04",
+     "availability_checked_at": "2026-12-17",
      "context_threshold": 272000,
      "long_context": {
       "in": 0.2,
@@ -13910,7 +13911,7 @@
      "url": "https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20%27Foundry%20Models%27",
      "endpoint": "Global Standard",
      "endpoints": {
-      "checked_at": "2026-10-04",
+      "checked_at": "2026-12-17",
       "src": [
        "az_learn_region_support",
        "az_learn_regions",
@@ -13946,6 +13947,12 @@
         "global",
         "Global Standard",
         "Australia East, Japan East, Korea Central, Southeast Asia (Singapore), South India"
+       ],
+       [
+        "APAC",
+        "geo",
+        "Data Zone APAC",
+        "Australia East, Japan East, Korea Central, Southeast Asia (Singapore), South India (listed 17 Dec 2026); no Data Zone price is published for these regions"
        ]
       ],
       "hk": [
@@ -13963,7 +13970,7 @@
        ],
        [
         "Residency",
-        "Data Zone +10% in US, +20% in EU; no APAC Data Zone for GPT-6 Luna."
+        "Data Zone +10% in US, +20% in EU. Azure's region table added the APAC Data Zone (Australia East, Japan East, Korea Central, Southeast Asia, South India) on 17 Dec 2026; the Retail Prices API lists no Data Zone meter for GPT-6 Luna in those regions."
        ],
        [
         "Tiers",
@@ -24004,7 +24011,7 @@
        ],
        [
         "Deprecation",
-        "Gemini 4 Argon is deprecated on the Gemini API. Since 15 Dec 2026, API requests to gemini-4-argon route automatically to Gemini 4 Carbon at Carbon's published rates ($4 / $20 list, the same as Argon's), and the model can no longer be selected in Google AI Studio (reviewed 16 Dec 2026)."
+        "Gemini 4 Argon is deprecated on the Gemini API. Since 15 Dec 2026, API requests to gemini-4-argon route automatically to Gemini 4 Carbon at Carbon's published rates ($4 / $20 list, the same as Argon's), and the model can no longer be selected in Google AI Studio (reviewed 16 Dec 2026). On 17 Dec 2026 the model page says requests from existing projects route to gemini-4-carbon and new projects cannot call gemini-4-argon; it and the pricing page no longer publish Argon prices or cache prices, so the rates shown are Argon's last published list rates."
        ]
       ],
       "ids": [
@@ -25219,10 +25226,21 @@
        "pricing_checked_at": "2026-11-18",
        "endpoint": "Data Zone US",
        "model_match": "confirmed"
+      },
+      {
+       "in": 2.0,
+       "out": 10.0,
+       "cache_read": 0.2,
+       "label": "Global Standard · Baseten-hosted",
+       "comparison_scope": "global",
+       "service_tier": "standard",
+       "pricing_checked_at": "2026-12-17",
+       "endpoint": "Global Standard",
+       "model_match": "confirmed"
       }
      ],
      "endpoints": {
-      "checked_at": "2026-11-18",
+      "checked_at": "2026-12-17",
       "src": [
        "az_learn_fireworks",
        "az_learn_fireworks_faq",
@@ -25263,11 +25281,16 @@
        [
         "Residency",
         "Fireworks on Foundry: inference on Fireworks GPUs outside Microsoft facilities; Data Zone pinned to US; excluded from EU Data Boundary."
+       ],
+       [
+        "Baseten-hosted · 17 Dec 2026",
+        "The Retail Prices API lists a Baseten-hosted meter ('Kimi K3.1 Pro Inp|Opt|cd Inp glbl', Azure Baseten Models, effective 1 Dec 2026) at Moonshot's list price: $2.00 / $10.00 / $0.20 cached, as a Global Standard tier. No Data Zone meter is listed for it, and its deployment location and model ID are not documented. The rates in the tier heading and the Data Zone tier are the Fireworks-hosted meters."
        ]
       ],
       "ids": [
        "FW-Kimi-K3.1-Pro (Fireworks on Foundry model ID)",
-       "Meters: 'Kimi K3.1 Pro Inp|Opt|Cd inp - Global' and 'Kimi K3.1 Pro Inp|Opt|Cd inp - US DZ' (Azure Fireworks Models)"
+       "Meters: 'Kimi K3.1 Pro Inp|Opt|Cd inp - Global' and 'Kimi K3.1 Pro Inp|Opt|Cd inp - US DZ' (Azure Fireworks Models)",
+       "Meters: 'Kimi K3.1 Pro Inp|Opt|cd Inp glbl' (Azure Baseten Models)"
       ],
       "cache_write": "input-rate"
      },
@@ -25283,13 +25306,158 @@
      "url": "https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing"
     },
     "alicloud": {
-     "status": "unavailable",
+     "in": 1.837,
+     "out": 9.611,
+     "cache_read": 0.184,
      "src": "ali",
-     "note": "Model Studio pricing lists kimi-k3 and K2.x; no K3.1 Pro.",
-     "pricing_checked_at": null,
-     "availability_checked_at": "2026-11-05",
-     "model_id": null,
-     "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
+     "tier": "Global scope",
+     "model_id": "kimi-k3.1-pro",
+     "note": null,
+     "status": "priced",
+     "pricing_checked_at": "2026-12-17",
+     "availability_checked_at": "2026-12-17",
+     "comparison_scope": "global",
+     "service_tier": "standard",
+     "model_match": "confirmed",
+     "model_id_checked_at": "2026-12-17",
+     "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+     "endpoint": "Global",
+     "variants": [
+      {
+       "in": 2,
+       "out": 10,
+       "label": "International (Singapore) · Standard",
+       "comparison_scope": "global",
+       "service_tier": "standard",
+       "pricing_checked_at": "2026-12-17",
+       "endpoint": "International (Singapore)",
+       "cache_read": 0.2,
+       "id": "variant-0",
+       "model_match": "confirmed"
+      },
+      {
+       "in": 2,
+       "out": 10,
+       "label": "US (Virginia) · US scope · Standard",
+       "comparison_scope": "geographic",
+       "service_tier": "standard",
+       "pricing_checked_at": "2026-12-17",
+       "endpoint": "US (Virginia) · US scope",
+       "id": "variant-1",
+       "model_match": "confirmed"
+      },
+      {
+       "in": 1.837,
+       "out": 9.611,
+       "label": "Chinese mainland (Beijing) · Standard",
+       "comparison_scope": "geographic",
+       "service_tier": "standard",
+       "pricing_checked_at": "2026-12-17",
+       "endpoint": "Chinese mainland (Beijing)",
+       "cache_read": 0.184,
+       "id": "variant-2",
+       "model_match": "confirmed"
+      },
+      {
+       "in": 4,
+       "out": 20,
+       "label": "International (Singapore) · Fast",
+       "comparison_scope": "global",
+       "service_tier": "priority",
+       "pricing_checked_at": "2026-12-17",
+       "endpoint": "International (Singapore)",
+       "tier_label": "Fast",
+       "cache_read": 0.2,
+       "id": "variant-3",
+       "model_match": "confirmed"
+      },
+      {
+       "in": 3.674,
+       "out": 19.222,
+       "label": "Chinese mainland (Beijing) · Fast",
+       "comparison_scope": "geographic",
+       "service_tier": "priority",
+       "pricing_checked_at": "2026-12-17",
+       "endpoint": "Chinese mainland (Beijing)",
+       "tier_label": "Fast",
+       "cache_read": 0.184,
+       "id": "variant-4",
+       "model_match": "confirmed"
+      }
+     ],
+     "endpoints": {
+      "checked_at": "2026-12-17",
+      "src": [
+       "ali_ali_pricing",
+       "ali_ali_regions",
+       "ali_ali_prime"
+      ],
+      "regions": [
+       [
+        "Americas",
+        "global",
+        "Global",
+        "US (Virginia)"
+       ],
+       [
+        "Americas",
+        "geo",
+        "US",
+        "US (Virginia): inference stays in the US"
+       ],
+       [
+        "Europe",
+        "global",
+        "Global",
+        "Germany (Frankfurt)"
+       ],
+       [
+        "APAC",
+        "global",
+        "International",
+        "Singapore"
+       ],
+       [
+        "APAC",
+        "global",
+        "Global",
+        "Singapore, Hong Kong, Tokyo"
+       ],
+       [
+        "APAC",
+        "geo",
+        "Chinese mainland",
+        "Beijing"
+       ]
+      ],
+      "hk": [
+       "routed",
+       "Hong Kong endpoint (cn-hongkong), Global scope only: data stays in Hong Kong, inference may run in any region"
+      ],
+      "tw": [
+       "none",
+       "No Taiwan region"
+      ],
+      "notes": [
+       [
+        "Pricing",
+        "Global scope (Frankfurt, Hong Kong, Tokyo, Virginia and Beijing) costs $1.837/$9.611 per million input/output tokens; Singapore International and Virginia United States scopes cost $2/$10. No free quota."
+       ],
+       [
+        "Caching",
+        "The pricing rows print 'Cache hit input: $0.184' for the Global scope and Beijing and $0.2 for Singapore International, the 10% hit price of Alibaba's explicit Context Cache (5 minutes, 1 hour optional for this model). The cache guide lists the model for explicit and implicit caching in those scopes; it does not list it for Virginia's United States scope, although that pricing row also prints $0.2, so no cache price is shown there. Creating an explicit cache typically bills 125% of input and implicit hits typically 20%; neither is a published price for this model, so none is recorded."
+       ],
+       [
+        "Fast mode",
+        "Fast mode (Prime) uses model ID kimi-k3.1-pro-prime at 1.5-2x TPS: $4/$20 in Singapore and $3.674/$19.222 in Beijing (Prime page, with the same printed cache-hit prices)."
+       ]
+      ],
+      "ids": [
+       "kimi-k3.1-pro (model ID)",
+       "kimi-k3.1-pro-prime (Fast mode / Prime)"
+      ],
+      "cache_write": "not-listed"
+     }
     }
    }
   },
@@ -28342,13 +28510,67 @@
      "regions_from_card": true
     },
     "azure_foundry": {
-     "status": "unavailable",
+     "status": "unverified",
+     "available": true,
      "src": "az_learn_regions",
-     "note": "Not yet in Azure's sold-directly model list or its retail price meters (checked 13 Dec 2026).",
+     "note": "Listed in Azure's Models Sold Directly region availability for Global Standard and Data Zone Standard (version 2026-12-11); the Retail Prices API publishes no meter for it.",
+     "model_id": "gpt-6.3-astra",
+     "model_id_source": "az_learn_regions",
+     "model_id_checked_at": "2026-12-17",
      "pricing_checked_at": null,
-     "availability_checked_at": "2026-12-13",
-     "model_id": null,
-     "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability"
+     "availability_checked_at": "2026-12-17",
+     "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability",
+     "endpoints": {
+      "checked_at": "2026-12-17",
+      "src": [
+       "az_learn_regions"
+      ],
+      "regions": [
+       [
+        "Global",
+        "global",
+        "Global Standard",
+        "Americas, Europe, APAC, South Africa North and UAE North as listed in the catalog (e.g. East US, East US 2, West Europe, Japan East); North Europe is not listed"
+       ],
+       [
+        "Americas",
+        "geo",
+        "Data Zone US",
+        "Central US, East US, East US 2, North Central US, South Central US, West US, West US 3"
+       ],
+       [
+        "Europe",
+        "geo",
+        "Data Zone EU",
+        "France Central, Germany West Central, Italy North, Norway East, Poland Central, Spain Central, Sweden Central, Switzerland North, West Europe"
+       ],
+       [
+        "APAC",
+        "geo",
+        "Data Zone APAC",
+        "Australia East, Japan East, Korea Central, Southeast Asia (Singapore), South India"
+       ]
+      ],
+      "hk": [
+       "none",
+       "No Hong Kong (East Asia) deployment; nearest is Southeast Asia (Singapore)"
+      ],
+      "tw": [
+       "none",
+       "No Azure region in Taiwan"
+      ],
+      "notes": [
+       [
+        "Availability",
+        "Listed on 17 Dec 2026 for Global Standard and Data Zone Standard; no Provisioned Managed, Flex or Batch row. No price is published, so no Data Zone premium is shown."
+       ]
+      ],
+      "ids": [
+       "gpt-6.3-astra (model; version 2026-12-11)",
+       "Deployment types: Global Standard, Data Zone Standard"
+      ],
+      "cache_write": "not-listed"
+     }
     },
     "gcloud": {
      "status": "unavailable",
@@ -29740,13 +29962,57 @@
      ]
     },
     "azure_foundry": {
-     "status": "unavailable",
+     "in": 1.4,
+     "out": 4.4,
+     "cache_read": 0.14,
      "src": "azure",
-     "note": "Not in the Azure Foundry catalog, its Fireworks catalog or the retail prices.",
-     "pricing_checked_at": null,
-     "availability_checked_at": "2026-12-07",
+     "tier": "Global Standard · Baseten-hosted",
      "model_id": null,
-     "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability"
+     "note": null,
+     "status": "priced",
+     "pricing_checked_at": "2026-12-17",
+     "availability_checked_at": "2026-12-17",
+     "comparison_scope": "global",
+     "service_tier": "standard",
+     "model_match": "confirmed",
+     "url": "https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20%27Foundry%20Models%27",
+     "endpoint": "Global Standard",
+     "endpoints": {
+      "checked_at": "2026-12-17",
+      "src": [
+       "az_retail"
+      ],
+      "regions": [
+       [
+        "Global",
+        "global",
+        "Global Standard",
+        "Global Standard meter in the Retail Prices API (US East is its primary region); no Azure catalog page lists the Baseten-hosted deployment"
+       ]
+      ],
+      "hk": [
+       "unknown",
+       "No Azure catalog page describes the Baseten-hosted deployment or its processing location"
+      ],
+      "tw": [
+       "none",
+       "No Azure region in Taiwan"
+      ],
+      "notes": [
+       [
+        "Billing",
+        "17 Dec 2026: the Retail Prices API lists Baseten-hosted meters ('GLM 5.4 Inp|Opt|cd Inp glbl', Azure Baseten Models, effective 1 Dec 2026) at Z.ai's list price: $1.40 / $4.40 / $0.14 cached. No Data Zone or Fireworks-hosted meter is listed."
+       ],
+       [
+        "Residency",
+        "The Baseten-hosted deployment location is not documented."
+       ]
+      ],
+      "ids": [
+       "Meters: 'GLM 5.4 Inp|Opt|cd Inp glbl' (Azure Baseten Models)"
+      ],
+      "cache_write": "not-listed"
+     }
     },
     "fireworks": {
      "status": "unavailable",

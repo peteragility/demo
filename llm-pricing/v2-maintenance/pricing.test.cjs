@@ -505,7 +505,10 @@ test('Bedrock GPT-5.6 Sol, GPT-6.3 Astra and the Gemini API Argon retirement fol
   }
   assert.equal(astra.platforms.databricks.status, 'unverified');
   assert.equal(astra.platforms.databricks.available, true);
-  assert.equal(astra.platforms.azure_foundry.status, 'unavailable');
+  // Azure's sold-directly region table listed GPT-6.3 Astra for Global Standard and Data Zone Standard on 17 Dec 2026, with no price meter.
+  assert.equal(astra.platforms.azure_foundry.status, 'unverified');
+  assert.equal(astra.platforms.azure_foundry.available, true);
+  assert.equal(astra.platforms.azure_foundry.pricing_checked_at, null);
   const argon = published.models['google/gemini-4-argon'].platforms;
   assert.equal(M.status(argon.official, '2026-12-14'), 'priced');
   assert.equal(M.status(argon.official, '2026-12-15'), 'retired');
@@ -548,9 +551,15 @@ test('GLM 5.4 uses its own published Z.ai, Bedrock and Alibaba rates', () => {
   }
   assert.equal(bedrock.variants.length, 4);
   assert.equal(bedrock.variants.some(v => v.service_tier === 'batch'), false);
-  for (const platform of ['azure_foundry', 'fireworks', 'gcloud']) {
+  // Azure's Retail Prices API listed Baseten-hosted GLM 5.4 meters on 17 Dec 2026 at Z.ai's list price, Global Standard only.
+  for (const platform of ['fireworks', 'gcloud']) {
     assert.equal(model.platforms[platform].status, 'unavailable', platform);
   }
+  const azure = model.platforms.azure_foundry;
+  assert.equal(azure.status, 'priced');
+  close(azure.in, 1.4); close(azure.out, 4.4); close(azure.cache_read, 0.14);
+  assert.equal(azure.variants, undefined, 'no Data Zone or Fireworks-hosted GLM 5.4 meter is published on Azure');
+  assert.equal(azure.model_id, null, 'no model ID is documented for the Baseten-hosted deployment');
   // Added 12 Dec 2026 from Alibaba's own table and cache guide: below the Z.ai / Bedrock list price, so it is the row's cheapest standard offer.
   const ali = M.resolveOffer(model.platforms.alicloud, {asOf: '2026-12-12'});
   close(ali.in, 1.131); close(ali.out, 3.957); close(ali.cache_read, 0.28275);
@@ -688,4 +697,46 @@ test('DeepSeek API 1214 checkpoint and MiniMax M3 legacy listing follow their so
   assert.match(mm.note, /Legacy Models/);
   close(mm.in, 0.3); close(mm.out, 1.2); close(mm.cache_read, 0.06);
   close(mm.variants.find(v => v.service_tier === 'priority').in, 0.45);
+});
+
+test('Kimi K3.1 Pro on Alibaba, Azure Baseten-hosted meters, the Azure rows for GPT-6.3 Astra and GPT-6 Luna, and Argon follow their sources (issue #88)', () => {
+  // Alibaba Model Studio's pricing table, 17 Dec 2026: kimi-k3.1-pro per million input / output tokens.
+  const ali = published.models['moonshot/kimi-k3.1-pro'].platforms.alicloud;
+  close(ali.in, 1.837); close(ali.out, 9.611); close(ali.cache_read, 0.184);
+  const byEndpoint = label => ali.variants.find(v => v.label === label);
+  const singapore = byEndpoint('International (Singapore) · Standard');
+  close(singapore.in, 2); close(singapore.out, 10); close(singapore.cache_read, 0.2);
+  const us = byEndpoint('US (Virginia) · US scope · Standard');
+  close(us.in, 2); close(us.out, 10);
+  assert.equal(us.cache_read, undefined, "the cache guide does not list the model for Virginia's United States scope");
+  assert.equal(us.comparison_scope, 'geographic');
+  const beijing = byEndpoint('Chinese mainland (Beijing) · Standard');
+  close(beijing.in, 1.837); close(beijing.out, 9.611);
+  const fast = byEndpoint('International (Singapore) · Fast');
+  close(fast.in, 4); close(fast.out, 20); assert.equal(fast.service_tier, 'priority');
+  close(byEndpoint('Chinese mainland (Beijing) · Fast').in, 3.674);
+  assert.equal(ali.endpoints.cache_write, 'not-listed', 'no model-specific cache-write price is published');
+  assert.ok(ali.variants.every(v => v.model_match === 'confirmed'));
+  // Azure's region table lists GPT-6.3 Astra for two deployment types and publishes no price for either.
+  const astra = published.models['openai/gpt-6.3-astra'].platforms.azure_foundry;
+  assert.deepEqual(astra.endpoints.regions.map(r => r[2]).slice(1), ['Data Zone US', 'Data Zone EU', 'Data Zone APAC']);
+  assert.ok(astra.variants === undefined || astra.variants.length === 0, 'no Azure price is inferred for GPT-6.3 Astra');
+  // Azure's Retail Prices API listed a Baseten-hosted Kimi K3.1 Pro meter at Moonshot's list price, beside the Fireworks-hosted rates.
+  const azureKimi = published.models['moonshot/kimi-k3.1-pro'].platforms.azure_foundry;
+  const baseten = azureKimi.variants.find(v => v.label === 'Global Standard · Baseten-hosted');
+  close(baseten.in, 2); close(baseten.out, 10); close(baseten.cache_read, 0.2);
+  close(azureKimi.in, 2.5); close(azureKimi.out, 12.5);
+  close(azureKimi.variants.find(v => v.endpoint === 'Data Zone US').in, 3);
+  assert.ok(!azureKimi.variants.some(v => v.label.includes('Baseten') && v.endpoint === 'Data Zone US'), 'no Data Zone meter is published for the Baseten-hosted model');
+  // GPT-6 Luna's APAC Data Zone is listed without a published Data Zone price; its priced tiers are unchanged.
+  const luna = published.models['openai/gpt-6-luna'].platforms.azure_foundry;
+  const apac = luna.endpoints.regions.find(r => r[2] === 'Data Zone APAC');
+  assert.match(apac[3], /no Data Zone price is published/);
+  assert.deepEqual(luna.variants.map(v => v.endpoint), ['Data Zone US', 'Data Zone EU']);
+  close(M.resolveOffer(luna, {asOf: '2026-12-17'}).in, 0.1);
+  // The Gemini API publishes no Argon price any more; its last list rates still retire on 15 Dec 2026.
+  const argon = published.models['google/gemini-4-argon'].platforms.official;
+  assert.match(argon.endpoints.notes.find(([kind]) => kind === 'Deprecation')[1], /new projects cannot call gemini-4-argon/);
+  assert.equal(argon.pricing_checked_at, '2026-10-14');
+  assert.equal(M.status(argon, '2026-12-17'), 'retired');
 });
