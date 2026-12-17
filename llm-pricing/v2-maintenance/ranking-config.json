@@ -61,6 +61,7 @@
     "qwen/qwen3.7-plus": "^qwen ?3[. ]7 plus\\b",
     "qwen/qwen3.8-27b": "^qwen ?3[. ]8 27b\\b",
     "minimax/minimax-m3": "^minimax m3\\b(?![.\\d])",
+    "minimax/minimax-m4": "^minimax m4\\b(?![.\\d])(?! highspeed)",
     "mistral/mistral-medium-3.5": "^mistral medium 3[. ]5\\b",
     "mistral/mistral-large-4": "^mistral large 4(?![\\d.])",
     "qwen/qwen3.8-flash": "^qwen ?3[. ]8 flash(?: next)?(?![\\w.])",

@@ -740,3 +740,28 @@ test('Kimi K3.1 Pro on Alibaba, Azure Baseten-hosted meters, the Azure rows for 
   assert.equal(argon.pricing_checked_at, '2026-10-14');
   assert.equal(M.status(argon, '2026-12-17'), 'retired');
 });
+
+test('MiniMax M4 uses its own published MiniMax API and Fireworks rates (issue #88)', () => {
+  // MiniMax's pricing page and model guide, 17 Dec 2026: $0.80 / $3.10 / $0.05 cached; Highspeed $1.60 / $6.20 / $0.10.
+  // Fireworks serverless pricing and model page, 17 Dec 2026: the same Standard rates; Priority $1.20 / $0.075 / $4.65.
+  const model = published.models['minimax/minimax-m4'];
+  assert.ok(model, 'arena top-50 model must have its own offers');
+  assert.equal(model.ctx, '1M');
+  const maker = M.resolveOffer(model.platforms.official, {asOf: '2026-12-17'});
+  close(maker.in, 0.8); close(maker.out, 3.1); close(maker.cache_read, 0.05);
+  assert.equal(model.platforms.official.model_id, 'MiniMax-M4');
+  const highspeed = model.platforms.official.variants.find(v => v.label === 'MiniMax API · Highspeed');
+  close(highspeed.in, 1.6); close(highspeed.out, 6.2); close(highspeed.cache_read, 0.1);
+  assert.equal(highspeed.service_tier, 'priority');
+  assert.equal(model.platforms.official.endpoints.cache_write, 'not-listed', 'no cache-write price is published for M4');
+  const fw = M.resolveOffer(model.platforms.fireworks, {asOf: '2026-12-17'});
+  close(fw.in, 0.8); close(fw.out, 3.1); close(fw.cache_read, 0.05);
+  assert.equal(model.platforms.fireworks.model_id, 'accounts/fireworks/models/minimax-m4');
+  const priority = model.platforms.fireworks.variants.find(v => v.label === 'Serverless · Priority');
+  close(priority.in, 1.2); close(priority.out, 4.65); close(priority.cache_read, 0.075);
+  assert.ok(!model.platforms.fireworks.variants.some(v => v.service_tier === 'batch'), 'Fireworks lists no batch price for M4');
+  for (const platform of ['databricks', 'azure_foundry', 'bedrock', 'gcloud', 'alicloud']) {
+    assert.equal(model.platforms[platform].status, 'unavailable', platform);
+    assert.equal(model.platforms[platform].availability_checked_at, '2026-12-17', platform + ' was checked on the day of the review');
+  }
+});

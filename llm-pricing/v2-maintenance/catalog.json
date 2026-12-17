@@ -1442,6 +1442,12 @@
     ]
    },
    {
+    "text": "MiniMax M4 is not on Databricks: the MiniMax API and Fireworks serverless list $0.80 / $3.10 with $0.05 cached input; Highspeed and Priority cost $1.60 / $6.20 and $1.20 / $4.65.",
+    "models": [
+     "minimax/minimax-m4"
+    ]
+   },
+   {
     "text": "Qwen3.8 27B is not on Databricks; Alibaba Model Studio sells it at $0.50 / $3.",
     "models": [
      "qwen/qwen3.8-27b"
@@ -1592,6 +1598,7 @@
   ]
  },
  "changes": [
+  "2026-12-17: MiniMax M4 (arena #14) added from its own sources: the MiniMax API lists $0.80 / $3.10 with $0.05 cached input and MiniMax-M4-Highspeed at $1.60 / $6.20 / $0.10; Fireworks serverless lists the same Standard rates with Priority at $1.20 / $4.65 / $0.075. Databricks, Azure, Bedrock, Vertex and Alibaba do not list it. Fireworks named the model on 17 Dec 2026; the item came with issue #88.",
   "2026-12-17: Kimi K3.1 Pro is priced on Alibaba Model Studio at its own published rates: Global scope $1.837 / $9.611 (Frankfurt, Hong Kong, Tokyo, Virginia and Beijing) and Singapore International / Virginia United States $2 / $10, with the rows' printed cache-hit input of $0.184 / $0.2. Fast mode (kimi-k3.1-pro-prime) costs $4 / $20 in Singapore and $3.674 / $19.222 in Beijing. The card had said Alibaba does not sell it since 5 Nov; Alibaba's table already carried most of these rows in the reviewed source baseline of 6 Nov and added the Singapore Global row now. Azure's Retail Prices API now lists Baseten-hosted meters for GLM 5.4 ($1.40 / $4.40 / $0.14 cached, its first Azure offer) and for Kimi K3.1 Pro ($2 / $10 / $0.20, against $2.50 / $12.50 / $0.25 for the Fireworks-hosted meter), both Global Standard only with no Data Zone meter. Azure lists GPT-6.3 Astra for Global Standard and Data Zone Standard with no published price, and its region table adds the APAC Data Zone for GPT-6 Luna, for which no Data Zone price is published. The Gemini API's Gemini 4 Argon page no longer publishes prices: requests from existing projects route to Gemini 4 Carbon and new projects cannot call the model. Vertex's 'Cached Input:' label, Alibaba's 'United States' scope label for GLM 5.2 in Virginia and the Gemini Live and HappyWan lines are wording changes at unchanged tracked prices.",
   "2026-12-16: DeepSeek V4.1 Flash's 1214 checkpoint is now listed by Alibaba Model Studio (six scopes at the 1017 rates), Databricks (endpoint databricks-deepseek-v4-1-flash-1214, pay-per-token in us-west-2, no DBU rate published yet) and Fireworks (Standard $0.15 / $0.60, half the 1017 rates; US-only and Ultra-fast (Preview) rows). Arena ranks DeepSeek-V4.1-Flash-20261017, so the 1214 offers are a newer checkpoint: each platform's note records the published facts and no compared price or tier changes. The Gemini API's Gemini 4 Argon deprecation took effect on 15 Dec 2026 (requests route to Gemini 4 Carbon, whose rates match Argon's list rates); the pricing page dropped Argon's Contributor table. Vertex's new 'No premium … flat up to 256K tokens' footnote belongs to Gemini Decision 2 (Preview), and the Gemini API caching lines that changed are Flash introductory prices already recorded or Robotics ER 2 rows, so no other offer changes.",
   "2026-12-15: DeepSeek's API now serves deepseek-flash with DeepSeek-V4.1-Flash-1214 (1017 before); prices are unchanged and the DeepSeek card records the new checkpoint. MiniMax's pricing page lists MiniMax-M3 under Legacy Models with its Standard and Priority rates unchanged. Alibaba removed the discontinued decision-model-preview rows; OpenAI split its speech and transcription table, adding an audio-input price for the transcribe models, and reworded its fine-tuning notice. None of those models is listed here. Bedrock's Claude Sonnet 5.5 card adds in-region inference in London (eu-west-2), applied from the model card (issue #84).",
@@ -23531,6 +23538,202 @@
      "pricing_checked_at": null,
      "availability_checked_at": "2026-10-03",
      "model_id": null,
+     "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
+    }
+   }
+  },
+  "minimax/minimax-m4": {
+   "name": "MiniMax M4",
+   "short": "MiniMax M4",
+   "maker": "MiniMax",
+   "group": "oss",
+   "oss": true,
+   "badges": [
+    "Added"
+   ],
+   "ctx": "1M",
+   "about": "2.74T MoE · 66B active · multimodal",
+   "platforms": {
+    "official": {
+     "in": 0.8,
+     "out": 3.1,
+     "cache_read": 0.05,
+     "src": "minimax",
+     "tier": "MiniMax API · Standard",
+     "model_id": "MiniMax-M4",
+     "note": null,
+     "status": "priced",
+     "pricing_checked_at": "2026-12-17",
+     "availability_checked_at": "2026-12-17",
+     "comparison_scope": "global",
+     "service_tier": "standard",
+     "model_match": "confirmed",
+     "model_id_checked_at": "2026-12-17",
+     "url": "https://platform.minimax.io/docs/pricing/overview",
+     "endpoint": "MiniMax API",
+     "variants": [
+      {
+       "in": 1.6,
+       "out": 6.2,
+       "cache_read": 0.1,
+       "label": "MiniMax API · Highspeed",
+       "comparison_scope": "global",
+       "service_tier": "priority",
+       "pricing_checked_at": "2026-12-17",
+       "endpoint": "MiniMax API",
+       "model_match": "confirmed"
+      }
+     ],
+     "endpoints": {
+      "checked_at": "2026-12-17",
+      "src": [
+       "api_other_minimax_pricing",
+       "minimax"
+      ],
+      "regions": [
+       [
+        "Global",
+        "unknown",
+        "MiniMax API",
+        "Processing location for MiniMax-M4 is not reviewed"
+       ]
+      ],
+      "hk": [
+       "unknown",
+       "Processing location for MiniMax-M4 is not reviewed"
+      ],
+      "tw": [
+       "unknown",
+       "Processing location for MiniMax-M4 is not reviewed"
+      ],
+      "notes": [
+       [
+        "Pricing",
+        "Published rates are $0.80 / $3.10 / $0.05 per million input / output / prompt-caching-read tokens. MiniMax-M4-Highspeed gives about 2–3x output speed at the same performance, pay-as-you-go only, at $1.60 / $6.20 / $0.10. No cache-write price is published for M4."
+       ],
+       [
+        "Model",
+        "MiniMax's model guide lists a 1,000,000-token context window, thinking on by default, and describes M4 as a 2.74T natively multimodal open-weight flagship; it says model weights are to follow."
+       ]
+      ],
+      "ids": [
+       "MiniMax-M4 (model ID)",
+       "MiniMax-M4-Highspeed (high-speed version)"
+      ],
+      "cache_write": "not-listed"
+     }
+    },
+    "fireworks": {
+     "in": 0.8,
+     "out": 3.1,
+     "cache_read": 0.05,
+     "src": "fireworks",
+     "tier": "Serverless Standard",
+     "model_id": "accounts/fireworks/models/minimax-m4",
+     "note": null,
+     "status": "priced",
+     "pricing_checked_at": "2026-12-17",
+     "availability_checked_at": "2026-12-17",
+     "comparison_scope": "global",
+     "service_tier": "standard",
+     "model_match": "confirmed",
+     "model_id_checked_at": "2026-12-17",
+     "url": "https://docs.fireworks.ai/serverless/pricing",
+     "endpoint": "Serverless",
+     "variants": [
+      {
+       "in": 1.2,
+       "out": 4.65,
+       "cache_read": 0.075,
+       "label": "Serverless · Priority",
+       "comparison_scope": "unverified",
+       "service_tier": "priority",
+       "pricing_checked_at": "2026-12-17",
+       "endpoint": "Serverless",
+       "model_match": "confirmed"
+      }
+     ],
+     "endpoints": {
+      "checked_at": "2026-12-17",
+      "src": [
+       "fw_fw_pricing",
+       "fireworks_models"
+      ],
+      "regions": [
+       [
+        "Global",
+        "unknown",
+        "Serverless",
+        "Serverless endpoint; the processing location for this model is not documented"
+       ]
+      ],
+      "hk": [
+       "unknown",
+       "No Hong Kong deployment is documented for this model on Fireworks"
+      ],
+      "tw": [
+       "unknown",
+       "No Taiwan deployment is documented for this model on Fireworks"
+      ],
+      "notes": [
+       [
+        "Pricing",
+        "Priority costs +50% ($1.20 / $4.65, cached input $0.075). The table's Spot column is not offered for M4 and no batch price is listed."
+       ],
+       [
+        "Model",
+        "Fireworks' model page lists serverless support, a 1040k-token context length, function calling and image input, and dates the listing 16 Dec 2026."
+       ]
+      ],
+      "ids": [
+       "accounts/fireworks/models/minimax-m4 (serverless)"
+      ],
+      "cache_write": "not-listed"
+     }
+    },
+    "databricks": {
+     "status": "unavailable",
+     "pricing_checked_at": null,
+     "availability_checked_at": "2026-12-17",
+     "model_id": null,
+     "src": "dbx_models",
+     "note": "Not in the Databricks supported-models catalog.",
+     "url": "https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models"
+    },
+    "azure_foundry": {
+     "status": "unavailable",
+     "pricing_checked_at": null,
+     "availability_checked_at": "2026-12-17",
+     "model_id": null,
+     "src": "az_learn_regions",
+     "note": "Not in Azure's sold-directly model list, the Fireworks on Foundry model catalog or the retail price meters.",
+     "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability"
+    },
+    "bedrock": {
+     "status": "unavailable",
+     "pricing_checked_at": null,
+     "availability_checked_at": "2026-12-17",
+     "model_id": null,
+     "src": "aws",
+     "note": "Bedrock's price feed lists MiniMax M2, M2.1 and M2.5, not M4.",
+     "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json"
+    },
+    "gcloud": {
+     "status": "unavailable",
+     "pricing_checked_at": null,
+     "availability_checked_at": "2026-12-17",
+     "model_id": null,
+     "src": "vertex",
+     "note": "Vertex MaaS lists MiniMax-M2, not M4.",
+     "url": "https://cloud.google.com/model-garden/partner-models/pricing"
+    },
+    "alicloud": {
+     "status": "unavailable",
+     "pricing_checked_at": null,
+     "availability_checked_at": "2026-12-17",
+     "model_id": null,
+     "src": "ali",
+     "note": "Model Studio lists MiniMax-M2.5 (Beijing), not M4.",
      "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
     }
    }
