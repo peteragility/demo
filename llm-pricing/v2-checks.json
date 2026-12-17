@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "checked_at": "2026-12-17",
- "sources_checked": 127,
+ "sources_checked": 129,
  "sources_failed": [],
  "sources_read": {
   "dbx-models": "2026-12-17",
@@ -24,6 +24,7 @@
   "fireworks-v4pro": "2026-12-17",
   "fireworks-v4flash": "2026-12-17",
   "fireworks-kimi27": "2026-12-17",
+  "fireworks-minimax-m4": "2026-12-17",
   "xai-grok47": "2026-12-17",
   "xai-grok46": "2026-12-17",
   "aws-grok47": "2026-12-17",
@@ -41,6 +42,7 @@
   "alibaba-regions": "2026-12-17",
   "azure-partners": "2026-12-17",
   "minimax-pricing": "2026-12-17",
+  "minimax-textgen": "2026-12-17",
   "mistral-card": "2026-12-17",
   "ali-ali-batch": "2026-12-17",
   "ali-ali-prime": "2026-12-17",
@@ -860,6 +862,24 @@
    "verified": "2026-12-17"
   },
   "minimax/minimax-m3|official": {
+   "verified": "2026-12-17"
+  },
+  "minimax/minimax-m4|alicloud": {
+   "verified": "2026-12-17"
+  },
+  "minimax/minimax-m4|azure_foundry": {
+   "verified": "2026-12-17"
+  },
+  "minimax/minimax-m4|bedrock": {
+   "verified": "2026-12-17"
+  },
+  "minimax/minimax-m4|databricks": {
+   "verified": "2026-12-17"
+  },
+  "minimax/minimax-m4|fireworks": {
+   "verified": "2026-12-17"
+  },
+  "minimax/minimax-m4|official": {
    "verified": "2026-12-17"
   },
   "mistral/mistral-large-4|alicloud": {
