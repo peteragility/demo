@@ -1,23 +1,97 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-17",
+  "checkedAt": "2026-12-18",
   "pages": {
     "databricks-sizing/": {
-      "checkedAt": "2026-12-17",
-      "lastSuccess": "2026-12-17",
+      "checkedAt": "2026-12-18",
+      "lastSuccess": "2026-12-18",
       "errors": 0,
       "review": 0,
       "sources": 4,
       "status": "ok"
     },
     "sandbox-compare/": {
-      "checkedAt": "2026-12-17",
-      "lastSuccess": "2026-12-17",
+      "checkedAt": "2026-12-18",
+      "lastSuccess": "2026-12-18",
       "errors": 0,
-      "review": 0,
+      "review": 2,
       "sources": 10,
-      "status": "ok"
+      "status": "review"
     }
   },
-  "findings": []
+  "findings": [
+    {
+      "id": "sandbox-docker",
+      "url": "https://docs.docker.com/ai/sandboxes/security/isolation/",
+      "page": "sandbox-compare/",
+      "error": null,
+      "changes": [
+        "Removed record: 1ab32888243476761e4318bf077cb04832b03f8e9d241abfe7e7825721a6bbe5",
+        "Removed record: 371291df1d209d30961b0fa2518f0b60d70569bb9f8896136e7d5d41a14215ee",
+        "Removed record: 39b536081e2de8f2e6ad8cea50eb948a0af7c765f3b15ae896d59fd924e3cd27",
+        "Removed record: 3cee5e96756dfa07af68dcf3929ec98ff39703baaabbe4ab4d26fe431cae3d04",
+        "Removed record: 43d80b266224b3f26a644ee23352d02cd854ccc5502b80dc00360a8e05d94353",
+        "Removed record: 545517b27829171d24a3ed7582ad9a4042a2efb252754df2aac3a0b5b5543e8e",
+        "Removed record: 5cc64c13551f71ccbd5ca57ff698f090f66152841fa5f7c8d657293b11cbddd1",
+        "Removed record: 5ecdbce23a3229e741079b9584b3ee69423165abb07999cdd29a8b6bc1092af6",
+        "Removed record: 603ff4ffc5a04d2a336cade5f3f26f2960ddfc47ab6babd22aade2a9228b9b19",
+        "Removed record: 635d5b9b2169a88f39db089bbc4a32b795c8cbf0934febd96d83f4241dd8df14",
+        "Removed record: 6401e00c1c5f9dd74aff572f15ab125d18da518e2359c05af56b767a506d4424",
+        "Removed record: 736f1a11840f31a4f8d9fe063093dc6c16fe9010ca150d99b35916cd2d5d62bc",
+        "Removed record: 952af2236a1709c95605d62038080a371befb866d897df4b98092d1f90720250",
+        "Removed record: 9aaf35b559d501c67f9d5c5a5a092af84422d1fadda95a9866c8ca86188c7ec5",
+        "Removed record: ab99726dfd61100ad313d4e5783f922098522ac6c929459370e324eb33cc437c",
+        "Removed record: b4f2c0d86b126597d22c546c67d4817ba5a6e12c8e91b1700c0f98085bd65aa9",
+        "Removed record: be517c8347363d9fe5fd39c9c80b62db0457990e7b36bab51d5ab3a476ecf52f",
+        "Removed record: c4c31060569acc02c5ffd9cffb52e7f537d9703e94d2e217f0526594133704f2",
+        "Removed record: c9caecadc6fd73cf68ef89da7224e8c5df634796179512a47f5747eafeb7b507",
+        "Removed record: cc2cbe9dd23dfd1badf5796b8fc8f19d43870780fafd100a2df9a091d2162ae8",
+        "Removed record: d6d91f05e85059d9afeba5729dcec194113ce0d52df77ce2200a27fc8ff939c8",
+        "Removed record: e5a0687af7ff70c2c721ff309f30ab05578fad0f94ddd054d68cee5273fd8755",
+        "Removed record: e5ac830abce14848ac475f9494e3ac6f402d1c93557504cbe25007c335ff6738",
+        "Removed record: edb31b96bf5ceadc3a8c0b5f465cccc9c417b0d7c1f1b733d4bcfdeb18643980",
+        "Removed record: ede4cc88e5207dba2f926638e37c3dbe7c5b2b7c61f33bda46fd2e344d971af0",
+        "Added record: 2bb3c4842a3e4ca710f8091b5530490214ea01ad111682f2693d67f6a631767d: [Default security posture](https://docs.docker.com/sandboxes/security/defaults/). To forward allowed traffic through a",
+        "Added record: 32ee526e9428c21f1b39a5661efd9660b058eb5f7c557deaf5b11ed1c5fd2f72: [Outbound network access](https://docs.docker.com/sandboxes/network-access/). Only the",
+        "Added record: 3e40cf189468a3cbf22e77537430ddc53bc4caf487b17f2417476e1125871707: [MCP gateway](https://docs.docker.com/sandboxes-cli/mcp-gateway/). Those servers run on the host, outside the",
+        "Added record: 4293a5a4ee5655028b26b705caa8ee9a812b3968ebb6bdcaa9e2722f2a768e23: [Configure an upstream proxy](https://docs.docker.com/sandboxes-cli/configuration/upstream-proxy/).",
+        "Added record: 4a0da6727784a5ffea3fef7ea673c73d86b7da721a8b842ae137711f51cdf4c9",
+        "Added record: 4aac807435845dfd02067a7d7363ab7443a74d7e6688a77129601a10d60504e1",
+        "Added record: 4dc30bf9832b4900946c724b37715d199e4dedbe6a4b7d7be0b53784842d1a86",
+        "Added record: 5460d2fb8a23ba136ed403c1c6633846a837a4fb7e5e370c8e038929573e7e20",
+        "Added record: 6ab950051952214f52b0e8a4682dd71dac64bb7b8ccf00d993b3feda3af254e6",
+        "Added record: 6db12e353e7205fd6325e5cd94c0fe706b8ba4a16e429eedc91e08bd1f719f59",
+        "Added record: 7087ca5a17016c9ece800c360f8386378c2a3f5d61c73fc7b3e07d46b8b135dd",
+        "Added record: 7933bee34da149f8f858b2609244ef8f88cc3657d0b4563eff55cbccbf089dfd",
+        "Added record: 7d591f265f3c3dd61ec39e9dc406a7cce8f30d3f0850ff12bbda07619788e92f",
+        "Added record: 819d1a078ef6e6a89dd3f13a1b2db2cc4554a3984ad2643b4d06ae50cc8755d1",
+        "Added record: 855836cbf95bc232c6930e027ebe9819009ab7df5f1edad7b04ae86ac5d1fe51",
+        "Added record: 8f301bee70c995d0209420889d41b92f7ca2c8928da03ca3b1adc2a1e8ca6395",
+        "Added record: 8f71c5e5fc5e51817bae4e84b04f4f2ea3168c1dbe9005b90e29296ce06e4f54",
+        "Added record: 970f0946be722ab663fe5755d9869e76c639ed25aecfa7b7cb456f54901df2e5",
+        "Added record: a5757e1d5e519a086dc7cc8be1961c889b80b169391161a9dbb9bf7b57028ebb",
+        "Added record: bdc9ba0dfcadac956cc933109dba4e9f298b8426d303cf4fb2562f677e2d9b21",
+        "Added record: bf5c7399b9ca23135a684f958101ec808aebbdb9b64f95aa008cc33dc9928934",
+        "Added record: d5a3c1a732ff3600debc9ec5a5fb43c9747e26f21d11bd393d4c1560b8e1f687",
+        "Added record: df73244e2076ca2389d97d92d3beac9c8090e3e478e74e20103521a9b669d592",
+        "Added record: e16c73349390e4e1e58a59b06a3019f8dc7e0a7029e8962419158bc62bd1cf8e"
+      ]
+    },
+    {
+      "id": "sandbox-strands",
+      "url": "https://raw.githubusercontent.com/strands-agents/box/main/docs/design/decisions.md",
+      "page": "sandbox-compare/",
+      "error": null,
+      "changes": [
+        "Added record: 11cb744342094e82a55500a209d156e9396426e6db7c9e78b5acc8d1d5729d1c: disk fill, or CPU consumption. On Linux, `[limits]` can cap processes and memory; see [one cgroup caps",
+        "Added record: 29a6b46e04bb1bbb56ea55f1f2e284dbd0af836ac6c0794fb2d6ae574df11b49: asks for one. systemd's `MemoryMax=` and Docker's `--memory` don't set a soft limit either, and",
+        "Added record: 60a5f928666ca482691fd785d830db6581cec038956f9d025817ad786639a058: launch, so the kernel ends that launch's tree with the trusted process. The deny floor also covers",
+        "Added record: 81f36bdbaf5db09b53434c6562eee8978e01213f48acb593f418575b6d09094c: Box keeps one check Podman doesn't: the workload's caps are compared with the limits it leaves, so",
+        "Added record: 8a1f0c1e706dab1f8d99ce9983a7be2834f64983e7191b69395d3a83a5accf40",
+        "Added record: 98e1f30eeded918a672e6b085e83847ad31e187575e90e9a313999a40450b5da",
+        "Added record: c8d40e1a32cb417d9de0617f0bd210dcb71904bb578f44a08111316c7eb228d5",
+        "Added record: c8f4d4ed51c428a4c7d33515f341563379bfc52dfb0700a0c8c6aa60e2977d87"
+      ]
+    }
+  ]
 }
