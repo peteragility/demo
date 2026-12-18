@@ -1232,6 +1232,20 @@ class SourceReviewTests(unittest.TestCase):
         issues = review.dbx_fact_issues(data, rows, dt.date(2026, 10, 6))
         self.assertIn("now priced in the DBU table: $2 / $10", issues["o/gpt-6.1-sol"][0])
 
+    def test_a_priced_fast_tier_is_still_checked_against_its_own_dbu_row(self):
+        # 18 Dec 2026: the pinned-row lookup briefly dropped the model names the Fast check needs.
+        rows = {"kimi k3.1 pro": {"label": "Kimi K3.1 Pro ⌖", "regional": True, "standard": {"": {"in": 2.0, "out": 10.0, "cache_read": 0.2}},
+                                  "priority": {"": {"in": 3.5, "out": 17.5, "cache_read": 0.35}}},
+                "kimi k3.1 pro fast": {"label": "Kimi K3.1 Pro Fast ⌖", "regional": True, "standard": {"": {"in": 4.0, "out": 20.0, "cache_read": 0.4}}}}
+        cell = {"status": "priced", "in": 2.0, "out": 10.0, "cache_read": 0.2, "variants": [
+            {"label": "Priority", "service_tier": "priority", "comparison_scope": "global", "in": 3.5, "out": 17.5, "cache_read": 0.35},
+            {"label": "Regional processing ⌖ +10%", "service_tier": "standard", "comparison_scope": "regional", "in": 2.2, "out": 11.0, "cache_read": 0.22},
+            {"label": "Fast endpoint", "tier_label": "Fast", "service_tier": "priority", "comparison_scope": "global", "in": 4.0, "out": 20.0, "cache_read": 0.4}]}
+        data = {"models": {"moonshot/kimi-k3.1-pro": {"name": "Kimi K3.1 Pro", "platforms": {"databricks": cell}}}}
+        self.assertEqual(review.dbx_fact_issues(data, rows, dt.date(2026, 12, 18)), {})
+        rows["kimi k3.1 pro fast"]["standard"][""]["in"] = 3.0
+        self.assertIn("Fast in: table $3, page $4", review.dbx_fact_issues(data, rows, dt.date(2026, 12, 18))["moonshot/kimi-k3.1-pro"][0])
+
     def test_a_dated_checkpoint_is_not_priced_from_its_predecessors_dbu_row(self):
         # Arena ranks DeepSeek V4.1 Flash 1214 at #17 since 15 Dec 2026; the card follows that endpoint, which
         # Databricks lists in us-west-2 without a DBU rate, while the table still prices 1017 and 1017 Fast.

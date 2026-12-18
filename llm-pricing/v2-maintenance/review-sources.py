@@ -554,8 +554,12 @@ def dbx_row(facts, key, model):
     if pinned:
         want = official.norm(pinned)
         return next((r for name, r in facts.items() if name == want or official.norm(r.get("label", "")) == want), None)
-    names = {official.compact(n) for n in (model.get("name"), model.get("short")) if n}
-    return next((r for name, r in facts.items() if official.compact(name) in names), None)
+    return next((r for name, r in facts.items() if official.compact(name) in dbx_model_names(model)), None)
+
+
+def dbx_model_names(model):
+    """The model's own loose names, for rows that hang off them (a Fast endpoint's own DBU row)."""
+    return {official.compact(n) for n in (model.get("name"), model.get("short")) if n}
 
 
 def dbx_rate(value):
@@ -628,7 +632,7 @@ def dbx_check(data, facts, today, complete=True):
         fast = [v for v in variants if v.get("tier_label") == "Fast"]
         if fast:
             # A Fast endpoint has its own DBU row ("DeepSeek V4.1 Flash (1017) Fast").
-            fast_row = next((r for name, r in facts.items() if official.compact(name) in {n + "fast" for n in names}), None)
+            fast_row = next((r for name, r in facts.items() if official.compact(name) in {n + "fast" for n in dbx_model_names(model)}), None)
             if not fast_row:
                 if complete:
                     found.append(("Fast tier on the page but not in the table", None))
