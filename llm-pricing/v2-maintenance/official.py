@@ -215,7 +215,8 @@ def bedrock_marks(html):
             for row in table["rows"][1:]:
                 code = row[0].split(" ")[0]
                 old = marks.get(code, ("no", "no", "no"))
-                yes = lambda v: v.strip().lower() in ("yes", "✓", "✔", "true", "supported")
+                # A cell holds the icon mark and, since the 18 Dec 2026 card layout, the word after it ("no No").
+                yes = lambda v: v.strip().lower().split()[-1:] in (["yes"], ["✓"], ["✔"], ["true"], ["supported"])
                 marks[code] = tuple("yes" if yes(a) or yes(b) else "no" for a, b in zip(old, (row[1:4] + ["no"] * 3)[:3]))
     return marks
 
