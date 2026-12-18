@@ -765,3 +765,41 @@ test('MiniMax M4 uses its own published MiniMax API and Fireworks rates (issue #
     assert.equal(model.platforms[platform].availability_checked_at, '2026-12-17', platform + ' was checked on the day of the review');
   }
 });
+
+test('MiniMax M4 US Hosting, wider Fast-endpoint regions and the DeepSeek 1214 notes follow their sources (issue #89)', () => {
+  // MiniMax's pricing page and model guide, 18 Dec 2026: US Hosting (by partners) runs M4 on api-us.minimax.io, pay-as-you-go only.
+  const m4 = published.models['minimax/minimax-m4'].platforms.official;
+  const usStandard = m4.variants.find(v => v.label === 'US Hosting (api-us.minimax.io) · Standard');
+  const usHighspeed = m4.variants.find(v => v.label === 'US Hosting (api-us.minimax.io) · Highspeed');
+  close(usStandard.in, 1.2); close(usStandard.out, 4.65); close(usStandard.cache_read, 0.075);
+  close(usHighspeed.in, 2.4); close(usHighspeed.out, 9.3); close(usHighspeed.cache_read, 0.15);
+  for (const v of [usStandard, usHighspeed]) {
+    assert.equal(v.comparison_scope, 'geographic', 'US Hosting is a US-only offer, not a global price');
+    assert.notEqual(v.endpoint, m4.endpoint, 'US Hosting is a separate endpoint, so it reads apart from the default offer');
+  }
+  assert.equal(usStandard.service_tier, 'standard'); assert.equal(usHighspeed.service_tier, 'priority');
+  const maker = M.resolveOffer(m4, {asOf: '2026-12-18'});
+  close(maker.in, 0.8); close(maker.out, 3.1); close(maker.cache_read, 0.05);
+  assert.ok(m4.endpoints.regions.some(r => r[1] === 'geo' && r[2] === 'US Hosting (api-us.minimax.io)' && r[0] === 'Americas'));
+
+  // Databricks' catalog and AWS / GCP region tables, 18 Dec 2026: Kimi K3.1 Pro and Pro Fast in every listed region, 1017 Fast in us-east-1 and us-west-2.
+  const kimi = published.models['moonshot/kimi-k3.1-pro'].platforms.databricks;
+  const kimiFast = kimi.variants.find(v => v.tier_label === 'Fast');
+  assert.ok(kimiFast, 'Kimi K3.1 Pro keeps its Fast tier');
+  assert.equal(kimiFast.label, 'Fast endpoint', 'the Fast endpoint is no longer limited to us-east-1');
+  close(kimiFast.in, 4); close(kimiFast.out, 20); close(kimiFast.cache_read, 0.4);
+  const deepseek = published.models['deepseek/deepseek-v4.1-flash'].platforms;
+  const dsFast = deepseek.databricks.variants.find(v => v.tier_label === 'Fast');
+  assert.equal(dsFast.label, 'Fast endpoint (AWS us-east-1 / us-west-2)');
+  close(dsFast.in, 0.6); close(dsFast.out, 2.4); close(dsFast.cache_read, 0.014);
+  close(deepseek.databricks.in, 0.3); close(deepseek.databricks.out, 1.2);
+
+  // Arena's board published 15 Dec ranks the 1214 entry at #17; Fireworks lists 1214 Flex and Spot. Both are notes until the compared checkpoint is reviewed.
+  const notes = platform => (platform.post_notes || []).concat(platform.curated_notes || [], platform.endpoints.notes || []).map(n => n[1]).join('\n');
+  for (const platform of [deepseek.databricks, deepseek.fireworks, deepseek.official]) {
+    assert.ok(notes(platform).includes('DeepSeek-V4.1-Flash-20261214 (Max) at #17'), 'each card states which Arena entry the row follows');
+  }
+  assert.ok(notes(deepseek.fireworks).includes('DeepSeek V4.1 Flash 1214 Flex'));
+  assert.ok(!deepseek.fireworks.variants.some(v => v.label.includes('1214')), 'no 1214 offer is compared before the checkpoint review');
+  close(deepseek.fireworks.in, 0.3); close(deepseek.fireworks.out, 1.2);
+});

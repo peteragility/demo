@@ -7397,7 +7397,7 @@
      "comparison_scope": "global",
      "service_tier": "standard",
      "pricing_checked_at": "2026-12-04",
-     "availability_checked_at": "2026-12-04",
+     "availability_checked_at": "2026-12-18",
      "model_id_source": "dbx_models",
      "model_id_checked_at": "2026-12-04",
      "dbu_rate_basis": 0.07,
@@ -7419,11 +7419,11 @@
        "in": 0.6,
        "out": 2.4,
        "cache_read": 0.014,
-       "label": "Fast endpoint (AWS us-east-1)",
+       "label": "Fast endpoint (AWS us-east-1 / us-west-2)",
        "comparison_scope": "global",
        "service_tier": "priority",
        "tier_label": "Fast",
-       "endpoint": "Fast endpoint (AWS us-east-1)",
+       "endpoint": "Fast endpoint (AWS us-east-1 / us-west-2)",
        "pricing_checked_at": "2026-12-13",
        "model_match": "confirmed",
        "id": "variant-1"
@@ -7474,7 +7474,7 @@
       "notes": [
        [
         "Fast",
-        "DeepSeek V4.1 Flash 1017 Fast is the same model on a separate pay-per-token endpoint (databricks-deepseek-v4-1-flash-1017-fast), in AWS us-east-1 only, at 2x the Standard rate."
+        "DeepSeek V4.1 Flash 1017 Fast is the same checkpoint as the 1017 endpoint on a separate pay-per-token endpoint (databricks-deepseek-v4-1-flash-1017-fast), for workspaces in AWS us-east-1 and us-west-2 (us-east-1 only before 18 Dec 2026), at 2x the 1017 Standard rate."
        ],
        [
         "Residency",
@@ -7495,6 +7495,10 @@
        [
         "Checkpoint · 16 Dec 2026",
         "Databricks lists DeepSeek V4.1 Flash (1214): endpoint databricks-deepseek-v4-1-flash-1214 (model service name system.ai.deepseek-v4-1-flash-1214), text and image input, pay-per-token in us-west-2 only, described as an update to the 1017 checkpoint. The pay-per-token DBU table publishes no rate for it yet, so no price is shown; the rates above remain the 1017 endpoint's."
+       ],
+       [
+        "Checkpoint · 18 Dec 2026",
+        "Databricks' supported-models page no longer lists the original databricks-deepseek-v4-1-flash endpoint, which retired on 19 Nov 2026. The 1017, 1017 Fast and 1214 endpoints are still listed, with the same pay-per-token DBU rates for 1017 and 1017 Fast and no DBU rate yet for 1214 (us-west-2 only). Arena's board published on 15 Dec ranks DeepSeek-V4.1-Flash-20261214 (Max) at #17 and DeepSeek-V4.1-Flash-20261017 (Max) at #29, so this row now sits at the 1214 entry's rank; the prices shown on this card are still the 1017 endpoint's."
        ]
       ],
       "ids": [
@@ -7581,6 +7585,10 @@
        [
         "Checkpoint · 16 Dec 2026",
         "Alibaba Model Studio, Databricks and Fireworks now list the 1214 checkpoint as well; each platform's note records what it publishes. Arena ranks DeepSeek-V4.1-Flash-20261017, so the 1017-based prices compared on this page are unchanged."
+       ],
+       [
+        "Checkpoint · 18 Dec 2026",
+        "Arena's board published on 15 Dec ranks DeepSeek-V4.1-Flash-20261214 (Max) at #17 and DeepSeek-V4.1-Flash-20261017 (Max) at #29. DeepSeek's API serves deepseek-flash with the 1214 checkpoint, so this card's prices are the 1214 checkpoint's; the other platforms' cards note which checkpoint each of their offers prices."
        ]
       ],
       "ids": [
@@ -7990,6 +7998,10 @@
        [
         "Checkpoint review · 16 Dec 2026",
         "Fireworks lists DeepSeek V4.1 Flash 1214 at half the 1017 rates: Standard $0.15 / $0.60 with cached input $0.003 and Priority $0.1875 / $0.75 ($0.00375); a US-only 1214 row at $0.1875 / $0.75 ($0.00375) and Priority $0.234375 / $0.9375 ($0.0046875); and 1214 Ultra-fast (Preview) at $0.375 / $1.50 ($0.0075). No Spot or Flex is listed for 1214. Arena ranks DeepSeek-V4.1-Flash-20261017, so the 1214 rows are a newer checkpoint: they are recorded here, not compared on this page, and no model ID has been verified for them."
+       ],
+       [
+        "Checkpoint review · 18 Dec 2026",
+        "Fireworks now lists best-effort Spot for the 1214 rows at 50% of each row's Standard price: $0.075 / $0.60 with cached input $0.0015 on the default row and $0.09375 / $0.375 ($0.001875) on the US-only row. It also lists DeepSeek V4.1 Flash 1214 Flex (router deepseek-v4p1-flash-1214-flex) at $0.075 / $0.60 with cached input $0.00, and Spot on it at $0.0375 / $0.60 ($0.00). Fireworks' modes page bills Flex at 50% off Standard except this row, which has its own rates: half the Standard input, the same output and no cached-input charge. Arena's board published on 15 Dec ranks DeepSeek-V4.1-Flash-20261214 (Max) at #17, above DeepSeek-V4.1-Flash-20261017 (Max) at #29; the offers shown on this card are still the unversioned and 1017 rows."
        ]
       ],
       "ids": [
@@ -27584,7 +27596,7 @@
      "note": null,
      "status": "priced",
      "pricing_checked_at": "2026-12-17",
-     "availability_checked_at": "2026-12-17",
+     "availability_checked_at": "2026-12-18",
      "comparison_scope": "global",
      "service_tier": "standard",
      "model_match": "confirmed",
@@ -27603,15 +27615,45 @@
        "endpoint": "MiniMax API",
        "model_match": "confirmed",
        "id": "variant-0"
+      },
+      {
+       "in": 1.2,
+       "out": 4.65,
+       "cache_read": 0.075,
+       "label": "US Hosting (api-us.minimax.io) · Standard",
+       "comparison_scope": "geographic",
+       "service_tier": "standard",
+       "pricing_checked_at": "2026-12-18",
+       "endpoint": "US Hosting (api-us.minimax.io)",
+       "model_match": "confirmed",
+       "id": "variant-1"
+      },
+      {
+       "in": 2.4,
+       "out": 9.3,
+       "cache_read": 0.15,
+       "label": "US Hosting (api-us.minimax.io) · Highspeed",
+       "comparison_scope": "geographic",
+       "service_tier": "priority",
+       "pricing_checked_at": "2026-12-18",
+       "endpoint": "US Hosting (api-us.minimax.io)",
+       "model_match": "confirmed",
+       "id": "variant-2"
       }
      ],
      "endpoints": {
-      "checked_at": "2026-12-17",
+      "checked_at": "2026-12-18",
       "src": [
        "api_other_minimax_pricing",
        "minimax"
       ],
       "regions": [
+       [
+        "Americas",
+        "geo",
+        "US Hosting (api-us.minimax.io)",
+        "United States: MiniMax's U.S.-based inference infrastructure, run by its partners; pay-as-you-go API keys only"
+       ],
        [
         "Global",
         "unknown",
@@ -27630,7 +27672,7 @@
       "notes": [
        [
         "Pricing",
-        "Published rates are $0.80 / $3.10 / $0.05 per million input / output / prompt-caching-read tokens. MiniMax-M4-Highspeed gives about 2–3x output speed at the same performance, pay-as-you-go only, at $1.60 / $6.20 / $0.10. No cache-write price is published for M4."
+        "Published rates are $0.80 / $3.10 / $0.05 per million input / output / prompt-caching-read tokens. MiniMax-M4-Highspeed gives about 2–3x output speed at the same performance, pay-as-you-go only, at $1.60 / $6.20 / $0.10. No cache-write price is published for M4. US Hosting (by partners), listed 18 Dec 2026, runs MiniMax-M4 on U.S.-based inference infrastructure through api-us.minimax.io, pay-as-you-go only: MiniMax-M4 at $1.20 / $4.65 / $0.075 and MiniMax-M4-Highspeed at $2.40 / $9.30 / $0.15."
        ],
        [
         "Model",
@@ -27639,7 +27681,8 @@
       ],
       "ids": [
        "MiniMax-M4 (model ID)",
-       "MiniMax-M4-Highspeed (high-speed version)"
+       "MiniMax-M4-Highspeed (high-speed version)",
+       "api-us.minimax.io (US Hosting by partners base URL; pay-as-you-go keys only)"
       ],
       "cache_write": "not-listed"
      }
@@ -29433,8 +29476,8 @@
      "model_id": "databricks-kimi-k3-1-pro",
      "note": null,
      "status": "priced",
-     "pricing_checked_at": "2026-12-04",
-     "availability_checked_at": "2026-12-04",
+     "pricing_checked_at": "2026-12-18",
+     "availability_checked_at": "2026-12-18",
      "comparison_scope": "global",
      "service_tier": "standard",
      "model_match": "confirmed",
@@ -29469,12 +29512,12 @@
        "in": 4.0,
        "out": 20.0,
        "cache_read": 0.4,
-       "label": "Fast endpoint (AWS us-east-1)",
+       "label": "Fast endpoint",
        "comparison_scope": "global",
        "service_tier": "priority",
        "tier_label": "Fast",
-       "endpoint": "Fast endpoint (AWS us-east-1)",
-       "pricing_checked_at": "2026-12-13",
+       "endpoint": "Fast endpoint",
+       "pricing_checked_at": "2026-12-18",
        "model_match": "confirmed",
        "id": "variant-2"
       },
@@ -29533,7 +29576,7 @@
       "notes": [
        [
         "Fast",
-        "Kimi K3.1 Pro Fast is the same model on a separate pay-per-token endpoint (databricks-kimi-k3-1-pro-fast), in AWS us-east-1 only, at 2x the Standard rate; regional processing ⌖ adds 10%."
+        "Kimi K3.1 Pro Fast is the same model on a separate pay-per-token endpoint (databricks-kimi-k3-1-pro-fast), at 2x the Standard rate; regional processing ⌖ adds 10%. Since 18 Dec 2026 the catalog lists it for pay-per-token in every AWS and GCP region it lists for Kimi K3.1 Pro (14 AWS and 8 GCP regions); before that day it was us-east-1 only. No Azure region is listed for either endpoint."
        ],
        [
         "Residency",
@@ -35752,6 +35795,7 @@
  },
  "reviewed_at": "2026-10-28",
  "changes": [
+  "2026-12-18: MiniMax's API lists US Hosting (by partners) for MiniMax M4: through api-us.minimax.io, pay-as-you-go only, MiniMax-M4 at $1.20 / $4.65 / $0.075 cached and MiniMax-M4-Highspeed at $2.40 / $9.30 / $0.15, added as US Hosting tiers. Databricks lists Kimi K3.1 Pro and Kimi K3.1 Pro Fast for pay-per-token in every AWS and GCP region it lists for the model (us-east-1 only before), and DeepSeek V4.1 Flash 1017 Fast in us-east-1 and us-west-2; rates are unchanged. Databricks' supported-models page no longer lists the original DeepSeek V4.1 Flash endpoint, which retired on 19 Nov 2026. Fireworks lists Spot for its DeepSeek V4.1 Flash 1214 rows and a 1214 Flex row with its own rates (Flex is otherwise 50% off Standard). The DeepSeek V4.1 Flash 1214 rows stay notes: Arena's board published on 15 Dec ranks the 1214 entry at #17 and the 1017 entry at #29, so the row now sits at the 1214 entry's rank while the prices compared on this page are still the 1017-based ones; which checkpoint the row should compare is awaiting review.",
   "2026-12-17: MiniMax M4 (arena #14) added from its own sources: the MiniMax API lists $0.80 / $3.10 with $0.05 cached input and MiniMax-M4-Highspeed at $1.60 / $6.20 / $0.10; Fireworks serverless lists the same Standard rates with Priority at $1.20 / $4.65 / $0.075. Databricks, Azure, Bedrock, Vertex and Alibaba do not list it. Fireworks named the model on 17 Dec 2026; the item came with issue #88.",
   "2026-12-17: Kimi K3.1 Pro is priced on Alibaba Model Studio at its own published rates: Global scope $1.837 / $9.611 (Frankfurt, Hong Kong, Tokyo, Virginia and Beijing) and Singapore International / Virginia United States $2 / $10, with the rows' printed cache-hit input of $0.184 / $0.2. Fast mode (kimi-k3.1-pro-prime) costs $4 / $20 in Singapore and $3.674 / $19.222 in Beijing. The card had said Alibaba does not sell it since 5 Nov; Alibaba's table already carried most of these rows in the reviewed source baseline of 6 Nov and added the Singapore Global row now. Azure's Retail Prices API now lists Baseten-hosted meters for GLM 5.4 ($1.40 / $4.40 / $0.14 cached, its first Azure offer) and for Kimi K3.1 Pro ($2 / $10 / $0.20, against $2.50 / $12.50 / $0.25 for the Fireworks-hosted meter), both Global Standard only with no Data Zone meter. Azure lists GPT-6.3 Astra for Global Standard and Data Zone Standard with no published price, and its region table adds the APAC Data Zone for GPT-6 Luna, for which no Data Zone price is published. The Gemini API's Gemini 4 Argon page no longer publishes prices: requests from existing projects route to Gemini 4 Carbon and new projects cannot call the model. Vertex's 'Cached Input:' label, Alibaba's 'United States' scope label for GLM 5.2 in Virginia and the Gemini Live and HappyWan lines are wording changes at unchanged tracked prices.",
   "2026-12-16: DeepSeek V4.1 Flash's 1214 checkpoint is now listed by Alibaba Model Studio (six scopes at the 1017 rates), Databricks (endpoint databricks-deepseek-v4-1-flash-1214, pay-per-token in us-west-2, no DBU rate published yet) and Fireworks (Standard $0.15 / $0.60, half the 1017 rates; US-only and Ultra-fast (Preview) rows). Arena ranks DeepSeek-V4.1-Flash-20261017, so the 1214 offers are a newer checkpoint: each platform's note records the published facts and no compared price or tier changes. The Gemini API's Gemini 4 Argon deprecation took effect on 15 Dec 2026 (requests route to Gemini 4 Carbon, whose rates match Argon's list rates); the pricing page dropped Argon's Contributor table. Vertex's new 'No premium … flat up to 256K tokens' footnote belongs to Gemini Decision 2 (Preview), and the Gemini API caching lines that changed are Flash introductory prices already recorded or Robotics ER 2 rows, so no other offer changes.",
