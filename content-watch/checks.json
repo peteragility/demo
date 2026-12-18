@@ -1,23 +1,31 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-18",
+  "checkedAt": "2026-12-19",
   "pages": {
     "databricks-sizing/": {
-      "checkedAt": "2026-12-18",
-      "lastSuccess": "2026-12-18",
+      "checkedAt": "2026-12-19",
+      "lastSuccess": "2026-12-19",
       "errors": 0,
       "review": 0,
       "sources": 4,
       "status": "ok"
     },
     "sandbox-compare/": {
-      "checkedAt": "2026-12-18",
+      "checkedAt": "2026-12-19",
       "lastSuccess": "2026-12-18",
-      "errors": 0,
+      "errors": 1,
       "review": 0,
       "sources": 10,
-      "status": "ok"
+      "status": "partial"
     }
   },
-  "findings": []
+  "findings": [
+    {
+      "id": "sandbox-monty",
+      "url": "https://raw.githubusercontent.com/pydantic/monty/main/docs/security.md",
+      "page": "sandbox-compare/",
+      "error": "HTTP Error 404: Not Found",
+      "changes": []
+    }
+  ]
 }
