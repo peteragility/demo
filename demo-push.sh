@@ -21,7 +21,7 @@ META = {
   'neon-orbit.html':   ('Neon Orbit','A one-button gravity game. Jump between orbits and climb as high as you can','Interactive','#4ecdc4'),
   'aws-reinvent-2026/': ('AWS re:Invent 2026 for Databricks','Key AWS data announcements from re:Invent 2026, with launch status and the Databricks angle for each','Work','#ff6b35'),
   'hk-property-trend/':('HK Property Trend 20Y','Hong Kong home prices over 20 years: territory-wide index, HK/Kowloon/NT by unit class, rents, volumes and a quick-quote estimator (RVD open data)','Hong Kong','#e0a83a'),
-  'tenx-stocks-2027/':('5x/10x Stocks: 2016–2026 Evidence, 2027 Watchlist','Which US stocks rose 5x or more in one year over the last decade (124 cases), why, how they ended, and a criteria-scored 2027 catalyst watchlist','Hong Kong','#c0392b'),
+  'tenx-stocks-2027/':('5x/10x Stocks: 2016–2026 Evidence, 2027 Watchlist','68 one-year 5x moves sized at each year start, which criteria really predict them, a walk-forward backtest, and a 2027 watchlist with model odds and checked catalysts','Hong Kong','#c0392b'),
 }
 
 CATEGORIES = {
