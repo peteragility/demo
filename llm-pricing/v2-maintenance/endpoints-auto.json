@@ -1204,7 +1204,19 @@
      "Americas",
      "in-region",
      "In-region",
-     "AWS N. Virginia"
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+    ],
+    [
+     "Europe",
+     "global",
+     "Cross-geo",
+     "AWS Frankfurt, Ireland, London, Paris · GCP London, Frankfurt"
+    ],
+    [
+     "APAC",
+     "global",
+     "Cross-geo",
+     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney · GCP Mumbai, Singapore"
     ]
    ],
    "hk": [
@@ -1216,7 +1228,7 @@
     "No Taiwan region in Databricks' model-serving tables"
    ],
    "adi": false,
-   "changed_at": "2026-11-05"
+   "changed_at": "2026-12-18"
   },
   "openai/gpt-5.4": {
    "regions": [

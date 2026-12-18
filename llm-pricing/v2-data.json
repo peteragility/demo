@@ -29496,7 +29496,7 @@
      "endpoint": "Default",
      "url": "https://www.databricks.com/product/pricing/foundation-model-serving",
      "endpoints": {
-      "checked_at": "2026-11-05",
+      "checked_at": "2026-12-18",
       "src": [
        "dbx_region",
        "dbx_region_azure",
@@ -29507,7 +29507,19 @@
         "Americas",
         "in-region",
         "In-region",
-        "AWS N. Virginia"
+        "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+       ],
+       [
+        "Europe",
+        "global",
+        "Cross-geo",
+        "AWS Frankfurt, Ireland, London, Paris · GCP London, Frankfurt"
+       ],
+       [
+        "APAC",
+        "global",
+        "Cross-geo",
+        "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney · GCP Mumbai, Singapore"
        ]
       ],
       "hk": [
@@ -29522,6 +29534,10 @@
        [
         "Fast",
         "Kimi K3.1 Pro Fast is the same model on a separate pay-per-token endpoint (databricks-kimi-k3-1-pro-fast), in AWS us-east-1 only, at 2x the Standard rate; regional processing ⌖ adds 10%."
+       ],
+       [
+        "Residency",
+        "Cross-geo regions need cross-geography routing enabled; Databricks serves them based on GPU availability."
        ],
        [
         "Regional processing",
