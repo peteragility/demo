@@ -6,7 +6,7 @@
 1. Universe: Nasdaq Trader symbol directory (`nasdaqlisted.txt`, `otherlisted.txt`) → 5,655 common stocks.
 2. Market cap / volume: Yahoo Finance `v7/finance/quote` (needs cookie + crumb; use a plain `Mozilla/5.0` User-Agent — a full Chrome UA gets 429). Filter: EQUITY, mcap ≥ $500M, price ≥ $1 → 3,031 tickers.
 3. Prices: Yahoo Finance `v8/finance/chart?range=12y&interval=1mo` adjusted close.
-4. Event definition: previous-year December close → highest monthly close in the year ≥ 10x, base price ≥ $1.
+4. Event definition: previous-year December close → highest monthly close in the year ≥ 5x, base price ≥ $1 (124 events, 23 of them ≥ 10x).
 5. 2027 candidates: issuer releases, SEC EDGAR, FDA PDUFA dates, NRC documents; market caps via stockanalysis.com (17 Dec 2026 close).
 
 Scripts used for the snapshot live in `~/.hermes/cache/scratch/tenx_fetch.py`, `tenx_analyze2.py`, `tenx_build.py` (not in the repo — regenerate the JSON block and the static table if refreshing).
