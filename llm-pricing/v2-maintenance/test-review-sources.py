@@ -1232,6 +1232,24 @@ class SourceReviewTests(unittest.TestCase):
         issues = review.dbx_fact_issues(data, rows, dt.date(2026, 10, 6))
         self.assertIn("now priced in the DBU table: $2 / $10", issues["o/gpt-6.1-sol"][0])
 
+    def test_a_dated_checkpoint_is_not_priced_from_its_predecessors_dbu_row(self):
+        # Arena ranks DeepSeek V4.1 Flash 1214 at #17 since 15 Dec 2026; the card follows that endpoint, which
+        # Databricks lists in us-west-2 without a DBU rate, while the table still prices 1017 and 1017 Fast.
+        rows = {"deepseek v4.1 flash (1017)": {"label": "DeepSeek V4.1 Flash (1017)", "regional": False, "standard": {"": {"in": 4.286, "out": 17.143, "cache_read": 0.1}}}}
+        cell = {"status": "unverified", "available": True, "model_id": "databricks-deepseek-v4-1-flash-1214"}
+        data = {"models": {"deepseek/deepseek-v4.1-flash": {"name": "DeepSeek V4.1 Flash", "platforms": {"databricks": cell}}}}
+        self.assertEqual(review.dbx_fact_issues(data, rows, dt.date(2026, 12, 18)), {})
+        current = {"dbx-region-aws": dict(url="https://example.test/regions", records=[
+            "table: " + review.packed(dict(cells=["us-west-2", "databricks-deepseek-v4-1-flash-1214"]) )])}
+        self.assertEqual(review.dbx_coverage(data, current, rows, True), [])
+        # A model without an explicit mapping keeps matching by its own name.
+        other = {"models": {"x/flash": {"name": "DeepSeek V4.1 Flash (1017)", "platforms": {"databricks": dict(cell)}}}}
+        self.assertIn("now priced", review.dbx_fact_issues(other, rows, dt.date(2026, 12, 18))["x/flash"][0])
+        # Once Databricks publishes a row for the followed checkpoint, it is reported as every new price is.
+        rows["deepseek v4.1 flash (1214)"] = {"label": "DeepSeek V4.1 Flash (1214)", "regional": False, "standard": {"": {"in": 2.143, "out": 8.571}}}
+        issues = review.dbx_fact_issues(data, rows, dt.date(2026, 12, 18))
+        self.assertIn("now priced in the DBU table: $2.143 / $8.571", issues["deepseek/deepseek-v4.1-flash"][0])
+
 
     def test_dbu_tables_titled_pay_per_token_are_standard_rates(self):
         rows = "".join(f"<tr><td>Model {n}</td><td>1</td><td>2</td><td>-</td></tr>" for n in range(10))
@@ -1565,6 +1583,18 @@ class SourceReviewTests(unittest.TestCase):
         qwen4_rx = review.model_regex({"name": "Qwen4 Max"}, fams)
         self.assertTrue(qwen4_rx.search(review.official.norm('table: {"cells":["Qwen 4 Max","$1.50 / $0.075 / $4.50"]}')))
         self.assertTrue(qwen4_rx.search(review.official.norm('qwen4-max')))
+
+    def test_bedrock_marks_reads_the_word_after_the_icon(self):
+        # AWS model cards since 18 Dec 2026 print "No" / "Yes" after the support icon in each Region cell.
+        card = ('<table><thead><tr><th><b>Region</b></th><th><b>In-Region</b></th><th><b>Geo</b></th><th><b>Global</b></th></tr></thead>'
+                '<tr><td><code>us-east-1</code> (N. Virginia)</td><td><img src="/i/icon-no.png" alt="not-supported"/> No</td>'
+                '<td><img src="/i/icon-yes.png" alt="supported"/> Yes</td><td><img src="/i/icon-yes.png" alt="supported"/> Yes</td></tr>'
+                '<tr><td><code>eu-west-2</code> (London)</td><td><img src="/i/icon-yes.png"/> Yes</td>'
+                '<td><img src="/i/icon-yes.png"/> Yes</td><td><img src="/i/icon-no.png"/> No</td></tr></table>')
+        marks = review.official.bedrock_marks(card)
+        self.assertEqual(marks, {"us-east-1": ("no", "yes", "yes"), "eu-west-2": ("yes", "yes", "no")})
+        # An icon-only cell (the layout before 18 Dec 2026) reads the same.
+        self.assertEqual(review.official.bedrock_marks(card.replace(" No</td>", "</td>").replace(" Yes</td>", "</td>")), marks)
 
     def test_bedrock_marks_reads_unicode_checkmarks(self):
         html = (

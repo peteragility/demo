@@ -541,8 +541,21 @@ def close(a, b):
 # Databricks DBU-table row names that differ from the page's model name.
 DBX_TABLE_NAMES = {
     "qwen/qwen3-next-80b-instruct": "Qwen 3 80B Instruct",
-    "deepseek/deepseek-v4.1-flash": "DeepSeek V4.1 Flash (1017)",
+    "deepseek/deepseek-v4.1-flash": "DeepSeek V4.1 Flash (1214)",
 }
+
+
+def dbx_row(facts, key, model):
+    """The DBU-table row that belongs to a model. An explicit mapping pins the row by its full label: a dated
+    checkpoint is a separate offer from its predecessor, whose row must not price it (DeepSeek V4.1 Flash has
+    followed the 1214 checkpoint since 18 Dec 2026 while the table still lists only 1017 and 1017 Fast).
+    Without a mapping the row is found by the model's own names."""
+    pinned = DBX_TABLE_NAMES.get(key)
+    if pinned:
+        want = official.norm(pinned)
+        return next((r for name, r in facts.items() if name == want or official.norm(r.get("label", "")) == want), None)
+    names = {official.compact(n) for n in (model.get("name"), model.get("short")) if n}
+    return next((r for name, r in facts.items() if official.compact(name) in names), None)
 
 
 def dbx_rate(value):
@@ -584,8 +597,7 @@ def dbx_check(data, facts, today, complete=True):
         return found
     for key, model in data["models"].items():
         cell = model["platforms"]["databricks"]
-        names = {official.compact(n) for n in (model.get("name"), model.get("short"), DBX_TABLE_NAMES.get(key)) if n}
-        row = next((r for name, r in facts.items() if official.compact(name) in names), None)
+        row = dbx_row(facts, key, model)
         if cell.get("status") == "unverified" and cell.get("available") and row:
             std = row.get("standard", {})
             short = std.get("") or std.get("short context") or std.get("text tokens") or {}
@@ -660,8 +672,7 @@ def dbx_coverage(data, current, facts, complete, previous=None):
         if cell.get("model_id"):
             candidates.add(official.dbx_endpoint(cell["model_id"]))
         matches = sorted(candidates & endpoints.keys())
-        names = {official.compact(n) for n in (model.get("name"), model.get("short"), DBX_TABLE_NAMES.get(key)) if n}
-        row = next((r for name, r in facts.items() if official.compact(name) in names), None)
+        row = dbx_row(facts, key, model)
         canon_id = official.dbx_endpoint(cell["model_id"]) if cell.get("model_id") else None
         missing = matches and (not cell.get("available") or canon_id not in matches)
         if not missing and not row:

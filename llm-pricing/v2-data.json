@@ -1652,7 +1652,7 @@
      "moonshot/kimi-k2.7"
     ]
    },
-   "Same model, same list price on Fireworks and the maker's own API. Azure's Fireworks-hosted GLM 5.3, GLM 5.3 Flash and DeepSeek V4.1 Flash cost +25%.",
+   "Same model, same list price on Fireworks and the maker's own API. Azure's Fireworks-hosted GLM 5.3, GLM 5.3 Flash and DeepSeek V4.1 Flash cost +25%. DeepSeek V4.1 Flash's 1214 checkpoint is the exception: Fireworks lists it at half the maker's list price (18 Dec 2026).",
    {
     "text": "GLM 5.3 reached Bedrock on 5 Oct 2026 at $1.68 / $5.28 (Global CRIS), 20% above Databricks and Z.ai ($1.40 / $4.40); access is for eligible enterprise customers.",
     "models": [
@@ -1675,7 +1675,7 @@
      "qwen/qwen3-next-80b-instruct"
     ]
    },
-   "Hong Kong: Databricks serves Kimi K3, DeepSeek V4.1 Flash and GLM 5.x from Azure East Asia (cross-geo); Alibaba has a Hong Kong endpoint with Global scope (data stays in Hong Kong, inference may run elsewhere). Bedrock, Azure, Vertex and Fireworks have none.",
+   "Hong Kong: Databricks serves Kimi K3 and GLM 5.x from Azure East Asia (cross-geo); Alibaba has a Hong Kong endpoint with Global scope (data stays in Hong Kong, inference may run elsewhere). Bedrock, Azure, Vertex and Fireworks have none. Databricks' DeepSeek V4.1 Flash 1214 endpoint is us-west-2 only (18 Dec 2026).",
    {
     "text": "MiniMax M3 and Mistral Medium 3.5 are not on Databricks: MiniMax M3 is on Fireworks ($0.30 / $1.20) and Azure Data Zone, Mistral Medium 3.5 on Azure ($1.50 / $7.50).",
     "models": [
@@ -1693,6 +1693,13 @@
     "text": "Qwen3.8 27B is not on Databricks; Alibaba Model Studio sells it at $0.50 / $3.",
     "models": [
      "qwen/qwen3.8-27b"
+    ]
+   },
+   {
+    "text": "DeepSeek V4.1 Flash follows Arena's 1214 checkpoint (#17). Fireworks and Alibaba list it; Databricks lists its 1214 endpoint in us-west-2 with no DBU price published, so the row has no Databricks price comparison.",
+    "from": "2026-12-18",
+    "models": [
+     "deepseek/deepseek-v4.1-flash"
     ]
    }
   ],
@@ -7386,52 +7393,18 @@
    "unit": "USD/1M",
    "platforms": {
     "databricks": {
-     "in": 0.3,
-     "out": 1.2,
-     "cache_read": 0.007,
-     "tier": "Standard pay-per-token",
+     "status": "unverified",
+     "available": true,
      "src": "dbx_oss",
-     "status": "priced",
-     "model_id": "databricks-deepseek-v4-1-flash-1017",
-     "model_match": "confirmed",
-     "comparison_scope": "global",
-     "service_tier": "standard",
-     "pricing_checked_at": "2026-12-04",
-     "availability_checked_at": "2026-12-18",
+     "model_id": "databricks-deepseek-v4-1-flash-1214",
      "model_id_source": "dbx_models",
-     "model_id_checked_at": "2026-12-04",
-     "dbu_rate_basis": 0.07,
+     "model_id_checked_at": "2026-12-18",
+     "pricing_checked_at": null,
+     "availability_checked_at": "2026-12-18",
+     "note": "Listed in the Databricks supported-models catalog for pay-per-token in us-west-2; no Databricks DBU price is published for the 1214 checkpoint. The 1017 checkpoint is priced and is recorded in the notes.",
      "url": "https://www.databricks.com/product/pricing/foundation-model-serving",
-     "variants": [
-      {
-       "in": 0.525,
-       "out": 2.1,
-       "cache_read": 0.01225,
-       "label": "Priority · 1017 checkpoint",
-       "comparison_scope": "global",
-       "service_tier": "priority",
-       "pricing_checked_at": "2026-12-04",
-       "model_match": "confirmed",
-       "endpoint": "Default",
-       "id": "variant-0"
-      },
-      {
-       "in": 0.6,
-       "out": 2.4,
-       "cache_read": 0.014,
-       "label": "Fast endpoint (AWS us-east-1 / us-west-2)",
-       "comparison_scope": "global",
-       "service_tier": "priority",
-       "tier_label": "Fast",
-       "endpoint": "Fast endpoint (AWS us-east-1 / us-west-2)",
-       "pricing_checked_at": "2026-12-13",
-       "model_match": "confirmed",
-       "id": "variant-1"
-      }
-     ],
-     "endpoint": "Default",
      "endpoints": {
-      "checked_at": "2026-10-31",
+      "checked_at": "2026-12-18",
       "src": [
        "dbx_region",
        "dbx_region_azure",
@@ -7442,30 +7415,12 @@
         "Americas",
         "in-region",
         "In-region",
-        "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon"
-       ],
-       [
-        "Americas",
-        "global",
-        "Cross-geo",
-        "Azure Canada Central, Brazil South"
-       ],
-       [
-        "Europe",
-        "global",
-        "Cross-geo",
-        "AWS Frankfurt, Ireland, London, Paris · Azure West Europe, UK South · GCP London, Frankfurt"
-       ],
-       [
-        "APAC",
-        "global",
-        "Cross-geo",
-        "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East · GCP Mumbai, Singapore"
+        "AWS Oregon"
        ]
       ],
       "hk": [
-       "routed",
-       "Azure East Asia (Hong Kong) through cross-geo routing"
+       "none",
+       "No Hong Kong region in Databricks' model-serving tables"
       ],
       "tw": [
        "none",
@@ -7473,20 +7428,12 @@
       ],
       "notes": [
        [
-        "Fast",
-        "DeepSeek V4.1 Flash 1017 Fast is the same checkpoint as the 1017 endpoint on a separate pay-per-token endpoint (databricks-deepseek-v4-1-flash-1017-fast), for workspaces in AWS us-east-1 and us-west-2 (us-east-1 only before 18 Dec 2026), at 2x the 1017 Standard rate."
+        "Access",
+        "Query as system.ai.deepseek-v4-1-flash-1214 (endpoint databricks-deepseek-v4-1-flash-1214): text and image input, pay-per-token in us-west-2 only. Databricks describes it as an update to the 1017 checkpoint that uses parallel tool calling to reduce tool-call round trips."
        ],
        [
-        "Residency",
-        "Cross-geo regions need cross-geography routing enabled; Databricks serves them based on GPU availability."
-       ],
-       [
-        "Azure",
-        "Azure Databricks provides access through ADI Services, provided by Databricks (†)."
-       ],
-       [
-        "Billing",
-        "DBU list rate $0.07 per DBU; committed-use discounts lower it."
+        "1017 checkpoint",
+        "Databricks also sells the 1017 checkpoint, which Arena ranks as a separate entry (#29): databricks-deepseek-v4-1-flash-1017 at $0.30 / $1.20 / $0.007 Standard and $0.525 / $2.10 / $0.01225 Priority per million tokens, with regional processing ⌖ at +10%, and its Fast endpoint (AWS us-east-1 and us-west-2) at $0.60 / $2.40 / $0.014. Those are the 1017 checkpoint's rates and are not compared on this card."
        ],
        [
         "Checkpoint review · 21 Oct 2026, updated 13 Nov",
@@ -7494,17 +7441,17 @@
        ],
        [
         "Checkpoint · 16 Dec 2026",
-        "Databricks lists DeepSeek V4.1 Flash (1214): endpoint databricks-deepseek-v4-1-flash-1214 (model service name system.ai.deepseek-v4-1-flash-1214), text and image input, pay-per-token in us-west-2 only, described as an update to the 1017 checkpoint. The pay-per-token DBU table publishes no rate for it yet, so no price is shown; the rates above remain the 1017 endpoint's."
+        "Databricks lists DeepSeek V4.1 Flash (1214): endpoint databricks-deepseek-v4-1-flash-1214 (model service name system.ai.deepseek-v4-1-flash-1214), text and image input, pay-per-token in us-west-2 only, described as an update to the 1017 checkpoint. The pay-per-token DBU table publishes no rate for it yet, so no price is shown."
        ],
        [
         "Checkpoint · 18 Dec 2026",
-        "Databricks' supported-models page no longer lists the original databricks-deepseek-v4-1-flash endpoint, which retired on 19 Nov 2026. The 1017, 1017 Fast and 1214 endpoints are still listed, with the same pay-per-token DBU rates for 1017 and 1017 Fast and no DBU rate yet for 1214 (us-west-2 only). Arena's board published on 15 Dec ranks DeepSeek-V4.1-Flash-20261214 (Max) at #17 and DeepSeek-V4.1-Flash-20261017 (Max) at #29, so this row now sits at the 1214 entry's rank; the prices shown on this card are still the 1017 endpoint's."
+        "Databricks' supported-models page no longer lists the original databricks-deepseek-v4-1-flash endpoint, which retired on 19 Nov 2026. The 1017, 1017 Fast and 1214 endpoints are still listed, with the same pay-per-token DBU rates for 1017 and 1017 Fast and no DBU rate yet for 1214 (us-west-2 only). Arena's board published on 15 Dec ranks DeepSeek-V4.1-Flash-20261214 (Max) at #17 and DeepSeek-V4.1-Flash-20261017 (Max) at #29, so this card now follows the 1214 endpoint and shows no price until Databricks publishes one for it (until 18 Dec 2026 it showed the 1017 endpoint's rates)."
        ]
       ],
       "ids": [
-       "databricks-deepseek-v4-1-flash-1017"
+       "databricks-deepseek-v4-1-flash-1214"
       ],
-      "cache_write": "input-rate"
+      "cache_write": "not-listed"
      }
     },
     "official": {
@@ -7588,7 +7535,7 @@
        ],
        [
         "Checkpoint · 18 Dec 2026",
-        "Arena's board published on 15 Dec ranks DeepSeek-V4.1-Flash-20261214 (Max) at #17 and DeepSeek-V4.1-Flash-20261017 (Max) at #29. DeepSeek's API serves deepseek-flash with the 1214 checkpoint, so this card's prices are the 1214 checkpoint's; the other platforms' cards note which checkpoint each of their offers prices."
+        "Arena's 15 Dec board ranks DeepSeek-V4.1-Flash-20261214 (Max) at #17, above DeepSeek-V4.1-Flash-20261017 (Max) at #29. DeepSeek's API serves deepseek-flash with the 1214 checkpoint, so this card's prices are the 1214 checkpoint's. Since 18 Dec 2026 the row follows that checkpoint on every platform: Fireworks and Alibaba compare their 1214 prices, Databricks lists a 1214 endpoint with no DBU rate published, and Azure and Google list no 1214 offer."
        ]
       ],
       "ids": [
@@ -7625,7 +7572,7 @@
      "src": "azure",
      "status": "priced",
      "model_id": null,
-     "model_match": "confirmed",
+     "model_match": "unverified",
      "comparison_scope": "global",
      "service_tier": "standard",
      "pricing_checked_at": "2026-10-04",
@@ -7633,7 +7580,7 @@
      "url": "https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20%27Foundry%20Models%27",
      "endpoint": "Global Standard",
      "endpoints": {
-      "checked_at": "2026-11-11",
+      "checked_at": "2026-12-18",
       "src": [
        "az_learn_fireworks",
        "az_learn_fireworks_faq",
@@ -7682,6 +7629,10 @@
        [
         "Checkpoint · 11 Nov 2026",
         "The catalog also lists FW-DeepSeek-V4.1-Flash-1017 pay-per-token GA (Global Standard), a separate checkpoint with no Azure prices published; no rate is copied from the non-1017 offer."
+       ],
+       [
+        "Checkpoint · 18 Dec 2026",
+        "Arena's 15 Dec board ranks DeepSeek-V4.1-Flash-20261214 (Max) at #17, above the 1017 entry at #29. Azure's Fireworks catalog lists FW-DeepSeek-V4.1-Flash and FW-DeepSeek-V4.1-Flash-1017; neither is published as the 1214 checkpoint, so this card's price is shown without a comparison."
        ]
       ],
       "ids": [
@@ -7690,7 +7641,8 @@
        "FW-DeepSeek-V4.1-Flash-1017 (separate checkpoint; no Azure prices published)"
       ],
       "cache_write": "input-rate"
-     }
+     },
+     "comparison_note": "Azure lists FW-DeepSeek-V4.1-Flash and the 1017 checkpoint, not the 1214 checkpoint Arena ranks."
     },
     "gcloud": {
      "in": 0,
@@ -7705,7 +7657,7 @@
      "availability_checked_at": "2026-10-15",
      "comparison_scope": "global",
      "service_tier": "standard",
-     "model_match": "confirmed",
+     "model_match": "unverified",
      "model_id_source": "gcp_deepseek",
      "model_id_checked_at": "2026-10-15",
      "endpoint": "Global",
@@ -7721,7 +7673,7 @@
      },
      "url": "https://cloud.google.com/model-garden/partner-models/pricing",
      "endpoints": {
-      "checked_at": "2026-10-15",
+      "checked_at": "2026-12-18",
       "src": [
        "vertex_partner",
        "gcp_deepseek"
@@ -7762,6 +7714,10 @@
        [
         "Checkpoint",
         "18 Nov 2026: the MaaS page also lists DeepSeek-V4.1-Flash-1017 (deepseek-v4.1-flash-1017-maas, global endpoint, preview), an update with shorter outputs. 22 Nov 2026: Model Garden partner pricing now lists DeepSeek-V4.1-Flash-1017 separately at input $0.30, output $1.20, cache hit $0.006 per million tokens, and the base row lost its asterisk and no-charge footnote with rates unchanged. The card keeps pricing the deepseek-v4.1-flash-maas offer; the 1017 cache-hit rate is not applied to it."
+       ],
+       [
+        "Checkpoint · 18 Dec 2026",
+        "Arena's 15 Dec board ranks DeepSeek-V4.1-Flash-20261214 (Max) at #17, above the 1017 entry at #29. Google's MaaS page and Vertex pricing list DeepSeek-V4.1-Flash (deepseek-v4.1-flash-maas) and DeepSeek-V4.1-Flash-1017; neither is published as the 1214 checkpoint, so this card's price is shown without a comparison."
        ]
       ],
       "ids": [
@@ -7769,14 +7725,91 @@
        "deepseek-v4.1-flash-1017-maas (1017 checkpoint, global, preview)"
       ],
       "cache_write": "not-listed"
-     }
+     },
+     "comparison_note": "Google lists DeepSeek-V4.1-Flash and the 1017 checkpoint, not the 1214 checkpoint Arena ranks."
     },
     "fireworks": {
-     "in": 0.3,
-     "out": 1.2,
-     "cache_read": 0.006,
-     "tier": "Serverless Standard",
+     "in": 0.15,
+     "out": 0.6,
+     "cache_read": 0.003,
+     "tier": "Serverless 1214 · Standard",
      "variants": [
+      {
+       "in": 0.1875,
+       "out": 0.75,
+       "cache_read": 0.00375,
+       "label": "Serverless 1214 · Priority",
+       "comparison_scope": "unverified",
+       "service_tier": "priority",
+       "pricing_checked_at": "2026-12-18",
+       "endpoint": "Serverless 1214",
+       "model_match": "confirmed",
+       "id": "variant-0"
+      },
+      {
+       "in": 0.1875,
+       "out": 0.75,
+       "cache_read": 0.00375,
+       "label": "US-only serverless 1214 · Standard",
+       "comparison_scope": "geographic",
+       "service_tier": "standard",
+       "pricing_checked_at": "2026-12-18",
+       "endpoint": "US-only serverless 1214",
+       "model_match": "confirmed",
+       "id": "variant-1"
+      },
+      {
+       "in": 0.234375,
+       "out": 0.9375,
+       "cache_read": 0.0046875,
+       "label": "US-only serverless 1214 · Priority",
+       "comparison_scope": "geographic",
+       "service_tier": "priority",
+       "pricing_checked_at": "2026-12-18",
+       "endpoint": "US-only serverless 1214",
+       "model_match": "confirmed",
+       "id": "variant-2"
+      },
+      {
+       "in": 0.075,
+       "out": 0.6,
+       "cache_read": 0.0,
+       "label": "Serverless 1214 · Flex",
+       "comparison_scope": "unverified",
+       "service_tier": "flex",
+       "pricing_checked_at": "2026-12-18",
+       "endpoint": "Serverless 1214",
+       "model_match": "confirmed",
+       "model_id": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-flex",
+       "id": "variant-3"
+      },
+      {
+       "in": 0.375,
+       "out": 1.5,
+       "cache_read": 0.0075,
+       "label": "Serverless 1214 · Ultra-fast (Preview)",
+       "comparison_scope": "unverified",
+       "service_tier": "standard",
+       "pricing_checked_at": "2026-12-18",
+       "endpoint": "Serverless 1214",
+       "model_match": "confirmed",
+       "tier_label": "Ultra-fast (Preview)",
+       "id": "variant-10"
+      },
+      {
+       "in": 0.3,
+       "out": 1.2,
+       "cache_read": 0.006,
+       "label": "Serverless · Standard",
+       "comparison_scope": "unverified",
+       "service_tier": "standard",
+       "pricing_checked_at": "2026-10-04",
+       "endpoint": "Serverless",
+       "model_id": "accounts/fireworks/models/deepseek-v4p1-flash",
+       "model_match": "unverified",
+       "comparison_note": "The original model ID's checkpoint is not the one Arena ranks here.",
+       "id": "variant-11"
+      },
       {
        "in": 0.375,
        "out": 1.5,
@@ -7786,8 +7819,9 @@
        "service_tier": "priority",
        "pricing_checked_at": "2026-12-05",
        "endpoint": "Serverless",
-       "id": "variant-0",
-       "model_match": "confirmed"
+       "model_match": "unverified",
+       "comparison_note": "The original model ID's checkpoint is not the one Arena ranks here.",
+       "id": "variant-12"
       },
       {
        "in": 0.45,
@@ -7798,8 +7832,10 @@
        "service_tier": "standard",
        "pricing_checked_at": "2026-12-05",
        "endpoint": "US-only serverless",
-       "id": "variant-1",
-       "model_match": "confirmed"
+       "model_match": "unverified",
+       "comparison_note": "The original model ID's checkpoint is not the one Arena ranks here.",
+       "model_id": "accounts/fireworks/routers/deepseek-v4p1-flash-us",
+       "id": "variant-13"
       },
       {
        "in": 0.5625,
@@ -7810,8 +7846,10 @@
        "service_tier": "priority",
        "pricing_checked_at": "2026-12-05",
        "endpoint": "US-only serverless",
-       "id": "variant-2",
-       "model_match": "confirmed"
+       "model_match": "unverified",
+       "comparison_note": "The original model ID's checkpoint is not the one Arena ranks here.",
+       "model_id": "accounts/fireworks/routers/deepseek-v4p1-flash-us",
+       "id": "variant-14"
       },
       {
        "in": 0.15,
@@ -7821,8 +7859,9 @@
        "service_tier": "batch",
        "pricing_checked_at": "2026-12-05",
        "endpoint": "Batch API",
-       "id": "variant-3",
-       "model_match": "confirmed"
+       "model_match": "unverified",
+       "comparison_note": "The original model ID's checkpoint is not the one Arena ranks here.",
+       "id": "variant-15"
       },
       {
        "in": 0.3,
@@ -7919,23 +7958,23 @@
        "service_tier": "flex",
        "pricing_checked_at": "2026-12-05",
        "endpoint": "Serverless 1017",
-       "model_id": "accounts/fireworks/models/deepseek-v4p1-flash-1017",
+       "model_id": "accounts/fireworks/routers/deepseek-v4p1-flash-1017-flex",
        "model_match": "unverified",
        "id": "variant-9"
       }
      ],
      "src": "fireworks",
      "status": "priced",
-     "model_id": null,
+     "model_id": "accounts/fireworks/models/deepseek-v4p1-flash-1214",
      "model_match": "confirmed",
      "comparison_scope": "global",
      "service_tier": "standard",
-     "pricing_checked_at": "2026-10-04",
-     "availability_checked_at": "2026-10-04",
+     "pricing_checked_at": "2026-12-18",
+     "availability_checked_at": "2026-12-18",
      "url": "https://docs.fireworks.ai/serverless/pricing",
-     "endpoint": "Serverless",
+     "endpoint": "Serverless 1214",
      "endpoints": {
-      "checked_at": "2026-12-05",
+      "checked_at": "2026-12-18",
       "src": [
        "fw_fw_batch",
        "fw_fw_pricing",
@@ -7946,13 +7985,13 @@
        [
         "Global",
         "unknown",
-        "Serverless",
-        "Location of the default endpoint is not published"
+        "Serverless 1214",
+        "Location of the default 1214 endpoint is not published"
        ],
        [
         "Americas",
         "geo",
-        "US-only serverless",
+        "US-only serverless 1214",
         "United States (specific locations not published)"
        ],
        [
@@ -7973,7 +8012,7 @@
       "notes": [
        [
         "Caching",
-        "Cached input costs $0.006, 2% of input, far below Fireworks' default 50% cached rate."
+        "Cached input costs 2% of input on the serverless rows ($0.003 on the 1214 default row), far below Fireworks' default 50% cached rate; the 1214 Flex row charges nothing for cached input."
        ],
        [
         "Tier semantics",
@@ -7993,7 +8032,7 @@
        ],
        [
         "Spot & Flex",
-        "Fireworks also offers best-effort Spot ($0.15 / $0.60 / $0.003 cached) on both checkpoints and Flex on 1017; Ultra-fast cut 50% to $1.20 / $4.80 / $0.024 and left Preview."
+        "Best-effort Spot costs 50% of each row's Standard price, with no availability guarantee: $0.075 / $0.60 with cached input $0.0015 on the 1214 default row and $0.09375 / $0.375 ($0.001875) on the US-only 1214 row. 1214 Flex ($0.075 / $0.60, no cached-input charge; Spot $0.0375 / $0.60) has its own rates, while Fireworks bills its other Flex rows at 50% off Standard. The original and 1017 rows also list Flex and Spot."
        ],
        [
         "Checkpoint review · 16 Dec 2026",
@@ -8001,92 +8040,130 @@
        ],
        [
         "Checkpoint review · 18 Dec 2026",
-        "Fireworks now lists best-effort Spot for the 1214 rows at 50% of each row's Standard price: $0.075 / $0.60 with cached input $0.0015 on the default row and $0.09375 / $0.375 ($0.001875) on the US-only row. It also lists DeepSeek V4.1 Flash 1214 Flex (router deepseek-v4p1-flash-1214-flex) at $0.075 / $0.60 with cached input $0.00, and Spot on it at $0.0375 / $0.60 ($0.00). Fireworks' modes page bills Flex at 50% off Standard except this row, which has its own rates: half the Standard input, the same output and no cached-input charge. Arena's board published on 15 Dec ranks DeepSeek-V4.1-Flash-20261214 (Max) at #17, above DeepSeek-V4.1-Flash-20261017 (Max) at #29; the offers shown on this card are still the unversioned and 1017 rows."
+        "Fireworks' model page for accounts/fireworks/models/deepseek-v4p1-flash-1214 names deepseek-ai/DeepSeek-V4.1-Flash-1214, the checkpoint Arena's 15 Dec board ranks at #17 (above the 1017 entry at #29), so the 1214 rows are now the offers compared on this card: Standard $0.15 / $0.60 with cached input $0.003, Priority $0.1875 / $0.75 ($0.00375), US-only $0.1875 / $0.75 ($0.00375) and Priority $0.234375 / $0.9375 ($0.0046875), 1214 Ultra-fast (Preview) $0.375 / $1.50 ($0.0075) and 1214 Flex $0.075 / $0.60 (cached input $0.00). Until 18 Dec 2026 the card compared the original model ID's rows; they and the 1017 rows stay listed as unconfirmed checkpoints."
        ]
       ],
       "ids": [
-       "accounts/fireworks/models/deepseek-v4p1-flash (serverless)",
-       "accounts/fireworks/routers/deepseek-v4p1-flash-us (US-only)",
+       "accounts/fireworks/models/deepseek-v4p1-flash-1214 (serverless 1214 checkpoint; the model page names deepseek-ai/DeepSeek-V4.1-Flash-1214)",
+       "accounts/fireworks/routers/deepseek-v4p1-flash-1214-flex (1214 Flex)",
+       "US-only 1214 and 1214 Ultra-fast router IDs: not published on the pages checked on 18 Dec 2026",
+       "accounts/fireworks/models/deepseek-v4p1-flash (original model ID; not compared)",
+       "accounts/fireworks/routers/deepseek-v4p1-flash-us (US-only, original model ID; not compared)",
        "accounts/fireworks/models/deepseek-v4p1-flash-1017 (separate 1017 checkpoint; reviewed 2026-10-19)",
        "accounts/fireworks/routers/deepseek-v4p1-flash-1017-us (US-only 1017 checkpoint; reviewed 2026-10-23)",
        "accounts/fireworks/routers/deepseek-v4p1-flash-1017-ultrafast (Ultra-fast 1017 preview; reviewed 2026-11-04)"
       ],
       "cache_write": "input-rate"
-     }
+     },
+     "model_id_checked_at": "2026-12-18",
+     "snapshot": "DeepSeek-V4.1-Flash-1214"
     },
     "alicloud": {
      "in": 0.283,
      "out": 1.131,
-     "tier": "Global scope · busy hours",
+     "tier": "Global scope · busy hours · 1214",
+     "src": "ali",
+     "status": "priced",
+     "model_id": "deepseek-v4.1-flash-1214",
+     "model_id_checked_at": "2026-12-18",
+     "snapshot": "DeepSeek-V4.1-Flash-1214",
+     "note": null,
+     "model_match": "confirmed",
+     "comparison_scope": "global",
+     "service_tier": "standard",
+     "pricing_checked_at": "2026-12-18",
+     "availability_checked_at": "2026-12-18",
+     "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+     "endpoint": "Global",
      "variants": [
       {
        "in": 0.141,
        "out": 0.565,
-       "cache_read": 0.0141,
+       "cache_read": 0.003,
        "label": "Global · Off-peak",
        "comparison_scope": "global",
        "service_tier": "off-peak",
-       "pricing_checked_at": "2026-10-04",
+       "pricing_checked_at": "2026-12-18",
        "endpoint": "Global",
        "id": "variant-0",
-       "model_match": "confirmed"
+       "model_match": "confirmed",
+       "model_id": "deepseek-v4.1-flash-1214",
+       "snapshot": "DeepSeek-V4.1-Flash-1214",
+       "availability_checked_at": "2026-12-18",
+       "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
       },
       {
        "in": 0.3,
        "out": 1.2,
-       "cache_read": 0.03,
+       "cache_read": 0.006,
        "label": "International (Singapore) · Standard",
        "comparison_scope": "global",
        "service_tier": "standard",
-       "pricing_checked_at": "2026-10-04",
+       "pricing_checked_at": "2026-12-18",
        "endpoint": "International (Singapore)",
        "id": "variant-1",
-       "model_match": "confirmed"
+       "model_match": "confirmed",
+       "model_id": "deepseek-v4.1-flash-1214",
+       "snapshot": "DeepSeek-V4.1-Flash-1214",
+       "availability_checked_at": "2026-12-18",
+       "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
       },
       {
        "in": 0.15,
        "out": 0.6,
-       "cache_read": 0.015,
+       "cache_read": 0.003,
        "label": "International (Singapore) · Off-peak",
        "comparison_scope": "global",
        "service_tier": "off-peak",
-       "pricing_checked_at": "2026-10-04",
+       "pricing_checked_at": "2026-12-18",
        "endpoint": "International (Singapore)",
        "id": "variant-2",
-       "model_match": "confirmed"
+       "model_match": "confirmed",
+       "model_id": "deepseek-v4.1-flash-1214",
+       "snapshot": "DeepSeek-V4.1-Flash-1214",
+       "availability_checked_at": "2026-12-18",
+       "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
       },
       {
        "in": 0.283,
        "out": 1.131,
-       "cache_read": 0.0283,
+       "cache_read": 0.006,
        "label": "Chinese mainland (Beijing) · Standard",
        "comparison_scope": "geographic",
        "service_tier": "standard",
-       "pricing_checked_at": "2026-10-04",
+       "pricing_checked_at": "2026-12-18",
        "endpoint": "Chinese mainland (Beijing)",
        "id": "variant-3",
-       "model_match": "confirmed"
+       "model_match": "confirmed",
+       "model_id": "deepseek-v4.1-flash-1214",
+       "snapshot": "DeepSeek-V4.1-Flash-1214",
+       "availability_checked_at": "2026-12-18",
+       "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
       },
       {
        "in": 0.141,
        "out": 0.565,
-       "cache_read": 0.0141,
+       "cache_read": 0.003,
        "label": "Chinese mainland (Beijing) · Off-peak",
        "comparison_scope": "geographic",
        "service_tier": "off-peak",
-       "pricing_checked_at": "2026-10-04",
+       "pricing_checked_at": "2026-12-18",
        "endpoint": "Chinese mainland (Beijing)",
        "id": "variant-4",
-       "model_match": "confirmed"
+       "model_match": "confirmed",
+       "model_id": "deepseek-v4.1-flash-1214",
+       "snapshot": "DeepSeek-V4.1-Flash-1214",
+       "availability_checked_at": "2026-12-18",
+       "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
       },
       {
        "in": 0.283,
        "out": 1.131,
-       "cache_read": 0.0283,
+       "cache_read": 0.006,
        "label": "Global 1017 · Standard",
        "comparison_scope": "global",
        "service_tier": "standard",
-       "pricing_checked_at": "2026-10-04",
+       "pricing_checked_at": "2026-12-18",
        "endpoint": "Global 1017",
        "model_id": "deepseek-v4.1-flash-1017",
        "snapshot": "DeepSeek-V4.1-Flash-1017",
@@ -8099,11 +8176,11 @@
       {
        "in": 0.141,
        "out": 0.565,
-       "cache_read": 0.0141,
+       "cache_read": 0.003,
        "label": "Global 1017 · Off-peak",
        "comparison_scope": "global",
        "service_tier": "off-peak",
-       "pricing_checked_at": "2026-10-04",
+       "pricing_checked_at": "2026-12-18",
        "endpoint": "Global 1017",
        "model_id": "deepseek-v4.1-flash-1017",
        "snapshot": "DeepSeek-V4.1-Flash-1017",
@@ -8116,11 +8193,11 @@
       {
        "in": 0.3,
        "out": 1.2,
-       "cache_read": 0.03,
+       "cache_read": 0.006,
        "label": "International (Singapore) 1017 · Standard",
        "comparison_scope": "global",
        "service_tier": "standard",
-       "pricing_checked_at": "2026-10-04",
+       "pricing_checked_at": "2026-12-18",
        "endpoint": "International (Singapore) 1017",
        "model_id": "deepseek-v4.1-flash-1017",
        "snapshot": "DeepSeek-V4.1-Flash-1017",
@@ -8133,11 +8210,11 @@
       {
        "in": 0.15,
        "out": 0.6,
-       "cache_read": 0.015,
+       "cache_read": 0.003,
        "label": "International (Singapore) 1017 · Off-peak",
        "comparison_scope": "global",
        "service_tier": "off-peak",
-       "pricing_checked_at": "2026-10-04",
+       "pricing_checked_at": "2026-12-18",
        "endpoint": "International (Singapore) 1017",
        "model_id": "deepseek-v4.1-flash-1017",
        "snapshot": "DeepSeek-V4.1-Flash-1017",
@@ -8150,11 +8227,11 @@
       {
        "in": 0.283,
        "out": 1.131,
-       "cache_read": 0.0283,
+       "cache_read": 0.006,
        "label": "Chinese mainland (Beijing) 1017 · Standard",
        "comparison_scope": "geographic",
        "service_tier": "standard",
-       "pricing_checked_at": "2026-10-04",
+       "pricing_checked_at": "2026-12-18",
        "endpoint": "Chinese mainland (Beijing) 1017",
        "model_id": "deepseek-v4.1-flash-1017",
        "snapshot": "DeepSeek-V4.1-Flash-1017",
@@ -8167,11 +8244,11 @@
       {
        "in": 0.141,
        "out": 0.565,
-       "cache_read": 0.0141,
+       "cache_read": 0.003,
        "label": "Chinese mainland (Beijing) 1017 · Off-peak",
        "comparison_scope": "geographic",
        "service_tier": "off-peak",
-       "pricing_checked_at": "2026-10-04",
+       "pricing_checked_at": "2026-12-18",
        "endpoint": "Chinese mainland (Beijing) 1017",
        "model_id": "deepseek-v4.1-flash-1017",
        "snapshot": "DeepSeek-V4.1-Flash-1017",
@@ -8182,18 +8259,8 @@
        "id": "variant-10"
       }
      ],
-     "src": "ali",
-     "status": "priced",
-     "model_id": null,
-     "model_match": "confirmed",
-     "comparison_scope": "global",
-     "service_tier": "standard",
-     "pricing_checked_at": "2026-10-04",
-     "availability_checked_at": "2026-10-04",
-     "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
-     "endpoint": "Global",
      "endpoints": {
-      "checked_at": "2026-10-04",
+      "checked_at": "2026-12-18",
       "src": [
        "ali_ali_pricing",
        "ali_ali_regions"
@@ -8245,7 +8312,7 @@
        ],
        [
         "Caching",
-        "Implicit cache hits billed at 10% of input, an exception to the 20% default; no explicit cache for this model."
+        "Cached input tokens for deepseek-v4.1-flash, deepseek-v4.1-flash-1017 and deepseek-v4.1-flash-1214 are billed at a fixed $0.006 (peak) and $0.003 (off-peak) per million tokens in all regions, not as a share of the input price (context-cache guide, last updated 17 Dec 2026). Implicit caching only; no explicit cache for this model."
        ],
        [
         "Batch",
@@ -8253,20 +8320,25 @@
        ],
        [
         "Checkpoint",
-        "The separate deepseek-v4.1-flash-1017 model ID is priced in Singapore, Beijing, Hong Kong, Frankfurt, Tokyo and Virginia. The original alias remains listed; neither is confirmed as the Databricks checkpoint."
+        "The compared rows are deepseek-v4.1-flash-1214 in Singapore, Beijing, Hong Kong, Frankfurt, Tokyo and Virginia. The original deepseek-v4.1-flash model ID and the separate deepseek-v4.1-flash-1017 ID remain listed at the same input and output rates; they are other checkpoints and are not compared."
        ],
        [
         "Checkpoint · 16 Dec 2026",
         "Alibaba's pricing page also lists deepseek-v4.1-flash-1214 in the same six scopes at the same rates as the 1017 checkpoint: Peak $0.283 / $1.131 and off-peak $0.141 / $0.565 in Frankfurt, Tokyo, Virginia, Hong Kong and Beijing; Singapore (International) $0.30 / $1.20 and $0.15 / $0.60. The original alias and the 1017 rows remain listed."
+       ],
+       [
+        "Checkpoint · 18 Dec 2026",
+        "Alibaba's pricing page lists deepseek-v4.1-flash-1214 in International (Singapore) scope at $0.30 / $1.20 peak and $0.15 / $0.60 off-peak, and in Global scope at $0.283 / $1.131 peak and $0.141 / $0.565 off-peak, the same input and output rates as the 1017 checkpoint and the original model ID. Arena's 15 Dec board ranks DeepSeek-V4.1-Flash-20261214 (Max) at #17, above the 1017 entry at #29, so the 1214 model ID's rows are now the offers compared on this card. The context-cache guide bills its cached tokens at a fixed $0.006 peak / $0.003 off-peak per million in all regions; this card had shown 10% of input ($0.0283 / $0.03) for the original model ID."
        ]
       ],
       "ids": [
-       "deepseek-v4.1-flash (model ID)",
-       "deepseek-v4.1-flash-1017 (separate 1017 checkpoint; reviewed 2026-10-20)",
-       "deepseek-v4.1-flash-1214 (separate 1214 checkpoint; reviewed 2026-12-16)"
+       "deepseek-v4.1-flash-1214 (model ID; the checkpoint Arena ranks)",
+       "deepseek-v4.1-flash (original model ID; still listed at the same input and output rates; not compared)",
+       "deepseek-v4.1-flash-1017 (separate 1017 checkpoint; not compared)"
       ],
       "cache_write": "input-rate"
-     }
+     },
+     "cache_read": 0.006
     }
    },
    "model_key": "deepseek/deepseek-v4.1-flash"
@@ -35795,7 +35867,8 @@
  },
  "reviewed_at": "2026-10-28",
  "changes": [
-  "2026-12-18: MiniMax's API lists US Hosting (by partners) for MiniMax M4: through api-us.minimax.io, pay-as-you-go only, MiniMax-M4 at $1.20 / $4.65 / $0.075 cached and MiniMax-M4-Highspeed at $2.40 / $9.30 / $0.15, added as US Hosting tiers. Databricks lists Kimi K3.1 Pro and Kimi K3.1 Pro Fast for pay-per-token in every AWS and GCP region it lists for the model (us-east-1 only before), and DeepSeek V4.1 Flash 1017 Fast in us-east-1 and us-west-2; rates are unchanged. Databricks' supported-models page no longer lists the original DeepSeek V4.1 Flash endpoint, which retired on 19 Nov 2026. Fireworks lists Spot for its DeepSeek V4.1 Flash 1214 rows and a 1214 Flex row with its own rates (Flex is otherwise 50% off Standard). The DeepSeek V4.1 Flash 1214 rows stay notes: Arena's board published on 15 Dec ranks the 1214 entry at #17 and the 1017 entry at #29, so the row now sits at the 1214 entry's rank while the prices compared on this page are still the 1017-based ones; which checkpoint the row should compare is awaiting review.",
+  "2026-12-18: DeepSeek V4.1 Flash now follows the 1214 checkpoint that Arena ranks at #17 (the 1017 entry is #29). Fireworks compares its 1214 rows ($0.15 / $0.60 Standard, half the original and 1017 rates) and Alibaba the deepseek-v4.1-flash-1214 model ID at the same input and output rates as before; the original and 1017 rows stay listed as unconfirmed checkpoints. Databricks lists the 1214 endpoint (databricks-deepseek-v4-1-flash-1214, pay-per-token in us-west-2) but publishes no DBU rate for it, so its card shows availability without a price and the model leaves the summary figures until a rate is published; the 1017 endpoint's rates are kept in its notes. Azure and Google list no 1214 offer, so their prices are shown without a comparison. Alibaba's context-cache guide bills cached tokens for the three DeepSeek V4.1 Flash model IDs at a fixed $0.006 peak / $0.003 off-peak per million tokens in all regions; the card had shown 10% of input.",
+  "2026-12-18: MiniMax's API lists US Hosting (by partners) for MiniMax M4: through api-us.minimax.io, pay-as-you-go only, MiniMax-M4 at $1.20 / $4.65 / $0.075 cached and MiniMax-M4-Highspeed at $2.40 / $9.30 / $0.15, added as US Hosting tiers. Databricks lists Kimi K3.1 Pro and Kimi K3.1 Pro Fast for pay-per-token in every AWS and GCP region it lists for the model (us-east-1 only before), and DeepSeek V4.1 Flash 1017 Fast in us-east-1 and us-west-2; rates are unchanged. Databricks' supported-models page no longer lists the original DeepSeek V4.1 Flash endpoint, which retired on 19 Nov 2026. Fireworks lists Spot for its DeepSeek V4.1 Flash 1214 rows and a 1214 Flex row with its own rates (Flex is otherwise 50% off Standard). The DeepSeek V4.1 Flash 1214 rows stay notes: Arena's board published on 15 Dec ranks the 1214 entry at #17 and the 1017 entry at #29, so the row now sits at the 1214 entry's rank while the prices compared on this page are still the 1017-based ones; that state is resolved by the next entry.",
   "2026-12-17: MiniMax M4 (arena #14) added from its own sources: the MiniMax API lists $0.80 / $3.10 with $0.05 cached input and MiniMax-M4-Highspeed at $1.60 / $6.20 / $0.10; Fireworks serverless lists the same Standard rates with Priority at $1.20 / $4.65 / $0.075. Databricks, Azure, Bedrock, Vertex and Alibaba do not list it. Fireworks named the model on 17 Dec 2026; the item came with issue #88.",
   "2026-12-17: Kimi K3.1 Pro is priced on Alibaba Model Studio at its own published rates: Global scope $1.837 / $9.611 (Frankfurt, Hong Kong, Tokyo, Virginia and Beijing) and Singapore International / Virginia United States $2 / $10, with the rows' printed cache-hit input of $0.184 / $0.2. Fast mode (kimi-k3.1-pro-prime) costs $4 / $20 in Singapore and $3.674 / $19.222 in Beijing. The card had said Alibaba does not sell it since 5 Nov; Alibaba's table already carried most of these rows in the reviewed source baseline of 6 Nov and added the Singapore Global row now. Azure's Retail Prices API now lists Baseten-hosted meters for GLM 5.4 ($1.40 / $4.40 / $0.14 cached, its first Azure offer) and for Kimi K3.1 Pro ($2 / $10 / $0.20, against $2.50 / $12.50 / $0.25 for the Fireworks-hosted meter), both Global Standard only with no Data Zone meter. Azure lists GPT-6.3 Astra for Global Standard and Data Zone Standard with no published price, and its region table adds the APAC Data Zone for GPT-6 Luna, for which no Data Zone price is published. The Gemini API's Gemini 4 Argon page no longer publishes prices: requests from existing projects route to Gemini 4 Carbon and new projects cannot call the model. Vertex's 'Cached Input:' label, Alibaba's 'United States' scope label for GLM 5.2 in Virginia and the Gemini Live and HappyWan lines are wording changes at unchanged tracked prices.",
   "2026-12-16: DeepSeek V4.1 Flash's 1214 checkpoint is now listed by Alibaba Model Studio (six scopes at the 1017 rates), Databricks (endpoint databricks-deepseek-v4-1-flash-1214, pay-per-token in us-west-2, no DBU rate published yet) and Fireworks (Standard $0.15 / $0.60, half the 1017 rates; US-only and Ultra-fast (Preview) rows). Arena ranks DeepSeek-V4.1-Flash-20261017, so the 1214 offers are a newer checkpoint: each platform's note records the published facts and no compared price or tier changes. The Gemini API's Gemini 4 Argon deprecation took effect on 15 Dec 2026 (requests route to Gemini 4 Carbon, whose rates match Argon's list rates); the pricing page dropped Argon's Contributor table. Vertex's new 'No premium … flat up to 256K tokens' footnote belongs to Gemini Decision 2 (Preview), and the Gemini API caching lines that changed are Flash introductory prices already recorded or Robotics ER 2 rows, so no other offer changes.",

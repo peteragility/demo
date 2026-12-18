@@ -515,19 +515,17 @@ test('Bedrock GPT-5.6 Sol, GPT-6.3 Astra and the Gemini API Argon retirement fol
   assert.equal(M.status(argon.gcloud, '2026-12-15'), 'priced');
 });
 
-test('Databricks Gemini 4 Carbon / Hydrogen / Neon and DeepSeek 1017 are priced and live', () => {
+test('Databricks Gemini 4 Carbon / Hydrogen / Neon are priced and live', () => {
   for (const [key, inp, out] of [
     ['google/gemini-4-carbon', 5, 25],
     ['google/gemini-4-neon', 3.75, 18.75],
     ['google/gemini-4-hydrogen', 1.875, 9.375],
-    ['deepseek/deepseek-v4.1-flash', 0.3, 1.2],
   ]) {
     const dbx = published.models[key].platforms.databricks;
     const res = M.resolveOffer(dbx, {asOf: '2026-12-04'});
     assert.equal(res.status, 'priced', key + ' should be priced on Databricks');
     close(res.in, inp); close(res.out, out);
   }
-  assert.equal(published.models['deepseek/deepseek-v4.1-flash'].platforms.databricks.model_id, 'databricks-deepseek-v4-1-flash-1017');
   assert.equal(published.models['qwen/qwen4-max'].platforms.fireworks.status, 'priced');
   close(published.models['qwen/qwen4-max'].platforms.fireworks.in, 1.5);
   close(M.resolveOffer(published.models['openai/gpt-5.6-sol'].platforms.official, {asOf: '2026-12-04'}).in, 5);
@@ -688,9 +686,11 @@ test('DeepSeek API 1214 checkpoint and MiniMax M3 legacy listing follow their so
   const offPeak = ds.variants.find(v => v.service_tier === 'off-peak');
   close(offPeak.in, 0.15); close(offPeak.out, 0.6); close(offPeak.cache_read, 0.003);
   assert.ok(ds.endpoints.ids.every(id => id.includes('Flash-1214') && !id.includes('1017')));
-  // Platforms that list 1017 as a separate model keep their own checkpoint.
-  for (const platform of ['databricks', 'fireworks', 'vertex']) {
+  // Since 18 Dec 2026 the whole card follows the 1214 checkpoint Arena ranks; Azure and Google list no 1214 offer.
+  assert.equal(published.models['deepseek/deepseek-v4.1-flash'].platforms.fireworks.snapshot, 'DeepSeek-V4.1-Flash-1214');
+  for (const platform of ['gcloud', 'azure_foundry']) {
     assert.notEqual(published.models['deepseek/deepseek-v4.1-flash'].platforms[platform]?.snapshot, 'DeepSeek-V4.1-Flash-1214');
+    assert.equal(published.models['deepseek/deepseek-v4.1-flash'].platforms[platform].model_match, 'unverified', platform);
   }
   // MiniMax's pricing page, 15 Dec 2026: M3 sits under Legacy Models; Standard and Priority rates are unchanged.
   const mm = published.models['minimax/minimax-m3'].platforms.official;
@@ -766,7 +766,7 @@ test('MiniMax M4 uses its own published MiniMax API and Fireworks rates (issue #
   }
 });
 
-test('MiniMax M4 US Hosting, wider Fast-endpoint regions and the DeepSeek 1214 notes follow their sources (issue #89)', () => {
+test('MiniMax M4 US Hosting, wider Kimi Fast-endpoint regions and the DeepSeek V4.1 Flash 1214 checkpoint follow their sources (issue #89)', () => {
   // MiniMax's pricing page and model guide, 18 Dec 2026: US Hosting (by partners) runs M4 on api-us.minimax.io, pay-as-you-go only.
   const m4 = published.models['minimax/minimax-m4'].platforms.official;
   const usStandard = m4.variants.find(v => v.label === 'US Hosting (api-us.minimax.io) · Standard');
@@ -789,17 +789,44 @@ test('MiniMax M4 US Hosting, wider Fast-endpoint regions and the DeepSeek 1214 n
   assert.equal(kimiFast.label, 'Fast endpoint', 'the Fast endpoint is no longer limited to us-east-1');
   close(kimiFast.in, 4); close(kimiFast.out, 20); close(kimiFast.cache_read, 0.4);
   const deepseek = published.models['deepseek/deepseek-v4.1-flash'].platforms;
-  const dsFast = deepseek.databricks.variants.find(v => v.tier_label === 'Fast');
-  assert.equal(dsFast.label, 'Fast endpoint (AWS us-east-1 / us-west-2)');
-  close(dsFast.in, 0.6); close(dsFast.out, 2.4); close(dsFast.cache_read, 0.014);
-  close(deepseek.databricks.in, 0.3); close(deepseek.databricks.out, 1.2);
+  // DeepSeek 1017 Fast is also in us-east-1 and us-west-2; its card follows the 1214 checkpoint, so the fact is in the notes.
+  assert.ok(JSON.stringify(deepseek.databricks).includes('Fast endpoint (AWS us-east-1 and us-west-2) at $0.60 / $2.40 / $0.014'));
 
-  // Arena's board published 15 Dec ranks the 1214 entry at #17; Fireworks lists 1214 Flex and Spot. Both are notes until the compared checkpoint is reviewed.
-  const notes = platform => (platform.post_notes || []).concat(platform.curated_notes || [], platform.endpoints.notes || []).map(n => n[1]).join('\n');
-  for (const platform of [deepseek.databricks, deepseek.fireworks, deepseek.official]) {
-    assert.ok(notes(platform).includes('DeepSeek-V4.1-Flash-20261214 (Max) at #17'), 'each card states which Arena entry the row follows');
+  // Arena's board published 15 Dec ranks the 1214 entry at #17; the card follows it (owner's decision of 18 Dec 2026).
+  const dbx = deepseek.databricks;
+  assert.equal(dbx.status, 'unverified'); assert.equal(dbx.available, true);
+  assert.equal(dbx.model_id, 'databricks-deepseek-v4-1-flash-1214');
+  assert.equal(M.resolveOffer(dbx, {asOf: '2026-12-18'}).status, 'unverified', 'no Databricks price until a 1214 DBU rate is published');
+  assert.ok(JSON.stringify(dbx).includes('$0.30 / $1.20 / $0.007 Standard'), 'the 1017 endpoint rates stay in the notes');
+
+  const fw = M.resolveOffer(deepseek.fireworks, {asOf: '2026-12-18'});
+  close(fw.in, 0.15); close(fw.out, 0.6); close(fw.cache_read, 0.003);
+  assert.equal(deepseek.fireworks.model_id, 'accounts/fireworks/models/deepseek-v4p1-flash-1214');
+  const byLabel = Object.fromEntries(deepseek.fireworks.variants.map(v => [v.label, v]));
+  for (const [label, rates] of [
+    ['Serverless 1214 · Priority', [0.1875, 0.75, 0.00375]],
+    ['US-only serverless 1214 · Standard', [0.1875, 0.75, 0.00375]],
+    ['US-only serverless 1214 · Priority', [0.234375, 0.9375, 0.0046875]],
+    ['Serverless 1214 · Flex', [0.075, 0.6, 0]],
+    ['Serverless 1214 · Ultra-fast (Preview)', [0.375, 1.5, 0.0075]],
+  ]) {
+    const v = byLabel[label]; assert.ok(v, label); assert.equal(v.model_match, 'confirmed', label);
+    close(v.in, rates[0]); close(v.out, rates[1]); close(v.cache_read, rates[2]);
   }
-  assert.ok(notes(deepseek.fireworks).includes('DeepSeek V4.1 Flash 1214 Flex'));
-  assert.ok(!deepseek.fireworks.variants.some(v => v.label.includes('1214')), 'no 1214 offer is compared before the checkpoint review');
-  close(deepseek.fireworks.in, 0.3); close(deepseek.fireworks.out, 1.2);
+  for (const v of deepseek.fireworks.variants) {
+    if (!v.label.includes('1214')) assert.equal(v.model_match, 'unverified', v.label + ' is another checkpoint');
+  }
+  assert.equal(byLabel['Serverless 1214 · Flex'].model_id, 'accounts/fireworks/routers/deepseek-v4p1-flash-1214-flex');
+
+  const ali = M.resolveOffer(deepseek.alicloud, {asOf: '2026-12-18'});
+  close(ali.in, 0.283); close(ali.out, 1.131);
+  assert.equal(deepseek.alicloud.model_id, 'deepseek-v4.1-flash-1214');
+  assert.ok(deepseek.alicloud.variants.filter(v => v.model_match === 'confirmed').every(v => v.model_id === 'deepseek-v4.1-flash-1214'));
+  // Alibaba's context-cache guide (updated 17 Dec 2026): cached tokens for all three DeepSeek V4.1 Flash model IDs at a fixed price in every region.
+  close(ali.cache_read, 0.006);
+  const aliVariants = Object.fromEntries(deepseek.alicloud.variants.map(v => [v.label, v]));
+  close(aliVariants['Global · Off-peak'].cache_read, 0.003);
+  close(aliVariants['International (Singapore) · Standard'].cache_read, 0.006);
+  close(aliVariants['Global 1017 · Standard'].cache_read, 0.006);
+  close(aliVariants['Global 1017 · Off-peak'].cache_read, 0.003);
 });

@@ -636,37 +636,19 @@
      "Americas",
      "in-region",
      "In-region",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon"
-    ],
-    [
-     "Americas",
-     "global",
-     "Cross-geo",
-     "Azure Canada Central, Brazil South"
-    ],
-    [
-     "Europe",
-     "global",
-     "Cross-geo",
-     "AWS Frankfurt, Ireland, London, Paris · Azure West Europe, UK South · GCP London, Frankfurt"
-    ],
-    [
-     "APAC",
-     "global",
-     "Cross-geo",
-     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East · GCP Mumbai, Singapore"
+     "AWS Oregon"
     ]
    ],
    "hk": [
-    "routed",
-    "Azure East Asia (Hong Kong) through cross-geo routing"
+    "none",
+    "No Hong Kong region in Databricks' model-serving tables"
    ],
    "tw": [
     "none",
     "No Taiwan region in Databricks' model-serving tables"
    ],
-   "adi": true,
-   "changed_at": "2026-10-31"
+   "adi": false,
+   "changed_at": "2026-12-18"
   },
   "google/gemini-3.1-flash-lite": {
    "regions": [
