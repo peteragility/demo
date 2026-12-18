@@ -687,7 +687,7 @@ test('DeepSeek API 1214 checkpoint and MiniMax M3 legacy listing follow their so
   close(offPeak.in, 0.15); close(offPeak.out, 0.6); close(offPeak.cache_read, 0.003);
   assert.ok(ds.endpoints.ids.every(id => id.includes('Flash-1214') && !id.includes('1017')));
   // Since 18 Dec 2026 the whole card follows the 1214 checkpoint Arena ranks; Azure and Google list no 1214 offer.
-  assert.equal(published.models['deepseek/deepseek-v4.1-flash'].platforms.fireworks.snapshot, 'DeepSeek-V4.1-Flash-1214');
+  assert.equal(published.models['deepseek/deepseek-v4.1-flash'].platforms.fireworks.model_id, 'accounts/fireworks/models/deepseek-v4p1-flash-1214');
   for (const platform of ['gcloud', 'azure_foundry']) {
     assert.notEqual(published.models['deepseek/deepseek-v4.1-flash'].platforms[platform]?.snapshot, 'DeepSeek-V4.1-Flash-1214');
     assert.equal(published.models['deepseek/deepseek-v4.1-flash'].platforms[platform].model_match, 'unverified', platform);
@@ -802,6 +802,9 @@ test('MiniMax M4 US Hosting, wider Kimi Fast-endpoint regions and the DeepSeek V
   const fw = M.resolveOffer(deepseek.fireworks, {asOf: '2026-12-18'});
   close(fw.in, 0.15); close(fw.out, 0.6); close(fw.cache_read, 0.003);
   assert.equal(deepseek.fireworks.model_id, 'accounts/fireworks/models/deepseek-v4p1-flash-1214');
+  assert.equal(deepseek.fireworks.tier, 'Serverless 1214 · Standard');
+  // Fireworks' and Alibaba's pages name three checkpoints each, so their cards carry no single snapshot.
+  for (const platform of ['fireworks', 'alicloud']) assert.equal(deepseek[platform].snapshot, undefined, platform);
   const byLabel = Object.fromEntries(deepseek.fireworks.variants.map(v => [v.label, v]));
   for (const [label, rates] of [
     ['Serverless 1214 · Priority', [0.1875, 0.75, 0.00375]],
