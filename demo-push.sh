@@ -20,12 +20,13 @@ META = {
   'lakehouse-quest.html':('Lakehouse Quest','Databricks exam practice as a quest: questions, traps and revision notes','Interactive','#4ecdc4'),
   'neon-orbit.html':   ('Neon Orbit','A one-button gravity game. Jump between orbits and climb as high as you can','Interactive','#4ecdc4'),
   'aws-reinvent-2026/': ('AWS re:Invent 2026 for Databricks','Key AWS data announcements from re:Invent 2026, with launch status and the Databricks angle for each','Work','#ff6b35'),
+  'hk-property-trend/':('HK Property Trend 20Y','Hong Kong home prices over 20 years: territory-wide index, HK/Kowloon/NT by unit class, rents, volumes and a quick-quote estimator (RVD open data)','Hong Kong','#e0a83a'),
 }
 
 CATEGORIES = {
   'databricks-sizing/': 'Tools', 'aidecide-arena/': 'Interactive', 'lakebase-compete-calculator/': 'Tools',
   'lakebase-field-guide/': 'Guides', 'lakehouse-quest.html': 'Interactive',
-  'security-risk/': 'Tools', 'llm-pricing/': 'Tools', 'neon-orbit.html': 'Interactive', 'sandbox-compare/': 'Guides', 'aws-reinvent-2026/': 'Guides',
+  'security-risk/': 'Tools', 'llm-pricing/': 'Tools', 'neon-orbit.html': 'Interactive', 'sandbox-compare/': 'Guides', 'aws-reinvent-2026/': 'Guides', 'hk-property-trend/': 'Tools',
 }
 FEATURED = {'security-risk/', 'databricks-sizing/', 'lakebase-compete-calculator/', 'lakebase-field-guide/', 'llm-pricing/'}
 # Earlier paths of renamed pages: they redirect, stay off the homepage and keep their recorded visits.
