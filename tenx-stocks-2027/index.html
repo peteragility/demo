@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+<script src="../assets/site-analytics.js" defer></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10x 股研究：過去 10 年邊隻股一年升 10 倍，2027 邊 10 隻最有條件 | Demo Lab</title>
+<link rel="canonical" href="https://peteragility.github.io/demo/tenx-stocks-2027/">
+<meta name="description" content="用 Nasdaq Trader 全美股名單＋Yahoo Finance 十年月線，找出 2016–2026 一年內升 10 倍或以上嘅美股（市值 ≥5 億美元），拆解佢哋點解升、升完點收場，再用同一套準則篩出 2027 年 10 隻催化劑最密嘅候選股。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="10x 股研究：過去 10 年邊隻股一年升 10 倍，2027 邊 10 隻最有條件">
+<meta property="og:description" content="23 個一年 10x 案例、4 類驅動、6 條篩選準則、2027 Top 10 watchlist。">
+<meta property="og:url" content="https://peteragility.github.io/demo/tenx-stocks-2027/">
+<meta property="og:image" content="https://peteragility.github.io/demo/assets/demo-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="10x 股研究：歷史案例、準則與 2027 Top 10 watchlist。">
+<style>
+:root{--navy:#0b1f33;--gold:#e0a83a;--ink:#14202b;--body:#3b4854;--muted:#667683;--bg:#fbfaf7;--card:#fff;--line:#e4e1d9;--up:#c0392b;--down:#1a7f5c;--link:#8a4b0f;--radius:10px;--maxw:1140px;
+--bio:#c0392b;--theme:#1f6feb;--meme:#8e44ad;--fund:#1a7f5c}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:"Inter","PingFang HK","Noto Sans CJK HK","Microsoft JhengHei",-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;color:var(--body);background:var(--bg);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{color:var(--ink);line-height:1.25;text-wrap:pretty}
+a{color:var(--link);text-underline-offset:3px;overflow-wrap:anywhere}
+strong,b{color:var(--ink)}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+header{background:var(--navy);color:#fff;padding:30px 0 26px;border-bottom:4px solid var(--gold)}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:8px}
+header h1{color:#fff;font-size:clamp(26px,4vw,38px);font-weight:800;margin-bottom:8px}
+.tagline{color:#cfdbe6;font-size:16px;max-width:860px}
+.header-actions{margin-top:14px;display:flex;gap:12px;flex-wrap:wrap}
+.header-actions a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.35);padding:7px 12px;border-radius:6px;font-size:13px}
+.header-actions a.cta{background:var(--gold);border-color:var(--gold);color:var(--navy);font-weight:700}
+main{padding:26px 0 10px}
+section{margin:0 0 30px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+h2{font-size:21px}
+.note{font-size:13px;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px;margin-bottom:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.card .l{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.card .v{font-size:clamp(22px,2.6vw,30px);font-weight:800;color:var(--ink);margin:2px 0}
+.card .s{font-size:13px;color:var(--muted)}
+.pos{color:var(--up);font-weight:700}.neg{color:var(--down);font-weight:700}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-bottom:14px}
+.chart{width:100%;height:auto;display:block}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;margin:6px 0 0}
+.legend i{display:inline-block;width:12px;height:12px;vertical-align:-2px;margin-right:5px;border-radius:3px}
+.tblwrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;min-width:760px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f3f1ec;color:var(--ink);font-size:13px;white-space:nowrap}
+td:nth-child(n+4){white-space:nowrap}
+tbody tr:hover{background:#faf7ef}
+.tag{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;white-space:nowrap}
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:14px}
+.pick{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold);border-radius:var(--radius);padding:16px}
+.pick h3{font-size:18px;margin-bottom:4px}
+.pick .score{float:right;font-size:22px;font-weight:800;color:var(--navy)}
+.pick dl{margin:8px 0 0;font-size:14px}
+.pick dt{font-weight:700;color:var(--ink);margin-top:8px;font-size:13px}
+.pick dd{margin:0}
+.pick ul{margin:2px 0 0 18px}
+.warn{background:#fdf3dd;border:1px solid #ecd9a8;border-radius:var(--radius);padding:12px 14px;font-size:14px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(330px,100%),1fr));gap:14px}
+footer{border-top:1px solid var(--line);margin-top:30px;padding:20px 0 40px;font-size:13px;color:var(--muted)}
+details{margin:8px 0}summary{cursor:pointer;font-weight:700;color:var(--ink)}
+.toc{display:flex;gap:10px;flex-wrap:wrap;font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="kicker">US Equities · 10x in one year · 2016–2026 → 2027</div>
+<h1>一年升 10 倍嘅股：過去 10 年嘅證據，同 2027 年嘅候選</h1>
+<p class="tagline">由全美股 23 個一年內曾升 ≥10x 嘅案例（市值 ≥5 億美元）入手：佢哋點解升、升完點收場、有咩共同特徵——再將呢啲特徵變成 6 條準則，去篩 2027 年催化劑最密嘅 10 隻。數據驅動，但唔係預測：一年 10x 嘅基礎機率只有約 0.09%。</p>
+<div class="header-actions"><a href="../">← Demo home</a><a class="cta" href="#picks">跳去 2027 Top 10 ↓</a></div>
+</div></header>
+<main class="wrap">
+
+<div class="warn"><b>免責聲明：</b>呢頁係個人研究示範，唔係投資建議，亦唔考慮你嘅稅務／風險承受能力。所有 2027 候選都係高波動、可以喺一年內跌 70–90% 嘅股票。歷史 10x 案例有超過一半喺見頂後 24 個月內回落超過 50%。</div>
+
+<section id="kpi">
+<div class="cards">
+<div class="card"><div class="l">一年內 ≥10x 案例</div><div class="v">23</div><div class="s">2016–2026 共 11 年，8 年有案例（2017、2022 零）</div></div>
+<div class="card"><div class="l">基礎機率</div><div class="v">0.09%</div><div class="s">每年約 2,000–2,800 隻合資格美股入面，平均 0.09% 能一年 10x</div></div>
+<div class="card"><div class="l">見頂後 24 個月中位最大回落</div><div class="v neg">−51%</div><div class="s">53% 嘅案例回落超過一半（n=19）</div></div>
+<div class="card"><div class="l">年底仍然守住 10x</div><div class="v">18／23</div><div class="s">大部分 10x 係「曾經」，唔係「keep 到」</div></div>
+</div>
+</section>
+
+<section id="study">
+<div class="sec-h"><h2>① 過去 10 年：邊隻股一年內升過 10 倍</h2><span class="note">上年 12 月收市 → 該年最高月收市 ≥10x · Yahoo Finance 還原後月線</span></div>
+<div class="panel">
+<h3 style="font-size:16px;margin-bottom:8px">四類驅動（23 個案例）</h3>
+<div class="legend"><span><i style="background:var(--bio)"></i>Biotech 二元事件 __CATS_BIO__</span><span><i style="background:var(--theme)"></i>主題動量 __CATS_THEME__</span><span><i style="background:var(--meme)"></i>Meme／軋空 __CATS_MEME__</span><span><i style="background:var(--fund)"></i>基本因素拐點 __CATS_FUND__</span></div>
+<svg class="chart" id="chart-years" viewBox="0 0 900 260" role="img" aria-label="每年 10x 案例數目按驅動類型"></svg>
+<h3 style="font-size:16px;margin:14px 0 8px">每個案例：倍數、年底倍數、見頂後回落、點解升</h3>
+<div class="tblwrap"><table id="tbl">
+<thead><tr><th>年份</th><th>股票</th><th>驅動類型</th><th>年內最高</th><th>年底</th><th>見頂後 24 月回落</th><th>點解升</th></tr></thead>
+<tbody>
+<tr><td>2018</td><td><b>TNDM</b> <span class=note>Tandem Diabetes Care, Inc. - Common Stock</span></td><td><span class=tag style="background:#1a7f5c22;color:#1a7f5c">基本因素拐點</span></td><td class=pos>19.4x</td><td>16.09x</td><td>19%</td><td>胰島素泵上市後收入倍增</td></tr>
+<tr><td>2019</td><td><b>AXSM</b> <span class=note>Axsome Therapeutics, Inc. - Common Stock</span></td><td><span class=tag style="background:#c0392b22;color:#c0392b">Biotech 二元事件</span></td><td class=pos>36.7x</td><td>36.65x</td><td>75%</td><td>Phase 3 topline 成功（中風神經保護）</td></tr>
+<tr><td>2019</td><td><b>KOD</b> <span class=note>Kodiak Sciences Inc - Common Stock</span></td><td><span class=tag style="background:#c0392b22;color:#c0392b">Biotech 二元事件</span></td><td class=pos>10.1x</td><td>10.13x</td><td>36%</td><td>眼科基因治療數據＋大藥廠合作</td></tr>
+<tr><td>2020</td><td><b>NVAX</b> <span class=note>Novavax, Inc. - Common Stock</span></td><td><span class=tag style="background:#c0392b22;color:#c0392b">Biotech 二元事件</span></td><td class=pos>36.0x</td><td>28.02x</td><td>69%</td><td>新冠疫苗（疫情主題＋臨床數據）</td></tr>
+<tr><td>2020</td><td><b>RIOT</b> <span class=note>Riot Platforms, Inc. - Common Stock</span></td><td><span class=tag style="background:#1f6feb22;color:#1f6feb">主題動量（低基數）</span></td><td class=pos>15.2x</td><td>15.17x</td><td>80%</td><td>比特幣減半＋機構採購主題</td></tr>
+<tr><td>2020</td><td><b>NIO</b> <span class=note>NIO Inc. American depositary shares, each  representing one Class A ordinary share</span></td><td><span class=tag style="background:#1f6feb22;color:#1f6feb">主題動量（低基數）</span></td><td class=pos>12.6x</td><td>12.12x</td><td>81%</td><td>中國電動車主題＋低基數</td></tr>
+<tr><td>2020</td><td><b>CHRD</b> <span class=note>Chord Energy Corporation - Common Stock</span></td><td><span class=tag style="background:#1a7f5c22;color:#1a7f5c">基本因素拐點</span></td><td class=pos>11.4x</td><td>11.37x</td><td>-1%</td><td>油價崩盤後週期反彈</td></tr>
+<tr><td>2020</td><td><b>PLUG</b> <span class=note>Plug Power, Inc. - Common Stock</span></td><td><span class=tag style="background:#1f6feb22;color:#1f6feb">主題動量（低基數）</span></td><td class=pos>10.7x</td><td>10.73x</td><td>64%</td><td>氫能主題</td></tr>
+<tr><td>2020</td><td><b>CELH</b> <span class=note>Celsius Holdings, Inc. - Common Stock</span></td><td><span class=tag style="background:#1a7f5c22;color:#1a7f5c">基本因素拐點</span></td><td class=pos>10.4x</td><td>10.42x</td><td>5%</td><td>能量飲料銷售爆發（消費增長）</td></tr>
+<tr><td>2020</td><td><b>CLDX</b> <span class=note>Celldex Therapeutics, Inc. - Common Stock</span></td><td><span class=tag style="background:#c0392b22;color:#c0392b">Biotech 二元事件</span></td><td class=pos>10.1x</td><td>7.86x</td><td>22%</td><td>臨床數據（biotech）</td></tr>
+<tr><td>2021</td><td><b>AMC</b> <span class=note>AMC Entertainment Holdings, Inc. Class A Common Stock</span></td><td><span class=tag style="background:#8e44ad22;color:#8e44ad">Meme／軋空</span></td><td class=pos>26.7x</td><td>12.83x</td><td>93%</td><td>Meme 股／軋空</td></tr>
+<tr><td>2021</td><td><b>GME</b> <span class=note>GameStop Corporation Common Stock</span></td><td><span class=tag style="background:#8e44ad22;color:#8e44ad">Meme／軋空</span></td><td class=pos>17.3x</td><td>7.88x</td><td>77%</td><td>Meme 股／軋空</td></tr>
+<tr><td>2023</td><td><b>TOP</b> <span class=note>TOP Financial Group Limited - Class A Ordinary Shares</span></td><td><span class=tag style="background:#1f6feb22;color:#1f6feb">主題動量（低基數）</span></td><td class=pos>22.2x</td><td>0.77x</td><td>99%</td><td>小盤中概券商熱炒／轉型（驅動未完全核實）</td></tr>
+<tr><td>2023</td><td><b>AAOI</b> <span class=note>Applied Optoelectronics, Inc. - Common Stock</span></td><td><span class=tag style="background:#1f6feb22;color:#1f6feb">主題動量（低基數）</span></td><td class=pos>10.2x</td><td>10.22x</td><td>57%</td><td>AI 光模組需求</td></tr>
+<tr><td>2024</td><td><b>WGS</b> <span class=note>GeneDx Holdings Corp. - Class A Common Stock</span></td><td><span class=tag style="background:#1a7f5c22;color:#1a7f5c">基本因素拐點</span></td><td class=pos>29.7x</td><td>27.95x</td><td>36%</td><td>基因檢測收入爆發（增長拐點）</td></tr>
+<tr><td>2024</td><td><b>SEZL</b> <span class=note>Sezzle Inc. - Common Stock</span></td><td><span class=tag style="background:#1a7f5c22;color:#1a7f5c">基本因素拐點</span></td><td class=pos>20.7x</td><td>12.47x</td><td>51%</td><td>BNPL 收入高增長</td></tr>
+<tr><td>2024</td><td><b>PSIX</b> <span class=note>Power Solutions International, Inc. - Common Stock</span></td><td><span class=tag style="background:#1f6feb22;color:#1f6feb">主題動量（低基數）</span></td><td class=pos>15.0x</td><td>14.51x</td><td>18%</td><td>AI 超大規模數據中心訂單</td></tr>
+<tr><td>2024</td><td><b>MNPR</b> <span class=note>Monopar Therapeutics Inc. - Common Stock</span></td><td><span class=tag style="background:#c0392b22;color:#c0392b">Biotech 二元事件</span></td><td class=pos>13.3x</td><td>12.94x</td><td>2%</td><td>臨床數據（biotech）</td></tr>
+<tr><td>2024</td><td><b>DAVE</b> <span class=note>Dave Inc.  - Class A Common Stock</span></td><td><span class=tag style="background:#1a7f5c22;color:#1a7f5c">基本因素拐點</span></td><td class=pos>11.8x</td><td>10.37x</td><td>16%</td><td>金融科技轉虧為盈</td></tr>
+<tr><td>2025</td><td><b>ABVX</b> <span class=note>Abivax SA - American Depositary Shares</span></td><td><span class=tag style="background:#c0392b22;color:#c0392b">Biotech 二元事件</span></td><td class=pos>18.4x</td><td>18.42x</td><td>44%</td><td>Phase 3 成功（克隆氏症）</td></tr>
+<tr><td>2025</td><td><b>ASST</b> <span class=note>Strive, Inc. - Class A Common Stock</span></td><td><span class=tag style="background:#8e44ad22;color:#8e44ad">Meme／軋空</span></td><td class=pos>14.3x</td><td>1.5x</td><td>94%</td><td>小盤社交平台熱炒（驅動未完全核實）</td></tr>
+<tr><td>2025</td><td><b>HYMC</b> <span class=note>Hycroft Mining Holding Corporation - Class A Common Stock</span></td><td><span class=tag style="background:#1f6feb22;color:#1f6feb">主題動量（低基數）</span></td><td class=pos>10.8x</td><td>10.76x</td><td>31%</td><td>金價創新高＋礦商低基數</td></tr>
+<tr><td>2026</td><td><b>ANL</b> <span class=note>Adlai Nortye Group Ltd. - American Depositary Shares</span></td><td><span class=tag style="background:#c0392b22;color:#c0392b">Biotech 二元事件</span></td><td class=pos>11.3x</td><td>7.63x</td><td>40%</td><td>腫瘤管線進展＋軋空</td></tr>
+
+</tbody></table></div>
+<p class="note" style="margin-top:8px">年份基準：上一年 12 月月收市；「年內最高」用月收市（唔係日內高位，所以真實峰值倍數通常更高）；「見頂後 24 月回落」只計有足夠後續數據嘅案例。</p>
+</div>
+<div class="panel">
+<h3 style="font-size:16px;margin-bottom:8px">10x 股嘅共同特徵（全部由上面 23 個案例統計）</h3>
+<div class="grid2">
+<div><ul>
+<li><b>起點平：</b>91% 案例起點股價低於 US$10（中位數 US$2.82）——10x 由 $3 升到 $30 易過由 $300 升到 $3,000</li>
+<li><b>市值細：</b>以今日市值計，23 隻入面只有 GME（$10.7B）超過 US$10B，其餘全部 US$0.5–9B——中小型股先有 10x 空間</li>
+<li><b>有「日期」嘅催化劑：</b>Biotech PDUFA／Phase 3 讀數、產品上市、合同生效——唔係「長期故事」</li>
+</ul></div>
+<div><ul>
+<li><b>升得快，年尾先見頂：</b>14／23 個案例喺 11–12 月先見頂（即年底仲喺升）——真正嘅回落發生喺第二年，所以「升完唔走」係最貴嘅錯誤</li>
+<li><b>主題＋低基數係第二大來源：</b>crypto（RIOT）、EV（NIO）、氫能（PLUG）、AI 光模組（AAOI）、AI 數據中心（PSIX）、金價（HYMC）——全部由極低基數起跳</li>
+<li><b>基本因素拐點先 keep 得住：</b>TNDM、CELH、WGS、DAVE、ABVX 年底仍近峰值；meme（AMC、GME）同熱炒型（TOP、ASST）年底打回原形</li>
+</ul></div>
+</div>
+<p class="note" style="margin-top:8px">研究限制：股票池係「今日仍上市＋今日市值 ≥5 億」嘅美股，所以<b>已退市或 10x 後跌穿 5 億</b>嘅案例（為數不少）冇計入——真實 10x 案例數目更多，但「升完打回原形」嘅比例亦會更高。月線亦低估日內峰值。</p>
+</div>
+</section>
+
+<section id="criteria">
+<div class="sec-h"><h2>② 篩選準則：點樣由歷史特徵推出 2027 年清單</h2></div>
+<div class="panel">
+<h3 style="font-size:16px;margin-bottom:6px">第一層：股票池過濾（保證「可分析、唔係莊股」）</h3>
+<ul style="margin-left:18px">
+<li>美國上市普通股（含 ADR）· 市值 ≥ US$5 億 · 股價 ≥ US$1 · 有審計財報 · 有公開催化劑日曆（公司公告／SEC／FDA／NRC）</li>
+<li>排除：SPAC／認股證／優先股；市值 &gt; US$30B（一年 10x 需要增至 &gt;$300B，歷史上幾乎冇發生）；已經喺 2026 年升過 5x 以上（均值回歸風險）</li>
+</ul>
+<h3 style="font-size:16px;margin:14px 0 6px">第二層：6 條評分準則（每條 0–5 分，滿分 30）</h3>
+<div class="tblwrap"><table style="min-width:640px">
+<thead><tr><th>準則</th><th>點解（來自上面嘅證據）</th><th>點計分</th></tr></thead>
+<tbody>
+<tr><td><b>C1</b> 2027 年有「有日期」嘅二元催化劑</td><td>10x 案例最大類係 biotech 數據／審批；主題股亦靠具體事件啟動</td><td>PDUFA／Phase 3／合同生效／首次交付有確切日期 = 5；只有「2027 年內」= 3；冇 = 0</td></tr>
+<tr><td><b>C2</b> 市值夠細</td><td>起點市值細先有 10x 空間</td><td>≤$1B = 5；$1–3B = 3–4；$5–10B = 1–2；>$10B = 0</td></tr>
+<tr><td><b>C3</b> 已大幅回落＋高空倉</td><td>低基數＋軋空係動量型 10x 嘅燃料</td><td>較 52 週高位回落 ≥70% 或短倉 ≥25% = 5；≥50% = 3；&lt;30% = 1</td></tr>
+<tr><td><b>C4</b> 收入拐點</td><td>keep 得住嘅 10x 全部係收入爆發（WGS、CELH、ABVX）</td><td>收入／ARR 增速 ≥50% 或即將由 0 起跳 = 5；持平 = 1</td></tr>
+<tr><td><b>C5</b> 資金已到位</td><td>唔使喺催化劑前供股／dilution</td><td>現金 ≥18 個月或項目融資已落實 = 4–5；依賴未落實融資 = 1–2</td></tr>
+<tr><td><b>C6</b> 敘事熱度</td><td>主題動量係第二大類</td><td>所屬主題 2027 年有政策／產業事件 = 4–5；冷板 = 1</td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section id="picks">
+<div class="sec-h"><h2>③ 2027 Top 10 Watchlist（按評分）</h2><span class="note">價格／市值為 2026 年 12 月 17 日收市 · 資料來自公司公告、SEC、FDA 及 Yahoo Finance</span></div>
+<div class="picks">
+
+<div class="pick"><span class="score">25/30</span><h3>1. APMD — Apnimed</h3><span class="tag" style="background:#c0392b22;color:var(--bio)">Biotech 二元</span> <b>US$676M</b>
+<dl><dt>論點</dt><dd>AD109（Oxnimbi）會係<b>第一款醫治睡眠窒息症嘅口服藥</b>，美國 OSA 市場極大（CPAP 機無數人唔肯用）。</dd>
+<dt>2027 催化劑</dt><dd><ul><li><b>28/2/2027 PDUFA</b>（AD109 NDA，兩個 Phase 3 已完成）</li><li>批出後美國上市——第一批處方數據</li></ul></dd>
+<dt>基本面／資金</dt><dd>無產品收入；現金 US$352M，runway 到 2028 年 Q2，足夠支持上市。</dd>
+<dt>Kill-switch</dt><dd>CRL（完整回覆信）。單一資產，批唔到就冇故事。現價較 52 週高位低 43%，市場已部分質疑。</dd>
+<dt>來源</dt><dd><a href="https://ir.apnimed.com/node/7216/pdf" target="_blank" rel="noopener">Q3 2026 業績</a> · <a href="https://www.sec.gov/Archives/edgar/data/1745648/000119312526328422/apmd_424b4.htm" target="_blank" rel="noopener">IPO 招股書（SEC）</a></dd></dl></div>
+
+<div class="pick"><span class="score">24/30</span><h3>2. IREN — IREN Limited</h3><span class="tag" style="background:#1f6feb22;color:var(--theme)">AI 基建主題</span> <b>US$5.6B</b>
+<dl><dt>論點</dt><dd>AI 雲收入一季跳到 US$200M（+182% QoQ），但股價較 2026 年 5 月高位跌 81%——典型「跌到殘＋增長極猛＋30% 短倉」組合。</dd>
+<dt>2027 催化劑</dt><dd><ul><li><b>2027 年 1 月底前</b>：&gt;US$4B 營運 ARR 上線（公司稱已全部簽約兼有資金）</li><li>2027 年底前 0.8 GW 數據中心容量</li><li>5 年合約，每 MW 約 US$22M，90% GPU capex 由客戶預付</li></ul></dd>
+<dt>基本面／資金</dt><dd>TTM 收入 US$695M；債 US$10.2B、現金 US$3.5B；增長靠預付款同項目債。</dd>
+<dt>Kill-switch</dt><dd>US$4B ARR 日子推遲過 2 月，或微軟（最大客戶）延遲接收 Horizon 2–4。AI 基建融資鏈 12 月已斷過一次。</dd>
+<dt>來源</dt><dd><a href="https://iren.gcs-web.com/news-releases/news-release-details/iren-reports-q1-fy27-results" target="_blank" rel="noopener">Q1 FY27 業績</a></dd></dl></div>
+
+<div class="pick"><span class="score">24/30</span><h3>3. LUNR — Intuitive Machines</h3><span class="tag" style="background:#1f6feb22;color:var(--theme)">太空主題</span> <b>US$2.2B</b>
+<dl><dt>論點</dt><dd>Q3 收入 +414% YoY、backlog US$1.9B，股價卻較高位跌 80%。IM-3 登月任務係 2027 年最有「畫面」嘅太空事件。</dd>
+<dt>2027 催化劑</dt><dd><ul><li><b>2027 年 3–4 月 IM-3 登月著陸器發射</b></li><li>2027 年底 IM-4（搭載 NASA 近太空網絡衛星）</li></ul></dd>
+<dt>基本面／資金</dt><dd>TTM 收入 US$707M；現金 US$464M vs 債 US$554M。</dd>
+<dt>Kill-switch</dt><dd>IM-3 延遲過 2027 年 Q2 或任務失敗（著陸器係二元風險）；NASA CLPS 資金被削。</dd>
+<dt>來源</dt><dd><a href="https://investors.intuitivemachines.com/node/11066/pdf" target="_blank" rel="noopener">Q3 2026 業績</a> · <a href="https://www.nasa.gov/event/clps-flight-intuitive-machines-im-4-2" target="_blank" rel="noopener">NASA IM-4</a></dd></dl></div>
+
+<div class="pick"><span class="score">24/30</span><h3>4. ASTS — AST SpaceMobile</h3><span class="tag" style="background:#1f6feb22;color:var(--theme)">太空主題</span> <b>US$10.1B</b>
+<dl><dt>論點</dt><dd>收入 +671% YoY，美國全國間歇性服務啟動，股價較高位跌 80%。評分高但市值偏大——10x 要到 US$100B，所以只適合小注。</dd>
+<dt>2027 催化劑</dt><dd><ul><li><b>2027 年 Q1</b>：Blue Origin 發射 BlueBird 17–19；Q1 再有 20–25 衛星發射</li><li>2027 年中：約 45 顆 BlueBird 在軌</li><li>US$1.2B 非攤薄美國準政府融資</li></ul></dd>
+<dt>基本面／資金</dt><dd>TTM 收入 US$143M；2026 指引 US$150–200M。</dd>
+<dt>Kill-switch</dt><dd>發射延誤、衛星失效，或融資落空。市值大，10x 機率低於其餘候選。</dd>
+<dt>來源</dt><dd><a href="https://www.ast-science.com/" target="_blank" rel="noopener">公司公告（2026-11-09）</a></dd></dl></div>
+
+<div class="pick"><span class="score">23/30</span><h3>5. CGEM — Cullinan Therapeutics</h3><span class="tag" style="background:#c0392b22;color:var(--bio)">Biotech 二元</span> <b>US$665M</b>
+<dl><dt>論點</dt><dd>zipalertinib（口服 EGFR 抑制劑，肺癌 exon 20 插入突變）<b>兩個 NDA 同時審批</b>——係典型「Phase 3 成功＋細市值」嘅 AXSM／ABVX 類型。</dd>
+<dt>2027 催化劑</dt><dd><ul><li><b>27/2/2027 PDUFA</b>（二線單藥）</li><li>Q1 2027（估計）一線聯合化療 NDA 決定（RTOR）</li></ul></dd>
+<dt>基本面／資金</dt><dd>無產品收入；現金 US$314M，runway 到 2029。</dd>
+<dt>Kill-switch</dt><dd>27/2 收到 CRL；同業 sunvozertinib 已獲批（2025 年 7 月）嘅競爭。</dd>
+<dt>來源</dt><dd><a href="https://investors.cullinantherapeutics.com/node/10361/pdf" target="_blank" rel="noopener">Q3 2026 業績</a></dd></dl></div>
+
+<div class="pick"><span class="score">23/30</span><h3>6. AQST — Aquestive Therapeutics</h3><span class="tag" style="background:#c0392b22;color:var(--bio)">Biotech 二元</span> <b>US$519M</b>
+<dl><dt>論點</dt><dd>Anaphylm 係<b>首款口服（舌下薄膜）腎上腺素急救藥</b>——取代 EpiPen 級別嘅消費醫療故事，加上 Libervant 兩個 PDUFA。</dd>
+<dt>2027 催化劑</dt><dd><ul><li><b>16/3/2027 PDUFA</b>（Anaphylm，重新提交）</li><li><b>23/3/2027 PDUFA</b>（Libervant，≥12 歲）；1/10/2027 Valtoco 孤兒藥獨家期屆滿</li></ul></dd>
+<dt>基本面／資金</dt><dd>TTM 收入 US$49M（Suboxone 代工為主）；現金 US$90M。</dd>
+<dt>Kill-switch</dt><dd><b>2026 年 1 月曾收 CRL</b>——第二次 CRL 係最直接嘅死因；現價較 52 週高位低約 40%。</dd>
+<dt>來源</dt><dd><a href="https://investors.aquestive.com/node/12421/pdf" target="_blank" rel="noopener">Q3 2026 業績</a> · <a href="https://investors.aquestive.com/static-files/b5eb56db-67e3-44bf-846e-7ce5651f10f3" target="_blank" rel="noopener">8-K PDUFA 日期</a></dd></dl></div>
+
+<div class="pick"><span class="score">23/30</span><h3>7. APLD — Applied Digital</h3><span class="tag" style="background:#1f6feb22;color:var(--theme)">AI 基建主題</span> <b>US$3.5B</b>
+<dl><dt>論點</dt><dd>FQ1 2027 收入 +322% YoY，股價較高位跌 77%；已租出 1,410 MW 容量中只有 250 MW 投產——2027 年係交付年。</dd>
+<dt>2027 催化劑</dt><dd><ul><li>Polaris Forge 1 餘下階段 2027 年投產（公司未列確切日期）</li><li>Delta Forge 2（210 MW，15 年、US$5.2B 合約）動工</li><li>2027 年 1 月 FQ2 業績</li></ul></dd>
+<dt>基本面／資金</dt><dd>TTM 收入 US$872M；債 US$6.5B、現金 US$2.95B。</dd>
+<dt>Kill-switch</dt><dd>最大租戶係 CoreWeave——CoreWeave 信用事件＝APLD 事件；建設資金未全落實。</dd>
+<dt>來源</dt><dd><a href="https://ir.applieddigital.com/news-events/press-releases/detail/163/applied-digital-reports-fiscal-first-quarter-2027-re" target="_blank" rel="noopener">FQ1 2027 業績</a></dd></dl></div>
+
+<div class="pick"><span class="score">22/30</span><h3>8. SOUN — SoundHound AI</h3><span class="tag" style="background:#1a7f5c22;color:var(--fund)">拐點＋軋空</span> <b>US$1.27B</b>
+<dl><dt>論點</dt><dd>語音 AI 收入 +48% YoY、2027 年指引 US$350–400M、目標 2027 年下半年 EBITDA 轉正；股價較高位跌 78%、短倉 32%——係「跌到殘＋轉盈拐點＋高空倉」嘅 DAVE 類型。</dd>
+<dt>2027 催化劑</dt><dd><ul><li>2027 年 1 月 1 日前 US$80M 年化成本削減生效</li><li>2027 年內達到 US$120M 協同效應；<b>2027 年下半年 EBITDA 轉正</b></li></ul></dd>
+<dt>基本面／資金</dt><dd>TTM 收入 US$224M；現金 US$208M（約 1.4 年）；毛利率跌至 34%。</dd>
+<dt>Kill-switch</dt><dd>撤回 2027 年下半年轉正目標，或增速跌穿 25%；現金跑道短，有供股風險。</dd>
+<dt>來源</dt><dd><a href="https://investors.soundhound.com/news-releases/news-release-details/soundhound-ai-reports-record-q3-revenue-and-guides-s" target="_blank" rel="noopener">Q3 2026 業績</a></dd></dl></div>
+
+<div class="pick"><span class="score">21/30</span><h3>9. IMNM — Immunome</h3><span class="tag" style="background:#c0392b22;color:var(--bio)">Biotech 二元</span> <b>US$1.6B</b>
+<dl><dt>論點</dt><dd>varegacestat（硬纖維瘤）Phase 3：<b>進展風險減 84%（HR 0.16）</b>、ORR 56% vs 9%——數據極強但股價較 52 週高位低一半，市場質疑市場規模。</dd>
+<dt>2027 催化劑</dt><dd><ul><li><b>28/4/2027 PDUFA</b>（varegacestat NDA）</li><li>2027 年 EMA 意見；IM-1340 ADC 首次人體數據</li></ul></dd>
+<dt>基本面／資金</dt><dd>無產品收入；現金 US$462M，runway 到 2028。</dd>
+<dt>Kill-switch</dt><dd>CRL；或批准後被解讀為「孤兒藥市場太細」——股價已反映呢個擔心。</dd>
+<dt>來源</dt><dd><a href="https://www.sec.gov/Archives/edgar/data/1472012/000119312526344577/imnm-ex99_1.htm" target="_blank" rel="noopener">Q3 2026 業績（SEC）</a></dd></dl></div>
+
+<div class="pick"><span class="score">21/30</span><h3>10. LEU — Centrus Energy</h3><span class="tag" style="background:#1f6feb22;color:var(--theme)">核能／鈾</span> <b>US$1.53B</b>
+<dl><dt>論點</dt><dd>美國唯一鈾濃縮商；12 月投資者日提出 2033 年前 96 組離心機（較原計劃早 13 年），股價較高位跌 78%。係核能板塊入面少數<b>有真實收入同利潤</b>嘅公司。</dd>
+<dt>2027 催化劑</dt><dd><ul><li>2027 年底 Piketon HALEU 擴產產能上線</li><li>2026–2027 俄羅斯 LEU 進口豁免申請結果</li><li>2027 年 2 月 Q4 業績＋擴產細節</li></ul></dd>
+<dt>基本面／資金</dt><dd>TTM 收入 US$455M；GAAP 淨利 US$31.6M（Q3）。</dd>
+<dt>Kill-switch</dt><dd>俄羅斯豁免獲批（供應增加壓價）或擴產融資條件差；Q3 收入 −26% YoY 需企穩。</dd>
+<dt>來源</dt><dd><a href="https://www.centrusenergy.com/" target="_blank" rel="noopener">投資者日公告（2026-12-07）</a> · <a href="https://world-nuclear-news.org/" target="_blank" rel="noopener">World Nuclear News</a></dd></dl></div>
+
+</div>
+<div class="panel" style="margin-top:14px">
+<h3 style="font-size:16px;margin-bottom:6px">落選／降級嘅名字（點解）</h3>
+<ul style="margin-left:18px">
+<li><b>市值太大，一年 10x 幾乎不可能：</b>NBIS（$30B）、CRWV（$28.7B）、RKLB（$36B）、IONQ（$14B）、BBIO（$17.8B）——當中 NBIS／CRWV 收入 +130–549%，係好公司，但唔係 10x 標的</li>
+<li><b>市值 ≥5 億但催化劑冇日期：</b>RGTI、QBTS、QUBT（量子——2027 冇公司確認嘅里程碑）、OKLO（Aurora 關鍵申請未提交、2026 年臨界目標已錯過）、SMR／NuScale（TVA PPA 未簽）、NNE（市值 $380M，低於門檻）</li>
+<li><b>冇過「可分析／資金」門檻：</b>ATRA（現金 US$9.9M，runway 到 2027 年中）、ORGO（$0.55 仙股＋CMS 報銷改革）、RCAT（撤回 2026 指引）、SERV（每季燒 US$60M，持續攤薄）、CIFR（債 US$5.6B vs 現金 US$656M，租金收入仍未開始）</li>
+<li><b>已經 2026 年大升，均值回歸風險：</b>SLGL（+476%）、RCEL（+441%）、ANL（+663%，11 月高位已 11x）</li>
+<li><b>Crypto 相關：</b>COIN／HOOD／MSTR／HUT 市值太大；比特幣 12 月跌破 US$5 萬，若 2027 年反彈，細價礦商先有 10x 彈性——但嗰類唔符合「可分析」門檻</li>
+</ul>
+</div>
+</section>
+
+<section id="playbook">
+<div class="sec-h"><h2>④ 點樣運行呢個 list（期望值先講清）</h2></div>
+<div class="panel">
+<div class="grid2">
+<div><h3 style="font-size:16px;margin-bottom:6px">數學現實</h3>
+<ul style="margin-left:18px">
+<li>基礎機率約 <b>0.09%</b>／隻／年；揀中催化劑密＋細市值嘅股，樂觀亦只可以推到每隻 5–10%</li>
+<li>10 隻各 5%（合共 50%，其餘現金），每隻 10x 機率 7%：<b>期望值 ≈ 10 × 5% × (0.07×10 + 0.93×0.5) ≈ 組合 +27%</b>，但標準差極大——最可能結果係 1 隻爆、幾隻歸半、其餘橫行</li>
+<li>歷史告訴你：<b>53% 嘅 10x 喺 24 個月內回落一半</b>——所以呢個 list 唔係 buy-and-hold</li>
+</ul></div>
+<div><h3 style="font-size:16px;margin-bottom:6px">紀律（同歷史特徵對應）</h3>
+<ul style="margin-left:18px">
+<li><b>分注：</b>一半喺催化劑前 4–6 週，一半等催化劑後確認（PDUFA 批出／數據正面先加）</li>
+<li><b>Kill-switch 寫低：</b>每隻嘅 kill-switch 一著燈即刻走，唔好平均</li>
+<li><b>見頂紀律：</b>升 3x 賣一半（回本），剩低用 50 日線／催化劑兌現後 5 個交易日走——歷史顯示動量多數去到年尾，但第二年一半以上打回一半</li>
+<li><b>生物科技二元：</b>PDUFA 前一週不加密，因為 CRL 係 −60～−80%</li>
+</ul></div>
+</div>
+</div>
+</section>
+
+<section id="method">
+<div class="sec-h"><h2>資料來源同方法</h2></div>
+<div class="panel">
+<details open><summary>數據</summary><ul style="margin:6px 0 0 18px">
+<li>股票池：Nasdaq Trader 符號目錄（nasdaqlisted.txt ＋ otherlisted.txt，2026 年 12 月），5,655 隻普通股；Yahoo Finance quote API 取市值／成交量，市值 ≥5 億、股價 ≥1 美元者 3,031 隻</li>
+<li>價格：Yahoo Finance chart API 12 年月線（還原除息拆股）；案例定義：上年 12 月收市 → 該年最高月收市 ≥10 倍，起點股價 ≥1 美元</li>
+<li>2027 候選：公司公告、SEC EDGAR、FDA PDUFA 日期、NRC 文件；市值／財務經 stockanalysis.com 核對（2026 年 12 月 17 日收市）</li>
+<li>數據快照：2026 年 12 月 18 日（HKT）</li></ul></details>
+<details><summary>限制</summary><ul style="margin:6px 0 0 18px">
+<li>倖存者偏差：只計今日仍上市＋市值 ≥5 億嘅股票，已退市／跌穿門檻嘅 10x 案例冇計，所以「23」係下限；同時「守住 10x」比例會被高估</li>
+<li>月線收市低估日內峰值，亦可能錯過一個月內完成嘅爆升</li>
+<li>2027 候選嘅催化劑日期以公司公告為準，部分（標示「估計」）係分析員日曆；biotech 峰值銷售估計未能在初級來源核實</li>
+<li>評分係主觀準則，唔係統計模型；分數接近嘅名字排名意義不大</li></ul></details>
+<p class="note" style="margin-top:8px">研究示範，唔構成投資建議。</p>
+</div>
+</section>
+</main>
+<footer><div class="wrap">Demo Lab · 數據：Nasdaq Trader、Yahoo Finance、SEC EDGAR、FDA、公司公告 · 建立於 2026 年 12 月 · <a href="../">← Demo home</a></div></footer>
+
+<script type="application/json" id="ev">[{"year": 2018, "s": "TNDM", "name": "Tandem Diabetes Care, Inc. - Common Stock", "sector": "Healthcare", "mcap": 1132056192, "x": 19.4, "xe": 16.09, "base": 2.36, "peak": 45.69, "peak_ym": "2018-08", "dd24": 0.19, "fwd24": 2.47, "months_to_peak": 8, "driver": "胰島素泵上市後收入倍增", "cat": "fund"}, {"year": 2019, "s": "AXSM", "name": "Axsome Therapeutics, Inc. - Common Stock", "sector": "Healthcare", "mcap": 7419753472, "x": 36.7, "xe": 36.65, "base": 2.82, "peak": 103.36, "peak_ym": "2019-12", "dd24": 0.75, "fwd24": 0.37, "months_to_peak": 12, "driver": "Phase 3 topline 成功（中風神經保護）", "cat": "bio"}, {"year": 2019, "s": "KOD", "name": "Kodiak Sciences Inc - Common Stock", "sector": "Healthcare", "mcap": 8789161984, "x": 10.1, "xe": 10.13, "base": 7.1, "peak": 71.95, "peak_ym": "2019-12", "dd24": 0.36, "fwd24": 1.18, "months_to_peak": 12, "driver": "眼科基因治療數據＋大藥廠合作", "cat": "bio"}, {"year": 2020, "s": "NVAX", "name": "Novavax, Inc. - Common Stock", "sector": "Healthcare", "mcap": 1237567616, "x": 36.0, "xe": 28.02, "base": 3.98, "peak": 143.1, "peak_ym": "2020-07", "dd24": 0.69, "fwd24": 0.38, "months_to_peak": 7, "driver": "新冠疫苗（疫情主題＋臨床數據）", "cat": "bio"}, {"year": 2020, "s": "RIOT", "name": "Riot Platforms, Inc. - Common Stock", "sector": "Financial Services", "mcap": 6573223424, "x": 15.2, "xe": 15.17, "base": 1.12, "peak": 16.99, "peak_ym": "2020-12", "dd24": 0.8, "fwd24": 0.2, "months_to_peak": 12, "driver": "比特幣減半＋機構採購主題", "cat": "theme"}, {"year": 2020, "s": "NIO", "name": "NIO Inc. American depositary shares, each  representing one Class A ordinary share", "sector": "Consumer Cyclical", "mcap": 6339337728, "x": 12.6, "xe": 12.12, "base": 4.02, "peak": 50.53, "peak_ym": "2020-11", "dd24": 0.81, "fwd24": 0.25, "months_to_peak": 11, "driver": "中國電動車主題＋低基數", "cat": "theme"}, {"year": 2020, "s": "CHRD", "name": "Chord Energy Corporation - Common Stock", "sector": "Energy", "mcap": 6214987776, "x": 11.4, "xe": 11.37, "base": 1.96, "peak": 22.31, "peak_ym": "2020-12", "dd24": -0.01, "fwd24": 4.84, "months_to_peak": 12, "driver": "油價崩盤後週期反彈", "cat": "fund"}, {"year": 2020, "s": "PLUG", "name": "Plug Power, Inc. - Common Stock", "sector": "Industrials", "mcap": 1496792960, "x": 10.7, "xe": 10.73, "base": 3.16, "peak": 33.91, "peak_ym": "2020-12", "dd24": 0.64, "fwd24": 0.36, "months_to_peak": 12, "driver": "氫能主題", "cat": "theme"}, {"year": 2020, "s": "CELH", "name": "Celsius Holdings, Inc. - Common Stock", "sector": "Consumer Defensive", "mcap": 8664237056, "x": 10.4, "xe": 10.42, "base": 1.61, "peak": 16.77, "peak_ym": "2020-12", "dd24": 0.05, "fwd24": 2.07, "months_to_peak": 12, "driver": "能量飲料銷售爆發（消費增長）", "cat": "fund"}, {"year": 2020, "s": "CLDX", "name": "Celldex Therapeutics, Inc. - Common Stock", "sector": "Healthcare", "mcap": 2543970560, "x": 10.1, "xe": 7.86, "base": 2.23, "peak": 22.5, "peak_ym": "2020-11", "dd24": 0.22, "fwd24": 1.65, "months_to_peak": 11, "driver": "臨床數據（biotech）", "cat": "bio"}, {"year": 2021, "s": "AMC", "name": "AMC Entertainment Holdings, Inc. Class A Common Stock", "sector": "Communication Services", "mcap": 3258006784, "x": 26.7, "xe": 12.83, "base": 21.2, "peak": 566.8, "peak_ym": "2021-06", "dd24": 0.93, "fwd24": 0.08, "months_to_peak": 6, "driver": "Meme 股／軋空", "cat": "meme"}, {"year": 2021, "s": "GME", "name": "GameStop Corporation Common Stock", "sector": "Consumer Cyclical", "mcap": 10718711808, "x": 17.3, "xe": 7.88, "base": 4.71, "peak": 81.25, "peak_ym": "2021-01", "dd24": 0.77, "fwd24": 0.27, "months_to_peak": 1, "driver": "Meme 股／軋空", "cat": "meme"}, {"year": 2023, "s": "TOP", "name": "TOP Financial Group Limited - Class A Ordinary Shares", "sector": "Financial Services", "mcap": 1672512000, "x": 22.2, "xe": 0.77, "base": 24.4, "peak": 541.05, "peak_ym": "2023-04", "dd24": 0.99, "fwd24": 0.01, "months_to_peak": 4, "driver": "小盤中概券商熱炒／轉型（驅動未完全核實）", "cat": "theme"}, {"year": 2023, "s": "AAOI", "name": "Applied Optoelectronics, Inc. - Common Stock", "sector": "Technology", "mcap": 3380331008, "x": 10.2, "xe": 10.22, "base": 1.89, "peak": 19.32, "peak_ym": "2023-12", "dd24": 0.57, "fwd24": 1.8, "months_to_peak": 12, "driver": "AI 光模組需求", "cat": "theme"}, {"year": 2024, "s": "WGS", "name": "GeneDx Holdings Corp. - Class A Common Stock", "sector": "Healthcare", "mcap": 1573555840, "x": 29.7, "xe": 27.95, "base": 2.75, "peak": 81.69, "peak_ym": "2024-10", "dd24": 0.36, "fwd24": 0.85, "months_to_peak": 10, "driver": "基因檢測收入爆發（增長拐點）", "cat": "fund"}, {"year": 2024, "s": "SEZL", "name": "Sezzle Inc. - Common Stock", "sector": "Financial Services", "mcap": 5183725056, "x": 20.7, "xe": 12.47, "base": 3.42, "peak": 70.67, "peak_ym": "2024-11", "dd24": 0.51, "fwd24": 2.09, "months_to_peak": 11, "driver": "BNPL 收入高增長", "cat": "fund"}, {"year": 2024, "s": "PSIX", "name": "Power Solutions International, Inc. - Common Stock", "sector": "Industrials", "mcap": 821591296, "x": 15.0, "xe": 14.51, "base": 2.05, "peak": 30.75, "peak_ym": "2024-11", "dd24": 0.18, "fwd24": 1.17, "months_to_peak": 11, "driver": "AI 超大規模數據中心訂單", "cat": "theme"}, {"year": 2024, "s": "MNPR", "name": "Monopar Therapeutics Inc. - Common Stock", "sector": "Healthcare", "mcap": 541464192, "x": 13.3, "xe": 12.94, "base": 1.7, "peak": 22.53, "peak_ym": "2024-11", "dd24": 0.02, "fwd24": 3.83, "months_to_peak": 11, "driver": "臨床數據（biotech）", "cat": "bio"}, {"year": 2024, "s": "DAVE", "name": "Dave Inc.  - Class A Common Stock", "sector": "Technology", "mcap": 3077499904, "x": 11.8, "xe": 10.37, "base": 8.39, "peak": 98.68, "peak_ym": "2024-11", "dd24": 0.16, "fwd24": 2.47, "months_to_peak": 11, "driver": "金融科技轉虧為盈", "cat": "fund"}, {"year": 2025, "s": "ABVX", "name": "Abivax SA - American Depositary Shares", "sector": "Healthcare", "mcap": 6940516864, "x": 18.4, "xe": 18.42, "base": 7.32, "peak": 134.85, "peak_ym": "2025-12", "dd24": 0.44, "fwd24": 0.59, "months_to_peak": 12, "driver": "Phase 3 成功（克隆氏症）", "cat": "bio"}, {"year": 2025, "s": "ASST", "name": "Strive, Inc. - Class A Common Stock", "sector": "Financial Services", "mcap": 1183718144, "x": 14.3, "xe": 1.5, "base": 9.82, "peak": 140.2, "peak_ym": "2025-05", "dd24": 0.94, "fwd24": 0.07, "months_to_peak": 5, "driver": "小盤社交平台熱炒（驅動未完全核實）", "cat": "meme"}, {"year": 2025, "s": "HYMC", "name": "Hycroft Mining Holding Corporation - Class A Common Stock", "sector": "Basic Materials", "mcap": 1634439552, "x": 10.8, "xe": 10.76, "base": 2.21, "peak": 23.77, "peak_ym": "2025-12", "dd24": 0.31, "fwd24": 0.74, "months_to_peak": 12, "driver": "金價創新高＋礦商低基數", "cat": "theme"}, {"year": 2026, "s": "ANL", "name": "Adlai Nortye Group Ltd. - American Depositary Shares", "sector": "Healthcare", "mcap": 697429632, "x": 11.3, "xe": 7.63, "base": 1.42, "peak": 16.0, "peak_ym": "2026-09", "dd24": 0.4, "fwd24": 0.68, "months_to_peak": 9, "driver": "腫瘤管線進展＋軋空", "cat": "bio"}]</script>
+<script>
+(function(){"use strict";
+var S={"n": 23, "years_with": 8, "cats": {"bio": 7, "theme": 7, "meme": 3, "fund": 6}, "median_dd": 51, "dd50": 53, "kept": 18, "base_lt10": 91, "base_med": 2.82, "m2p_med": 11, "m2p_gt6": 83, "dd_n": 19, "base_rate": 0.09};var E=JSON.parse(document.getElementById('ev').textContent);
+var NS='http://www.w3.org/2000/svg',C={bio:'#c0392b',theme:'#1f6feb',meme:'#8e44ad',fund:'#1a7f5c'};
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e;}
+var svg=document.getElementById('chart-years');svg.textContent='';var W=900,H=260,L=40,R=14,T=14,B=30;
+var years=[];for(var y=2016;y<=2026;y++)years.push(y);
+var cnt={bio:{},theme:{},meme:{},fund:{}};years.forEach(function(y){['bio','theme','meme','fund'].forEach(function(k){cnt[k][y]=0;});});
+E.forEach(function(e){cnt[e.cat][e.year]+=1;});
+var tot=years.map(function(y){return ['bio','theme','meme','fund'].reduce(function(a,k){return a+cnt[k][y];},0);});
+var max=Math.max.apply(null,tot)+1,bw=(W-L-R)/years.length;
+for(var v=0;v<=max;v++){var yy=H-B-(H-T-B)*v/max;el('line',{x1:L,x2:W-R,y1:yy,y2:yy,stroke:'#ecebe6'},svg);var t=el('text',{x:L-6,y:yy+4,'text-anchor':'end','font-size':11,fill:'#667683'},svg);t.textContent=v;}
+years.forEach(function(y,i){var acc=0;['bio','theme','meme','fund'].forEach(function(k){var c=cnt[k][y];if(!c)return;var hh=(H-T-B)*c/max;var r=el('rect',{x:L+i*bw+8,y:H-B-acc-hh,width:bw-16,height:hh,fill:C[k]},svg);r.addEventListener('mousemove',function(ev){var tip=document.getElementById('tip');tip.style.display='block';tip.textContent=y+' · '+({bio:'Biotech 二元',theme:'主題動量',meme:'Meme／軋空',fund:'基本因素拐點'})[k]+'：'+c+' 隻';tip.style.left=(ev.clientX+12)+'px';tip.style.top=(ev.clientY-30)+'px';});r.addEventListener('mouseleave',function(){document.getElementById('tip').style.display='none';});acc+=hh;});
+var t=el('text',{x:L+i*bw+bw/2,y:H-10,'text-anchor':'middle','font-size':12,fill:'#3b4854'},svg);t.textContent=y;});
+})();
+</script>
+<div id="tip" style="display:none;position:fixed;background:#14202b;color:#fff;padding:4px 8px;border-radius:4px;font-size:12px;pointer-events:none;z-index:9"></div>
+</body>
+</html>
