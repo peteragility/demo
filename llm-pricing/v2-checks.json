@@ -134,59 +134,7 @@
   "aws-card-amazon-ergo-1-0": "2026-12-18",
   "aws-card-glm-5-4": "2026-12-18"
  },
- "pending_general": [
-  {
-   "source": "fireworks-pricing",
-   "url": "https://docs.fireworks.ai/serverless/pricing",
-   "risk": "high",
-   "reason": "a price, rate, multiplier or context limit changed",
-   "added": [
-    "table: {\"cells\":[\"Ultramarine 1 Flash\",\"$0.15 / $0.03 / $0.50\",\"$0.1875 / $0.0375 / $0.625\",\"—\"],\"heading\":\"Text and vision models\"}"
-   ],
-   "removed": [
-    "table: {\"cells\":[\"Ultramarine 1 Flash (US)\",\"$0.15 / $0.03 / $0.50\",\"$0.1875 / $0.0375 / $0.625\",\"—\"],\"heading\":\"Text and vision models\"}"
-   ],
-   "added_all": [
-    "table: {\"cells\":[\"Ultramarine 1 Flash\",\"$0.15 / $0.03 / $0.50\",\"$0.1875 / $0.0375 / $0.625\",\"—\"],\"heading\":\"Text and vision models\"}"
-   ],
-   "removed_all": [
-    "table: {\"cells\":[\"Ultramarine 1 Flash (US)\",\"$0.15 / $0.03 / $0.50\",\"$0.1875 / $0.0375 / $0.625\",\"—\"],\"heading\":\"Text and vision models\"}"
-   ],
-   "baseline_digest": "568c7769c8d59fa2d5ac947c24458908e70d7e8abbab66a3a8c604566df708a8"
-  },
-  {
-   "source": "alibaba-pricing",
-   "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
-   "risk": "high",
-   "reason": "a price, rate, multiplier or context limit changed",
-   "added": [],
-   "removed": [
-    "table: {\"cells\":[\"4K HDR\",\"$0.31/s\",\"$0.59/s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / United States (Virginia)\"}",
-    "table: {\"cells\":[\"4K\",\"$0.31/s\",\"$0.51/s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / United States (Virginia)\"}"
-   ],
-   "added_all": [],
-   "removed_all": [
-    "table: {\"cells\":[\"4K HDR\",\"$0.31/s\",\"$0.59/s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / United States (Virginia)\"}",
-    "table: {\"cells\":[\"4K\",\"$0.31/s\",\"$0.51/s\"],\"heading\":\"Video Generation / HappyWan-Video Generation / United States (Virginia)\"}"
-   ],
-   "baseline_digest": "628e1353d01b4660e914e34556043b637f97b25404092ba392c9ee5e60dce655"
-  },
-  {
-   "source": "fireworks-modes",
-   "url": "https://docs.fireworks.ai/serverless/serverless-modes",
-   "risk": "high",
-   "reason": "a price, rate, multiplier or context limit changed",
-   "added": [],
-   "removed": [
-    "table: {\"cells\":[\"Flex\",\"Cost-sensitive workloads that can tolerate slower speeds. Use a Flex model ID.\",\"Slower\",\"—\",\"50% of Standard\"],\"heading\":\"Documentation Index\"}"
-   ],
-   "added_all": [],
-   "removed_all": [
-    "table: {\"cells\":[\"Flex\",\"Cost-sensitive workloads that can tolerate slower speeds. Use a Flex model ID.\",\"Slower\",\"—\",\"50% of Standard\"],\"heading\":\"Documentation Index\"}"
-   ],
-   "baseline_digest": "24dd2822c400f146ed665291c3e38af3489016a56f6c8e53fe8bbe3babbcd60f"
-  }
- ],
+ "pending_general": [],
  "ranking": {
   "schema": 1,
   "checked_at": "2026-12-18",
@@ -198,43 +146,13 @@
  "databricks_coverage": [],
  "launches": [],
  "review": [
-  "Amazon Ergo 1.0 · databricks",
-  "Claude Fable 5.1 · databricks",
-  "Claude Fable 5.2 · databricks",
-  "Claude Fable 5 · databricks",
-  "Claude Haiku 5.5 · databricks",
-  "Claude Opus 5.5 · databricks",
-  "Claude Opus 5 · databricks",
-  "Claude Sonnet 5.5 · databricks",
-  "DeepSeek V4.1 Flash · databricks",
-  "DeepSeek V4.1 Flash · fireworks",
-  "Gemini 4 Argon · databricks",
-  "Gemini 4 Carbon · databricks",
-  "Gemini 4 Hydrogen · databricks",
-  "Gemini 4 Neon · databricks",
-  "MiniMax M4 · official",
-  "Kimi K3.1 Pro · databricks",
-  "Kimi K3 · databricks",
-  "GPT-5.6 Sol · databricks",
-  "GPT-6 Astra · databricks",
-  "GPT-6 Sol · databricks",
-  "GPT-6.1 Sol · databricks",
-  "GPT-6.1 Terra · databricks",
-  "GPT-6.2 Astra · databricks",
-  "GPT-6.2 Sol · databricks",
-  "GPT-6.3 Astra · databricks",
-  "GLM 5.2 · databricks",
-  "GLM 5.3 Flash · databricks",
-  "GLM 5.3 · databricks",
-  "GLM 5.4 · databricks"
+  "DeepSeek V4.1 Flash · alicloud",
+  "DeepSeek V4.1 Flash · fireworks"
  ],
  "issue_url": "https://github.com/peteragility/demo/issues?q=is%3Aopen+label%3Allm-pricing-review",
  "cells": {
   "amazon/ergo-1.0|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "amazon/ergo-1.0|azure_foundry": {
    "verified": "2026-12-18"
@@ -243,26 +161,16 @@
    "verified": "2026-12-18"
   },
   "amazon/ergo-1.0|databricks": {
-   "verified": "2026-12-17",
-   "changed_at": "2026-12-18",
-   "sources": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-18"
   },
   "amazon/ergo-1.0|fireworks": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "fireworks-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "amazon/ergo-1.0|official": {
    "verified": "2026-12-18"
   },
   "anthropic/claude-fable-5.1|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "anthropic/claude-fable-5.1|azure_foundry": {
    "verified": "2026-12-18"
@@ -271,11 +179,7 @@
    "verified": "2026-12-18"
   },
   "anthropic/claude-fable-5.1|databricks": {
-   "verified": "2026-12-17",
-   "changed_at": "2026-12-18",
-   "sources": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-18"
   },
   "anthropic/claude-fable-5.1|fireworks": {
    "verified": "2026-12-18"
@@ -287,10 +191,7 @@
    "verified": "2026-12-18"
   },
   "anthropic/claude-fable-5.2|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "anthropic/claude-fable-5.2|azure_foundry": {
    "verified": "2026-12-18"
@@ -299,11 +200,7 @@
    "verified": "2026-12-18"
   },
   "anthropic/claude-fable-5.2|databricks": {
-   "verified": "2026-12-17",
-   "changed_at": "2026-12-18",
-   "sources": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-18"
   },
   "anthropic/claude-fable-5.2|fireworks": {
    "verified": "2026-12-18"
@@ -315,10 +212,7 @@
    "verified": "2026-12-18"
   },
   "anthropic/claude-fable-5|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "anthropic/claude-fable-5|azure_foundry": {
    "verified": "2026-12-18"
@@ -327,11 +221,7 @@
    "verified": "2026-12-18"
   },
   "anthropic/claude-fable-5|databricks": {
-   "verified": "2026-12-17",
-   "changed_at": "2026-12-18",
-   "sources": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-18"
   },
   "anthropic/claude-fable-5|fireworks": {
    "verified": "2026-12-18"
@@ -343,10 +233,7 @@
    "verified": "2026-12-18"
   },
   "anthropic/claude-haiku-4.5|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "anthropic/claude-haiku-4.5|azure_foundry": {
    "verified": "2026-12-18"
@@ -355,11 +242,7 @@
    "verified": "2026-12-18"
   },
   "anthropic/claude-haiku-4.5|databricks": {
-   "verified": "2026-12-17",
-   "changed_at": "2026-12-18",
-   "sources": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-18"
   },
   "anthropic/claude-haiku-4.5|fireworks": {
    "verified": "2026-12-18"
@@ -371,10 +254,7 @@
    "verified": "2026-12-18"
   },
   "anthropic/claude-haiku-5.5|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "anthropic/claude-haiku-5.5|azure_foundry": {
    "verified": "2026-12-18"
@@ -383,11 +263,7 @@
    "verified": "2026-12-18"
   },
   "anthropic/claude-haiku-5.5|databricks": {
-   "verified": "2026-12-17",
-   "changed_at": "2026-12-18",
-   "sources": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-18"
   },
   "anthropic/claude-haiku-5.5|fireworks": {
    "verified": "2026-12-18"
@@ -399,10 +275,7 @@
    "verified": "2026-12-18"
   },
   "anthropic/claude-opus-4.6|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "anthropic/claude-opus-4.6|azure_foundry": {
    "verified": "2026-12-18"
@@ -411,11 +284,7 @@
    "verified": "2026-12-18"
   },
   "anthropic/claude-opus-4.6|databricks": {
-   "verified": "2026-12-17",
-   "changed_at": "2026-12-18",
-   "sources": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-18"
   },
   "anthropic/claude-opus-4.6|fireworks": {
    "verified": "2026-12-18"
@@ -427,10 +296,7 @@
    "verified": "2026-12-18"
   },
   "anthropic/claude-opus-4.7|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "anthropic/claude-opus-4.7|azure_foundry": {
    "verified": "2026-12-18"
@@ -439,11 +305,7 @@
    "verified": "2026-12-18"
   },
   "anthropic/claude-opus-4.7|databricks": {
-   "verified": "2026-12-17",
-   "changed_at": "2026-12-18",
-   "sources": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-18"
   },
   "anthropic/claude-opus-4.7|fireworks": {
    "verified": "2026-12-18"
@@ -455,10 +317,7 @@
    "verified": "2026-12-18"
   },
   "anthropic/claude-opus-4.8|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "anthropic/claude-opus-4.8|azure_foundry": {
    "verified": "2026-12-18"
@@ -467,11 +326,7 @@
    "verified": "2026-12-18"
   },
   "anthropic/claude-opus-4.8|databricks": {
-   "verified": "2026-12-17",
-   "changed_at": "2026-12-18",
-   "sources": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-18"
   },
   "anthropic/claude-opus-4.8|fireworks": {
    "verified": "2026-12-18"
@@ -483,10 +338,7 @@
    "verified": "2026-12-18"
   },
   "anthropic/claude-opus-5.5|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "anthropic/claude-opus-5.5|azure_foundry": {
    "verified": "2026-12-18"
@@ -495,11 +347,7 @@
    "verified": "2026-12-18"
   },
   "anthropic/claude-opus-5.5|databricks": {
-   "verified": "2026-12-17",
-   "changed_at": "2026-12-18",
-   "sources": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-18"
   },
   "anthropic/claude-opus-5.5|fireworks": {
    "verified": "2026-12-18"
@@ -511,10 +359,7 @@
    "verified": "2026-12-18"
   },
   "anthropic/claude-opus-5|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "anthropic/claude-opus-5|azure_foundry": {
    "verified": "2026-12-18"
@@ -523,11 +368,7 @@
    "verified": "2026-12-18"
   },
   "anthropic/claude-opus-5|databricks": {
-   "verified": "2026-12-17",
-   "changed_at": "2026-12-18",
-   "sources": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-18"
   },
   "anthropic/claude-opus-5|fireworks": {
    "verified": "2026-12-18"
@@ -539,10 +380,7 @@
    "verified": "2026-12-18"
   },
   "anthropic/claude-sonnet-4.6|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "anthropic/claude-sonnet-4.6|azure_foundry": {
    "verified": "2026-12-18"
@@ -551,11 +389,7 @@
    "verified": "2026-12-18"
   },
   "anthropic/claude-sonnet-4.6|databricks": {
-   "verified": "2026-12-17",
-   "changed_at": "2026-12-18",
-   "sources": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-18"
   },
   "anthropic/claude-sonnet-4.6|fireworks": {
    "verified": "2026-12-18"
@@ -567,10 +401,7 @@
    "verified": "2026-12-18"
   },
   "anthropic/claude-sonnet-5.5|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "anthropic/claude-sonnet-5.5|azure_foundry": {
    "verified": "2026-12-18"
@@ -579,11 +410,7 @@
    "verified": "2026-12-18"
   },
   "anthropic/claude-sonnet-5.5|databricks": {
-   "verified": "2026-12-17",
-   "changed_at": "2026-12-18",
-   "sources": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-18"
   },
   "anthropic/claude-sonnet-5.5|fireworks": {
    "verified": "2026-12-18"
@@ -595,10 +422,7 @@
    "verified": "2026-12-18"
   },
   "anthropic/claude-sonnet-5|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "anthropic/claude-sonnet-5|azure_foundry": {
    "verified": "2026-12-18"
@@ -607,11 +431,7 @@
    "verified": "2026-12-18"
   },
   "anthropic/claude-sonnet-5|databricks": {
-   "verified": "2026-12-17",
-   "changed_at": "2026-12-18",
-   "sources": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-18"
   },
   "anthropic/claude-sonnet-5|fireworks": {
    "verified": "2026-12-18"
@@ -623,10 +443,7 @@
    "verified": "2026-12-18"
   },
   "deepseek/deepseek-v4-flash|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "deepseek/deepseek-v4-flash|azure_foundry": {
    "verified": "2026-12-18"
@@ -635,10 +452,7 @@
    "verified": "2026-12-18"
   },
   "deepseek/deepseek-v4-flash|databricks": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-18"
   },
   "deepseek/deepseek-v4-flash|fireworks": {
    "verified": "2026-12-18"
@@ -647,10 +461,7 @@
    "verified": "2026-12-18"
   },
   "deepseek/deepseek-v4-pro|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "deepseek/deepseek-v4-pro|azure_foundry": {
    "verified": "2026-12-18"
@@ -659,10 +470,7 @@
    "verified": "2026-12-18"
   },
   "deepseek/deepseek-v4-pro|databricks": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-18"
   },
   "deepseek/deepseek-v4-pro|fireworks": {
    "verified": "2026-12-18"
@@ -671,8 +479,9 @@
    "verified": "2026-12-18"
   },
   "deepseek/deepseek-v4.1-flash|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
+   "verified": "2026-12-18",
+   "changed_at": "2026-12-18",
+   "sources": [
     "alibaba-pricing"
    ]
   },
@@ -683,20 +492,14 @@
    "verified": "2026-12-18"
   },
   "deepseek/deepseek-v4.1-flash|databricks": {
-   "verified": "2026-12-17",
-   "changed_at": "2026-12-18",
-   "sources": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-18"
   },
   "deepseek/deepseek-v4.1-flash|fireworks": {
-   "verified": "2026-12-17",
+   "verified": "2026-12-18",
    "changed_at": "2026-12-18",
    "sources": [
-    "fireworks-pricing"
-   ],
-   "unchecked": [
-    "fireworks-pricing"
+    "fireworks-pricing",
+    "fireworks-us"
    ]
   },
   "deepseek/deepseek-v4.1-flash|gcloud": {
@@ -706,10 +509,7 @@
    "verified": "2026-12-18"
   },
   "google/gemini-3.1-flash-lite|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "google/gemini-3.1-flash-lite|azure_foundry": {
    "verified": "2026-12-18"
@@ -730,10 +530,7 @@
    "verified": "2026-12-18"
   },
   "google/gemini-3.1-pro|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "google/gemini-3.1-pro|azure_foundry": {
    "verified": "2026-12-18"
@@ -742,11 +539,7 @@
    "verified": "2026-12-18"
   },
   "google/gemini-3.1-pro|databricks": {
-   "verified": "2026-12-17",
-   "changed_at": "2026-12-18",
-   "sources": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-18"
   },
   "google/gemini-3.1-pro|fireworks": {
    "verified": "2026-12-18"
@@ -758,10 +551,7 @@
    "verified": "2026-12-18"
   },
   "google/gemini-3.5-flash-lite|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "google/gemini-3.5-flash-lite|azure_foundry": {
    "verified": "2026-12-18"
@@ -782,10 +572,7 @@
    "verified": "2026-12-18"
   },
   "google/gemini-3.6-flash|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "google/gemini-3.6-flash|azure_foundry": {
    "verified": "2026-12-18"
@@ -794,10 +581,7 @@
    "verified": "2026-12-18"
   },
   "google/gemini-3.6-flash|databricks": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-18"
   },
   "google/gemini-3.6-flash|fireworks": {
    "verified": "2026-12-18"
@@ -809,10 +593,7 @@
    "verified": "2026-12-18"
   },
   "google/gemini-3.7-flash|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "google/gemini-3.7-flash|azure_foundry": {
    "verified": "2026-12-18"
@@ -821,11 +602,7 @@
    "verified": "2026-12-18"
   },
   "google/gemini-3.7-flash|databricks": {
-   "verified": "2026-12-17",
-   "changed_at": "2026-12-18",
-   "sources": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-18"
   },
   "google/gemini-3.7-flash|fireworks": {
    "verified": "2026-12-18"
@@ -837,10 +614,7 @@
    "verified": "2026-12-18"
   },
   "google/gemini-3.8-flash|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "google/gemini-3.8-flash|azure_foundry": {
    "verified": "2026-12-18"
@@ -849,11 +623,7 @@
    "verified": "2026-12-18"
   },
   "google/gemini-3.8-flash|databricks": {
-   "verified": "2026-12-17",
-   "changed_at": "2026-12-18",
-   "sources": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-18"
   },
   "google/gemini-3.8-flash|fireworks": {
    "verified": "2026-12-18"
@@ -865,10 +635,7 @@
    "verified": "2026-12-18"
   },
   "google/gemini-4-argon|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "google/gemini-4-argon|azure_foundry": {
    "verified": "2026-12-18"
@@ -877,11 +644,7 @@
    "verified": "2026-12-18"
   },
   "google/gemini-4-argon|databricks": {
-   "verified": "2026-12-17",
-   "changed_at": "2026-12-18",
-   "sources": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-18"
   },
   "google/gemini-4-argon|fireworks": {
    "verified": "2026-12-18"
@@ -893,10 +656,7 @@
    "verified": "2026-12-18"
   },
   "google/gemini-4-carbon|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "google/gemini-4-carbon|azure_foundry": {
    "verified": "2026-12-18"
@@ -905,11 +665,7 @@
    "verified": "2026-12-18"
   },
   "google/gemini-4-carbon|databricks": {
-   "verified": "2026-12-17",
-   "changed_at": "2026-12-18",
-   "sources": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-18"
   },
   "google/gemini-4-carbon|fireworks": {
    "verified": "2026-12-18"
@@ -921,10 +677,7 @@
    "verified": "2026-12-18"
   },
   "google/gemini-4-hydrogen|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "google/gemini-4-hydrogen|azure_foundry": {
    "verified": "2026-12-18"
@@ -933,11 +686,7 @@
    "verified": "2026-12-18"
   },
   "google/gemini-4-hydrogen|databricks": {
-   "verified": "2026-12-17",
-   "changed_at": "2026-12-18",
-   "sources": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-18"
   },
   "google/gemini-4-hydrogen|fireworks": {
    "verified": "2026-12-18"
@@ -949,10 +698,7 @@
    "verified": "2026-12-18"
   },
   "google/gemini-4-neon|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "google/gemini-4-neon|azure_foundry": {
    "verified": "2026-12-18"
@@ -961,11 +707,7 @@
    "verified": "2026-12-18"
   },
   "google/gemini-4-neon|databricks": {
-   "verified": "2026-12-17",
-   "changed_at": "2026-12-18",
-   "sources": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-18"
   },
   "google/gemini-4-neon|fireworks": {
    "verified": "2026-12-18"
@@ -977,10 +719,7 @@
    "verified": "2026-12-18"
   },
   "google/gemma-3-12b|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "google/gemma-3-12b|azure_foundry": {
    "verified": "2026-12-18"
@@ -992,14 +731,12 @@
    "verified": "2026-12-01",
    "changed_at": "2026-12-02",
    "sources": [
-    "dbx-models"
-   ]
+    "dbx-prices"
+   ],
+   "quiet": true
   },
   "meta/llama-3.1-8b|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "meta/llama-3.1-8b|azure_foundry": {
    "verified": "2026-12-18"
@@ -1011,14 +748,12 @@
    "verified": "2026-12-01",
    "changed_at": "2026-12-02",
    "sources": [
-    "dbx-models"
-   ]
+    "dbx-prices"
+   ],
+   "quiet": true
   },
   "meta/llama-3.3-70b|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "meta/llama-3.3-70b|azure_foundry": {
    "verified": "2026-12-18"
@@ -1030,17 +765,15 @@
    "verified": "2026-12-01",
    "changed_at": "2026-12-02",
    "sources": [
-    "dbx-models"
-   ]
+    "dbx-prices"
+   ],
+   "quiet": true
   },
   "meta/llama-3.3-70b|gcloud": {
    "verified": "2026-12-18"
   },
   "meta/llama-4-maverick|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "meta/llama-4-maverick|azure_foundry": {
    "verified": "2026-12-18"
@@ -1052,17 +785,15 @@
    "verified": "2026-12-01",
    "changed_at": "2026-12-02",
    "sources": [
-    "dbx-models"
-   ]
+    "dbx-prices"
+   ],
+   "quiet": true
   },
   "meta/llama-4-maverick|gcloud": {
    "verified": "2026-12-18"
   },
   "meta/muse-ember-1.1|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "meta/muse-ember-1.1|azure_foundry": {
    "verified": "2026-12-18"
@@ -1074,10 +805,7 @@
    "verified": "2026-12-18"
   },
   "meta/muse-ember-1.1|fireworks": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "fireworks-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "meta/muse-ember-1.1|gcloud": {
    "verified": "2026-12-18"
@@ -1086,10 +814,7 @@
    "verified": "2026-12-18"
   },
   "meta/muse-ember|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "meta/muse-ember|azure_foundry": {
    "verified": "2026-12-18"
@@ -1101,16 +826,10 @@
    "verified": "2026-12-18"
   },
   "meta/muse-ember|fireworks": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "fireworks-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "meta/muse-spark-1.3|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "meta/muse-spark-1.3|azure_foundry": {
    "verified": "2026-12-18"
@@ -1122,16 +841,10 @@
    "verified": "2026-12-18"
   },
   "meta/muse-spark-1.3|fireworks": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "fireworks-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "meta/muse-wonder|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "meta/muse-wonder|azure_foundry": {
    "verified": "2026-12-18"
@@ -1143,16 +856,10 @@
    "verified": "2026-12-18"
   },
   "meta/muse-wonder|fireworks": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "fireworks-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "minimax/minimax-m3|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "minimax/minimax-m3|azure_foundry": {
    "verified": "2026-12-18"
@@ -1164,19 +871,13 @@
    "verified": "2026-12-18"
   },
   "minimax/minimax-m3|fireworks": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "fireworks-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "minimax/minimax-m3|official": {
    "verified": "2026-12-18"
   },
   "minimax/minimax-m4|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "minimax/minimax-m4|azure_foundry": {
    "verified": "2026-12-18"
@@ -1188,24 +889,13 @@
    "verified": "2026-12-18"
   },
   "minimax/minimax-m4|fireworks": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "fireworks-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "minimax/minimax-m4|official": {
-   "verified": "2026-12-17",
-   "changed_at": "2026-12-18",
-   "sources": [
-    "minimax-pricing",
-    "minimax-textgen"
-   ]
+   "verified": "2026-12-18"
   },
   "mistral/mistral-large-4|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "mistral/mistral-large-4|azure_foundry": {
    "verified": "2026-12-18"
@@ -1217,16 +907,10 @@
    "verified": "2026-12-18"
   },
   "mistral/mistral-large-4|fireworks": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "fireworks-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "mistral/mistral-medium-3.5|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "mistral/mistral-medium-3.5|azure_foundry": {
    "verified": "2026-12-18"
@@ -1238,19 +922,13 @@
    "verified": "2026-12-18"
   },
   "mistral/mistral-medium-3.5|fireworks": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "fireworks-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "mistral/mistral-medium-3.5|official": {
    "verified": "2026-12-18"
   },
   "moonshot/kimi-k2.7|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "moonshot/kimi-k2.7|azure_foundry": {
    "verified": "2026-12-18"
@@ -1268,10 +946,7 @@
    "verified": "2026-12-18"
   },
   "moonshot/kimi-k3.1-pro|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "moonshot/kimi-k3.1-pro|azure_foundry": {
    "verified": "2026-12-18"
@@ -1280,26 +955,16 @@
    "verified": "2026-12-18"
   },
   "moonshot/kimi-k3.1-pro|databricks": {
-   "verified": "2026-12-17",
-   "changed_at": "2026-12-18",
-   "sources": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-18"
   },
   "moonshot/kimi-k3.1-pro|fireworks": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "fireworks-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "moonshot/kimi-k3.1-pro|official": {
    "verified": "2026-12-18"
   },
   "moonshot/kimi-k3|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "moonshot/kimi-k3|azure_foundry": {
    "verified": "2026-12-18"
@@ -1308,26 +973,16 @@
    "verified": "2026-12-18"
   },
   "moonshot/kimi-k3|databricks": {
-   "verified": "2026-12-17",
-   "changed_at": "2026-12-18",
-   "sources": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-18"
   },
   "moonshot/kimi-k3|fireworks": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "fireworks-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "moonshot/kimi-k3|official": {
    "verified": "2026-12-18"
   },
   "openai/gpt-5.4|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "openai/gpt-5.4|azure_foundry": {
    "verified": "2026-12-18"
@@ -1336,11 +991,7 @@
    "verified": "2026-12-18"
   },
   "openai/gpt-5.4|databricks": {
-   "verified": "2026-12-17",
-   "changed_at": "2026-12-18",
-   "sources": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-18"
   },
   "openai/gpt-5.4|fireworks": {
    "verified": "2026-12-18"
@@ -1349,10 +1000,7 @@
    "verified": "2026-12-18"
   },
   "openai/gpt-5.5|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "openai/gpt-5.5|azure_foundry": {
    "verified": "2026-12-18"
@@ -1361,11 +1009,7 @@
    "verified": "2026-12-18"
   },
   "openai/gpt-5.5|databricks": {
-   "verified": "2026-12-17",
-   "changed_at": "2026-12-18",
-   "sources": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-18"
   },
   "openai/gpt-5.5|fireworks": {
    "verified": "2026-12-18"
@@ -1374,10 +1018,7 @@
    "verified": "2026-12-18"
   },
   "openai/gpt-5.6-luna|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "openai/gpt-5.6-luna|azure_foundry": {
    "verified": "2026-12-18"
@@ -1386,11 +1027,7 @@
    "verified": "2026-12-18"
   },
   "openai/gpt-5.6-luna|databricks": {
-   "verified": "2026-12-17",
-   "changed_at": "2026-12-18",
-   "sources": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-18"
   },
   "openai/gpt-5.6-luna|fireworks": {
    "verified": "2026-12-18"
@@ -1399,10 +1036,7 @@
    "verified": "2026-12-18"
   },
   "openai/gpt-5.6-sol|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "openai/gpt-5.6-sol|azure_foundry": {
    "verified": "2026-12-18"
@@ -1411,11 +1045,7 @@
    "verified": "2026-12-18"
   },
   "openai/gpt-5.6-sol|databricks": {
-   "verified": "2026-12-17",
-   "changed_at": "2026-12-18",
-   "sources": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-18"
   },
   "openai/gpt-5.6-sol|fireworks": {
    "verified": "2026-12-18"
@@ -1424,10 +1054,7 @@
    "verified": "2026-12-18"
   },
   "openai/gpt-5.6-terra|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "openai/gpt-5.6-terra|azure_foundry": {
    "verified": "2026-12-18"
@@ -1436,11 +1063,7 @@
    "verified": "2026-12-18"
   },
   "openai/gpt-5.6-terra|databricks": {
-   "verified": "2026-12-17",
-   "changed_at": "2026-12-18",
-   "sources": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-18"
   },
   "openai/gpt-5.6-terra|fireworks": {
    "verified": "2026-12-18"
@@ -1449,10 +1072,7 @@
    "verified": "2026-12-18"
   },
   "openai/gpt-6-astra|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "openai/gpt-6-astra|azure_foundry": {
    "verified": "2026-12-18"
@@ -1461,11 +1081,7 @@
    "verified": "2026-12-18"
   },
   "openai/gpt-6-astra|databricks": {
-   "verified": "2026-12-17",
-   "changed_at": "2026-12-18",
-   "sources": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-18"
   },
   "openai/gpt-6-astra|fireworks": {
    "verified": "2026-12-18"
@@ -1474,10 +1090,7 @@
    "verified": "2026-12-18"
   },
   "openai/gpt-6-luna|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "openai/gpt-6-luna|azure_foundry": {
    "verified": "2026-12-18"
@@ -1486,11 +1099,7 @@
    "verified": "2026-12-18"
   },
   "openai/gpt-6-luna|databricks": {
-   "verified": "2026-12-17",
-   "changed_at": "2026-12-18",
-   "sources": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-18"
   },
   "openai/gpt-6-luna|fireworks": {
    "verified": "2026-12-18"
@@ -1499,10 +1108,7 @@
    "verified": "2026-12-18"
   },
   "openai/gpt-6-sol|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "openai/gpt-6-sol|azure_foundry": {
    "verified": "2026-12-18"
@@ -1511,11 +1117,7 @@
    "verified": "2026-12-18"
   },
   "openai/gpt-6-sol|databricks": {
-   "verified": "2026-12-17",
-   "changed_at": "2026-12-18",
-   "sources": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-18"
   },
   "openai/gpt-6-sol|fireworks": {
    "verified": "2026-12-18"
@@ -1524,10 +1126,7 @@
    "verified": "2026-12-18"
   },
   "openai/gpt-6.1-sol|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "openai/gpt-6.1-sol|azure_foundry": {
    "verified": "2026-12-18"
@@ -1536,11 +1135,7 @@
    "verified": "2026-12-18"
   },
   "openai/gpt-6.1-sol|databricks": {
-   "verified": "2026-12-17",
-   "changed_at": "2026-12-18",
-   "sources": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-18"
   },
   "openai/gpt-6.1-sol|fireworks": {
    "verified": "2026-12-18"
@@ -1549,10 +1144,7 @@
    "verified": "2026-12-18"
   },
   "openai/gpt-6.1-terra|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "openai/gpt-6.1-terra|azure_foundry": {
    "verified": "2026-12-18"
@@ -1561,11 +1153,7 @@
    "verified": "2026-12-18"
   },
   "openai/gpt-6.1-terra|databricks": {
-   "verified": "2026-12-17",
-   "changed_at": "2026-12-18",
-   "sources": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-18"
   },
   "openai/gpt-6.1-terra|fireworks": {
    "verified": "2026-12-18"
@@ -1574,10 +1162,7 @@
    "verified": "2026-12-18"
   },
   "openai/gpt-6.2-astra|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "openai/gpt-6.2-astra|azure_foundry": {
    "verified": "2026-12-18"
@@ -1586,11 +1171,7 @@
    "verified": "2026-12-18"
   },
   "openai/gpt-6.2-astra|databricks": {
-   "verified": "2026-12-17",
-   "changed_at": "2026-12-18",
-   "sources": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-18"
   },
   "openai/gpt-6.2-astra|fireworks": {
    "verified": "2026-12-18"
@@ -1599,10 +1180,7 @@
    "verified": "2026-12-18"
   },
   "openai/gpt-6.2-sol|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "openai/gpt-6.2-sol|azure_foundry": {
    "verified": "2026-12-18"
@@ -1611,11 +1189,7 @@
    "verified": "2026-12-18"
   },
   "openai/gpt-6.2-sol|databricks": {
-   "verified": "2026-12-17",
-   "changed_at": "2026-12-18",
-   "sources": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-18"
   },
   "openai/gpt-6.2-sol|fireworks": {
    "verified": "2026-12-18"
@@ -1624,10 +1198,7 @@
    "verified": "2026-12-18"
   },
   "openai/gpt-6.3-astra|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "openai/gpt-6.3-astra|azure_foundry": {
    "verified": "2026-12-18"
@@ -1636,11 +1207,7 @@
    "verified": "2026-12-18"
   },
   "openai/gpt-6.3-astra|databricks": {
-   "verified": "2026-12-17",
-   "changed_at": "2026-12-18",
-   "sources": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-18"
   },
   "openai/gpt-6.3-astra|fireworks": {
    "verified": "2026-12-18"
@@ -1649,10 +1216,7 @@
    "verified": "2026-12-18"
   },
   "openai/gpt-oss-120b|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "openai/gpt-oss-120b|azure_foundry": {
    "verified": "2026-12-18"
@@ -1664,14 +1228,12 @@
    "verified": "2026-12-01",
    "changed_at": "2026-12-02",
    "sources": [
-    "dbx-models"
-   ]
+    "dbx-prices"
+   ],
+   "quiet": true
   },
   "openai/gpt-oss-120b|fireworks": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "fireworks-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "openai/gpt-oss-120b|gcloud": {
    "verified": "2026-12-18"
@@ -1680,10 +1242,7 @@
    "verified": "2026-12-18"
   },
   "openai/gpt-oss-20b|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "openai/gpt-oss-20b|azure_foundry": {
    "verified": "2026-12-18"
@@ -1695,8 +1254,9 @@
    "verified": "2026-12-01",
    "changed_at": "2026-12-02",
    "sources": [
-    "dbx-models"
-   ]
+    "dbx-prices"
+   ],
+   "quiet": true
   },
   "openai/gpt-oss-20b|gcloud": {
    "verified": "2026-12-18"
@@ -1705,10 +1265,7 @@
    "verified": "2026-12-18"
   },
   "qwen/qwen3-next-80b-instruct|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "qwen/qwen3-next-80b-instruct|azure_foundry": {
    "verified": "2026-12-18"
@@ -1720,23 +1277,18 @@
    "verified": "2026-12-01",
    "changed_at": "2026-12-02",
    "sources": [
-    "dbx-models"
-   ]
+    "dbx-prices"
+   ],
+   "quiet": true
   },
   "qwen/qwen3-next-80b-instruct|gcloud": {
    "verified": "2026-12-18"
   },
   "qwen/qwen3-next-80b-instruct|official": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "qwen/qwen3.5-122b|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "qwen/qwen3.5-122b|azure_foundry": {
    "verified": "2026-12-18"
@@ -1745,23 +1297,13 @@
    "verified": "2026-12-18"
   },
   "qwen/qwen3.5-122b|databricks": {
-   "verified": "2026-12-17",
-   "changed_at": "2026-12-18",
-   "sources": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-18"
   },
   "qwen/qwen3.5-122b|official": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "qwen/qwen3.7-max|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "qwen/qwen3.7-max|azure_foundry": {
    "verified": "2026-12-18"
@@ -1773,22 +1315,13 @@
    "verified": "2026-12-18"
   },
   "qwen/qwen3.7-max|fireworks": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "fireworks-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "qwen/qwen3.7-max|official": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "qwen/qwen3.7-plus|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "qwen/qwen3.7-plus|azure_foundry": {
    "verified": "2026-12-18"
@@ -1800,22 +1333,13 @@
    "verified": "2026-12-18"
   },
   "qwen/qwen3.7-plus|fireworks": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "fireworks-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "qwen/qwen3.7-plus|official": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "qwen/qwen3.8-27b|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "qwen/qwen3.8-27b|azure_foundry": {
    "verified": "2026-12-18"
@@ -1827,22 +1351,13 @@
    "verified": "2026-12-18"
   },
   "qwen/qwen3.8-27b|fireworks": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "fireworks-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "qwen/qwen3.8-27b|official": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "qwen/qwen3.8-flash|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "qwen/qwen3.8-flash|azure_foundry": {
    "verified": "2026-12-18"
@@ -1854,22 +1369,13 @@
    "verified": "2026-12-18"
   },
   "qwen/qwen3.8-flash|fireworks": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "fireworks-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "qwen/qwen3.8-flash|official": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "qwen/qwen3.8-max|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "qwen/qwen3.8-max|azure_foundry": {
    "verified": "2026-12-18"
@@ -1881,22 +1387,13 @@
    "verified": "2026-12-18"
   },
   "qwen/qwen3.8-max|fireworks": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "fireworks-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "qwen/qwen3.8-max|official": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "qwen/qwen4-max|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "qwen/qwen4-max|azure_foundry": {
    "verified": "2026-12-18"
@@ -1908,22 +1405,13 @@
    "verified": "2026-12-18"
   },
   "qwen/qwen4-max|fireworks": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "fireworks-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "qwen/qwen4-max|official": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "tml/inkling-2-small|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "tml/inkling-2-small|azure_foundry": {
    "verified": "2026-12-18"
@@ -1935,19 +1423,13 @@
    "verified": "2026-12-18"
   },
   "tml/inkling-2-small|fireworks": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "fireworks-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "tml/inkling-2-small|official": {
    "verified": "2026-12-18"
   },
   "tml/inkling|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "tml/inkling|azure_foundry": {
    "verified": "2026-12-18"
@@ -1956,10 +1438,7 @@
    "verified": "2026-12-18"
   },
   "tml/inkling|databricks": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-18"
   },
   "tml/inkling|fireworks": {
    "verified": "2026-12-18"
@@ -1968,10 +1447,7 @@
    "verified": "2026-12-18"
   },
   "xai/grok-4.6|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "xai/grok-4.6|azure_foundry": {
    "verified": "2026-12-18"
@@ -1989,10 +1465,7 @@
    "verified": "2026-12-18"
   },
   "xai/grok-4.7|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "xai/grok-4.7|azure_foundry": {
    "verified": "2026-12-18"
@@ -2010,10 +1483,7 @@
    "verified": "2026-12-18"
   },
   "zai/glm-5.2|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "zai/glm-5.2|azure_foundry": {
    "verified": "2026-12-18"
@@ -2022,17 +1492,10 @@
    "verified": "2026-12-18"
   },
   "zai/glm-5.2|databricks": {
-   "verified": "2026-12-17",
-   "changed_at": "2026-12-18",
-   "sources": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-18"
   },
   "zai/glm-5.2|fireworks": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "fireworks-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "zai/glm-5.2|gcloud": {
    "verified": "2026-12-18"
@@ -2041,10 +1504,7 @@
    "verified": "2026-12-18"
   },
   "zai/glm-5.3-flash|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "zai/glm-5.3-flash|azure_foundry": {
    "verified": "2026-12-18"
@@ -2053,26 +1513,16 @@
    "verified": "2026-12-18"
   },
   "zai/glm-5.3-flash|databricks": {
-   "verified": "2026-12-17",
-   "changed_at": "2026-12-18",
-   "sources": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-18"
   },
   "zai/glm-5.3-flash|fireworks": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "fireworks-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "zai/glm-5.3-flash|official": {
    "verified": "2026-12-18"
   },
   "zai/glm-5.3|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "zai/glm-5.3|azure_foundry": {
    "verified": "2026-12-18"
@@ -2081,26 +1531,16 @@
    "verified": "2026-12-18"
   },
   "zai/glm-5.3|databricks": {
-   "verified": "2026-12-17",
-   "changed_at": "2026-12-18",
-   "sources": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-18"
   },
   "zai/glm-5.3|fireworks": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "fireworks-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "zai/glm-5.3|official": {
    "verified": "2026-12-18"
   },
   "zai/glm-5.4|alicloud": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "alibaba-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "zai/glm-5.4|azure_foundry": {
    "verified": "2026-12-18"
@@ -2109,17 +1549,10 @@
    "verified": "2026-12-18"
   },
   "zai/glm-5.4|databricks": {
-   "verified": "2026-12-17",
-   "changed_at": "2026-12-18",
-   "sources": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-18"
   },
   "zai/glm-5.4|fireworks": {
-   "verified": "2026-12-17",
-   "unchecked": [
-    "fireworks-pricing"
-   ]
+   "verified": "2026-12-18"
   },
   "zai/glm-5.4|official": {
    "verified": "2026-12-18"
