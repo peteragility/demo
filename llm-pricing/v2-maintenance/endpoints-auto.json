@@ -8,19 +8,19 @@
      "Americas",
      "in-region",
      "In-region",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
     ],
     [
      "Europe",
      "global",
      "Cross-geo",
-     "AWS Frankfurt, Ireland, London, Paris · GCP London, Frankfurt"
+     "AWS Frankfurt, Ireland, London, Paris · GCP Belgium, London, Frankfurt"
     ],
     [
      "APAC",
      "global",
      "Cross-geo",
-     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney · GCP Mumbai, Singapore"
+     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney, Jakarta · GCP Tokyo, Mumbai, Singapore, Sydney"
     ]
    ],
    "hk": [
@@ -32,7 +32,7 @@
     "No Taiwan region in Databricks' model-serving tables"
    ],
    "adi": false,
-   "changed_at": "2026-12-09"
+   "changed_at": "2026-12-19"
   },
   "anthropic/claude-fable-5": {
    "regions": [
@@ -40,25 +40,25 @@
      "Americas",
      "in-region",
      "In-region",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo"
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
     ],
     [
      "Americas",
      "global",
      "Cross-geo",
-     "Azure East US, East US 2, Central US, North Central US, South Central US, West US, West US 2, West US 3, Canada Central, Brazil South · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+     "Azure Canada Central, Canada East, Brazil South, Mexico Central"
     ],
     [
      "Europe",
      "global",
      "Cross-geo",
-     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, UK South, France Central, Germany West Central, Sweden Central, Switzerland North · GCP London, Frankfurt"
+     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, UK South, UK West, France Central, Germany West Central, Sweden Central, Switzerland North, Switzerland West, Norway East · GCP Belgium, London, Frankfurt"
     ],
     [
      "APAC",
      "global",
      "Cross-geo",
-     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East · GCP Mumbai, Singapore"
+     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney, Jakarta · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East, Australia Southeast · GCP Tokyo, Mumbai, Singapore, Sydney"
     ]
    ],
    "hk": [
@@ -70,7 +70,7 @@
     "No Taiwan region in Databricks' model-serving tables"
    ],
    "adi": false,
-   "changed_at": "2026-10-31"
+   "changed_at": "2026-12-19"
   },
   "anthropic/claude-fable-5.1": {
    "regions": [
@@ -78,25 +78,25 @@
      "Americas",
      "in-region",
      "In-region",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo"
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
     ],
     [
      "Americas",
      "global",
      "Cross-geo",
-     "Azure East US, East US 2, Central US, North Central US, South Central US, West US, West US 2, West US 3, Canada Central, Brazil South · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+     "Azure Canada Central, Canada East, Brazil South, Mexico Central"
     ],
     [
      "Europe",
      "global",
      "Cross-geo",
-     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, UK South, France Central, Germany West Central, Sweden Central, Switzerland North · GCP London, Frankfurt"
+     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, UK South, UK West, France Central, Germany West Central, Sweden Central, Switzerland North, Switzerland West, Norway East · GCP Belgium, London, Frankfurt"
     ],
     [
      "APAC",
      "global",
      "Cross-geo",
-     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East · GCP Mumbai, Singapore"
+     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney, Jakarta · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East, Australia Southeast · GCP Tokyo, Mumbai, Singapore, Sydney"
     ]
    ],
    "hk": [
@@ -108,33 +108,27 @@
     "No Taiwan region in Databricks' model-serving tables"
    ],
    "adi": false,
-   "changed_at": "2026-10-31"
+   "changed_at": "2026-12-19"
   },
   "anthropic/claude-fable-5.2": {
    "regions": [
     [
      "Americas",
-     "in-region",
-     "In-region",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo"
-    ],
-    [
-     "Americas",
      "global",
      "Cross-geo",
-     "Azure East US, East US 2, Central US, North Central US, South Central US, West US, West US 2, West US 3, Canada Central, Brazil South · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West Central US, West US, West US 2, West US 3, Canada Central, Canada East, Brazil South, Mexico Central · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
     ],
     [
      "Europe",
      "global",
      "Cross-geo",
-     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, UK South, France Central, Germany West Central, Sweden Central, Switzerland North · GCP London, Frankfurt"
+     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, UK South, UK West, France Central, Germany West Central, Sweden Central, Switzerland North, Switzerland West, Norway East · GCP Belgium, London, Frankfurt"
     ],
     [
      "APAC",
      "global",
      "Cross-geo",
-     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East · GCP Mumbai, Singapore"
+     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney, Jakarta · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East, Australia Southeast · GCP Tokyo, Mumbai, Singapore, Sydney"
     ]
    ],
    "hk": [
@@ -146,7 +140,7 @@
     "No Taiwan region in Databricks' model-serving tables"
    ],
    "adi": false,
-   "changed_at": "2026-11-13"
+   "changed_at": "2026-12-19"
   },
   "anthropic/claude-haiku-4.5": {
    "regions": [
@@ -154,31 +148,31 @@
      "Americas",
      "in-region",
      "In-region",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West US, West US 2 · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
     ],
     [
      "Americas",
      "global",
      "Cross-geo",
-     "Azure Canada Central, Brazil South"
+     "Azure Canada Central, Canada East, Brazil South, Mexico Central"
     ],
     [
      "Europe",
      "in-region",
      "In-region",
-     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North · GCP London, Frankfurt"
+     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North, Switzerland West, Norway East · GCP Belgium, London, Frankfurt"
     ],
     [
      "Europe",
      "global",
      "Cross-geo",
-     "Azure UK South"
+     "Azure UK South, UK West"
     ],
     [
      "APAC",
      "in-region",
      "In-region",
-     "AWS Tokyo, Mumbai, Singapore, Sydney · Azure Japan East, Central India, Australia East · GCP Mumbai, Singapore"
+     "AWS Tokyo, Mumbai, Singapore, Sydney, Jakarta · Azure Japan East, Central India, Australia East, Australia Southeast · GCP Tokyo, Mumbai, Singapore, Sydney"
     ],
     [
      "APAC",
@@ -196,7 +190,7 @@
     "No Taiwan region in Databricks' model-serving tables"
    ],
    "adi": false,
-   "changed_at": "2026-10-31"
+   "changed_at": "2026-12-19"
   },
   "anthropic/claude-haiku-5.5": {
    "regions": [
@@ -204,31 +198,31 @@
      "Americas",
      "in-region",
      "In-region",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West US, West US 2 · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
     ],
     [
      "Americas",
      "global",
      "Cross-geo",
-     "Azure Canada Central, Brazil South"
+     "Azure Canada Central, Canada East, Brazil South, Mexico Central"
     ],
     [
      "Europe",
      "in-region",
      "In-region",
-     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North · GCP London, Frankfurt"
+     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North, Switzerland West, Norway East · GCP Belgium, London, Frankfurt"
     ],
     [
      "Europe",
      "global",
      "Cross-geo",
-     "Azure UK South"
+     "Azure UK South, UK West"
     ],
     [
      "APAC",
      "in-region",
      "In-region",
-     "AWS Tokyo, Singapore, Sydney · Azure Japan East, Australia East · GCP Singapore"
+     "AWS Tokyo, Singapore, Sydney, Jakarta · Azure Japan East, Australia East, Australia Southeast · GCP Tokyo, Singapore, Sydney"
     ],
     [
      "APAC",
@@ -246,7 +240,7 @@
     "No Taiwan region in Databricks' model-serving tables"
    ],
    "adi": false,
-   "changed_at": "2026-10-31"
+   "changed_at": "2026-12-19"
   },
   "anthropic/claude-opus-4.6": {
    "regions": [
@@ -254,37 +248,37 @@
      "Americas",
      "in-region",
      "In-region",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West US, West US 2 · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
     ],
     [
      "Americas",
      "global",
      "Cross-geo",
-     "Azure Canada Central, Brazil South"
+     "Azure Canada Central, Canada East, Brazil South, Mexico Central"
     ],
     [
      "Europe",
      "in-region",
      "In-region",
-     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North"
+     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North, Switzerland West, Norway East · GCP Belgium, London, Frankfurt"
     ],
     [
      "Europe",
      "global",
      "Cross-geo",
-     "Azure UK South · GCP London, Frankfurt"
+     "Azure UK South, UK West"
     ],
     [
      "APAC",
      "in-region",
      "In-region",
-     "AWS Sydney · Azure Australia East"
+     "AWS Sydney · Azure Australia East, Australia Southeast · GCP Sydney"
     ],
     [
      "APAC",
      "global",
      "Cross-geo",
-     "AWS Tokyo, Seoul, Mumbai, Singapore · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India · GCP Mumbai, Singapore"
+     "AWS Tokyo, Seoul, Mumbai, Singapore, Jakarta · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India · GCP Tokyo, Mumbai, Singapore"
     ]
    ],
    "hk": [
@@ -296,7 +290,7 @@
     "No Taiwan region in Databricks' model-serving tables"
    ],
    "adi": false,
-   "changed_at": "2026-10-31"
+   "changed_at": "2026-12-19"
   },
   "anthropic/claude-opus-4.7": {
    "regions": [
@@ -304,31 +298,31 @@
      "Americas",
      "in-region",
      "In-region",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
     ],
     [
      "Americas",
      "global",
      "Cross-geo",
-     "Azure Canada Central, Brazil South"
+     "Azure Canada Central, Canada East, Brazil South, Mexico Central"
     ],
     [
      "Europe",
      "in-region",
      "In-region",
-     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North · GCP London, Frankfurt"
+     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North, Switzerland West, Norway East · GCP Belgium, London, Frankfurt"
     ],
     [
      "Europe",
      "global",
      "Cross-geo",
-     "Azure UK South"
+     "Azure UK South, UK West"
     ],
     [
      "APAC",
      "in-region",
      "In-region",
-     "AWS Tokyo, Singapore, Sydney · Azure Japan East, Australia East · GCP Singapore"
+     "AWS Tokyo, Singapore, Sydney, Jakarta · Azure Japan East, Australia East, Australia Southeast · GCP Tokyo, Singapore, Sydney"
     ],
     [
      "APAC",
@@ -346,7 +340,7 @@
     "No Taiwan region in Databricks' model-serving tables"
    ],
    "adi": false,
-   "changed_at": "2026-10-31"
+   "changed_at": "2026-12-19"
   },
   "anthropic/claude-opus-4.8": {
    "regions": [
@@ -354,31 +348,31 @@
      "Americas",
      "in-region",
      "In-region",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
     ],
     [
      "Americas",
      "global",
      "Cross-geo",
-     "Azure Canada Central, Brazil South"
+     "Azure Canada Central, Canada East, Brazil South, Mexico Central"
     ],
     [
      "Europe",
      "in-region",
      "In-region",
-     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North · GCP London, Frankfurt"
+     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North, Switzerland West, Norway East · GCP Belgium, London, Frankfurt"
     ],
     [
      "Europe",
      "global",
      "Cross-geo",
-     "Azure UK South"
+     "Azure UK South, UK West"
     ],
     [
      "APAC",
      "in-region",
      "In-region",
-     "AWS Tokyo, Singapore, Sydney · Azure Japan East, Australia East · GCP Singapore"
+     "AWS Tokyo, Singapore, Sydney, Jakarta · Azure Japan East, Australia East, Australia Southeast · GCP Tokyo, Singapore, Sydney"
     ],
     [
      "APAC",
@@ -396,7 +390,7 @@
     "No Taiwan region in Databricks' model-serving tables"
    ],
    "adi": false,
-   "changed_at": "2026-10-31"
+   "changed_at": "2026-12-19"
   },
   "anthropic/claude-opus-5": {
    "regions": [
@@ -404,37 +398,37 @@
      "Americas",
      "in-region",
      "In-region",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
     ],
     [
      "Americas",
      "global",
      "Cross-geo",
-     "Azure Canada Central, Brazil South"
+     "Azure Canada Central, Canada East, Brazil South, Mexico Central"
     ],
     [
      "Europe",
      "in-region",
      "In-region",
-     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North · GCP London, Frankfurt"
+     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North, Switzerland West, Norway East · GCP Belgium, London, Frankfurt"
     ],
     [
      "Europe",
      "global",
      "Cross-geo",
-     "Azure UK South"
+     "Azure UK South, UK West"
     ],
     [
      "APAC",
      "in-region",
      "In-region",
-     "AWS Seoul, Mumbai, Singapore, Sydney · Azure Korea Central, Central India, Australia East · GCP Mumbai, Singapore"
+     "AWS Seoul, Mumbai, Singapore, Sydney, Jakarta · Azure Korea Central, Central India, Australia East, Australia Southeast · GCP Mumbai, Singapore, Sydney"
     ],
     [
      "APAC",
      "global",
      "Cross-geo",
-     "AWS Tokyo · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East"
+     "AWS Tokyo · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East · GCP Tokyo"
     ]
    ],
    "hk": [
@@ -446,7 +440,7 @@
     "No Taiwan region in Databricks' model-serving tables"
    ],
    "adi": false,
-   "changed_at": "2026-10-31"
+   "changed_at": "2026-12-19"
   },
   "anthropic/claude-opus-5.5": {
    "regions": [
@@ -454,31 +448,31 @@
      "Americas",
      "in-region",
      "In-region",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
     ],
     [
      "Americas",
      "global",
      "Cross-geo",
-     "Azure Canada Central, Brazil South"
+     "Azure Canada Central, Canada East, Brazil South, Mexico Central"
     ],
     [
      "Europe",
      "in-region",
      "In-region",
-     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North · GCP London, Frankfurt"
+     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North, Switzerland West, Norway East · GCP Belgium, London, Frankfurt"
     ],
     [
      "Europe",
      "global",
      "Cross-geo",
-     "Azure UK South"
+     "Azure UK South, UK West"
     ],
     [
      "APAC",
      "in-region",
      "In-region",
-     "AWS Tokyo, Singapore, Sydney · Azure Japan East, Australia East · GCP Singapore"
+     "AWS Tokyo, Singapore, Sydney, Jakarta · Azure Japan East, Australia East, Australia Southeast · GCP Tokyo, Singapore, Sydney"
     ],
     [
      "APAC",
@@ -496,7 +490,7 @@
     "No Taiwan region in Databricks' model-serving tables"
    ],
    "adi": false,
-   "changed_at": "2026-10-31"
+   "changed_at": "2026-12-19"
   },
   "anthropic/claude-sonnet-4.6": {
    "regions": [
@@ -504,31 +498,31 @@
      "Americas",
      "in-region",
      "In-region",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West US, West US 2 · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
     ],
     [
      "Americas",
      "global",
      "Cross-geo",
-     "Azure Canada Central, Brazil South"
+     "Azure Canada Central, Canada East, Brazil South, Mexico Central"
     ],
     [
      "Europe",
      "in-region",
      "In-region",
-     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North · GCP London, Frankfurt"
+     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North, Switzerland West, Norway East · GCP Belgium, London, Frankfurt"
     ],
     [
      "Europe",
      "global",
      "Cross-geo",
-     "Azure UK South"
+     "Azure UK South, UK West"
     ],
     [
      "APAC",
      "in-region",
      "In-region",
-     "AWS Tokyo, Singapore, Sydney · Azure Japan East, Australia East · GCP Singapore"
+     "AWS Tokyo, Singapore, Sydney, Jakarta · Azure Japan East, Australia East, Australia Southeast · GCP Tokyo, Singapore, Sydney"
     ],
     [
      "APAC",
@@ -546,7 +540,7 @@
     "No Taiwan region in Databricks' model-serving tables"
    ],
    "adi": false,
-   "changed_at": "2026-10-31"
+   "changed_at": "2026-12-19"
   },
   "anthropic/claude-sonnet-5": {
    "regions": [
@@ -554,25 +548,37 @@
      "Americas",
      "in-region",
      "In-region",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West US, West US 2 · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
+    ],
+    [
+     "Americas",
+     "global",
+     "Cross-geo",
+     "Azure Canada Central, Canada East, Brazil South, Mexico Central"
     ],
     [
      "Europe",
      "in-region",
      "In-region",
-     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North · GCP London, Frankfurt"
+     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North, Switzerland West, Norway East · GCP Belgium, London, Frankfurt"
+    ],
+    [
+     "Europe",
+     "global",
+     "Cross-geo",
+     "Azure UK South, UK West"
     ],
     [
      "APAC",
      "in-region",
      "In-region",
-     "AWS Seoul, Mumbai, Singapore, Sydney · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Korea Central, Central India, Australia East · GCP Mumbai, Singapore"
+     "AWS Seoul, Mumbai, Singapore, Sydney, Jakarta · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Korea Central, Central India, Australia East, Australia Southeast · GCP Mumbai, Singapore, Sydney"
     ],
     [
      "APAC",
      "global",
      "Cross-geo",
-     "AWS Tokyo · Azure Japan East"
+     "AWS Tokyo · Azure Japan East · GCP Tokyo"
     ]
    ],
    "hk": [
@@ -584,7 +590,7 @@
     "No Taiwan region in Databricks' model-serving tables"
    ],
    "adi": false,
-   "changed_at": "2026-12-15"
+   "changed_at": "2026-12-19"
   },
   "anthropic/claude-sonnet-5.5": {
    "regions": [
@@ -592,31 +598,31 @@
      "Americas",
      "in-region",
      "In-region",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
     ],
     [
      "Americas",
      "global",
      "Cross-geo",
-     "Azure Canada Central, Brazil South"
+     "Azure Canada Central, Canada East, Brazil South, Mexico Central"
     ],
     [
      "Europe",
      "in-region",
      "In-region",
-     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North · GCP London, Frankfurt"
+     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North, Switzerland West, Norway East · GCP Belgium, London, Frankfurt"
     ],
     [
      "Europe",
      "global",
      "Cross-geo",
-     "Azure UK South"
+     "Azure UK South, UK West"
     ],
     [
      "APAC",
      "global",
      "Cross-geo",
-     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East · GCP Mumbai, Singapore"
+     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney, Jakarta · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East, Australia Southeast · GCP Tokyo, Mumbai, Singapore, Sydney"
     ]
    ],
    "hk": [
@@ -628,29 +634,9 @@
     "No Taiwan region in Databricks' model-serving tables"
    ],
    "adi": false,
-   "changed_at": "2026-10-31"
+   "changed_at": "2026-12-19"
   },
   "deepseek/deepseek-v4.1-flash": {
-   "regions": [
-    [
-     "Americas",
-     "in-region",
-     "In-region",
-     "AWS Oregon"
-    ]
-   ],
-   "hk": [
-    "none",
-    "No Hong Kong region in Databricks' model-serving tables"
-   ],
-   "tw": [
-    "none",
-    "No Taiwan region in Databricks' model-serving tables"
-   ],
-   "adi": false,
-   "changed_at": "2026-12-18"
-  },
-  "google/gemini-3.1-flash-lite": {
    "regions": [
     [
      "Americas",
@@ -659,28 +645,60 @@
      "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo"
     ],
     [
-     "Americas",
+     "Europe",
      "global",
      "Cross-geo",
-     "Azure East US, East US 2, Central US, North Central US, South Central US, West US, West US 2, West US 3, Canada Central, Brazil South · GCP Iowa, S. Carolina, N. Virginia, Oregon"
-    ],
-    [
-     "Europe",
-     "in-region",
-     "In-region",
      "AWS Frankfurt, Ireland, London, Paris"
-    ],
-    [
-     "Europe",
-     "global",
-     "Cross-geo",
-     "Azure North Europe, West Europe, UK South, France Central, Germany West Central, Sweden Central, Switzerland North · GCP London, Frankfurt"
     ],
     [
      "APAC",
      "global",
      "Cross-geo",
-     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East · GCP Mumbai, Singapore"
+     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney, Jakarta"
+    ]
+   ],
+   "hk": [
+    "none",
+    "No Hong Kong region in Databricks' model-serving tables"
+   ],
+   "tw": [
+    "none",
+    "No Taiwan region in Databricks' model-serving tables"
+   ],
+   "adi": false,
+   "changed_at": "2026-12-19"
+  },
+  "google/gemini-3.1-flash-lite": {
+   "regions": [
+    [
+     "Americas",
+     "in-region",
+     "In-region",
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
+    ],
+    [
+     "Americas",
+     "global",
+     "Cross-geo",
+     "Azure Canada Central, Canada East, Brazil South, Mexico Central"
+    ],
+    [
+     "Europe",
+     "in-region",
+     "In-region",
+     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North, Switzerland West, Norway East · GCP Belgium, London, Frankfurt"
+    ],
+    [
+     "Europe",
+     "global",
+     "Cross-geo",
+     "Azure UK South, UK West"
+    ],
+    [
+     "APAC",
+     "global",
+     "Cross-geo",
+     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney, Jakarta · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East, Australia Southeast · GCP Tokyo, Mumbai, Singapore, Sydney"
     ]
    ],
    "hk": [
@@ -692,7 +710,7 @@
     "No Taiwan region in Databricks' model-serving tables"
    ],
    "adi": true,
-   "changed_at": "2026-10-31"
+   "changed_at": "2026-12-19"
   },
   "google/gemini-3.1-pro": {
    "regions": [
@@ -700,19 +718,19 @@
      "Americas",
      "global",
      "Cross-geo",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West US, West US 2, West US 3, Canada Central, Brazil South · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West Central US, West US, West US 2, West US 3, Canada Central, Canada East, Brazil South, Mexico Central · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
     ],
     [
      "Europe",
      "global",
      "Cross-geo",
-     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, UK South, France Central, Germany West Central, Sweden Central, Switzerland North · GCP London, Frankfurt"
+     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, UK South, UK West, France Central, Germany West Central, Sweden Central, Switzerland North, Switzerland West, Norway East · GCP Belgium, London, Frankfurt"
     ],
     [
      "APAC",
      "global",
      "Cross-geo",
-     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East · GCP Mumbai, Singapore"
+     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney, Jakarta · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East, Australia Southeast · GCP Tokyo, Mumbai, Singapore, Sydney"
     ]
    ],
    "hk": [
@@ -724,7 +742,7 @@
     "No Taiwan region in Databricks' model-serving tables"
    ],
    "adi": true,
-   "changed_at": "2026-10-31"
+   "changed_at": "2026-12-19"
   },
   "google/gemini-3.5-flash-lite": {
    "regions": [
@@ -732,19 +750,19 @@
      "Americas",
      "global",
      "Cross-geo",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West US, West US 2, West US 3, Canada Central, Brazil South · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West Central US, West US, West US 2, West US 3, Canada Central, Canada East, Brazil South, Mexico Central · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
     ],
     [
      "Europe",
      "global",
      "Cross-geo",
-     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, UK South, France Central, Germany West Central, Sweden Central, Switzerland North · GCP London, Frankfurt"
+     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, UK South, UK West, France Central, Germany West Central, Sweden Central, Switzerland North, Switzerland West, Norway East · GCP Belgium, London, Frankfurt"
     ],
     [
      "APAC",
      "global",
      "Cross-geo",
-     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East · GCP Mumbai, Singapore"
+     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney, Jakarta · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East, Australia Southeast · GCP Tokyo, Mumbai, Singapore, Sydney"
     ]
    ],
    "hk": [
@@ -756,7 +774,7 @@
     "No Taiwan region in Databricks' model-serving tables"
    ],
    "adi": true,
-   "changed_at": "2026-10-31"
+   "changed_at": "2026-12-19"
   },
   "google/gemini-3.7-flash": {
    "regions": [
@@ -764,37 +782,43 @@
      "Americas",
      "in-region",
      "In-region",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
+    ],
+    [
+     "Americas",
+     "global",
+     "Cross-geo",
+     "Azure Canada Central, Canada East, Brazil South, Mexico Central"
     ],
     [
      "Europe",
      "in-region",
      "In-region",
-     "AWS Frankfurt, Ireland, London, Paris · GCP London, Frankfurt"
+     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North, Switzerland West, Norway East · GCP Belgium, London, Frankfurt"
     ],
     [
-     "APAC",
-     "in-region",
-     "In-region",
-     "GCP Mumbai, Singapore"
+     "Europe",
+     "global",
+     "Cross-geo",
+     "Azure UK South, UK West"
     ],
     [
      "APAC",
      "global",
      "Cross-geo",
-     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney"
+     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney, Jakarta · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East, Australia Southeast · GCP Tokyo, Mumbai, Singapore, Sydney"
     ]
    ],
    "hk": [
-    "none",
-    "No Hong Kong region in Databricks' model-serving tables"
+    "routed",
+    "Azure East Asia (Hong Kong) through cross-geo routing"
    ],
    "tw": [
     "none",
     "No Taiwan region in Databricks' model-serving tables"
    ],
-   "adi": false,
-   "changed_at": "2026-10-31"
+   "adi": true,
+   "changed_at": "2026-12-19"
   },
   "google/gemini-3.8-flash": {
    "regions": [
@@ -802,7 +826,7 @@
      "Americas",
      "in-region",
      "In-region",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · GCP Iowa, S. Carolina, N. Virginia, Oregon, São Paulo"
     ],
     [
      "Europe",
@@ -820,7 +844,7 @@
      "APAC",
      "global",
      "Cross-geo",
-     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney"
+     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney, Jakarta"
     ]
    ],
    "hk": [
@@ -832,27 +856,39 @@
     "No Taiwan region in Databricks' model-serving tables"
    ],
    "adi": false,
-   "changed_at": "2026-10-31"
+   "changed_at": "2026-12-19"
   },
   "google/gemini-4-argon": {
    "regions": [
     [
      "Americas",
+     "in-region",
+     "In-region",
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
+    ],
+    [
+     "Americas",
      "global",
      "Cross-geo",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West US, West US 2, West US 3, Canada Central, Brazil South · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+     "Azure Canada Central, Canada East, Brazil South, Mexico Central"
+    ],
+    [
+     "Europe",
+     "in-region",
+     "In-region",
+     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North, Switzerland West, Norway East · GCP Belgium, London, Frankfurt"
     ],
     [
      "Europe",
      "global",
      "Cross-geo",
-     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, UK South, France Central, Germany West Central, Sweden Central, Switzerland North · GCP London, Frankfurt"
+     "Azure UK South, UK West"
     ],
     [
      "APAC",
      "global",
      "Cross-geo",
-     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East · GCP Mumbai, Singapore"
+     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney, Jakarta · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East, Australia Southeast · GCP Tokyo, Mumbai, Singapore, Sydney"
     ]
    ],
    "hk": [
@@ -864,7 +900,7 @@
     "No Taiwan region in Databricks' model-serving tables"
    ],
    "adi": true,
-   "changed_at": "2026-10-31"
+   "changed_at": "2026-12-19"
   },
   "google/gemini-4-carbon": {
    "regions": [
@@ -872,31 +908,31 @@
      "Americas",
      "in-region",
      "In-region",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
     ],
     [
      "Americas",
      "global",
      "Cross-geo",
-     "Azure Canada Central, Brazil South"
+     "Azure Canada Central, Canada East, Brazil South, Mexico Central"
     ],
     [
      "Europe",
      "in-region",
      "In-region",
-     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North · GCP London, Frankfurt"
+     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North, Switzerland West, Norway East · GCP Belgium, London, Frankfurt"
     ],
     [
      "Europe",
      "global",
      "Cross-geo",
-     "Azure UK South"
+     "Azure UK South, UK West"
     ],
     [
      "APAC",
      "global",
      "Cross-geo",
-     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East · GCP Mumbai, Singapore"
+     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney, Jakarta · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East, Australia Southeast · GCP Tokyo, Mumbai, Singapore, Sydney"
     ]
    ],
    "hk": [
@@ -908,297 +944,27 @@
     "No Taiwan region in Databricks' model-serving tables"
    ],
    "adi": true,
-   "changed_at": "2026-12-05"
+   "changed_at": "2026-12-19"
   },
-  "google/gemini-4-neon": {
+  "google/gemini-4-hydrogen": {
    "regions": [
     [
      "Americas",
      "in-region",
      "In-region",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon"
-    ],
-    [
-     "Americas",
-     "global",
-     "Cross-geo",
-     "Azure Canada Central, Brazil South"
-    ],
-    [
-     "Europe",
-     "in-region",
-     "In-region",
-     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North · GCP London, Frankfurt"
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
     ],
     [
      "Europe",
      "global",
      "Cross-geo",
-     "Azure UK South"
+     "AWS Frankfurt, Ireland, London, Paris · GCP Belgium, London, Frankfurt"
     ],
     [
      "APAC",
      "global",
      "Cross-geo",
-     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East · GCP Mumbai, Singapore"
-    ]
-   ],
-   "hk": [
-    "routed",
-    "Azure East Asia (Hong Kong) through cross-geo routing"
-   ],
-   "tw": [
-    "none",
-    "No Taiwan region in Databricks' model-serving tables"
-   ],
-   "adi": true,
-   "changed_at": "2026-12-05"
-  },
-  "google/gemma-3-12b": {
-   "regions": [
-    [
-     "Americas",
-     "in-region",
-     "In-region",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West US, West US 2 · GCP Iowa, S. Carolina, N. Virginia, Oregon"
-    ],
-    [
-     "Americas",
-     "global",
-     "Cross-geo",
-     "Azure Canada Central, Brazil South"
-    ],
-    [
-     "Europe",
-     "in-region",
-     "In-region",
-     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, UK South, France Central, Germany West Central, Sweden Central, Switzerland North · GCP London, Frankfurt"
-    ],
-    [
-     "APAC",
-     "in-region",
-     "In-region",
-     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney · Azure Japan East, Australia East"
-    ],
-    [
-     "APAC",
-     "global",
-     "Cross-geo",
-     "Azure East Asia (Hong Kong), Southeast Asia (Singapore), Korea Central, Central India · GCP Mumbai, Singapore"
-    ]
-   ],
-   "hk": [
-    "routed",
-    "Azure East Asia (Hong Kong) through cross-geo routing"
-   ],
-   "tw": [
-    "none",
-    "No Taiwan region in Databricks' model-serving tables"
-   ],
-   "adi": false,
-   "changed_at": "2026-11-12"
-  },
-  "meta/llama-3.1-8b": {
-   "regions": [
-    [
-     "Americas",
-     "in-region",
-     "In-region",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West US, West US 2"
-    ],
-    [
-     "Americas",
-     "global",
-     "Cross-geo",
-     "Azure Canada Central, Brazil South"
-    ],
-    [
-     "Europe",
-     "in-region",
-     "In-region",
-     "Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North"
-    ],
-    [
-     "Europe",
-     "global",
-     "Cross-geo",
-     "Azure UK South"
-    ],
-    [
-     "APAC",
-     "in-region",
-     "In-region",
-     "AWS Seoul, Mumbai, Singapore"
-    ],
-    [
-     "APAC",
-     "global",
-     "Cross-geo",
-     "AWS Tokyo, Sydney · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East"
-    ]
-   ],
-   "hk": [
-    "routed",
-    "Azure East Asia (Hong Kong) through cross-geo routing"
-   ],
-   "tw": [
-    "none",
-    "No Taiwan region in Databricks' model-serving tables"
-   ],
-   "adi": false,
-   "changed_at": "2026-10-31"
-  },
-  "meta/llama-3.3-70b": {
-   "regions": [
-    [
-     "Americas",
-     "in-region",
-     "In-region",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West US, West US 2 · GCP Iowa, S. Carolina, N. Virginia, Oregon"
-    ],
-    [
-     "Americas",
-     "global",
-     "Cross-geo",
-     "Azure Canada Central, Brazil South"
-    ],
-    [
-     "Europe",
-     "in-region",
-     "In-region",
-     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North"
-    ],
-    [
-     "Europe",
-     "global",
-     "Cross-geo",
-     "Azure UK South · GCP London, Frankfurt"
-    ],
-    [
-     "APAC",
-     "in-region",
-     "In-region",
-     "AWS Seoul, Mumbai, Singapore"
-    ],
-    [
-     "APAC",
-     "global",
-     "Cross-geo",
-     "AWS Tokyo, Sydney · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East · GCP Mumbai, Singapore"
-    ]
-   ],
-   "hk": [
-    "routed",
-    "Azure East Asia (Hong Kong) through cross-geo routing"
-   ],
-   "tw": [
-    "none",
-    "No Taiwan region in Databricks' model-serving tables"
-   ],
-   "adi": false,
-   "changed_at": "2026-10-31"
-  },
-  "meta/llama-4-maverick": {
-   "regions": [
-    [
-     "Americas",
-     "in-region",
-     "In-region",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West US, West US 2"
-    ],
-    [
-     "Americas",
-     "global",
-     "Cross-geo",
-     "Azure Canada Central, Brazil South"
-    ],
-    [
-     "Europe",
-     "in-region",
-     "In-region",
-     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North"
-    ],
-    [
-     "Europe",
-     "global",
-     "Cross-geo",
-     "Azure UK South"
-    ],
-    [
-     "APAC",
-     "global",
-     "Cross-geo",
-     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East"
-    ]
-   ],
-   "hk": [
-    "routed",
-    "Azure East Asia (Hong Kong) through cross-geo routing"
-   ],
-   "tw": [
-    "none",
-    "No Taiwan region in Databricks' model-serving tables"
-   ],
-   "adi": false,
-   "changed_at": "2026-10-31"
-  },
-  "moonshot/kimi-k3": {
-   "regions": [
-    [
-     "Americas",
-     "in-region",
-     "In-region",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon"
-    ],
-    [
-     "Americas",
-     "global",
-     "Cross-geo",
-     "Azure Canada Central, Brazil South"
-    ],
-    [
-     "Europe",
-     "global",
-     "Cross-geo",
-     "AWS Frankfurt, Ireland, London, Paris · Azure West Europe, UK South · GCP London, Frankfurt"
-    ],
-    [
-     "APAC",
-     "global",
-     "Cross-geo",
-     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East · GCP Mumbai, Singapore"
-    ]
-   ],
-   "hk": [
-    "routed",
-    "Azure East Asia (Hong Kong) through cross-geo routing"
-   ],
-   "tw": [
-    "none",
-    "No Taiwan region in Databricks' model-serving tables"
-   ],
-   "adi": true,
-   "changed_at": "2026-10-31"
-  },
-  "moonshot/kimi-k3.1-pro": {
-   "regions": [
-    [
-     "Americas",
-     "in-region",
-     "In-region",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · GCP Iowa, S. Carolina, N. Virginia, Oregon"
-    ],
-    [
-     "Europe",
-     "global",
-     "Cross-geo",
-     "AWS Frankfurt, Ireland, London, Paris · GCP London, Frankfurt"
-    ],
-    [
-     "APAC",
-     "global",
-     "Cross-geo",
-     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney · GCP Mumbai, Singapore"
+     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney, Jakarta · GCP Tokyo, Mumbai, Singapore, Sydney"
     ]
    ],
    "hk": [
@@ -1210,7 +976,309 @@
     "No Taiwan region in Databricks' model-serving tables"
    ],
    "adi": false,
-   "changed_at": "2026-12-18"
+   "changed_at": "2026-12-19"
+  },
+  "google/gemini-4-neon": {
+   "regions": [
+    [
+     "Americas",
+     "in-region",
+     "In-region",
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
+    ],
+    [
+     "Americas",
+     "global",
+     "Cross-geo",
+     "Azure Canada Central, Canada East, Brazil South, Mexico Central"
+    ],
+    [
+     "Europe",
+     "in-region",
+     "In-region",
+     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North, Switzerland West, Norway East · GCP Belgium, London, Frankfurt"
+    ],
+    [
+     "Europe",
+     "global",
+     "Cross-geo",
+     "Azure UK South, UK West"
+    ],
+    [
+     "APAC",
+     "global",
+     "Cross-geo",
+     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney, Jakarta · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East, Australia Southeast · GCP Tokyo, Mumbai, Singapore, Sydney"
+    ]
+   ],
+   "hk": [
+    "routed",
+    "Azure East Asia (Hong Kong) through cross-geo routing"
+   ],
+   "tw": [
+    "none",
+    "No Taiwan region in Databricks' model-serving tables"
+   ],
+   "adi": true,
+   "changed_at": "2026-12-19"
+  },
+  "google/gemma-3-12b": {
+   "regions": [
+    [
+     "Americas",
+     "in-region",
+     "In-region",
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West Central US, West US, West US 2, West US 3, Canada Central, Canada East · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
+    ],
+    [
+     "Americas",
+     "global",
+     "Cross-geo",
+     "Azure Brazil South, Mexico Central"
+    ],
+    [
+     "Europe",
+     "in-region",
+     "In-region",
+     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, UK South, UK West, France Central, Germany West Central, Sweden Central, Switzerland North, Switzerland West, Norway East · GCP Belgium, London, Frankfurt"
+    ],
+    [
+     "APAC",
+     "in-region",
+     "In-region",
+     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney, Jakarta · Azure Japan East, Australia East, Australia Southeast · GCP Tokyo, Mumbai, Singapore, Sydney"
+    ],
+    [
+     "APAC",
+     "global",
+     "Cross-geo",
+     "Azure East Asia (Hong Kong), Southeast Asia (Singapore), Korea Central, Central India"
+    ]
+   ],
+   "hk": [
+    "routed",
+    "Azure East Asia (Hong Kong) through cross-geo routing"
+   ],
+   "tw": [
+    "none",
+    "No Taiwan region in Databricks' model-serving tables"
+   ],
+   "adi": false,
+   "changed_at": "2026-12-19"
+  },
+  "meta/llama-3.1-8b": {
+   "regions": [
+    [
+     "Americas",
+     "in-region",
+     "In-region",
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West Central US, West US, West US 2, West US 3"
+    ],
+    [
+     "Americas",
+     "global",
+     "Cross-geo",
+     "Azure Canada Central, Canada East, Brazil South, Mexico Central"
+    ],
+    [
+     "Europe",
+     "in-region",
+     "In-region",
+     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North, Switzerland West, Norway East"
+    ],
+    [
+     "Europe",
+     "global",
+     "Cross-geo",
+     "Azure UK South, UK West"
+    ],
+    [
+     "APAC",
+     "in-region",
+     "In-region",
+     "AWS Seoul, Mumbai, Singapore, Jakarta"
+    ],
+    [
+     "APAC",
+     "global",
+     "Cross-geo",
+     "AWS Tokyo, Sydney · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East, Australia Southeast"
+    ]
+   ],
+   "hk": [
+    "routed",
+    "Azure East Asia (Hong Kong) through cross-geo routing"
+   ],
+   "tw": [
+    "none",
+    "No Taiwan region in Databricks' model-serving tables"
+   ],
+   "adi": false,
+   "changed_at": "2026-12-19"
+  },
+  "meta/llama-3.3-70b": {
+   "regions": [
+    [
+     "Americas",
+     "in-region",
+     "In-region",
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West Central US, West US, West US 2, West US 3, Canada Central, Canada East · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
+    ],
+    [
+     "Americas",
+     "global",
+     "Cross-geo",
+     "Azure Brazil South, Mexico Central"
+    ],
+    [
+     "Europe",
+     "in-region",
+     "In-region",
+     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North, Switzerland West, Norway East · GCP Belgium, London, Frankfurt"
+    ],
+    [
+     "Europe",
+     "global",
+     "Cross-geo",
+     "Azure UK South, UK West"
+    ],
+    [
+     "APAC",
+     "in-region",
+     "In-region",
+     "AWS Seoul, Mumbai, Singapore, Jakarta · GCP Mumbai, Singapore"
+    ],
+    [
+     "APAC",
+     "global",
+     "Cross-geo",
+     "AWS Tokyo, Sydney · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East, Australia Southeast · GCP Tokyo, Sydney"
+    ]
+   ],
+   "hk": [
+    "routed",
+    "Azure East Asia (Hong Kong) through cross-geo routing"
+   ],
+   "tw": [
+    "none",
+    "No Taiwan region in Databricks' model-serving tables"
+   ],
+   "adi": false,
+   "changed_at": "2026-12-19"
+  },
+  "meta/llama-4-maverick": {
+   "regions": [
+    [
+     "Americas",
+     "in-region",
+     "In-region",
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West Central US, West US, West US 2, West US 3"
+    ],
+    [
+     "Americas",
+     "global",
+     "Cross-geo",
+     "Azure Canada Central, Canada East, Brazil South, Mexico Central"
+    ],
+    [
+     "Europe",
+     "in-region",
+     "In-region",
+     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North, Switzerland West, Norway East"
+    ],
+    [
+     "Europe",
+     "global",
+     "Cross-geo",
+     "Azure UK South, UK West"
+    ],
+    [
+     "APAC",
+     "global",
+     "Cross-geo",
+     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney, Jakarta · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East, Australia Southeast"
+    ]
+   ],
+   "hk": [
+    "routed",
+    "Azure East Asia (Hong Kong) through cross-geo routing"
+   ],
+   "tw": [
+    "none",
+    "No Taiwan region in Databricks' model-serving tables"
+   ],
+   "adi": false,
+   "changed_at": "2026-12-19"
+  },
+  "moonshot/kimi-k3": {
+   "regions": [
+    [
+     "Americas",
+     "in-region",
+     "In-region",
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
+    ],
+    [
+     "Americas",
+     "global",
+     "Cross-geo",
+     "Azure Canada Central, Canada East, Brazil South, Mexico Central"
+    ],
+    [
+     "Europe",
+     "global",
+     "Cross-geo",
+     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, UK South, UK West, France Central, Germany West Central, Sweden Central, Switzerland North, Switzerland West, Norway East · GCP Belgium, London, Frankfurt"
+    ],
+    [
+     "APAC",
+     "global",
+     "Cross-geo",
+     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney, Jakarta · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East, Australia Southeast · GCP Tokyo, Mumbai, Singapore, Sydney"
+    ]
+   ],
+   "hk": [
+    "routed",
+    "Azure East Asia (Hong Kong) through cross-geo routing"
+   ],
+   "tw": [
+    "none",
+    "No Taiwan region in Databricks' model-serving tables"
+   ],
+   "adi": true,
+   "changed_at": "2026-12-19"
+  },
+  "moonshot/kimi-k3.1-pro": {
+   "regions": [
+    [
+     "Americas",
+     "in-region",
+     "In-region",
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
+    ],
+    [
+     "Europe",
+     "global",
+     "Cross-geo",
+     "AWS Frankfurt, Ireland, London, Paris · GCP Belgium, London, Frankfurt"
+    ],
+    [
+     "APAC",
+     "global",
+     "Cross-geo",
+     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney, Jakarta · GCP Tokyo, Mumbai, Singapore, Sydney"
+    ]
+   ],
+   "hk": [
+    "none",
+    "No Hong Kong region in Databricks' model-serving tables"
+   ],
+   "tw": [
+    "none",
+    "No Taiwan region in Databricks' model-serving tables"
+   ],
+   "adi": false,
+   "changed_at": "2026-12-19"
   },
   "openai/gpt-5.4": {
    "regions": [
@@ -1218,31 +1286,31 @@
      "Americas",
      "in-region",
      "In-region",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
     ],
     [
      "Americas",
      "global",
      "Cross-geo",
-     "Azure Canada Central, Brazil South"
+     "Azure Canada Central, Canada East, Brazil South, Mexico Central"
     ],
     [
      "Europe",
      "in-region",
      "In-region",
-     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North · GCP London, Frankfurt"
+     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North, Switzerland West, Norway East · GCP Belgium, London, Frankfurt"
     ],
     [
      "Europe",
      "global",
      "Cross-geo",
-     "Azure UK South"
+     "Azure UK South, UK West"
     ],
     [
      "APAC",
      "global",
      "Cross-geo",
-     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East · GCP Mumbai, Singapore"
+     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney, Jakarta · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East, Australia Southeast · GCP Tokyo, Mumbai, Singapore, Sydney"
     ]
    ],
    "hk": [
@@ -1254,7 +1322,7 @@
     "No Taiwan region in Databricks' model-serving tables"
    ],
    "adi": true,
-   "changed_at": "2026-10-31"
+   "changed_at": "2026-12-19"
   },
   "openai/gpt-5.5": {
    "regions": [
@@ -1262,31 +1330,31 @@
      "Americas",
      "in-region",
      "In-region",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
     ],
     [
      "Americas",
      "global",
      "Cross-geo",
-     "Azure Canada Central, Brazil South"
+     "Azure Canada Central, Canada East, Brazil South, Mexico Central"
     ],
     [
      "Europe",
      "in-region",
      "In-region",
-     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North · GCP London, Frankfurt"
+     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North, Switzerland West, Norway East · GCP Belgium, London, Frankfurt"
     ],
     [
      "Europe",
      "global",
      "Cross-geo",
-     "Azure UK South"
+     "Azure UK South, UK West"
     ],
     [
      "APAC",
      "global",
      "Cross-geo",
-     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East · GCP Mumbai, Singapore"
+     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney, Jakarta · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East, Australia Southeast · GCP Tokyo, Mumbai, Singapore, Sydney"
     ]
    ],
    "hk": [
@@ -1298,7 +1366,7 @@
     "No Taiwan region in Databricks' model-serving tables"
    ],
    "adi": true,
-   "changed_at": "2026-10-31"
+   "changed_at": "2026-12-19"
   },
   "openai/gpt-5.6-luna": {
    "regions": [
@@ -1306,31 +1374,31 @@
      "Americas",
      "in-region",
      "In-region",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
     ],
     [
      "Americas",
      "global",
      "Cross-geo",
-     "Azure Canada Central, Brazil South"
+     "Azure Canada Central, Canada East, Brazil South, Mexico Central"
     ],
     [
      "Europe",
      "in-region",
      "In-region",
-     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North · GCP London, Frankfurt"
+     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North, Switzerland West, Norway East · GCP Belgium, London, Frankfurt"
     ],
     [
      "Europe",
      "global",
      "Cross-geo",
-     "Azure UK South"
+     "Azure UK South, UK West"
     ],
     [
      "APAC",
      "global",
      "Cross-geo",
-     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East"
+     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney, Jakarta · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East, Australia Southeast · GCP Tokyo, Mumbai, Singapore, Sydney"
     ]
    ],
    "hk": [
@@ -1342,7 +1410,7 @@
     "No Taiwan region in Databricks' model-serving tables"
    ],
    "adi": true,
-   "changed_at": "2026-10-31"
+   "changed_at": "2026-12-19"
   },
   "openai/gpt-5.6-sol": {
    "regions": [
@@ -1350,31 +1418,31 @@
      "Americas",
      "in-region",
      "In-region",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
     ],
     [
      "Americas",
      "global",
      "Cross-geo",
-     "Azure Canada Central, Brazil South"
+     "Azure Canada Central, Canada East, Brazil South, Mexico Central"
     ],
     [
      "Europe",
      "in-region",
      "In-region",
-     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North · GCP London, Frankfurt"
+     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North, Switzerland West, Norway East · GCP Belgium, London, Frankfurt"
     ],
     [
      "Europe",
      "global",
      "Cross-geo",
-     "Azure UK South"
+     "Azure UK South, UK West"
     ],
     [
      "APAC",
      "global",
      "Cross-geo",
-     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East"
+     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney, Jakarta · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East, Australia Southeast · GCP Tokyo, Mumbai, Singapore, Sydney"
     ]
    ],
    "hk": [
@@ -1386,7 +1454,7 @@
     "No Taiwan region in Databricks' model-serving tables"
    ],
    "adi": true,
-   "changed_at": "2026-10-31"
+   "changed_at": "2026-12-19"
   },
   "openai/gpt-5.6-terra": {
    "regions": [
@@ -1394,31 +1462,31 @@
      "Americas",
      "in-region",
      "In-region",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
     ],
     [
      "Americas",
      "global",
      "Cross-geo",
-     "Azure Canada Central, Brazil South"
+     "Azure Canada Central, Canada East, Brazil South, Mexico Central"
     ],
     [
      "Europe",
      "in-region",
      "In-region",
-     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North · GCP London, Frankfurt"
+     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North, Switzerland West, Norway East · GCP Belgium, London, Frankfurt"
     ],
     [
      "Europe",
      "global",
      "Cross-geo",
-     "Azure UK South"
+     "Azure UK South, UK West"
     ],
     [
      "APAC",
      "global",
      "Cross-geo",
-     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East"
+     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney, Jakarta · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East, Australia Southeast · GCP Tokyo, Mumbai, Singapore, Sydney"
     ]
    ],
    "hk": [
@@ -1430,7 +1498,7 @@
     "No Taiwan region in Databricks' model-serving tables"
    ],
    "adi": true,
-   "changed_at": "2026-10-31"
+   "changed_at": "2026-12-19"
   },
   "openai/gpt-6-astra": {
    "regions": [
@@ -1438,31 +1506,31 @@
      "Americas",
      "in-region",
      "In-region",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
     ],
     [
      "Americas",
      "global",
      "Cross-geo",
-     "Azure Canada Central, Brazil South"
+     "Azure Canada Central, Canada East, Brazil South, Mexico Central"
     ],
     [
      "Europe",
      "in-region",
      "In-region",
-     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North · GCP London, Frankfurt"
+     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North, Switzerland West, Norway East · GCP Belgium, London, Frankfurt"
     ],
     [
      "Europe",
      "global",
      "Cross-geo",
-     "Azure UK South"
+     "Azure UK South, UK West"
     ],
     [
      "APAC",
      "global",
      "Cross-geo",
-     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East"
+     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney, Jakarta · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East, Australia Southeast · GCP Tokyo, Mumbai, Singapore, Sydney"
     ]
    ],
    "hk": [
@@ -1474,7 +1542,7 @@
     "No Taiwan region in Databricks' model-serving tables"
    ],
    "adi": true,
-   "changed_at": "2026-10-31"
+   "changed_at": "2026-12-19"
   },
   "openai/gpt-6-luna": {
    "regions": [
@@ -1482,31 +1550,31 @@
      "Americas",
      "in-region",
      "In-region",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
     ],
     [
      "Americas",
      "global",
      "Cross-geo",
-     "Azure Canada Central, Brazil South"
+     "Azure Canada Central, Canada East, Brazil South, Mexico Central"
     ],
     [
      "Europe",
      "in-region",
      "In-region",
-     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North · GCP London, Frankfurt"
+     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North, Switzerland West, Norway East · GCP Belgium, London, Frankfurt"
     ],
     [
      "Europe",
      "global",
      "Cross-geo",
-     "Azure UK South"
+     "Azure UK South, UK West"
     ],
     [
      "APAC",
      "global",
      "Cross-geo",
-     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East"
+     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney, Jakarta · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East, Australia Southeast · GCP Tokyo, Mumbai, Singapore, Sydney"
     ]
    ],
    "hk": [
@@ -1518,7 +1586,7 @@
     "No Taiwan region in Databricks' model-serving tables"
    ],
    "adi": true,
-   "changed_at": "2026-10-31"
+   "changed_at": "2026-12-19"
   },
   "openai/gpt-6-sol": {
    "regions": [
@@ -1526,31 +1594,31 @@
      "Americas",
      "in-region",
      "In-region",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
     ],
     [
      "Americas",
      "global",
      "Cross-geo",
-     "Azure Canada Central, Brazil South"
+     "Azure Canada Central, Canada East, Brazil South, Mexico Central"
     ],
     [
      "Europe",
      "in-region",
      "In-region",
-     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North · GCP London, Frankfurt"
+     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North, Switzerland West, Norway East · GCP Belgium, London, Frankfurt"
     ],
     [
      "Europe",
      "global",
      "Cross-geo",
-     "Azure UK South"
+     "Azure UK South, UK West"
     ],
     [
      "APAC",
      "global",
      "Cross-geo",
-     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East"
+     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney, Jakarta · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East, Australia Southeast · GCP Tokyo, Mumbai, Singapore, Sydney"
     ]
    ],
    "hk": [
@@ -1562,7 +1630,7 @@
     "No Taiwan region in Databricks' model-serving tables"
    ],
    "adi": true,
-   "changed_at": "2026-10-31"
+   "changed_at": "2026-12-19"
   },
   "openai/gpt-6.1-sol": {
    "regions": [
@@ -1570,31 +1638,31 @@
      "Americas",
      "in-region",
      "In-region",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
     ],
     [
      "Americas",
      "global",
      "Cross-geo",
-     "Azure Canada Central, Brazil South"
+     "Azure Canada Central, Canada East, Brazil South, Mexico Central"
     ],
     [
      "Europe",
      "in-region",
      "In-region",
-     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North · GCP London, Frankfurt"
+     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North, Switzerland West, Norway East · GCP Belgium, London, Frankfurt"
     ],
     [
      "Europe",
      "global",
      "Cross-geo",
-     "Azure UK South"
+     "Azure UK South, UK West"
     ],
     [
      "APAC",
      "global",
      "Cross-geo",
-     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East"
+     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney, Jakarta · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East, Australia Southeast · GCP Tokyo, Mumbai, Singapore, Sydney"
     ]
    ],
    "hk": [
@@ -1606,7 +1674,7 @@
     "No Taiwan region in Databricks' model-serving tables"
    ],
    "adi": true,
-   "changed_at": "2026-10-31"
+   "changed_at": "2026-12-19"
   },
   "openai/gpt-6.1-terra": {
    "regions": [
@@ -1614,31 +1682,31 @@
      "Americas",
      "in-region",
      "In-region",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
     ],
     [
      "Americas",
      "global",
      "Cross-geo",
-     "Azure Canada Central, Brazil South"
+     "Azure Canada Central, Canada East, Brazil South, Mexico Central"
     ],
     [
      "Europe",
      "in-region",
      "In-region",
-     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North · GCP London, Frankfurt"
+     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North, Switzerland West, Norway East · GCP Belgium, London, Frankfurt"
     ],
     [
      "Europe",
      "global",
      "Cross-geo",
-     "Azure UK South"
+     "Azure UK South, UK West"
     ],
     [
      "APAC",
      "global",
      "Cross-geo",
-     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East"
+     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney, Jakarta · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East, Australia Southeast · GCP Tokyo, Mumbai, Singapore, Sydney"
     ]
    ],
    "hk": [
@@ -1650,7 +1718,7 @@
     "No Taiwan region in Databricks' model-serving tables"
    ],
    "adi": true,
-   "changed_at": "2026-10-31"
+   "changed_at": "2026-12-19"
   },
   "openai/gpt-6.2-astra": {
    "regions": [
@@ -1658,31 +1726,31 @@
      "Americas",
      "in-region",
      "In-region",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
     ],
     [
      "Americas",
      "global",
      "Cross-geo",
-     "Azure Canada Central, Brazil South"
+     "Azure Canada Central, Canada East, Brazil South, Mexico Central"
     ],
     [
      "Europe",
      "in-region",
      "In-region",
-     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North · GCP London, Frankfurt"
+     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North, Switzerland West, Norway East · GCP Belgium, London, Frankfurt"
     ],
     [
      "Europe",
      "global",
      "Cross-geo",
-     "Azure UK South"
+     "Azure UK South, UK West"
     ],
     [
      "APAC",
      "global",
      "Cross-geo",
-     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East"
+     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney, Jakarta · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East, Australia Southeast · GCP Tokyo, Mumbai, Singapore, Sydney"
     ]
    ],
    "hk": [
@@ -1694,7 +1762,7 @@
     "No Taiwan region in Databricks' model-serving tables"
    ],
    "adi": true,
-   "changed_at": "2026-11-20"
+   "changed_at": "2026-12-19"
   },
   "openai/gpt-6.2-sol": {
    "regions": [
@@ -1702,31 +1770,31 @@
      "Americas",
      "in-region",
      "In-region",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
     ],
     [
      "Americas",
      "global",
      "Cross-geo",
-     "Azure Canada Central, Brazil South"
+     "Azure Canada Central, Canada East, Brazil South, Mexico Central"
     ],
     [
      "Europe",
      "in-region",
      "In-region",
-     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North · GCP London, Frankfurt"
+     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North, Switzerland West, Norway East · GCP Belgium, London, Frankfurt"
     ],
     [
      "Europe",
      "global",
      "Cross-geo",
-     "Azure UK South"
+     "Azure UK South, UK West"
     ],
     [
      "APAC",
      "global",
      "Cross-geo",
-     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East"
+     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney, Jakarta · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East, Australia Southeast · GCP Tokyo, Mumbai, Singapore, Sydney"
     ]
    ],
    "hk": [
@@ -1738,7 +1806,7 @@
     "No Taiwan region in Databricks' model-serving tables"
    ],
    "adi": true,
-   "changed_at": "2026-11-20"
+   "changed_at": "2026-12-19"
   },
   "openai/gpt-6.3-astra": {
    "regions": [
@@ -1790,25 +1858,25 @@
      "Americas",
      "in-region",
      "In-region",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West US, West US 2 · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West Central US, West US, West US 2, West US 3, Canada Central, Canada East · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
     ],
     [
      "Americas",
      "global",
      "Cross-geo",
-     "Azure Canada Central, Brazil South"
+     "Azure Brazil South, Mexico Central"
     ],
     [
      "Europe",
      "in-region",
      "In-region",
-     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, UK South, France Central, Germany West Central, Sweden Central, Switzerland North · GCP London, Frankfurt"
+     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, UK South, UK West, France Central, Germany West Central, Sweden Central, Switzerland North, Switzerland West, Norway East · GCP Belgium, London, Frankfurt"
     ],
     [
      "APAC",
      "in-region",
      "In-region",
-     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney · Azure Japan East, Australia East · GCP Mumbai, Singapore"
+     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney, Jakarta · Azure Japan East, Australia East, Australia Southeast · GCP Tokyo, Mumbai, Singapore, Sydney"
     ],
     [
      "APAC",
@@ -1826,7 +1894,7 @@
     "No Taiwan region in Databricks' model-serving tables"
    ],
    "adi": false,
-   "changed_at": "2026-11-12"
+   "changed_at": "2026-12-19"
   },
   "openai/gpt-oss-20b": {
    "regions": [
@@ -1834,31 +1902,31 @@
      "Americas",
      "in-region",
      "In-region",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West US, West US 2 · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
     ],
     [
      "Americas",
      "global",
      "Cross-geo",
-     "Azure Canada Central, Brazil South"
+     "Azure Canada Central, Canada East, Brazil South, Mexico Central"
     ],
     [
      "Europe",
      "in-region",
      "In-region",
-     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North · GCP London, Frankfurt"
+     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, France Central, Germany West Central, Sweden Central, Switzerland North, Switzerland West, Norway East · GCP Belgium, London, Frankfurt"
     ],
     [
      "Europe",
      "global",
      "Cross-geo",
-     "Azure UK South"
+     "Azure UK South, UK West"
     ],
     [
      "APAC",
      "in-region",
      "In-region",
-     "AWS Tokyo, Singapore, Sydney · Azure Australia East · GCP Singapore"
+     "AWS Tokyo, Singapore, Sydney, Jakarta · Azure Australia East, Australia Southeast · GCP Tokyo, Singapore, Sydney"
     ],
     [
      "APAC",
@@ -1876,7 +1944,7 @@
     "No Taiwan region in Databricks' model-serving tables"
    ],
    "adi": false,
-   "changed_at": "2026-10-31"
+   "changed_at": "2026-12-19"
   },
   "qwen/qwen3-next-80b-instruct": {
    "regions": [
@@ -1884,31 +1952,37 @@
      "Americas",
      "in-region",
      "In-region",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
     ],
     [
      "Americas",
      "global",
      "Cross-geo",
-     "Azure Canada Central, Brazil South"
+     "Azure Canada Central, Canada East, Brazil South, Mexico Central"
     ],
     [
      "Europe",
      "in-region",
      "In-region",
-     "AWS Frankfurt, Ireland, London, Paris · GCP London, Frankfurt"
+     "AWS Frankfurt, Ireland, London, Paris · GCP Belgium, London, Frankfurt"
+    ],
+    [
+     "Europe",
+     "global",
+     "Cross-geo",
+     "Azure North Europe, West Europe, UK South, UK West, France Central, Germany West Central, Sweden Central, Switzerland North, Switzerland West, Norway East"
     ],
     [
      "APAC",
      "in-region",
      "In-region",
-     "AWS Tokyo, Mumbai, Singapore · GCP Mumbai, Singapore"
+     "AWS Tokyo, Mumbai, Singapore, Jakarta · GCP Tokyo, Mumbai, Singapore"
     ],
     [
      "APAC",
      "global",
      "Cross-geo",
-     "AWS Seoul, Sydney · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East"
+     "AWS Seoul, Sydney · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East, Australia Southeast · GCP Sydney"
     ]
    ],
    "hk": [
@@ -1920,7 +1994,7 @@
     "No Taiwan region in Databricks' model-serving tables"
    ],
    "adi": false,
-   "changed_at": "2026-10-31"
+   "changed_at": "2026-12-19"
   },
   "qwen/qwen3.5-122b": {
    "regions": [
@@ -1928,31 +2002,31 @@
      "Americas",
      "in-region",
      "In-region",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US 2, West US · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
     ],
     [
      "Americas",
      "global",
      "Cross-geo",
-     "Azure Canada Central, Brazil South"
+     "Azure Canada Central, Canada East, Brazil South, Mexico Central"
     ],
     [
      "Europe",
      "in-region",
      "In-region",
-     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, UK South, France Central, Germany West Central, Sweden Central, Switzerland North · GCP London, Frankfurt"
+     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, UK South, UK West, France Central, Germany West Central, Sweden Central, Switzerland North, Switzerland West, Norway East · GCP Belgium, London, Frankfurt"
     ],
     [
      "APAC",
      "in-region",
      "In-region",
-     "AWS Tokyo, Seoul, Mumbai, Singapore · Azure Japan East · GCP Mumbai, Singapore"
+     "AWS Tokyo, Seoul, Mumbai, Singapore, Jakarta · Azure Japan East · GCP Tokyo, Mumbai, Singapore"
     ],
     [
      "APAC",
      "global",
      "Cross-geo",
-     "AWS Sydney · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Korea Central, Central India, Australia East"
+     "AWS Sydney · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Korea Central, Central India, Australia East, Australia Southeast · GCP Sydney"
     ]
    ],
    "hk": [
@@ -1964,7 +2038,7 @@
     "No Taiwan region in Databricks' model-serving tables"
    ],
    "adi": false,
-   "changed_at": "2026-11-12"
+   "changed_at": "2026-12-19"
   },
   "xai/grok-4.6": {
    "regions": [
@@ -1972,19 +2046,19 @@
      "Americas",
      "in-region",
      "In-region",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
     ],
     [
      "Europe",
      "global",
      "Cross-geo",
-     "AWS Frankfurt, Ireland, London, Paris · GCP London, Frankfurt"
+     "AWS Frankfurt, Ireland, London, Paris · GCP Belgium, London, Frankfurt"
     ],
     [
      "APAC",
      "global",
      "Cross-geo",
-     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney · GCP Mumbai, Singapore"
+     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney, Jakarta · GCP Tokyo, Mumbai, Singapore, Sydney"
     ]
    ],
    "hk": [
@@ -1996,7 +2070,7 @@
     "No Taiwan region in Databricks' model-serving tables"
    ],
    "adi": false,
-   "changed_at": "2026-10-31"
+   "changed_at": "2026-12-19"
   },
   "xai/grok-4.7": {
    "regions": [
@@ -2004,19 +2078,19 @@
      "Americas",
      "in-region",
      "In-region",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
     ],
     [
      "Europe",
      "global",
      "Cross-geo",
-     "AWS Frankfurt, Ireland, London, Paris · GCP London, Frankfurt"
+     "AWS Frankfurt, Ireland, London, Paris · GCP Belgium, London, Frankfurt"
     ],
     [
      "APAC",
      "global",
      "Cross-geo",
-     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney · GCP Mumbai, Singapore"
+     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney, Jakarta · GCP Tokyo, Mumbai, Singapore, Sydney"
     ]
    ],
    "hk": [
@@ -2028,7 +2102,7 @@
     "No Taiwan region in Databricks' model-serving tables"
    ],
    "adi": false,
-   "changed_at": "2026-10-31"
+   "changed_at": "2026-12-19"
   },
   "zai/glm-5.2": {
    "regions": [
@@ -2036,25 +2110,25 @@
      "Americas",
      "in-region",
      "In-region",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
     ],
     [
      "Americas",
      "global",
      "Cross-geo",
-     "Azure Canada Central, Brazil South"
+     "Azure Canada Central, Canada East, Brazil South, Mexico Central"
     ],
     [
      "Europe",
      "global",
      "Cross-geo",
-     "AWS Frankfurt, Ireland, London, Paris · Azure West Europe, UK South · GCP London, Frankfurt"
+     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, UK South, UK West, France Central, Germany West Central, Sweden Central, Switzerland North, Switzerland West, Norway East · GCP Belgium, London, Frankfurt"
     ],
     [
      "APAC",
      "global",
      "Cross-geo",
-     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East · GCP Mumbai, Singapore"
+     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney, Jakarta · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East, Australia Southeast · GCP Tokyo, Mumbai, Singapore, Sydney"
     ]
    ],
    "hk": [
@@ -2066,7 +2140,7 @@
     "No Taiwan region in Databricks' model-serving tables"
    ],
    "adi": true,
-   "changed_at": "2026-10-31"
+   "changed_at": "2026-12-19"
   },
   "zai/glm-5.3": {
    "regions": [
@@ -2074,25 +2148,25 @@
      "Americas",
      "in-region",
      "In-region",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
     ],
     [
      "Americas",
      "global",
      "Cross-geo",
-     "Azure Canada Central, Brazil South"
+     "Azure Canada Central, Canada East, Brazil South, Mexico Central"
     ],
     [
      "Europe",
      "global",
      "Cross-geo",
-     "AWS Frankfurt, Ireland, London, Paris · Azure West Europe, UK South · GCP London, Frankfurt"
+     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, UK South, UK West, France Central, Germany West Central, Sweden Central, Switzerland North, Switzerland West, Norway East · GCP Belgium, London, Frankfurt"
     ],
     [
      "APAC",
      "global",
      "Cross-geo",
-     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East · GCP Mumbai, Singapore"
+     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney, Jakarta · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East, Australia Southeast · GCP Tokyo, Mumbai, Singapore, Sydney"
     ]
    ],
    "hk": [
@@ -2104,7 +2178,7 @@
     "No Taiwan region in Databricks' model-serving tables"
    ],
    "adi": true,
-   "changed_at": "2026-10-31"
+   "changed_at": "2026-12-19"
   },
   "zai/glm-5.3-flash": {
    "regions": [
@@ -2112,25 +2186,25 @@
      "Americas",
      "in-region",
      "In-region",
-     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon"
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
     ],
     [
      "Americas",
      "global",
      "Cross-geo",
-     "Azure Canada Central, Brazil South"
+     "Azure Canada Central, Canada East, Brazil South, Mexico Central"
     ],
     [
      "Europe",
      "global",
      "Cross-geo",
-     "AWS Frankfurt, Ireland, London, Paris · Azure West Europe, UK South · GCP London, Frankfurt"
+     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, UK South, UK West, France Central, Germany West Central, Sweden Central, Switzerland North, Switzerland West, Norway East · GCP Belgium, London, Frankfurt"
     ],
     [
      "APAC",
      "global",
      "Cross-geo",
-     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East · GCP Mumbai, Singapore"
+     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney, Jakarta · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East, Australia Southeast · GCP Tokyo, Mumbai, Singapore, Sydney"
     ]
    ],
    "hk": [
@@ -2142,7 +2216,45 @@
     "No Taiwan region in Databricks' model-serving tables"
    ],
    "adi": true,
-   "changed_at": "2026-10-31"
+   "changed_at": "2026-12-19"
+  },
+  "zai/glm-5.4": {
+   "regions": [
+    [
+     "Americas",
+     "in-region",
+     "In-region",
+     "AWS N. Virginia, Ohio, Oregon, Canada, São Paulo · Azure East US, East US 2, Central US, North Central US, South Central US, West Central US, West US, West US 2, West US 3 · GCP Iowa, S. Carolina, N. Virginia, Oregon, Las Vegas, Montréal, São Paulo"
+    ],
+    [
+     "Americas",
+     "global",
+     "Cross-geo",
+     "Azure Canada Central, Canada East, Brazil South, Mexico Central"
+    ],
+    [
+     "Europe",
+     "global",
+     "Cross-geo",
+     "AWS Frankfurt, Ireland, London, Paris · Azure North Europe, West Europe, UK South, UK West, France Central, Germany West Central, Sweden Central, Switzerland North, Switzerland West, Norway East · GCP Belgium, London, Frankfurt"
+    ],
+    [
+     "APAC",
+     "global",
+     "Cross-geo",
+     "AWS Tokyo, Seoul, Mumbai, Singapore, Sydney, Jakarta · Azure East Asia (Hong Kong), Southeast Asia (Singapore), Japan East, Korea Central, Central India, Australia East, Australia Southeast · GCP Tokyo, Mumbai, Singapore, Sydney"
+    ]
+   ],
+   "hk": [
+    "routed",
+    "Azure East Asia (Hong Kong) through cross-geo routing"
+   ],
+   "tw": [
+    "none",
+    "No Taiwan region in Databricks' model-serving tables"
+   ],
+   "adi": true,
+   "changed_at": "2026-12-19"
   },
   "google/gemini-3.6-flash": {
    "regions": [
@@ -2349,7 +2461,7 @@
     "routed",
     "Taipei (ap-east-2) through global cross-region inference only"
    ],
-   "read_at": "2026-12-18",
+   "read_at": "2026-12-19",
    "changed_at": "2026-10-10"
   },
   "anthropic/claude-fable-5.1": {
@@ -2387,7 +2499,7 @@
     "routed",
     "Taipei (ap-east-2) through global cross-region inference only"
    ],
-   "read_at": "2026-12-18",
+   "read_at": "2026-12-19",
    "changed_at": "2026-10-10"
   },
   "anthropic/claude-fable-5.2": {
@@ -2425,7 +2537,7 @@
     "routed",
     "Taipei (ap-east-2) through global cross-region inference only"
    ],
-   "read_at": "2026-12-18",
+   "read_at": "2026-12-19",
    "changed_at": "2026-11-13"
   },
   "anthropic/claude-opus-4.8": {
@@ -2499,7 +2611,7 @@
     "routed",
     "Taipei (ap-east-2) through global cross-region inference only"
    ],
-   "read_at": "2026-12-18",
+   "read_at": "2026-12-19",
    "changed_at": "2026-10-10"
   },
   "anthropic/claude-opus-4.7": {
@@ -2573,7 +2685,7 @@
     "routed",
     "Taipei (ap-east-2) through global cross-region inference only"
    ],
-   "read_at": "2026-12-18",
+   "read_at": "2026-12-19",
    "changed_at": "2026-10-10"
   },
   "anthropic/claude-opus-4.6": {
@@ -2629,7 +2741,7 @@
     "routed",
     "Taipei (ap-east-2) through global cross-region inference only"
    ],
-   "read_at": "2026-12-18",
+   "read_at": "2026-12-19",
    "changed_at": "2026-10-10"
   },
   "anthropic/claude-opus-5.5": {
@@ -2703,7 +2815,7 @@
     "routed",
     "Taipei (ap-east-2) through global cross-region inference only"
    ],
-   "read_at": "2026-12-18",
+   "read_at": "2026-12-19",
    "changed_at": "2026-10-10"
   },
   "anthropic/claude-sonnet-5.5": {
@@ -2765,7 +2877,7 @@
     "routed",
     "Taipei (ap-east-2) through global cross-region inference only"
    ],
-   "read_at": "2026-12-18",
+   "read_at": "2026-12-19",
    "changed_at": "2026-12-15"
   },
   "openai/gpt-5.4": {
@@ -2809,7 +2921,7 @@
     "routed",
     "Taipei (ap-east-2) through global cross-region inference only"
    ],
-   "read_at": "2026-12-18",
+   "read_at": "2026-12-19",
    "changed_at": "2026-10-14"
   },
   "openai/gpt-5.5": {
@@ -2853,7 +2965,7 @@
     "routed",
     "Taipei (ap-east-2) through global cross-region inference only"
    ],
-   "read_at": "2026-12-18",
+   "read_at": "2026-12-19",
    "changed_at": "2026-10-14"
   },
   "openai/gpt-5.6-luna": {
@@ -2903,7 +3015,7 @@
     "routed",
     "Taipei (ap-east-2) through global cross-region inference only"
    ],
-   "read_at": "2026-12-18",
+   "read_at": "2026-12-19",
    "changed_at": "2026-10-10"
   },
   "openai/gpt-5.6-sol": {
@@ -2947,7 +3059,7 @@
     "routed",
     "Taipei (ap-east-2) through global cross-region inference only"
    ],
-   "read_at": "2026-12-18",
+   "read_at": "2026-12-19",
    "changed_at": "2026-10-10"
   },
   "openai/gpt-5.6-terra": {
@@ -2997,7 +3109,7 @@
     "routed",
     "Taipei (ap-east-2) through global cross-region inference only"
    ],
-   "read_at": "2026-12-18",
+   "read_at": "2026-12-19",
    "changed_at": "2026-10-10"
   },
   "openai/gpt-6-astra": {
@@ -3041,7 +3153,7 @@
     "none",
     "No access from Taipei (ap-east-2) for this model"
    ],
-   "read_at": "2026-12-18",
+   "read_at": "2026-12-19",
    "changed_at": "2026-10-10"
   },
   "zai/glm-5.3": {
@@ -3079,7 +3191,7 @@
     "routed",
     "Taipei (ap-east-2) through global cross-region inference only"
    ],
-   "read_at": "2026-12-18",
+   "read_at": "2026-12-19",
    "changed_at": "2026-10-10"
   },
   "moonshot/kimi-k3.1-pro": {
@@ -3123,7 +3235,7 @@
     "routed",
     "Taipei (ap-east-2) through global cross-region inference only"
    ],
-   "read_at": "2026-12-18",
+   "read_at": "2026-12-19",
    "changed_at": "2026-11-08"
   },
   "openai/gpt-6.1-terra": {
@@ -3167,7 +3279,7 @@
     "routed",
     "Taipei (ap-east-2) through global cross-region inference only"
    ],
-   "read_at": "2026-12-18",
+   "read_at": "2026-12-19",
    "changed_at": "2026-10-29"
   },
   "openai/gpt-6.2-astra": {
@@ -3211,7 +3323,7 @@
     "routed",
     "Taipei (ap-east-2) through global cross-region inference only"
    ],
-   "read_at": "2026-12-18",
+   "read_at": "2026-12-19",
    "changed_at": "2026-11-20"
   },
   "openai/gpt-6.2-sol": {
@@ -3255,7 +3367,7 @@
     "routed",
     "Taipei (ap-east-2) through global cross-region inference only"
    ],
-   "read_at": "2026-12-18",
+   "read_at": "2026-12-19",
    "changed_at": "2026-11-20"
   },
   "openai/gpt-6.3-astra": {
@@ -3299,7 +3411,7 @@
     "routed",
     "Taipei (ap-east-2) through global cross-region inference only"
    ],
-   "read_at": "2026-12-18",
+   "read_at": "2026-12-19",
    "changed_at": "2026-12-13"
   },
   "amazon/ergo-1.0": {
@@ -3337,7 +3449,7 @@
     "routed",
     "Taipei (ap-east-2) through global cross-region inference only"
    ],
-   "read_at": "2026-12-18",
+   "read_at": "2026-12-19",
    "changed_at": "2026-12-05"
   },
   "zai/glm-5.4": {
@@ -3375,7 +3487,7 @@
     "routed",
     "Taipei (ap-east-2) through global cross-region inference only"
    ],
-   "read_at": "2026-12-18",
+   "read_at": "2026-12-19",
    "changed_at": "2026-12-07"
   }
  }
