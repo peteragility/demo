@@ -12,20 +12,12 @@
     },
     "sandbox-compare/": {
       "checkedAt": "2026-12-19",
-      "lastSuccess": "2026-12-18",
-      "errors": 1,
+      "lastSuccess": "2026-12-19",
+      "errors": 0,
       "review": 0,
       "sources": 10,
-      "status": "partial"
+      "status": "ok"
     }
   },
-  "findings": [
-    {
-      "id": "sandbox-monty",
-      "url": "https://raw.githubusercontent.com/pydantic/monty/main/docs/security.md",
-      "page": "sandbox-compare/",
-      "error": "HTTP Error 404: Not Found",
-      "changes": []
-    }
-  ]
+  "findings": []
 }
