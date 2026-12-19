@@ -1,23 +1,38 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-19",
+  "checkedAt": "2026-12-20",
   "pages": {
     "databricks-sizing/": {
-      "checkedAt": "2026-12-19",
-      "lastSuccess": "2026-12-19",
+      "checkedAt": "2026-12-20",
+      "lastSuccess": "2026-12-20",
       "errors": 0,
       "review": 0,
       "sources": 4,
       "status": "ok"
     },
     "sandbox-compare/": {
-      "checkedAt": "2026-12-19",
-      "lastSuccess": "2026-12-19",
+      "checkedAt": "2026-12-20",
+      "lastSuccess": "2026-12-20",
       "errors": 0,
-      "review": 0,
+      "review": 1,
       "sources": 10,
-      "status": "ok"
+      "status": "review"
     }
   },
-  "findings": []
+  "findings": [
+    {
+      "id": "sandbox-strands",
+      "url": "https://raw.githubusercontent.com/strands-agents/box/main/docs/design/decisions.md",
+      "page": "sandbox-compare/",
+      "error": null,
+      "changes": [
+        "Removed record: 5dfec5577cac09e10fe6c7f80e57b611195c27954070e1894778a1c94542707a",
+        "Removed record: ac5d3fc670c7476c38d757815284453ffa5c1097a13a352606b390e9302fd806",
+        "Removed record: ded2828602e1a9e1e2f9f79b2060ca4b0b28b26be30b50885fbb9afe99d464bb",
+        "Added record: a99ae2444f175371c4900b95cae4e8d6ac18d0026ea5c9660f8c0a2257461f26: call on Box's own kernel, which Box intercepts before acting. The Shell does not make that operation",
+        "Added record: cfe12f13fdff54caa96a0c4fc4395edd7a77fddd06e85ab6a8bd8ad73ff9fdcb: server's sandbox runs programs of the surrounding OS, a shell included, inside that sandbox. A",
+        "Added record: e889113e50b1bef62e1a2df0c24b0dc6d1453a3d2f95160098b9de94ac359528: It never runs `bash` or `zsh` from the surrounding OS for the agent's sandbox. A tool's or MCP"
+      ]
+    }
+  ]
 }
