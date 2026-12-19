@@ -489,6 +489,20 @@ test('GPT-6.1 Terra keeps exact platform tiers, context boundary and cache lifet
   assert.equal(azure.status, 'priced');
   close(azure.in, 1); close(azure.out, 5); close(azure.cache_read, 0.05); close(azure.cache_write, 1.25); close(azure.cache_write_12h, 2.5);
   close(azure.long_context.in, 2); close(azure.long_context.out, 7.5);
+  // Azure's Retail Prices API added GPT-6.1 Terra Flex meters on 19 Dec 2026 at eight times its Standard rate (Data Zone meters +10%).
+  const flex = azure.variants.filter(v => v.service_tier === 'flex');
+  assert.equal(flex.length, 2);
+  assert.deepEqual(flex.map(v => v.label), ['Global · Flex', 'Data Zone US · Flex']);
+  close(flex[0].in, 8); close(flex[0].out, 40); close(flex[0].cache_read, 0.4); close(flex[0].cache_write, 10);
+  close(flex[0].long_context.in, 16); close(flex[0].long_context.out, 60);
+  close(flex[1].in, 8.8); close(flex[1].out, 44); close(flex[1].cache_read, 0.44); close(flex[1].cache_write, 11);
+  close(flex[1].long_context.in, 17.6); close(flex[1].long_context.out, 66);
+  assert.ok(flex.every(v => !('cache_write_12h' in v)), 'no 12-hour cache-write meter is published for the Flex tier');
+  assert.equal(flex[0].comparison_scope, 'global'); assert.equal(flex[1].comparison_scope, 'geographic');
+  assert.match(azure.endpoints.notes.find(([kind]) => kind === 'Flex · 19 Dec 2026')[1], /eight times its Standard rate/);
+  // Flex is not compared: the Azure cell still shows Global Standard.
+  const compared = M.resolveOffer(azure, {asOf: '2026-12-19'});
+  close(compared.in, 1); close(compared.out, 5);
 });
 
 test('Bedrock GPT-5.6 Sol, GPT-6.3 Astra and the Gemini API Argon retirement follow their sources', () => {
@@ -503,8 +517,12 @@ test('Bedrock GPT-5.6 Sol, GPT-6.3 Astra and the Gemini API Argon retirement fol
     close(long.in, 16); close(long.out, 60);
     assert.ok(!c.variants.some(v => /ultrafast/i.test(v.label)), 'no Ultrafast price is published for GPT-6.3 Astra');
   }
-  assert.equal(astra.platforms.databricks.status, 'unverified');
-  assert.equal(astra.platforms.databricks.available, true);
+  assert.equal(astra.platforms.databricks.status, 'priced', 'Databricks priced GPT-6.3 Astra on 19 Dec 2026');
+  assert.equal(astra.platforms.databricks.model_id, 'system.ai.gpt-6-3-astra');
+  close(astra.platforms.databricks.in, 8); close(astra.platforms.databricks.out, 40);
+  close(astra.platforms.databricks.cache_read, 0.4); close(astra.platforms.databricks.cache_write, 10);
+  close(astra.platforms.databricks.long_context.in, 16); close(astra.platforms.databricks.long_context.out, 60);
+  assert.equal(astra.platforms.databricks.available, undefined, 'a priced offer needs no availability flag');
   // Azure's sold-directly region table listed GPT-6.3 Astra for Global Standard and Data Zone Standard on 17 Dec 2026, with no price meter.
   assert.equal(astra.platforms.azure_foundry.status, 'unverified');
   assert.equal(astra.platforms.azure_foundry.available, true);
@@ -556,7 +574,13 @@ test('GLM 5.4 uses its own published Z.ai, Bedrock and Alibaba rates', () => {
   const azure = model.platforms.azure_foundry;
   assert.equal(azure.status, 'priced');
   close(azure.in, 1.4); close(azure.out, 4.4); close(azure.cache_read, 0.14);
-  assert.equal(azure.variants, undefined, 'no Data Zone or Fireworks-hosted GLM 5.4 meter is published on Azure');
+  // Azure's Retail Prices API listed Fireworks-hosted GLM 5.4 meters on 19 Dec 2026 ($1.40 / $4.40 with $0.18 cached input).
+  // No Data Zone meter is published, and the catalog lists no model ID for the Fireworks-hosted deployment.
+  assert.deepEqual((azure.variants || []).map(v => v.label), ['Global Standard · Fireworks-hosted meters']);
+  const fwAzure = azure.variants[0];
+  close(fwAzure.in, 1.4); close(fwAzure.out, 4.4); close(fwAzure.cache_read, 0.18);
+  assert.equal(fwAzure.service_tier, 'standard'); assert.equal(fwAzure.model_match, 'confirmed');
+  assert.equal(M.resolveOffer(azure, {asOf: '2026-12-19'}).cache_read, 0.14, 'the cheaper Baseten-hosted cache read stays the cell price');
   assert.equal(azure.model_id, null, 'no model ID is documented for the Baseten-hosted deployment');
   // Added 12 Dec 2026 from Alibaba's own table and cache guide: below the Z.ai / Bedrock list price, so it is the row's cheapest standard offer.
   const ali = M.resolveOffer(model.platforms.alicloud, {asOf: '2026-12-12'});
@@ -728,6 +752,11 @@ test('Kimi K3.1 Pro on Alibaba, Azure Baseten-hosted meters, the Azure rows for 
   close(azureKimi.in, 2.5); close(azureKimi.out, 12.5);
   close(azureKimi.variants.find(v => v.endpoint === 'Data Zone US').in, 3);
   assert.ok(!azureKimi.variants.some(v => v.label.includes('Baseten') && v.endpoint === 'Data Zone US'), 'no Data Zone meter is published for the Baseten-hosted model');
+  // A second 'USA DZ' meter set appeared on 19 Dec 2026 at the Global rates; its deployment is undocumented, so it is a note only.
+  assert.match(azureKimi.endpoints.notes.find(([kind]) => kind === 'USA DZ meters · 19 Dec 2026')[1], /beside the 'US DZ' meters at \$3\.00 \/ \$0\.30 \/ \$15\.00/);
+  assert.equal(azureKimi.variants.filter(v => v.endpoint === 'Data Zone US').length, 1, 'the second meter set adds no Data Zone tier');
+  close(M.resolveOffer(azureKimi, {asOf: '2026-12-19'}).in, 2.5, 'the card keeps the Fireworks-hosted Global rate as its base offer');
+  close(M.cheapest(azureKimi, {asOf: '2026-12-19'}).in, 2, 'the compared Azure price is still the cheaper Baseten-hosted Global rate');
   // GPT-6 Luna's APAC Data Zone is listed without a published Data Zone price; its priced tiers are unchanged.
   const luna = published.models['openai/gpt-6-luna'].platforms.azure_foundry;
   const apac = luna.endpoints.regions.find(r => r[2] === 'Data Zone APAC');
@@ -782,21 +811,35 @@ test('MiniMax M4 US Hosting, wider Kimi Fast-endpoint regions and the DeepSeek V
   close(maker.in, 0.8); close(maker.out, 3.1); close(maker.cache_read, 0.05);
   assert.ok(m4.endpoints.regions.some(r => r[1] === 'geo' && r[2] === 'US Hosting (api-us.minimax.io)' && r[0] === 'Americas'));
 
-  // Databricks' catalog and AWS / GCP region tables, 18 Dec 2026: Kimi K3.1 Pro and Pro Fast in every listed region, 1017 Fast in us-east-1 and us-west-2.
+  // Databricks' catalog and region tables, 18–19 Dec 2026: Kimi K3.1 Pro and Pro Fast in every listed region;
+  // 1017 Fast in us-east-1 and us-west-2 on 18 Dec, and in the same AWS regions as the 1017 endpoint on 19 Dec.
   const kimi = published.models['moonshot/kimi-k3.1-pro'].platforms.databricks;
   const kimiFast = kimi.variants.find(v => v.tier_label === 'Fast');
   assert.ok(kimiFast, 'Kimi K3.1 Pro keeps its Fast tier');
   assert.equal(kimiFast.label, 'Fast endpoint', 'the Fast endpoint is no longer limited to us-east-1');
   close(kimiFast.in, 4); close(kimiFast.out, 20); close(kimiFast.cache_read, 0.4);
   const deepseek = published.models['deepseek/deepseek-v4.1-flash'].platforms;
-  // DeepSeek 1017 Fast is also in us-east-1 and us-west-2; its card follows the 1214 checkpoint, so the fact is in the notes.
-  assert.ok(JSON.stringify(deepseek.databricks).includes('Fast endpoint (AWS us-east-1 and us-west-2) at $0.60 / $2.40 / $0.014'));
+  // DeepSeek 1017 Fast is also in those AWS regions; its card follows the 1214 checkpoint, so the fact is in the notes.
+  assert.ok(JSON.stringify(deepseek.databricks).includes('the same AWS regions as the 1017 endpoint on 19 Dec 2026) at $0.60 / $2.40 / $0.014'));
 
   // Arena's board published 15 Dec ranks the 1214 entry at #17; the card follows it (owner's decision of 18 Dec 2026).
   const dbx = deepseek.databricks;
-  assert.equal(dbx.status, 'unverified'); assert.equal(dbx.available, true);
+  assert.equal(dbx.status, 'priced'); assert.equal(dbx.available, undefined);
   assert.equal(dbx.model_id, 'databricks-deepseek-v4-1-flash-1214');
-  assert.equal(M.resolveOffer(dbx, {asOf: '2026-12-18'}).status, 'unverified', 'no Databricks price until a 1214 DBU rate is published');
+  // Databricks' pay-per-token DBU table added "DeepSeek V4.1 Flash (1214)" on 19 Dec 2026: 3.571 / 14.286 / 0.071 DBU at $0.07.
+  const dbxNow = M.resolveOffer(dbx, {asOf: '2026-12-19'});
+  close(dbxNow.in, 0.25); close(dbxNow.out, 1); close(dbxNow.cache_read, 0.005);
+  assert.equal(dbx.cache_write, undefined, 'the table publishes no cache-write rate for 1214');
+  assert.equal(dbx.endpoints.cache_write, 'input-rate');
+  assert.equal((dbx.variants || []).filter(v => v.label === 'Priority').length, 0, 'no Priority row is published for 1214');
+  assert.ok(!JSON.stringify(dbx.variants || []).includes('Regional processing'), 'the 1214 row has no regional-processing marker');
+  // Its Fast endpoint (databricks-deepseek-v4-1-flash-1214-fast) has its own DBU row: 7.143 / 28.571 / 0.143.
+  const fast1214 = dbx.variants.find(v => v.tier_label === 'Fast');
+  assert.equal(fast1214.label, 'Fast endpoint (1214 checkpoint)');
+  close(fast1214.in, 0.5); close(fast1214.out, 2); close(fast1214.cache_read, 0.01);
+  assert.equal(fast1214.service_tier, 'priority', 'a Fast endpoint is not compared');
+  assert.notEqual(fast1214.endpoint, dbx.endpoint, 'the Fast endpoint reads apart from the default offer');
+  assert.match(dbx.endpoints.notes.find(([kind]) => kind === 'Fast')[1], /no Databricks region table lists it yet/);
   assert.ok(JSON.stringify(dbx).includes('$0.30 / $1.20 / $0.007 Standard'), 'the 1017 endpoint rates stay in the notes');
 
   const fw = M.resolveOffer(deepseek.fireworks, {asOf: '2026-12-18'});

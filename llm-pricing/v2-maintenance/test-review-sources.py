@@ -1264,6 +1264,26 @@ class SourceReviewTests(unittest.TestCase):
         issues = review.dbx_fact_issues(data, rows, dt.date(2026, 12, 18))
         self.assertIn("now priced in the DBU table: $2.143 / $8.571", issues["deepseek/deepseek-v4.1-flash"][0])
 
+    def test_a_fast_endpoint_is_checked_against_its_own_row_not_the_priority_tier(self):
+        # 19 Dec 2026: Databricks added "DeepSeek V4.1 Flash (1214)" and "(1214) Fast" rows. The 1214 row has no
+        # Priority tier, so a card with only the Fast endpoint must not be reported as a Priority tier missing from the table.
+        # Rows as official.dbx_price_rows returns them: USD at $0.07 per DBU (3.571 / 14.286 / 0.071 and 7.143 / 28.571 / 0.143 DBU).
+        rows = {"deepseek v4.1 flash (1214)": {"label": "DeepSeek V4.1 Flash (1214)", "regional": False,
+                                                "standard": {"": {"in": 0.24997, "out": 1.00002, "cache_read": 0.00497}}},
+                "deepseek v4.1 flash (1214) fast": {"label": "DeepSeek V4.1 Flash (1214) Fast", "regional": False,
+                                                    "standard": {"": {"in": 0.50001, "out": 1.99997, "cache_read": 0.01001}}}}
+        cell = {"status": "priced", "in": 0.25, "out": 1.0, "cache_read": 0.005, "variants": [
+            {"label": "Fast endpoint (1214 checkpoint)", "tier_label": "Fast", "service_tier": "priority",
+             "comparison_scope": "global", "in": 0.5, "out": 2.0, "cache_read": 0.01}]}
+        data = {"models": {"deepseek/deepseek-v4.1-flash": {"name": "DeepSeek V4.1 Flash", "short": "DS V4.1 Flash",
+                                                            "platforms": {"databricks": cell}}}}
+        self.assertEqual(review.dbx_fact_issues(data, rows, dt.date(2026, 12, 19)), {})
+        cell["variants"][0]["in"] = 0.6
+        self.assertIn("Fast in: table $0.50001, page $0.6", review.dbx_fact_issues(data, rows, dt.date(2026, 12, 19))["deepseek/deepseek-v4.1-flash"][0])
+        # Without the Fast label the same variant is the Priority tier, and the table lists none for 1214.
+        cell["variants"][0]["tier_label"] = "Priority"
+        self.assertIn("Priority tier on the page but not in the table", review.dbx_fact_issues(data, rows, dt.date(2026, 12, 19))["deepseek/deepseek-v4.1-flash"])
+
 
     def test_dbu_tables_titled_pay_per_token_are_standard_rates(self):
         rows = "".join(f"<tr><td>Model {n}</td><td>1</td><td>2</td><td>-</td></tr>" for n in range(10))

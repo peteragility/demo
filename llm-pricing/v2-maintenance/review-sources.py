@@ -621,7 +621,9 @@ def dbx_check(data, facts, today, complete=True):
             continue
         found += check_offer(cell, row.get("standard", {}), "base", "standard", "long-context")
         variants = cell.get("variants", [])
-        priority = [v for v in variants if v.get("service_tier") == "priority" and v.get("comparison_scope") != "regional"]
+        # A Fast endpoint (tier_label "Fast") is a separate offer with its own DBU row, checked below; it is not the Priority tier.
+        priority = [v for v in variants if v.get("service_tier") == "priority" and v.get("comparison_scope") != "regional"
+                    and v.get("tier_label") != "Fast"]
         if row.get("priority") and not priority:
             found.append(("Priority tier listed in the table but missing on the page", None))
         elif priority and not row.get("priority"):

@@ -1458,6 +1458,14 @@
     "from": "2026-12-18",
     "models": [
      "deepseek/deepseek-v4.1-flash"
+    ],
+    "until": "2026-12-18"
+   },
+   {
+    "text": "DeepSeek V4.1 Flash follows Arena's 1214 checkpoint (#17). Fireworks lists it at $0.15 / $0.60 Standard and Alibaba at the 1017 rates; Databricks published its 1214 rates on 19 Dec 2026: $0.25 / $1.00 Standard.",
+    "from": "2026-12-19",
+    "models": [
+     "deepseek/deepseek-v4.1-flash"
     ]
    }
   ],
@@ -1605,6 +1613,7 @@
   ]
  },
  "changes": [
+  "2026-12-19: Databricks' pay-per-token DBU tables now price two offers the page listed without a price. DeepSeek V4.1 Flash (1214): $0.25 / $1.00 / $0.005 Standard (3.571 / 14.286 / 0.071 DBU; no Priority row, no regional marker), with a new 1214 Fast endpoint (databricks-deepseek-v4-1-flash-1214-fast, in the supported-models catalog and in no region table yet) at $0.50 / $2.00 / $0.01; the AWS region table now lists the 1214 endpoint in the same regions as 1017 Fast. GPT-6.3 Astra: $8 / $40 / $0.40 / $10 Standard and $16 / $80 Priority, long context $16 / $60 and $32 / $120, regional processing ⌖ +10%, the rates of the 'GPT-6.2 Astra, 6.3 Astra' row. Azure's Retail Prices API added GPT-6.1 Terra Flex meters at eight times its Standard rate ($8 / $40 / $0.40 / $10 Global, Data Zone meters +10%; listed as Flex tiers with a note, since every other GPT-6 Flex tier is half Standard), Fireworks-hosted GLM 5.4 meters ($1.40 / $4.40 with $0.18 cached input, beside the Baseten-hosted $0.14) and a second Kimi K3.1 Pro 'USA DZ' meter set at the Global rates ($2.50 / $0.25 / $12.50 beside 'US DZ' at $3.00 / $0.30 / $15.00; recorded as a note, the Data Zone tier is unchanged). Two Azure meters the 19 Dec check reported as removed (GPT-5.6 Sol 'LongCo Cd Wr PP Gl', GPT-6.2 Sol 'ShCo Inp Flex Gl') are listed again at unchanged prices. Anthropic's pricing page rewords its prompt-caching and fast-mode notes, MiniMax regroups its Audio tables, Azure's partner page describes the Muse models and Google titles Gemini 4 Argon 'Gemini Argon' (model ID unchanged); no price, rate or region changed on those pages.",
   "2026-12-18: DeepSeek V4.1 Flash now follows the 1214 checkpoint that Arena ranks at #17 (the 1017 entry is #29). Fireworks compares its 1214 rows ($0.15 / $0.60 Standard, half the original and 1017 rates) and Alibaba the deepseek-v4.1-flash-1214 model ID at the same input and output rates as before; the original and 1017 rows stay listed as unconfirmed checkpoints. Databricks lists the 1214 endpoint (databricks-deepseek-v4-1-flash-1214, pay-per-token in us-west-2) but publishes no DBU rate for it, so its card shows availability without a price and the model leaves the summary figures until a rate is published; the 1017 endpoint's rates are kept in its notes. Azure and Google list no 1214 offer, so their prices are shown without a comparison. Alibaba's context-cache guide bills cached tokens for the three DeepSeek V4.1 Flash model IDs at a fixed $0.006 peak / $0.003 off-peak per million tokens in all regions; the card had shown 10% of input.",
   "2026-12-18: MiniMax's API lists US Hosting (by partners) for MiniMax M4: through api-us.minimax.io, pay-as-you-go only, MiniMax-M4 at $1.20 / $4.65 / $0.075 cached and MiniMax-M4-Highspeed at $2.40 / $9.30 / $0.15, added as US Hosting tiers. Databricks lists Kimi K3.1 Pro and Kimi K3.1 Pro Fast for pay-per-token in every AWS and GCP region it lists for the model (us-east-1 only before), and DeepSeek V4.1 Flash 1017 Fast in us-east-1 and us-west-2; rates are unchanged. Databricks' supported-models page no longer lists the original DeepSeek V4.1 Flash endpoint, which retired on 19 Nov 2026. Fireworks lists Spot for its DeepSeek V4.1 Flash 1214 rows and a 1214 Flex row with its own rates (Flex is otherwise 50% off Standard). The DeepSeek V4.1 Flash 1214 rows stay notes: Arena's board published on 15 Dec ranks the 1214 entry at #17 and the 1017 entry at #29, so the row now sits at the 1214 entry's rank while the prices compared on this page are still the 1017-based ones; that state is resolved by the next entry.",
   "2026-12-17: MiniMax M4 (arena #14) added from its own sources: the MiniMax API lists $0.80 / $3.10 with $0.05 cached input and MiniMax-M4-Highspeed at $1.60 / $6.20 / $0.10; Fireworks serverless lists the same Standard rates with Priority at $1.20 / $4.65 / $0.075. Databricks, Azure, Bedrock, Vertex and Alibaba do not list it. Fireworks named the model on 17 Dec 2026; the item came with issue #88.",
@@ -6407,26 +6416,55 @@
    "unit": "USD/1M",
    "platforms": {
     "databricks": {
-     "status": "unverified",
-     "available": true,
+     "in": 0.25,
+     "out": 1.0,
+     "cache_read": 0.005,
+     "tier": "Standard pay-per-token",
      "src": "dbx_oss",
+     "status": "priced",
      "model_id": "databricks-deepseek-v4-1-flash-1214",
+     "model_match": "confirmed",
+     "comparison_scope": "global",
+     "service_tier": "standard",
+     "pricing_checked_at": "2026-12-19",
+     "availability_checked_at": "2026-12-19",
      "model_id_source": "dbx_models",
-     "model_id_checked_at": "2026-12-18",
-     "pricing_checked_at": null,
-     "availability_checked_at": "2026-12-18",
-     "note": "Listed in the Databricks supported-models catalog for pay-per-token in us-west-2; no Databricks DBU price is published for the 1214 checkpoint. The 1017 checkpoint is priced and is recorded in the notes.",
+     "model_id_checked_at": "2026-12-19",
+     "dbu_rate_basis": 0.07,
+     "url": "https://www.databricks.com/product/pricing/foundation-model-serving",
+     "variants": [
+      {
+       "in": 0.5,
+       "out": 2.0,
+       "cache_read": 0.01,
+       "label": "Fast endpoint (1214 checkpoint)",
+       "comparison_scope": "global",
+       "service_tier": "priority",
+       "tier_label": "Fast",
+       "endpoint": "Fast endpoint (1214 checkpoint)",
+       "pricing_checked_at": "2026-12-19",
+       "model_match": "confirmed"
+      }
+     ],
+     "endpoint": "Default",
      "curated_notes": [
       [
        "Access",
-       "Query as system.ai.deepseek-v4-1-flash-1214 (endpoint databricks-deepseek-v4-1-flash-1214): text and image input, pay-per-token in us-west-2 only. Databricks describes it as an update to the 1017 checkpoint that uses parallel tool calling to reduce tool-call round trips."
+       "Query as system.ai.deepseek-v4-1-flash-1214 (endpoint databricks-deepseek-v4-1-flash-1214): text and image input. Databricks' AWS region table lists it for pay-per-token in N. Virginia, Ohio, Oregon, Canada and São Paulo, with cross-geo routing from Frankfurt, Ireland, London, Paris, Tokyo, Seoul, Mumbai, Singapore, Sydney and Jakarta (on 18 Dec 2026 it was listed for us-west-2 only). Databricks describes it as an update to the 1017 checkpoint that uses parallel tool calling to reduce tool-call round trips."
+      ],
+      [
+       "Billing · 19 Dec 2026",
+       "Databricks' pay-per-token DBU table added DeepSeek V4.1 Flash (1214) on 19 Dec 2026: 3.571 / 14.286 / 0.071 DBU per million input / output / cached-read tokens, i.e. $0.25 / $1.00 / $0.005 at $0.07 per DBU. The table lists no Priority row and no ⌖ regional-processing marker for 1214. Until 18 Dec 2026 the card showed this endpoint without a price."
+      ],
+      [
+       "Fast",
+       "DeepSeek V4.1 Flash 1214 Fast is the 1214 checkpoint on a separate endpoint (databricks-deepseek-v4-1-flash-1214-fast). The supported-models catalog lists it from 19 Dec 2026, no Databricks region table lists it yet, and the DBU table prices it at 7.143 / 28.571 / 0.143 DBU, twice the 1214 Standard rate."
       ],
       [
        "1017 checkpoint",
-       "Databricks also sells the 1017 checkpoint, which Arena ranks as a separate entry (#29): databricks-deepseek-v4-1-flash-1017 at $0.30 / $1.20 / $0.007 Standard and $0.525 / $2.10 / $0.01225 Priority per million tokens, with regional processing ⌖ at +10%, and its Fast endpoint (AWS us-east-1 and us-west-2) at $0.60 / $2.40 / $0.014. Those are the 1017 checkpoint's rates and are not compared on this card."
+       "Databricks also sells the 1017 checkpoint, which Arena ranks as a separate entry (#29): databricks-deepseek-v4-1-flash-1017 at $0.30 / $1.20 / $0.007 Standard and $0.525 / $2.10 / $0.01225 Priority per million tokens, with regional processing ⌖ at +10%, and its Fast endpoint (AWS us-east-1 and us-west-2 on 18 Dec 2026; the same AWS regions as the 1017 endpoint on 19 Dec 2026) at $0.60 / $2.40 / $0.014. Those are the 1017 checkpoint's rates and are not compared on this card."
       ]
      ],
-     "url": "https://www.databricks.com/product/pricing/foundation-model-serving",
      "post_notes": [
       [
        "Checkpoint review · 21 Oct 2026, updated 13 Nov",
@@ -6523,7 +6561,7 @@
        ],
        [
         "Checkpoint · 18 Dec 2026",
-        "Arena's 15 Dec board ranks DeepSeek-V4.1-Flash-20261214 (Max) at #17, above DeepSeek-V4.1-Flash-20261017 (Max) at #29. DeepSeek's API serves deepseek-flash with the 1214 checkpoint, so this card's prices are the 1214 checkpoint's. Since 18 Dec 2026 the row follows that checkpoint on every platform: Fireworks and Alibaba compare their 1214 prices, Databricks lists a 1214 endpoint with no DBU rate published, and Azure and Google list no 1214 offer."
+        "Arena's 15 Dec board ranks DeepSeek-V4.1-Flash-20261214 (Max) at #17, above DeepSeek-V4.1-Flash-20261017 (Max) at #29. DeepSeek's API serves deepseek-flash with the 1214 checkpoint, so this card's prices are the 1214 checkpoint's. Since 18 Dec 2026 the row follows that checkpoint on every platform: Fireworks and Alibaba compare their 1214 prices; Databricks listed a 1214 endpoint without a DBU rate until 19 Dec 2026 and has priced it at $0.25 / $1.00 Standard since; Azure and Google list no 1214 offer."
        ]
       ],
       "ids": [
@@ -25021,6 +25059,40 @@
        },
        "id": "variant-1",
        "model_match": "confirmed"
+      },
+      {
+       "in": 8.0,
+       "out": 40.0,
+       "cache_read": 0.4,
+       "cache_write": 10.0,
+       "label": "Global · Flex",
+       "comparison_scope": "global",
+       "service_tier": "flex",
+       "pricing_checked_at": "2026-12-19",
+       "endpoint": "Global Standard",
+       "long_context": {
+        "in": 16.0,
+        "out": 60.0,
+        "cache_read": 0.8,
+        "cache_write": 20.0
+       }
+      },
+      {
+       "in": 8.8,
+       "out": 44.0,
+       "cache_read": 0.44,
+       "cache_write": 11.0,
+       "label": "Data Zone US · Flex",
+       "comparison_scope": "geographic",
+       "service_tier": "flex",
+       "pricing_checked_at": "2026-12-19",
+       "endpoint": "Data Zone US",
+       "long_context": {
+        "in": 17.6,
+        "out": 66.0,
+        "cache_read": 0.88,
+        "cache_write": 22.0
+       }
       }
      ],
      "endpoints": {
@@ -25075,11 +25147,16 @@
        [
         "Caching",
         "Cached input is 5% of input; 30m cache writes cost 1.25x input and 12h writes cost 2.5x input."
+       ],
+       [
+        "Flex · 19 Dec 2026",
+        "The Retail Prices API added Flex meters for GPT-6.1 Terra ('61 terra ShortCo|LongCo Inp|Cd Inp|Cd Wr|Opt Flex Gl' and '... Flex DZ') at eight times its Standard rate: Global $8.00 / $40.00 with $0.40 cached input and $10.00 cache writes, and Data Zone meters 10% higher. No 12-hour cache-write meter is published for Flex, and the region-availability page does not list GPT-6.1 Terra under a Flex deployment type. Azure's Flex tier for the other GPT-6 models, and OpenAI's own Flex tier for GPT-6.1 Terra, are half the Standard rate."
        ]
       ],
       "ids": [
        "gpt-6.1-terra (model; version 2026-10-26)",
-       "Deployment SKUs: GlobalStandard, DataZoneStandard"
+       "Deployment SKUs: GlobalStandard, DataZoneStandard",
+       "Flex meters: '61 terra ShortCo|LongCo Inp|Cd Inp|Cd Wr|Opt Flex Gl|DZ' (added 19 Dec 2026)"
       ],
       "cache_write": "priced"
      },
@@ -25617,12 +25694,17 @@
        [
         "Baseten-hosted · 17 Dec 2026",
         "The Retail Prices API lists a Baseten-hosted meter ('Kimi K3.1 Pro Inp|Opt|cd Inp glbl', Azure Baseten Models, effective 1 Dec 2026) at Moonshot's list price: $2.00 / $10.00 / $0.20 cached, as a Global Standard tier. No Data Zone meter is listed for it, and its deployment location and model ID are not documented. The rates in the tier heading and the Data Zone tier are the Fireworks-hosted meters."
+       ],
+       [
+        "USA DZ meters · 19 Dec 2026",
+        "The Retail Prices API also lists 'FW Kimi K3.1 Pro Inp|Cd inp|Opt - USA DZ' (Azure Fireworks Models) at $2.50 / $0.25 / $12.50 per million input / cached-input / output tokens, the Global rates, beside the 'US DZ' meters at $3.00 / $0.30 / $15.00 that the Data Zone tier shows. Azure's Fireworks catalog and pricing pages do not say which deployment the USA DZ meters price, so the Data Zone tier is unchanged."
        ]
       ],
       "ids": [
        "FW-Kimi-K3.1-Pro (Fireworks on Foundry model ID)",
        "Meters: 'Kimi K3.1 Pro Inp|Opt|Cd inp - Global' and 'Kimi K3.1 Pro Inp|Opt|Cd inp - US DZ' (Azure Fireworks Models)",
-       "Meters: 'Kimi K3.1 Pro Inp|Opt|cd Inp glbl' (Azure Baseten Models)"
+       "Meters: 'Kimi K3.1 Pro Inp|Opt|cd Inp glbl' (Azure Baseten Models)",
+       "Meters: 'FW Kimi K3.1 Pro Inp|Cd inp|Opt - USA DZ' (Azure Fireworks Models, added 19 Dec 2026)"
       ],
       "cache_write": "input-rate"
      },
@@ -28718,22 +28800,76 @@
      "url": "https://developers.openai.com/api/docs/pricing"
     },
     "databricks": {
-     "status": "unverified",
-     "available": true,
+     "in": 8,
+     "out": 40,
+     "cache_read": 0.4,
+     "cache_write": 10,
      "src": "dbx_prop",
-     "note": "Listed in the Databricks supported-models catalog through Unity Gateway only, pay-per-token including priority mode; no Databricks DBU price is published for it.",
+     "tier": "Standard · short context",
      "model_id": "system.ai.gpt-6-3-astra",
+     "note": null,
+     "status": "priced",
+     "pricing_checked_at": "2026-12-19",
+     "availability_checked_at": "2026-12-19",
+     "comparison_scope": "global",
+     "service_tier": "standard",
+     "model_match": "confirmed",
      "model_id_source": "dbx_models",
-     "model_id_checked_at": "2026-12-13",
-     "pricing_checked_at": null,
-     "availability_checked_at": "2026-12-13",
+     "dbu_rate_basis": 0.07,
+     "context_threshold": 272000,
+     "long_context": {
+      "in": 16,
+      "out": 60,
+      "cache_read": 0.8,
+      "cache_write": 20
+     },
+     "variants": [
+      {
+       "in": 16,
+       "out": 80,
+       "cache_read": 0.8,
+       "cache_write": 20,
+       "label": "Priority",
+       "comparison_scope": "global",
+       "service_tier": "priority",
+       "pricing_checked_at": "2026-12-19",
+       "long_context": {
+        "in": 32,
+        "out": 120,
+        "cache_read": 1.6,
+        "cache_write": 40
+       },
+       "endpoint": "Default",
+       "model_match": "confirmed"
+      },
+      {
+       "label": "Regional processing ⌖ +10%",
+       "comparison_scope": "regional",
+       "service_tier": "standard",
+       "pricing_checked_at": "2026-12-19"
+      }
+     ],
+     "model_id_checked_at": "2026-12-19",
+     "endpoint": "Default",
+     "url": "https://www.databricks.com/product/pricing/proprietary-foundation-model-serving",
      "curated_notes": [
       [
-       "Access",
-       "Query through Unity Gateway with the model service name system.ai.gpt-6-3-astra; text and image input; reasoning cannot be disabled. Not yet in Azure Databricks' region tables."
+       "Billing",
+       "Standard/Priority are DBU per million tokens at $0.07/DBU; the separate Batch table is DBU per hour per 50 model units (column heading read 12 Dec 2026), not a token rate."
+      ],
+      [
+       "Context",
+       "Short context is ≤272K input; above it, the exact published long-context rates apply."
+      ],
+      [
+       "Endpoints",
+       "Pay-per-token through Unity Gateway (system.ai.gpt-6-3-astra): text and image input; reasoning cannot be disabled."
+      ],
+      [
+       "Price · 19 Dec 2026",
+       "Databricks' pay-per-token DBU table lists GPT-6.3 Astra beside GPT-6.2 Astra with the same rates: Standard 114.286 / 571.429 / 5.714 / 142.857 DBU per million input / output / cached-read / cache-write tokens and Priority 228.571 / 1,142.86 / 11.429 / 285.714; long context 228.571 / 857.143 / 11.429 / 285.714 Standard and 457.143 / 1,714.29 / 22.857 / 571.429 Priority. Until 18 Dec 2026 the card showed Unity Gateway availability without a price."
       ]
-     ],
-     "url": "https://www.databricks.com/product/pricing/proprietary-foundation-model-serving"
+     ]
     },
     "bedrock": {
      "in": 8,
@@ -30333,18 +30469,35 @@
       "notes": [
        [
         "Billing",
-        "17 Dec 2026: the Retail Prices API lists Baseten-hosted meters ('GLM 5.4 Inp|Opt|cd Inp glbl', Azure Baseten Models, effective 1 Dec 2026) at Z.ai's list price: $1.40 / $4.40 / $0.14 cached. No Data Zone or Fireworks-hosted meter is listed."
+        "17 Dec 2026: the Retail Prices API lists Baseten-hosted meters ('GLM 5.4 Inp|Opt|cd Inp glbl', Azure Baseten Models, effective 1 Dec 2026) at Z.ai's list price: $1.40 / $4.40 / $0.14 cached. No Data Zone meter is listed for it."
        ],
        [
         "Residency",
         "The Baseten-hosted deployment location is not documented."
+       ],
+       [
+        "Fireworks-hosted meters · 19 Dec 2026",
+        "The Retail Prices API lists Fireworks-hosted meters ('FW GLM 5.4 Inp|Cd Inp|Opt - Global', Azure Fireworks Models) at $1.40 / $4.40 with $0.18 cached input per million tokens. Azure's Fireworks-on-Foundry catalog lists no FW-GLM-5.4 model ID and no region for them, so the tier above stays the Baseten-hosted meters."
        ]
       ],
       "ids": [
-       "Meters: 'GLM 5.4 Inp|Opt|cd Inp glbl' (Azure Baseten Models)"
+       "Meters: 'GLM 5.4 Inp|Opt|cd Inp glbl' (Azure Baseten Models)",
+       "Meters: 'FW GLM 5.4 Inp|Cd Inp|Opt - Global' (Azure Fireworks Models, added 19 Dec 2026)"
       ],
       "cache_write": "not-listed"
-     }
+     },
+     "variants": [
+      {
+       "in": 1.4,
+       "out": 4.4,
+       "cache_read": 0.18,
+       "label": "Global Standard · Fireworks-hosted meters",
+       "comparison_scope": "global",
+       "service_tier": "standard",
+       "pricing_checked_at": "2026-12-19",
+       "endpoint": "Global Standard"
+      }
+     ]
     },
     "fireworks": {
      "status": "unavailable",
