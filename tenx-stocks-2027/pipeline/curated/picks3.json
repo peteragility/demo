@@ -1,0 +1,157 @@
+{
+ "rows": [
+  {
+   "sym": "KOPN",
+   "name": "Kopin",
+   "event": "2027 年 1 月 CES：Neural I/o AI 光互連首次公開示範；MicroLED 年中投產",
+   "risk": "示範延期或冇客戶跟進"
+  },
+  {
+   "sym": "EOSE",
+   "name": "Eos Energy",
+   "event": "Q1 尾：Turtle Creek 1 號線恢復全線生產",
+   "risk": "復產延期、毛利率停滯、攤薄集資"
+  },
+  {
+   "sym": "UMAC",
+   "name": "Unusual Machines",
+   "event": "2027 年初：美國本土無人機相機生產線",
+   "risk": "國防訂單延遲、客戶集中"
+  },
+  {
+   "sym": "ACRS",
+   "name": "Aclaris",
+   "event": "2027 下半年：modzatinib 口腔扁平苔蘚數據",
+   "risk": "bosakitug 已失敗，再敗就冇故事"
+  },
+  {
+   "sym": "ABSI",
+   "name": "Absci",
+   "event": "Q2：ABS-201 脫髮完整數據",
+   "risk": "療效縮水、攤薄集資"
+  },
+  {
+   "sym": "AEHR",
+   "name": "Aehr Test Systems",
+   "event": "2027 年初：FOX-XP 喺 AI 晶片大廠台灣 OSAT 裝機",
+   "risk": "評估唔轉量產；一年已升 165%"
+  },
+  {
+   "sym": "BFLY",
+   "name": "Butterfly Network",
+   "event": "2027 年初：P5.1 新一代探頭上市（要 FDA clearance）",
+   "risk": "FDA 延誤"
+  },
+  {
+   "sym": "SLS",
+   "name": "SELLAS",
+   "event": "上半年：GPS（AML 癌症疫苗）遞交 BLA",
+   "risk": "FDA 要更多數據；攤薄集資"
+  },
+  {
+   "sym": "BKSY",
+   "name": "BlackSky",
+   "event": "2027 年初：第 8 顆 Gen-3 衛星；年中約 12 顆在軌",
+   "risk": "發射失敗或延期；政府預算"
+  },
+  {
+   "sym": "USAR",
+   "name": "USA Rare Earth",
+   "event": "Q1：Stillwater Line 1b 試產",
+   "risk": "延期；磁鐵訂單唔似預期"
+  }
+ ],
+ "cards": {
+  "UMAC": {
+   "sym": "UMAC",
+   "name": "Unusual Machines",
+   "cat": "theme",
+   "tag": "無人機零件（國防）",
+   "catalyst_ok": "2027 年初：本土相機線",
+   "thesis": "NDAA 合規無人機零件（摩打、相機、飛控），Q3 收入 US$13.9M（+551%）。美國國防部 Drone Dominance 計劃（US$11 億）已落單。股價較高位跌咗三分之二。",
+   "catalysts": [
+    "<b>2027 年初</b>：美國本土相機生產線",
+    "自動化摩打線投產後每月多 10 萬個",
+    "目標 2027 年經調整 EBITDA 轉正"
+   ],
+   "funding": "現金約 US$162M（Q3）；Q3 經調整 EBITDA 約 −US$0.7M。",
+   "kill": "國防訂單延遲；最大產品佔收入 19%，客戶集中度上升；毛利率長期低於 40% 目標。",
+   "sources": [
+    [
+     "Q3 2026 股東信",
+     "https://webdisclosure.com/press-release/unusual-machines-inc-nasdaq-unusual-machines-third-quarter-2026-shareholder-letter-bryTv3IvoEH"
+    ]
+   ]
+  },
+  "AEHR": {
+   "sym": "AEHR",
+   "name": "Aehr Test Systems",
+   "cat": "theme",
+   "tag": "AI 晶片測試設備",
+   "catalyst_ok": "2027 年初：FOX-XP 裝機",
+   "thesis": "做晶片燒機測試設備，AI 處理器成為主要客戶。FY27 第一季收入 US$33.0M（+200%），GAAP 淨利 US$7.2M；全年收入指引上調至 US$1.5 億，約係 FY26 嘅三倍；11 月 1 日有效 backlog US$1.093 億。",
+   "catalysts": [
+    "<b>2027 年初</b>：一間主要 AI 加速器／CPU 供應商買咗全套 FOX-XP 晶圓級測試單元，喺台灣 OSAT 裝機；驗證後幾個月內決定會唔會量產",
+    "主要超大規模客戶第二款 AI 處理器已通過 Sonoma 驗證，2027 年量產",
+    "第一款處理器：每月出貨超過 12 部 Sonoma"
+   ],
+   "funding": "已經賺錢（GAAP 淨利）；現金及投資約 US$105M。",
+   "kill": "FOX-XP 評估唔轉量產；超大規模客戶暫停落單。股價一年已升 165%，期望好高。",
+   "sources": [
+    [
+     "Q1 FY27 業績",
+     "https://www.aehr.com/2026/11/aehr-test-systems-reports-record-first-quarter-fiscal-2027-revenue-of-33-0-million-raises-full-year-revenue-outlook-to-150-million-triple-fiscal-2026-revenue/"
+    ]
+   ]
+  },
+  "SLS": {
+   "sym": "SLS",
+   "name": "SELLAS Life Sciences",
+   "cat": "bio",
+   "tag": "Biotech 監管（BLA）",
+   "catalyst_ok": "2027 上半年：遞交 BLA",
+   "thesis": "癌症疫苗 galinpepimut-S（GPS），治第二次緩解期嘅急性骨髓性白血病（AML）。11 月 17 日 Phase 3 REGAL 達到主要終點：中位存活期 24.0 個月 vs 標準治療 14.7 個月。當日股價升 156%，收市後宣布集資 US$1.5 億。",
+   "catalysts": [
+    "<b>2027 年上半年</b>：遞交 GPS 嘅 BLA（公司正同 FDA 商討加快遞交）",
+    "FDA 受理同審查類別（優先審查？）"
+   ],
+   "funding": "現金約 US$134.7M（9 月底），另 11 月宣布 US$1.5 億配股。",
+   "kill": "FDA 要求更多數據、BLA 延遲過上半年；再大額攤薄。",
+   "sources": [
+    [
+     "Q3 2026 業績（SEC）",
+     "https://www.sec.gov/Archives/edgar/data/1390478/000110465926128825/tm2629947d1_ex99-1.htm"
+    ],
+    [
+     "REGAL topline",
+     "https://s203.q4cdn.com/139585304/files/doc_news/SELLAS-Life-Sciences-Announces-Positive-Pivotal-Phase-3-REGAL-Trial-Data-Showing-Immunotherapeutic-Cancer-Vaccine-Galinpepimut-S-GPS--SFIWI.pdf"
+    ]
+   ]
+  },
+  "BKSY": {
+   "sym": "BKSY",
+   "name": "BlackSky Technology",
+   "cat": "theme",
+   "tag": "太空（衛星影像）",
+   "catalyst_ok": "2027 年初：第 8 顆 Gen-3",
+   "thesis": "實時衛星影像，主要客戶係美國國防情報機構。Q3 收入 US$43M（+118%），淨利 US$19M、經調整 EBITDA US$13M 都創新高，全年指引今年第二次上調。12 月 17 日第 6 顆 Gen-3 發射後 36 小時內傳回影像。",
+   "catalysts": [
+    "<b>2027 年初</b>：第 8 顆 Gen-3 衛星發射",
+    "<b>2027 年中</b>：Gen-3 星座約 12 顆在軌",
+    "NRO EOCL 合約已加入 Gen-3 服務"
+   ],
+   "funding": "完成星座約剩 US$50M 現金成本，資產負債表有逾 US$2.3 億。",
+   "kill": "發射失敗或延期；美國國防情報預算削減。",
+   "sources": [
+    [
+     "Q3 2026 業績",
+     "https://ir.blacksky.com/news-events/press-releases/news-details/2026/BlackSky-Reports-Third-Quarter-2026-Results/default.aspx"
+    ],
+    [
+     "第 6 顆 Gen-3",
+     "https://blacksky.com/press-releases/blackskys-newest-gen-3-satellite-delivers-first-light-imagery-within-36-hours-of-launch/"
+    ]
+   ]
+  }
+ }
+}

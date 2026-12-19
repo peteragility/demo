@@ -1,7 +1,8 @@
 # 2027 candidate table: model rank/probability plus liquid funds (cash + short-term investments) and burn.
 import json, sys
 WORK, RAW = sys.argv[1], sys.argv[2]
-A = json.load(open(f'{WORK}/analysis.json'))
+AN = sys.argv[4] if len(sys.argv) > 4 else 'analysis.json'
+A = json.load(open(f'{WORK}/{AN}'))
 def frame(tag, per):
     try:
         return {r['cik']: r['val'] for r in json.load(open(f'{RAW}/sec/frames/{tag}_{per}.json'))['data']}
@@ -25,7 +26,7 @@ for s in A['scored']:
     burn = max(burn_q, -ocf_q if ocf_q < 0 else 0)
     s2 = dict(s, cik=cik, liquid=liquid or None, burn_q=burn or 0, runway2=(liquid / burn) if burn and liquid else None, ocf25=ocf.get(cik), ni_q3=ni.get(cik))
     out.append(s2)
-json.dump(out, open(f'{WORK}/candidates.json', 'w'))
+json.dump(out, open(f"{WORK}/{'candidates.json' if AN == 'analysis.json' else AN.replace('analysis', 'candidates')}", 'w'))
 want = sys.argv[3].split(',') if len(sys.argv) > 3 else []
 for s in out:
     if (want and s['sym'] in want) or (not want and s['rank'] <= 150):
