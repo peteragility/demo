@@ -134,227 +134,7 @@
   "aws-card-amazon-ergo-1-0": "2026-12-19",
   "aws-card-glm-5-4": "2026-12-19"
  },
- "pending_general": [
-  {
-   "source": "anthropic-pricing",
-   "url": "https://platform.claude.com/docs/en/about-claude/pricing",
-   "risk": "high",
-   "reason": "a price, rate, multiplier or context limit changed",
-   "added": [
-    "notice: The 5-minute cache saves money after one read, and the 1-hour cache after two. Cache multipliers stack with other pricing modifiers, including the Batch API discount and data residency.",
-    "notice: You pay for a cache write when content is first stored, and for a cache read (hit) when a later request retrieves it. Each is priced relative to the model’s base input price:",
-    "table: {\"cells\":[\"Cache read (hit)\",\"0.025x to 0.1x base input price\",\"Same duration as the preceding write\"],\"heading\":\"Feature-specific pricing / Prompt caching\"}"
-   ],
-   "removed": [
-    "notice: Cache write tokens are charged when content is first stored. Cache read tokens are charged when a subsequent request retrieves the cached content.",
-    "notice: These multipliers stack with other pricing modifiers, including the Batch API discount and data residency.",
-    "table: {\"cells\":[\"Cache read (hit)\",\"0.1x base input price on most models\",\"Same duration as the preceding write\"],\"heading\":\"Feature-specific pricing / Prompt caching\"}"
-   ],
-   "added_all": [
-    "notice: The 5-minute cache saves money after one read, and the 1-hour cache after two. Cache multipliers stack with other pricing modifiers, including the Batch API discount and data residency.",
-    "notice: You pay for a cache write when content is first stored, and for a cache read (hit) when a later request retrieves it. Each is priced relative to the model’s base input price:",
-    "table: {\"cells\":[\"Cache read (hit)\",\"0.025x to 0.1x base input price\",\"Same duration as the preceding write\"],\"heading\":\"Feature-specific pricing / Prompt caching\"}"
-   ],
-   "removed_all": [
-    "notice: Cache write tokens are charged when content is first stored. Cache read tokens are charged when a subsequent request retrieves the cached content.",
-    "notice: These multipliers stack with other pricing modifiers, including the Batch API discount and data residency.",
-    "table: {\"cells\":[\"Cache read (hit)\",\"0.1x base input price on most models\",\"Same duration as the preceding write\"],\"heading\":\"Feature-specific pricing / Prompt caching\"}"
-   ],
-   "baseline_digest": "22e55d10b73c5ae990d4d0d5a26c976a0365ca731c6478bcae74ee0392060aac"
-  },
-  {
-   "source": "azure-partners",
-   "url": "https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/models-from-partners",
-   "risk": "high",
-   "reason": "a date changed",
-   "added": [
-    "text: Choose a Muse model based on the work your agent needs to do:",
-    "text: For all three Muse models, the Chat Completions API requires streaming. Set stream to true in each Chat Completions request.",
-    "text: Last updated on 2026-12-16",
-    "text: Meta models include Muse and Llama model families for multimodal, agentic, coding, and reasoning workloads. Meta models range in scale to include:",
-    "text: Mid-size large language models (LLMs) like 7B, 8B, and 70B Base and Instruct models.",
-    "text: Muse Wonder plans longer tasks, delegates steps to other agents, and can make and verify code changes across multiple files.",
-    "text: Small language models (SLMs) like 1B and 3B Base and Instruct models for on-device and edge inferencing.",
-    "text: To deploy Meta models in Foundry, see Deploy Microsoft Foundry Models in the Foundry portal."
-   ],
-   "removed": [
-    "text: Last updated on 2026-09-22",
-    "text: Meta Llama models and tools are a collection of pretrained and fine-tuned generative AI text and image reasoning models. Meta models range in scale to include:",
-    "text: Mid-size large language models (LLMs) like 7B, 8B, and 70B Base and Instruct models",
-    "text: Small language models (SLMs) like 1B and 3B Base and Instruct models for on-device and edge inferencing",
-    "text: To deploy Meta Llama models in Foundry, see Deploy Microsoft Foundry Models in the Foundry portal."
-   ],
-   "added_all": [
-    "text: Choose a Muse model based on the work your agent needs to do:",
-    "text: For all three Muse models, the Chat Completions API requires streaming. Set stream to true in each Chat Completions request.",
-    "text: Last updated on 2026-12-16",
-    "text: Meta models include Muse and Llama model families for multimodal, agentic, coding, and reasoning workloads. Meta models range in scale to include:",
-    "text: Mid-size large language models (LLMs) like 7B, 8B, and 70B Base and Instruct models.",
-    "text: Muse Wonder plans longer tasks, delegates steps to other agents, and can make and verify code changes across multiple files.",
-    "text: Small language models (SLMs) like 1B and 3B Base and Instruct models for on-device and edge inferencing.",
-    "text: To deploy Meta models in Foundry, see Deploy Microsoft Foundry Models in the Foundry portal."
-   ],
-   "removed_all": [
-    "text: Last updated on 2026-09-22",
-    "text: Meta Llama models and tools are a collection of pretrained and fine-tuned generative AI text and image reasoning models. Meta models range in scale to include:",
-    "text: Mid-size large language models (LLMs) like 7B, 8B, and 70B Base and Instruct models",
-    "text: Small language models (SLMs) like 1B and 3B Base and Instruct models for on-device and edge inferencing",
-    "text: To deploy Meta Llama models in Foundry, see Deploy Microsoft Foundry Models in the Foundry portal."
-   ],
-   "baseline_digest": "a21235a6d0242990e7168dac7b7b9d8af75639fe594731fc1ffc9890bd089dbb"
-  },
-  {
-   "source": "minimax-pricing",
-   "url": "https://platform.minimax.io/docs/pricing/overview",
-   "risk": "high",
-   "reason": "a price, rate, multiplier or context limit changed",
-   "added": [
-    "table: {\"cells\":[\"API\",\"Model\",\"Price\"],\"heading\":\"Audio / Automatic Speech Recognition\"}",
-    "table: {\"cells\":[\"API\",\"Model\",\"Price\"],\"heading\":\"Audio / Text to Speech\"}",
-    "table: {\"cells\":[\"API\",\"Model\",\"Price\"],\"heading\":\"Audio / Voice Management\"}",
-    "table: {\"cells\":[\"API\",\"Voice Price\",\"Preview Price\",\"Notes\"],\"heading\":\"Audio / Voice Management\"}",
-    "table: {\"cells\":[\"Async Text to Speech\",\"speech-2.6-hd / speech-02-hd / speech-01-hd\",\"$100 / M characters\"],\"heading\":\"Audio / Voice Management\"}",
-    "table: {\"cells\":[\"Async Text to Speech\",\"speech-2.6-turbo / speech-02-turbo / speech-01-turbo\",\"$60 / M characters\"],\"heading\":\"Audio / Voice Management\"}",
-    "table: {\"cells\":[\"Async Text to Speech\",\"speech-2.8-hd\",\"$100 / M characters\"],\"heading\":\"Audio / Text to Speech\"}",
-    "table: {\"cells\":[\"Async Text to Speech\",\"speech-2.8-turbo\",\"$60 / M characters\"],\"heading\":\"Audio / Text to Speech\"}",
-    "table: {\"cells\":[\"Speech to Text\",\"asr-1.0\",\"$0.38 / hour\"],\"heading\":\"Audio / Automatic Speech Recognition\"}",
-    "table: {\"cells\":[\"Synchronous Text to Speech\",\"speech-2.6-hd / speech-02-hd / speech-01-hd\",\"$100 / M characters\"],\"heading\":\"Audio / Voice Management\"}",
-    "table: {\"cells\":[\"Synchronous Text to Speech\",\"speech-2.6-turbo / speech-02-turbo / speech-01-turbo\",\"$60 / M characters\"],\"heading\":\"Audio / Voice Management\"}",
-    "table: {\"cells\":[\"Synchronous Text to Speech\",\"speech-2.8-hd\",\"$100 / M characters\"],\"heading\":\"Audio / Text to Speech\"}"
-   ],
-   "removed": [
-    "table: {\"cells\":[\"API\",\"Description\",\"Price\",\"Notes\"],\"heading\":\"Audio\"}",
-    "table: {\"cells\":[\"API\",\"Endpoint\",\"Description\",\"Price\"],\"heading\":\"Audio\"}",
-    "table: {\"cells\":[\"API\",\"Model\",\"Description\",\"Price\"],\"heading\":\"Audio\"}",
-    "table: {\"cells\":[\"API\",\"Model\",\"Price\"],\"heading\":\"Audio\"}",
-    "table: {\"cells\":[\"Rapid Voice Cloning\",\"LLM-powered voice cloning that produces a high-fidelity replica in seconds, without long high-quality reference audio.\",\"$1.5 per voice\",\"Charged when the cloned voice is first used for synthesis, not at cloning time. Preview characters are billed at the selected preview model’s rate.\"],\"heading\":\"Audio\"}",
-    "table: {\"cells\":[\"Speech Recognition\",\"Speech-to-Text\",\"Audio-to-text transcription with streaming, speaker diarization, and subtitle (srt/vtt) export.\",\"$0.38 / hour\"],\"heading\":\"Audio\"}",
-    "table: {\"cells\":[\"T2A (Sync)\",\"speech-2.8-hd\",\"Real-time synthesis with volume/pitch/speed/mixing controls and bitrate/sample-rate options. Best for short-form conversational audio.\",\"$100 / M characters\"],\"heading\":\"Audio\"}",
-    "table: {\"cells\":[\"T2A (Sync)\",\"speech-2.8-turbo\",\"Same capabilities as hd, optimized for speed and cost.\",\"$60 / M characters\"],\"heading\":\"Audio\"}",
-    "table: {\"cells\":[\"T2A / T2A Async\",\"speech-2.6-hd / speech-02-hd / speech-01-hd\",\"$100 / M characters\"],\"heading\":\"Audio\"}",
-    "table: {\"cells\":[\"T2A / T2A Async\",\"speech-2.6-turbo / speech-02-turbo / speech-01-turbo\",\"$60 / M characters\"],\"heading\":\"Audio\"}",
-    "table: {\"cells\":[\"T2A Async\",\"speech-2.8-hd\",\"Asynchronous long-form synthesis, up to 1M characters per request, retrieved asynchronously.\",\"$100 / M characters\"],\"heading\":\"Audio\"}",
-    "table: {\"cells\":[\"T2A Async\",\"speech-2.8-turbo\",\"Same capabilities as hd, optimized for speed and cost.\",\"$60 / M characters\"],\"heading\":\"Audio\"}"
-   ],
-   "added_all": [
-    "table: {\"cells\":[\"API\",\"Model\",\"Price\"],\"heading\":\"Audio / Automatic Speech Recognition\"}",
-    "table: {\"cells\":[\"API\",\"Model\",\"Price\"],\"heading\":\"Audio / Text to Speech\"}",
-    "table: {\"cells\":[\"API\",\"Model\",\"Price\"],\"heading\":\"Audio / Voice Management\"}",
-    "table: {\"cells\":[\"API\",\"Voice Price\",\"Preview Price\",\"Notes\"],\"heading\":\"Audio / Voice Management\"}",
-    "table: {\"cells\":[\"Async Text to Speech\",\"speech-2.6-hd / speech-02-hd / speech-01-hd\",\"$100 / M characters\"],\"heading\":\"Audio / Voice Management\"}",
-    "table: {\"cells\":[\"Async Text to Speech\",\"speech-2.6-turbo / speech-02-turbo / speech-01-turbo\",\"$60 / M characters\"],\"heading\":\"Audio / Voice Management\"}",
-    "table: {\"cells\":[\"Async Text to Speech\",\"speech-2.8-hd\",\"$100 / M characters\"],\"heading\":\"Audio / Text to Speech\"}",
-    "table: {\"cells\":[\"Async Text to Speech\",\"speech-2.8-turbo\",\"$60 / M characters\"],\"heading\":\"Audio / Text to Speech\"}",
-    "table: {\"cells\":[\"Speech to Text\",\"asr-1.0\",\"$0.38 / hour\"],\"heading\":\"Audio / Automatic Speech Recognition\"}",
-    "table: {\"cells\":[\"Synchronous Text to Speech\",\"speech-2.6-hd / speech-02-hd / speech-01-hd\",\"$100 / M characters\"],\"heading\":\"Audio / Voice Management\"}",
-    "table: {\"cells\":[\"Synchronous Text to Speech\",\"speech-2.6-turbo / speech-02-turbo / speech-01-turbo\",\"$60 / M characters\"],\"heading\":\"Audio / Voice Management\"}",
-    "table: {\"cells\":[\"Synchronous Text to Speech\",\"speech-2.8-hd\",\"$100 / M characters\"],\"heading\":\"Audio / Text to Speech\"}",
-    "table: {\"cells\":[\"Synchronous Text to Speech\",\"speech-2.8-turbo\",\"$60 / M characters\"],\"heading\":\"Audio / Text to Speech\"}",
-    "table: {\"cells\":[\"Voice Cloning\",\"$1.5 / voice\",\"Selected model’s rate\",\"Voice is charged on first use in Text to Speech; optional preview text is charged at cloning.\"],\"heading\":\"Audio / Voice Management\"}",
-    "table: {\"cells\":[\"Voice Design\",\"$3 / voice\",\"$30 / M characters\",\"Voice is charged on first use in Text to Speech; preview text is charged at creation.\"],\"heading\":\"Audio / Voice Management\"}"
-   ],
-   "removed_all": [
-    "table: {\"cells\":[\"API\",\"Description\",\"Price\",\"Notes\"],\"heading\":\"Audio\"}",
-    "table: {\"cells\":[\"API\",\"Endpoint\",\"Description\",\"Price\"],\"heading\":\"Audio\"}",
-    "table: {\"cells\":[\"API\",\"Model\",\"Description\",\"Price\"],\"heading\":\"Audio\"}",
-    "table: {\"cells\":[\"API\",\"Model\",\"Price\"],\"heading\":\"Audio\"}",
-    "table: {\"cells\":[\"Rapid Voice Cloning\",\"LLM-powered voice cloning that produces a high-fidelity replica in seconds, without long high-quality reference audio.\",\"$1.5 per voice\",\"Charged when the cloned voice is first used for synthesis, not at cloning time. Preview characters are billed at the selected preview model’s rate.\"],\"heading\":\"Audio\"}",
-    "table: {\"cells\":[\"Speech Recognition\",\"Speech-to-Text\",\"Audio-to-text transcription with streaming, speaker diarization, and subtitle (srt/vtt) export.\",\"$0.38 / hour\"],\"heading\":\"Audio\"}",
-    "table: {\"cells\":[\"T2A (Sync)\",\"speech-2.8-hd\",\"Real-time synthesis with volume/pitch/speed/mixing controls and bitrate/sample-rate options. Best for short-form conversational audio.\",\"$100 / M characters\"],\"heading\":\"Audio\"}",
-    "table: {\"cells\":[\"T2A (Sync)\",\"speech-2.8-turbo\",\"Same capabilities as hd, optimized for speed and cost.\",\"$60 / M characters\"],\"heading\":\"Audio\"}",
-    "table: {\"cells\":[\"T2A / T2A Async\",\"speech-2.6-hd / speech-02-hd / speech-01-hd\",\"$100 / M characters\"],\"heading\":\"Audio\"}",
-    "table: {\"cells\":[\"T2A / T2A Async\",\"speech-2.6-turbo / speech-02-turbo / speech-01-turbo\",\"$60 / M characters\"],\"heading\":\"Audio\"}",
-    "table: {\"cells\":[\"T2A Async\",\"speech-2.8-hd\",\"Asynchronous long-form synthesis, up to 1M characters per request, retrieved asynchronously.\",\"$100 / M characters\"],\"heading\":\"Audio\"}",
-    "table: {\"cells\":[\"T2A Async\",\"speech-2.8-turbo\",\"Same capabilities as hd, optimized for speed and cost.\",\"$60 / M characters\"],\"heading\":\"Audio\"}",
-    "table: {\"cells\":[\"Voice Design\",\"Generate a voice (voice_id) from a natural-language description; usable in both sync and async T2A endpoints.\",\"$3 per voice\",\"Charged when the designed voice is first used for synthesis, not at generation time. In-API preview synthesis is billed at $30 / M characters.\"],\"heading\":\"Audio\"}"
-   ],
-   "baseline_digest": "0a2b85b3db8030adc407288c91e91f6095cb8dfcb7f923a63621bca628630956"
-  },
-  {
-   "source": "api-west-anthropic-pricing",
-   "url": "https://platform.claude.com/docs/en/about-claude/pricing.md",
-   "risk": "high",
-   "reason": "a price, rate, multiplier or context limit changed",
-   "added": [
-    "notice: The 5-minute cache saves money after one read, and the 1-hour cache after two. Cache multipliers stack with other pricing modifiers, including the Batch API discount and data residency.",
-    "notice: You pay for a cache write when content is first stored, and for a cache read (hit) when a later request retrieves it. Each is priced relative to the model’s base input price:",
-    "notice: [Fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) provides up to 2.5x higher output tokens per second at premium pricing. The following prices apply across the full context window, including requests over 200k input tokens:",
-    "table: {\"cells\":[\"Cache read (hit)\",\"0.025x to 0.1x base input price\",\"Same duration as the preceding write\"],\"heading\":\"Prompt caching\"}"
-   ],
-   "removed": [
-    "item: {\"heading\":\"Fast mode pricing\",\"text\":\"[Data residency](https://platform.claude.com/docs/en/manage-claude/data-residency) multipliers apply on top of fast mode pricing.\"}",
-    "item: {\"heading\":\"Fast mode pricing\",\"text\":\"[Prompt caching multipliers](https://platform.claude.com/docs/en/about-claude/pricing#prompt-caching) apply on top of fast mode pricing.\"}",
-    "item: {\"heading\":\"Prompt caching\",\"text\":\"**1-hour duration (2x write):** after two cache reads\"}",
-    "item: {\"heading\":\"Prompt caching\",\"text\":\"**5-minute duration (1.25x write):** after one cache read\"}",
-    "item: {\"heading\":\"Prompt caching\",\"text\":\"**Automatic caching:** Add a single `cache_control` field at the top level of your request. The system automatically manages cache breakpoints as conversations grow. This is the recommended starting point for most use cases.\"}",
-    "item: {\"heading\":\"Prompt caching\",\"text\":\"**Explicit cache breakpoints:** Place `cache_control` directly on individual content blocks for fine-grained control over exactly what gets cached.\"}",
-    "notice: Cache write tokens are charged when content is first stored. Cache read tokens are charged when a subsequent request retrieves the cached content.",
-    "notice: Fast mode pricing applies across the full context window, including requests over 200k input tokens.",
-    "notice: These multipliers stack with other pricing modifiers, including the Batch API discount and data residency.",
-    "table: {\"cells\":[\"Cache read (hit)\",\"0.1x base input price on most models\",\"Same duration as the preceding write\"],\"heading\":\"Prompt caching\"}"
-   ],
-   "added_all": [
-    "notice: The 5-minute cache saves money after one read, and the 1-hour cache after two. Cache multipliers stack with other pricing modifiers, including the Batch API discount and data residency.",
-    "notice: You pay for a cache write when content is first stored, and for a cache read (hit) when a later request retrieves it. Each is priced relative to the model’s base input price:",
-    "notice: [Fast mode](https://platform.claude.com/docs/en/build-with-claude/fast-mode) provides up to 2.5x higher output tokens per second at premium pricing. The following prices apply across the full context window, including requests over 200k input tokens:",
-    "table: {\"cells\":[\"Cache read (hit)\",\"0.025x to 0.1x base input price\",\"Same duration as the preceding write\"],\"heading\":\"Prompt caching\"}"
-   ],
-   "removed_all": [
-    "item: {\"heading\":\"Fast mode pricing\",\"text\":\"[Data residency](https://platform.claude.com/docs/en/manage-claude/data-residency) multipliers apply on top of fast mode pricing.\"}",
-    "item: {\"heading\":\"Fast mode pricing\",\"text\":\"[Prompt caching multipliers](https://platform.claude.com/docs/en/about-claude/pricing#prompt-caching) apply on top of fast mode pricing.\"}",
-    "item: {\"heading\":\"Prompt caching\",\"text\":\"**1-hour duration (2x write):** after two cache reads\"}",
-    "item: {\"heading\":\"Prompt caching\",\"text\":\"**5-minute duration (1.25x write):** after one cache read\"}",
-    "item: {\"heading\":\"Prompt caching\",\"text\":\"**Automatic caching:** Add a single `cache_control` field at the top level of your request. The system automatically manages cache breakpoints as conversations grow. This is the recommended starting point for most use cases.\"}",
-    "item: {\"heading\":\"Prompt caching\",\"text\":\"**Explicit cache breakpoints:** Place `cache_control` directly on individual content blocks for fine-grained control over exactly what gets cached.\"}",
-    "notice: Cache write tokens are charged when content is first stored. Cache read tokens are charged when a subsequent request retrieves the cached content.",
-    "notice: Fast mode pricing applies across the full context window, including requests over 200k input tokens.",
-    "notice: These multipliers stack with other pricing modifiers, including the Batch API discount and data residency.",
-    "table: {\"cells\":[\"Cache read (hit)\",\"0.1x base input price on most models\",\"Same duration as the preceding write\"],\"heading\":\"Prompt caching\"}"
-   ],
-   "baseline_digest": "955dcb7a3c43cf69e72a00b70e84a1a312a6cb9dfdbfa32e8f156cfb95e9bc4b"
-  },
-  {
-   "source": "az-learn-partners",
-   "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-from-partners",
-   "risk": "high",
-   "reason": "a date changed",
-   "added": [
-    "text: Choose a Muse model based on the work your agent needs to do:",
-    "text: For all three Muse models, the Chat Completions API requires streaming. Set stream to true in each Chat Completions request.",
-    "text: Last updated on 2026-12-16",
-    "text: Meta models include Muse and Llama model families for multimodal, agentic, coding, and reasoning workloads. Meta models range in scale to include:",
-    "text: Mid-size large language models (LLMs) like 7B, 8B, and 70B Base and Instruct models.",
-    "text: Muse Wonder plans longer tasks, delegates steps to other agents, and can make and verify code changes across multiple files.",
-    "text: Small language models (SLMs) like 1B and 3B Base and Instruct models for on-device and edge inferencing.",
-    "text: To deploy Meta models in Foundry, see Deploy Microsoft Foundry Models in the Foundry portal."
-   ],
-   "removed": [
-    "text: Last updated on 2026-09-22",
-    "text: Meta Llama models and tools are a collection of pretrained and fine-tuned generative AI text and image reasoning models. Meta models range in scale to include:",
-    "text: Mid-size large language models (LLMs) like 7B, 8B, and 70B Base and Instruct models",
-    "text: Small language models (SLMs) like 1B and 3B Base and Instruct models for on-device and edge inferencing",
-    "text: To deploy Meta Llama models in Foundry, see Deploy Microsoft Foundry Models in the Foundry portal."
-   ],
-   "added_all": [
-    "text: Choose a Muse model based on the work your agent needs to do:",
-    "text: For all three Muse models, the Chat Completions API requires streaming. Set stream to true in each Chat Completions request.",
-    "text: Last updated on 2026-12-16",
-    "text: Meta models include Muse and Llama model families for multimodal, agentic, coding, and reasoning workloads. Meta models range in scale to include:",
-    "text: Mid-size large language models (LLMs) like 7B, 8B, and 70B Base and Instruct models.",
-    "text: Muse Wonder plans longer tasks, delegates steps to other agents, and can make and verify code changes across multiple files.",
-    "text: Small language models (SLMs) like 1B and 3B Base and Instruct models for on-device and edge inferencing.",
-    "text: To deploy Meta models in Foundry, see Deploy Microsoft Foundry Models in the Foundry portal."
-   ],
-   "removed_all": [
-    "text: Last updated on 2026-09-22",
-    "text: Meta Llama models and tools are a collection of pretrained and fine-tuned generative AI text and image reasoning models. Meta models range in scale to include:",
-    "text: Mid-size large language models (LLMs) like 7B, 8B, and 70B Base and Instruct models",
-    "text: Small language models (SLMs) like 1B and 3B Base and Instruct models for on-device and edge inferencing",
-    "text: To deploy Meta Llama models in Foundry, see Deploy Microsoft Foundry Models in the Foundry portal."
-   ],
-   "baseline_digest": "a21235a6d0242990e7168dac7b7b9d8af75639fe594731fc1ffc9890bd089dbb"
-  }
- ],
+ "pending_general": [],
  "ranking": {
   "schema": 1,
   "checked_at": "2026-12-19",
@@ -364,19 +144,8 @@
   "published_at": "2026-12-15"
  },
  "databricks_coverage": [],
- "launches": [
-  {
-   "name": "deepseek-v4-1-flash-1214-fast",
-   "source": "dbx-models"
-  }
- ],
- "review": [
-  "Kimi K3.1 Pro · azure_foundry",
-  "GPT-5.6 Sol · azure_foundry",
-  "GPT-6.1 Terra · azure_foundry",
-  "GPT-6.2 Sol · azure_foundry",
-  "GLM 5.4 · azure_foundry"
- ],
+ "launches": [],
+ "review": [],
  "issue_url": "https://github.com/peteragility/demo/issues?q=is%3Aopen+label%3Allm-pricing-review",
  "cells": {
   "amazon/ergo-1.0|alicloud": {
@@ -389,10 +158,7 @@
    "verified": "2026-12-19"
   },
   "amazon/ergo-1.0|databricks": {
-   "verified": "2026-12-19",
-   "accepted": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-19"
   },
   "amazon/ergo-1.0|fireworks": {
    "verified": "2026-12-19"
@@ -404,21 +170,13 @@
    "verified": "2026-12-19"
   },
   "anthropic/claude-fable-5.1|azure_foundry": {
-   "verified": "2026-12-18",
-   "unchecked": [
-    "anthropic-pricing",
-    "az-learn-partners",
-    "azure-partners"
-   ]
+   "verified": "2026-12-19"
   },
   "anthropic/claude-fable-5.1|bedrock": {
    "verified": "2026-12-19"
   },
   "anthropic/claude-fable-5.1|databricks": {
-   "verified": "2026-12-19",
-   "accepted": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-19"
   },
   "anthropic/claude-fable-5.1|fireworks": {
    "verified": "2026-12-19"
@@ -427,31 +185,19 @@
    "verified": "2026-12-19"
   },
   "anthropic/claude-fable-5.1|official": {
-   "verified": "2026-12-18",
-   "unchecked": [
-    "anthropic-pricing",
-    "api-west-anthropic-pricing"
-   ]
+   "verified": "2026-12-19"
   },
   "anthropic/claude-fable-5.2|alicloud": {
    "verified": "2026-12-19"
   },
   "anthropic/claude-fable-5.2|azure_foundry": {
-   "verified": "2026-12-18",
-   "unchecked": [
-    "anthropic-pricing",
-    "az-learn-partners",
-    "azure-partners"
-   ]
+   "verified": "2026-12-19"
   },
   "anthropic/claude-fable-5.2|bedrock": {
    "verified": "2026-12-19"
   },
   "anthropic/claude-fable-5.2|databricks": {
-   "verified": "2026-12-19",
-   "accepted": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-19"
   },
   "anthropic/claude-fable-5.2|fireworks": {
    "verified": "2026-12-19"
@@ -460,30 +206,19 @@
    "verified": "2026-12-19"
   },
   "anthropic/claude-fable-5.2|official": {
-   "verified": "2026-12-18",
-   "unchecked": [
-    "anthropic-pricing",
-    "api-west-anthropic-pricing"
-   ]
+   "verified": "2026-12-19"
   },
   "anthropic/claude-fable-5|alicloud": {
    "verified": "2026-12-19"
   },
   "anthropic/claude-fable-5|azure_foundry": {
-   "verified": "2026-12-18",
-   "unchecked": [
-    "anthropic-pricing",
-    "az-learn-partners"
-   ]
+   "verified": "2026-12-19"
   },
   "anthropic/claude-fable-5|bedrock": {
    "verified": "2026-12-19"
   },
   "anthropic/claude-fable-5|databricks": {
-   "verified": "2026-12-19",
-   "accepted": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-19"
   },
   "anthropic/claude-fable-5|fireworks": {
    "verified": "2026-12-19"
@@ -492,29 +227,19 @@
    "verified": "2026-12-19"
   },
   "anthropic/claude-fable-5|official": {
-   "verified": "2026-12-18",
-   "unchecked": [
-    "anthropic-pricing",
-    "api-west-anthropic-pricing"
-   ]
+   "verified": "2026-12-19"
   },
   "anthropic/claude-haiku-4.5|alicloud": {
    "verified": "2026-12-19"
   },
   "anthropic/claude-haiku-4.5|azure_foundry": {
-   "verified": "2026-12-18",
-   "unchecked": [
-    "azure-partners"
-   ]
+   "verified": "2026-12-19"
   },
   "anthropic/claude-haiku-4.5|bedrock": {
    "verified": "2026-12-19"
   },
   "anthropic/claude-haiku-4.5|databricks": {
-   "verified": "2026-12-19",
-   "accepted": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-19"
   },
   "anthropic/claude-haiku-4.5|fireworks": {
    "verified": "2026-12-19"
@@ -523,28 +248,19 @@
    "verified": "2026-12-19"
   },
   "anthropic/claude-haiku-4.5|official": {
-   "verified": "2026-12-18",
-   "unchecked": [
-    "anthropic-pricing"
-   ]
+   "verified": "2026-12-19"
   },
   "anthropic/claude-haiku-5.5|alicloud": {
    "verified": "2026-12-19"
   },
   "anthropic/claude-haiku-5.5|azure_foundry": {
-   "verified": "2026-12-18",
-   "unchecked": [
-    "azure-partners"
-   ]
+   "verified": "2026-12-19"
   },
   "anthropic/claude-haiku-5.5|bedrock": {
    "verified": "2026-12-19"
   },
   "anthropic/claude-haiku-5.5|databricks": {
-   "verified": "2026-12-19",
-   "accepted": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-19"
   },
   "anthropic/claude-haiku-5.5|fireworks": {
    "verified": "2026-12-19"
@@ -553,29 +269,19 @@
    "verified": "2026-12-19"
   },
   "anthropic/claude-haiku-5.5|official": {
-   "verified": "2026-12-18",
-   "unchecked": [
-    "anthropic-pricing"
-   ]
+   "verified": "2026-12-19"
   },
   "anthropic/claude-opus-4.6|alicloud": {
    "verified": "2026-12-19"
   },
   "anthropic/claude-opus-4.6|azure_foundry": {
-   "verified": "2026-12-18",
-   "unchecked": [
-    "anthropic-pricing",
-    "az-learn-partners"
-   ]
+   "verified": "2026-12-19"
   },
   "anthropic/claude-opus-4.6|bedrock": {
    "verified": "2026-12-19"
   },
   "anthropic/claude-opus-4.6|databricks": {
-   "verified": "2026-12-19",
-   "accepted": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-19"
   },
   "anthropic/claude-opus-4.6|fireworks": {
    "verified": "2026-12-19"
@@ -584,30 +290,19 @@
    "verified": "2026-12-19"
   },
   "anthropic/claude-opus-4.6|official": {
-   "verified": "2026-12-18",
-   "unchecked": [
-    "anthropic-pricing",
-    "api-west-anthropic-pricing"
-   ]
+   "verified": "2026-12-19"
   },
   "anthropic/claude-opus-4.7|alicloud": {
    "verified": "2026-12-19"
   },
   "anthropic/claude-opus-4.7|azure_foundry": {
-   "verified": "2026-12-18",
-   "unchecked": [
-    "anthropic-pricing",
-    "az-learn-partners"
-   ]
+   "verified": "2026-12-19"
   },
   "anthropic/claude-opus-4.7|bedrock": {
    "verified": "2026-12-19"
   },
   "anthropic/claude-opus-4.7|databricks": {
-   "verified": "2026-12-19",
-   "accepted": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-19"
   },
   "anthropic/claude-opus-4.7|fireworks": {
    "verified": "2026-12-19"
@@ -616,30 +311,19 @@
    "verified": "2026-12-19"
   },
   "anthropic/claude-opus-4.7|official": {
-   "verified": "2026-12-18",
-   "unchecked": [
-    "anthropic-pricing",
-    "api-west-anthropic-pricing"
-   ]
+   "verified": "2026-12-19"
   },
   "anthropic/claude-opus-4.8|alicloud": {
    "verified": "2026-12-19"
   },
   "anthropic/claude-opus-4.8|azure_foundry": {
-   "verified": "2026-12-18",
-   "unchecked": [
-    "anthropic-pricing",
-    "az-learn-partners"
-   ]
+   "verified": "2026-12-19"
   },
   "anthropic/claude-opus-4.8|bedrock": {
    "verified": "2026-12-19"
   },
   "anthropic/claude-opus-4.8|databricks": {
-   "verified": "2026-12-19",
-   "accepted": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-19"
   },
   "anthropic/claude-opus-4.8|fireworks": {
    "verified": "2026-12-19"
@@ -648,31 +332,19 @@
    "verified": "2026-12-19"
   },
   "anthropic/claude-opus-4.8|official": {
-   "verified": "2026-12-18",
-   "unchecked": [
-    "anthropic-pricing",
-    "api-west-anthropic-pricing"
-   ]
+   "verified": "2026-12-19"
   },
   "anthropic/claude-opus-5.5|alicloud": {
    "verified": "2026-12-19"
   },
   "anthropic/claude-opus-5.5|azure_foundry": {
-   "verified": "2026-12-18",
-   "unchecked": [
-    "anthropic-pricing",
-    "az-learn-partners",
-    "azure-partners"
-   ]
+   "verified": "2026-12-19"
   },
   "anthropic/claude-opus-5.5|bedrock": {
    "verified": "2026-12-19"
   },
   "anthropic/claude-opus-5.5|databricks": {
-   "verified": "2026-12-19",
-   "accepted": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-19"
   },
   "anthropic/claude-opus-5.5|fireworks": {
    "verified": "2026-12-19"
@@ -681,31 +353,19 @@
    "verified": "2026-12-19"
   },
   "anthropic/claude-opus-5.5|official": {
-   "verified": "2026-12-18",
-   "unchecked": [
-    "anthropic-pricing",
-    "api-west-anthropic-pricing"
-   ]
+   "verified": "2026-12-19"
   },
   "anthropic/claude-opus-5|alicloud": {
    "verified": "2026-12-19"
   },
   "anthropic/claude-opus-5|azure_foundry": {
-   "verified": "2026-12-18",
-   "unchecked": [
-    "anthropic-pricing",
-    "az-learn-partners",
-    "azure-partners"
-   ]
+   "verified": "2026-12-19"
   },
   "anthropic/claude-opus-5|bedrock": {
    "verified": "2026-12-19"
   },
   "anthropic/claude-opus-5|databricks": {
-   "verified": "2026-12-19",
-   "accepted": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-19"
   },
   "anthropic/claude-opus-5|fireworks": {
    "verified": "2026-12-19"
@@ -714,29 +374,19 @@
    "verified": "2026-12-19"
   },
   "anthropic/claude-opus-5|official": {
-   "verified": "2026-12-18",
-   "unchecked": [
-    "anthropic-pricing",
-    "api-west-anthropic-pricing"
-   ]
+   "verified": "2026-12-19"
   },
   "anthropic/claude-sonnet-4.6|alicloud": {
    "verified": "2026-12-19"
   },
   "anthropic/claude-sonnet-4.6|azure_foundry": {
-   "verified": "2026-12-18",
-   "unchecked": [
-    "azure-partners"
-   ]
+   "verified": "2026-12-19"
   },
   "anthropic/claude-sonnet-4.6|bedrock": {
    "verified": "2026-12-19"
   },
   "anthropic/claude-sonnet-4.6|databricks": {
-   "verified": "2026-12-19",
-   "accepted": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-19"
   },
   "anthropic/claude-sonnet-4.6|fireworks": {
    "verified": "2026-12-19"
@@ -745,30 +395,19 @@
    "verified": "2026-12-19"
   },
   "anthropic/claude-sonnet-4.6|official": {
-   "verified": "2026-12-18",
-   "unchecked": [
-    "anthropic-pricing"
-   ]
+   "verified": "2026-12-19"
   },
   "anthropic/claude-sonnet-5.5|alicloud": {
    "verified": "2026-12-19"
   },
   "anthropic/claude-sonnet-5.5|azure_foundry": {
-   "verified": "2026-12-18",
-   "unchecked": [
-    "anthropic-pricing",
-    "az-learn-partners",
-    "azure-partners"
-   ]
+   "verified": "2026-12-19"
   },
   "anthropic/claude-sonnet-5.5|bedrock": {
    "verified": "2026-12-19"
   },
   "anthropic/claude-sonnet-5.5|databricks": {
-   "verified": "2026-12-19",
-   "accepted": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-19"
   },
   "anthropic/claude-sonnet-5.5|fireworks": {
    "verified": "2026-12-19"
@@ -777,31 +416,19 @@
    "verified": "2026-12-19"
   },
   "anthropic/claude-sonnet-5.5|official": {
-   "verified": "2026-12-18",
-   "unchecked": [
-    "anthropic-pricing",
-    "api-west-anthropic-pricing"
-   ]
+   "verified": "2026-12-19"
   },
   "anthropic/claude-sonnet-5|alicloud": {
    "verified": "2026-12-19"
   },
   "anthropic/claude-sonnet-5|azure_foundry": {
-   "verified": "2026-12-18",
-   "unchecked": [
-    "anthropic-pricing",
-    "az-learn-partners",
-    "azure-partners"
-   ]
+   "verified": "2026-12-19"
   },
   "anthropic/claude-sonnet-5|bedrock": {
    "verified": "2026-12-19"
   },
   "anthropic/claude-sonnet-5|databricks": {
-   "verified": "2026-12-19",
-   "accepted": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-19"
   },
   "anthropic/claude-sonnet-5|fireworks": {
    "verified": "2026-12-19"
@@ -810,29 +437,19 @@
    "verified": "2026-12-19"
   },
   "anthropic/claude-sonnet-5|official": {
-   "verified": "2026-12-18",
-   "unchecked": [
-    "anthropic-pricing",
-    "api-west-anthropic-pricing"
-   ]
+   "verified": "2026-12-19"
   },
   "deepseek/deepseek-v4-flash|alicloud": {
    "verified": "2026-12-19"
   },
   "deepseek/deepseek-v4-flash|azure_foundry": {
-   "verified": "2026-12-18",
-   "unchecked": [
-    "azure-prices"
-   ]
+   "verified": "2026-12-19"
   },
   "deepseek/deepseek-v4-flash|bedrock": {
    "verified": "2026-12-19"
   },
   "deepseek/deepseek-v4-flash|databricks": {
-   "verified": "2026-12-18",
-   "unchecked": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-19"
   },
   "deepseek/deepseek-v4-flash|fireworks": {
    "verified": "2026-12-19"
@@ -844,19 +461,13 @@
    "verified": "2026-12-19"
   },
   "deepseek/deepseek-v4-pro|azure_foundry": {
-   "verified": "2026-12-18",
-   "unchecked": [
-    "azure-prices"
-   ]
+   "verified": "2026-12-19"
   },
   "deepseek/deepseek-v4-pro|bedrock": {
    "verified": "2026-12-19"
   },
   "deepseek/deepseek-v4-pro|databricks": {
-   "verified": "2026-12-18",
-   "unchecked": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-19"
   },
   "deepseek/deepseek-v4-pro|fireworks": {
    "verified": "2026-12-19"
@@ -868,19 +479,13 @@
    "verified": "2026-12-19"
   },
   "deepseek/deepseek-v4.1-flash|azure_foundry": {
-   "verified": "2026-12-18",
-   "unchecked": [
-    "azure-prices"
-   ]
+   "verified": "2026-12-19"
   },
   "deepseek/deepseek-v4.1-flash|bedrock": {
    "verified": "2026-12-19"
   },
   "deepseek/deepseek-v4.1-flash|databricks": {
-   "verified": "2026-12-19",
-   "accepted": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-19"
   },
   "deepseek/deepseek-v4.1-flash|fireworks": {
    "verified": "2026-12-19"
@@ -922,10 +527,7 @@
    "verified": "2026-12-19"
   },
   "google/gemini-3.1-pro|databricks": {
-   "verified": "2026-12-19",
-   "accepted": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-19"
   },
   "google/gemini-3.1-pro|fireworks": {
    "verified": "2026-12-19"
@@ -967,10 +569,7 @@
    "verified": "2026-12-19"
   },
   "google/gemini-3.6-flash|databricks": {
-   "verified": "2026-12-18",
-   "unchecked": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-19"
   },
   "google/gemini-3.6-flash|fireworks": {
    "verified": "2026-12-19"
@@ -991,10 +590,7 @@
    "verified": "2026-12-19"
   },
   "google/gemini-3.7-flash|databricks": {
-   "verified": "2026-12-19",
-   "accepted": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-19"
   },
   "google/gemini-3.7-flash|fireworks": {
    "verified": "2026-12-19"
@@ -1015,10 +611,7 @@
    "verified": "2026-12-19"
   },
   "google/gemini-3.8-flash|databricks": {
-   "verified": "2026-12-19",
-   "accepted": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-19"
   },
   "google/gemini-3.8-flash|fireworks": {
    "verified": "2026-12-19"
@@ -1039,10 +632,7 @@
    "verified": "2026-12-19"
   },
   "google/gemini-4-argon|databricks": {
-   "verified": "2026-12-19",
-   "accepted": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-19"
   },
   "google/gemini-4-argon|fireworks": {
    "verified": "2026-12-19"
@@ -1063,10 +653,7 @@
    "verified": "2026-12-19"
   },
   "google/gemini-4-carbon|databricks": {
-   "verified": "2026-12-19",
-   "accepted": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-19"
   },
   "google/gemini-4-carbon|fireworks": {
    "verified": "2026-12-19"
@@ -1087,10 +674,7 @@
    "verified": "2026-12-19"
   },
   "google/gemini-4-hydrogen|databricks": {
-   "verified": "2026-12-19",
-   "accepted": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-19"
   },
   "google/gemini-4-hydrogen|fireworks": {
    "verified": "2026-12-19"
@@ -1111,10 +695,7 @@
    "verified": "2026-12-19"
   },
   "google/gemini-4-neon|databricks": {
-   "verified": "2026-12-19",
-   "accepted": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-19"
   },
   "google/gemini-4-neon|fireworks": {
    "verified": "2026-12-19"
@@ -1183,10 +764,7 @@
    "verified": "2026-12-19"
   },
   "meta/llama-4-maverick|azure_foundry": {
-   "verified": "2026-12-18",
-   "unchecked": [
-    "azure-prices"
-   ]
+   "verified": "2026-12-19"
   },
   "meta/llama-4-maverick|bedrock": {
    "verified": "2026-12-19"
@@ -1272,10 +850,7 @@
    "verified": "2026-12-19"
   },
   "minimax/minimax-m3|azure_foundry": {
-   "verified": "2026-12-18",
-   "unchecked": [
-    "azure-prices"
-   ]
+   "verified": "2026-12-19"
   },
   "minimax/minimax-m3|bedrock": {
    "verified": "2026-12-19"
@@ -1287,10 +862,7 @@
    "verified": "2026-12-19"
   },
   "minimax/minimax-m3|official": {
-   "verified": "2026-12-18",
-   "unchecked": [
-    "minimax-pricing"
-   ]
+   "verified": "2026-12-19"
   },
   "minimax/minimax-m4|alicloud": {
    "verified": "2026-12-19"
@@ -1308,19 +880,13 @@
    "verified": "2026-12-19"
   },
   "minimax/minimax-m4|official": {
-   "verified": "2026-12-18",
-   "unchecked": [
-    "minimax-pricing"
-   ]
+   "verified": "2026-12-19"
   },
   "mistral/mistral-large-4|alicloud": {
    "verified": "2026-12-19"
   },
   "mistral/mistral-large-4|azure_foundry": {
-   "verified": "2026-12-18",
-   "unchecked": [
-    "azure-prices"
-   ]
+   "verified": "2026-12-19"
   },
   "mistral/mistral-large-4|bedrock": {
    "verified": "2026-12-19"
@@ -1335,10 +901,7 @@
    "verified": "2026-12-19"
   },
   "mistral/mistral-medium-3.5|azure_foundry": {
-   "verified": "2026-12-18",
-   "unchecked": [
-    "azure-prices"
-   ]
+   "verified": "2026-12-19"
   },
   "mistral/mistral-medium-3.5|bedrock": {
    "verified": "2026-12-19"
@@ -1374,20 +937,13 @@
    "verified": "2026-12-19"
   },
   "moonshot/kimi-k3.1-pro|azure_foundry": {
-   "verified": "2026-12-18",
-   "changed_at": "2026-12-19",
-   "sources": [
-    "azure-prices"
-   ]
+   "verified": "2026-12-19"
   },
   "moonshot/kimi-k3.1-pro|bedrock": {
    "verified": "2026-12-19"
   },
   "moonshot/kimi-k3.1-pro|databricks": {
-   "verified": "2026-12-19",
-   "accepted": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-19"
   },
   "moonshot/kimi-k3.1-pro|fireworks": {
    "verified": "2026-12-19"
@@ -1405,10 +961,7 @@
    "verified": "2026-12-19"
   },
   "moonshot/kimi-k3|databricks": {
-   "verified": "2026-12-19",
-   "accepted": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-19"
   },
   "moonshot/kimi-k3|fireworks": {
    "verified": "2026-12-19"
@@ -1426,10 +979,7 @@
    "verified": "2026-12-19"
   },
   "openai/gpt-5.4|databricks": {
-   "verified": "2026-12-19",
-   "accepted": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-19"
   },
   "openai/gpt-5.4|fireworks": {
    "verified": "2026-12-19"
@@ -1447,10 +997,7 @@
    "verified": "2026-12-19"
   },
   "openai/gpt-5.5|databricks": {
-   "verified": "2026-12-19",
-   "accepted": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-19"
   },
   "openai/gpt-5.5|fireworks": {
    "verified": "2026-12-19"
@@ -1468,10 +1015,7 @@
    "verified": "2026-12-19"
   },
   "openai/gpt-5.6-luna|databricks": {
-   "verified": "2026-12-19",
-   "accepted": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-19"
   },
   "openai/gpt-5.6-luna|fireworks": {
    "verified": "2026-12-19"
@@ -1483,20 +1027,13 @@
    "verified": "2026-12-19"
   },
   "openai/gpt-5.6-sol|azure_foundry": {
-   "verified": "2026-12-18",
-   "changed_at": "2026-12-19",
-   "sources": [
-    "azure-prices"
-   ]
+   "verified": "2026-12-19"
   },
   "openai/gpt-5.6-sol|bedrock": {
    "verified": "2026-12-19"
   },
   "openai/gpt-5.6-sol|databricks": {
-   "verified": "2026-12-19",
-   "accepted": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-19"
   },
   "openai/gpt-5.6-sol|fireworks": {
    "verified": "2026-12-19"
@@ -1514,10 +1051,7 @@
    "verified": "2026-12-19"
   },
   "openai/gpt-5.6-terra|databricks": {
-   "verified": "2026-12-19",
-   "accepted": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-19"
   },
   "openai/gpt-5.6-terra|fireworks": {
    "verified": "2026-12-19"
@@ -1535,10 +1069,7 @@
    "verified": "2026-12-19"
   },
   "openai/gpt-6-astra|databricks": {
-   "verified": "2026-12-19",
-   "accepted": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-19"
   },
   "openai/gpt-6-astra|fireworks": {
    "verified": "2026-12-19"
@@ -1556,10 +1087,7 @@
    "verified": "2026-12-19"
   },
   "openai/gpt-6-luna|databricks": {
-   "verified": "2026-12-19",
-   "accepted": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-19"
   },
   "openai/gpt-6-luna|fireworks": {
    "verified": "2026-12-19"
@@ -1577,10 +1105,7 @@
    "verified": "2026-12-19"
   },
   "openai/gpt-6-sol|databricks": {
-   "verified": "2026-12-19",
-   "accepted": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-19"
   },
   "openai/gpt-6-sol|fireworks": {
    "verified": "2026-12-19"
@@ -1598,10 +1123,7 @@
    "verified": "2026-12-19"
   },
   "openai/gpt-6.1-sol|databricks": {
-   "verified": "2026-12-19",
-   "accepted": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-19"
   },
   "openai/gpt-6.1-sol|fireworks": {
    "verified": "2026-12-19"
@@ -1613,20 +1135,13 @@
    "verified": "2026-12-19"
   },
   "openai/gpt-6.1-terra|azure_foundry": {
-   "verified": "2026-12-18",
-   "changed_at": "2026-12-19",
-   "sources": [
-    "azure-prices"
-   ]
+   "verified": "2026-12-19"
   },
   "openai/gpt-6.1-terra|bedrock": {
    "verified": "2026-12-19"
   },
   "openai/gpt-6.1-terra|databricks": {
-   "verified": "2026-12-19",
-   "accepted": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-19"
   },
   "openai/gpt-6.1-terra|fireworks": {
    "verified": "2026-12-19"
@@ -1644,10 +1159,7 @@
    "verified": "2026-12-19"
   },
   "openai/gpt-6.2-astra|databricks": {
-   "verified": "2026-12-19",
-   "accepted": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-19"
   },
   "openai/gpt-6.2-astra|fireworks": {
    "verified": "2026-12-19"
@@ -1659,20 +1171,13 @@
    "verified": "2026-12-19"
   },
   "openai/gpt-6.2-sol|azure_foundry": {
-   "verified": "2026-12-18",
-   "changed_at": "2026-12-19",
-   "sources": [
-    "azure-prices"
-   ]
+   "verified": "2026-12-19"
   },
   "openai/gpt-6.2-sol|bedrock": {
    "verified": "2026-12-19"
   },
   "openai/gpt-6.2-sol|databricks": {
-   "verified": "2026-12-19",
-   "accepted": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-19"
   },
   "openai/gpt-6.2-sol|fireworks": {
    "verified": "2026-12-19"
@@ -1690,10 +1195,7 @@
    "verified": "2026-12-19"
   },
   "openai/gpt-6.3-astra|databricks": {
-   "verified": "2026-12-19",
-   "accepted": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-19"
   },
   "openai/gpt-6.3-astra|fireworks": {
    "verified": "2026-12-19"
@@ -1783,10 +1285,7 @@
    "verified": "2026-12-19"
   },
   "qwen/qwen3.5-122b|databricks": {
-   "verified": "2026-12-19",
-   "accepted": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-19"
   },
   "qwen/qwen3.5-122b|official": {
    "verified": "2026-12-19"
@@ -1885,12 +1384,7 @@
    "verified": "2026-12-19"
   },
   "qwen/qwen4-max|azure_foundry": {
-   "verified": "2026-12-18",
-   "changed_at": "2026-12-19",
-   "sources": [
-    "azure-prices"
-   ],
-   "quiet": true
+   "verified": "2026-12-19"
   },
   "qwen/qwen4-max|bedrock": {
    "verified": "2026-12-19"
@@ -1908,12 +1402,7 @@
    "verified": "2026-12-19"
   },
   "tml/inkling-2-small|azure_foundry": {
-   "verified": "2026-12-18",
-   "changed_at": "2026-12-19",
-   "sources": [
-    "azure-prices"
-   ],
-   "quiet": true
+   "verified": "2026-12-19"
   },
   "tml/inkling-2-small|bedrock": {
    "verified": "2026-12-19"
@@ -1937,10 +1426,7 @@
    "verified": "2026-12-19"
   },
   "tml/inkling|databricks": {
-   "verified": "2026-12-18",
-   "unchecked": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-19"
   },
   "tml/inkling|fireworks": {
    "verified": "2026-12-19"
@@ -1952,10 +1438,7 @@
    "verified": "2026-12-19"
   },
   "xai/grok-4.6|azure_foundry": {
-   "verified": "2026-12-18",
-   "unchecked": [
-    "azure-prices"
-   ]
+   "verified": "2026-12-19"
   },
   "xai/grok-4.6|bedrock": {
    "verified": "2026-12-19"
@@ -1964,10 +1447,7 @@
    "verified": "2026-12-19"
   },
   "xai/grok-4.6|gcloud": {
-   "verified": "2026-12-19",
-   "accepted": [
-    "gcp-grok-4-6"
-   ]
+   "verified": "2026-12-19"
   },
   "xai/grok-4.6|official": {
    "verified": "2026-12-19"
@@ -1985,10 +1465,7 @@
    "verified": "2026-12-19"
   },
   "xai/grok-4.7|gcloud": {
-   "verified": "2026-12-19",
-   "accepted": [
-    "gcp-grok-4-7"
-   ]
+   "verified": "2026-12-19"
   },
   "xai/grok-4.7|official": {
    "verified": "2026-12-19"
@@ -2003,10 +1480,7 @@
    "verified": "2026-12-19"
   },
   "zai/glm-5.2|databricks": {
-   "verified": "2026-12-19",
-   "accepted": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-19"
   },
   "zai/glm-5.2|fireworks": {
    "verified": "2026-12-19"
@@ -2027,10 +1501,7 @@
    "verified": "2026-12-19"
   },
   "zai/glm-5.3-flash|databricks": {
-   "verified": "2026-12-19",
-   "accepted": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-19"
   },
   "zai/glm-5.3-flash|fireworks": {
    "verified": "2026-12-19"
@@ -2048,10 +1519,7 @@
    "verified": "2026-12-19"
   },
   "zai/glm-5.3|databricks": {
-   "verified": "2026-12-19",
-   "accepted": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-19"
   },
   "zai/glm-5.3|fireworks": {
    "verified": "2026-12-19"
@@ -2063,20 +1531,13 @@
    "verified": "2026-12-19"
   },
   "zai/glm-5.4|azure_foundry": {
-   "verified": "2026-12-18",
-   "changed_at": "2026-12-19",
-   "sources": [
-    "azure-prices"
-   ]
+   "verified": "2026-12-19"
   },
   "zai/glm-5.4|bedrock": {
    "verified": "2026-12-19"
   },
   "zai/glm-5.4|databricks": {
-   "verified": "2026-12-19",
-   "accepted": [
-    "dbx-models"
-   ]
+   "verified": "2026-12-19"
   },
   "zai/glm-5.4|fireworks": {
    "verified": "2026-12-19"
