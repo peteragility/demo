@@ -83,6 +83,7 @@ def aistudio_records(body, kind):
     as the row break, paragraphs and list items as text records."""
     headings, tab, records = {}, "", []
     table, row, cell, block = None, None, None, []
+    html_table, label, last = None, "", ""
 
     def heading_text():
         parts = [headings[k] for k in sorted(headings)] + ([tab] if tab else [])
@@ -95,6 +96,18 @@ def aistudio_records(body, kind):
         text = re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text)
         return clean(re.sub(r"\{%[^%]*%\}", "", text).replace("**", ""))
 
+    def emit_html_table():
+        """Since 16 Dec 2026 the Gemini API pricing page embeds HTML <table> blocks in the shell where
+        {% table %} bullet grids and tab titles used to be; a short line right before a table ("Standard",
+        "Batch") names it as the tab title did."""
+        nonlocal html_table, label
+        rows = [[inline(re.sub(r"<[^>]+>", " ", part))
+                 for part in re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", tr, re.S)]
+                for tr in re.findall(r"<tr[^>]*>(.*?)</tr>", " ".join(html_table), re.S)]
+        heading = heading_text() + (" / " + label if label else "")
+        records.extend("table: " + packed({"heading": heading, "cells": r}) for r in grouped(rows))
+        html_table, label = None, ""
+
     def emit_text(text):
         if kind == "text" and text:
             records.append(("product: " if video_section(heading_text()) else "text: ") + text)
@@ -102,9 +115,10 @@ def aistudio_records(body, kind):
             records.append("notice: " + text)
 
     def flush_block():
-        nonlocal block
+        nonlocal block, last
         if block:
-            emit_text(inline(" ".join(block)))
+            last = inline(" ".join(block))
+            emit_text(last)
         block = []
 
     def flush_cell():
@@ -136,10 +150,24 @@ def aistudio_records(body, kind):
             elif line and cell is not None:
                 cell.append(line)
             continue
+        if html_table is not None:
+            html_table.append(line)
+            if "</table>" in line:
+                emit_html_table()
+            continue
+        if line.startswith("<table"):
+            # A tier name is a short line of its own directly above the table ("Standard", "Batch").
+            candidate = " ".join(block) if block else last
+            label = candidate if len(candidate) <= 24 and not re.search(r"[$\d.]", candidate) else ""
+            flush_block()
+            html_table = [line]
+            if "</table>" in line:
+                emit_html_table()
+            continue
         if line.startswith("#"):
             flush_block()
             level = len(line) - len(line.lstrip("#"))
-            text = inline(line[level:].strip())
+            text = re.sub(r"\s*\{#[^}]*\}$", "", inline(line[level:].strip()))  # the anchor id is not page text
             headings = {k: v for k, v in headings.items() if k < level}
             if text:
                 headings[level] = text

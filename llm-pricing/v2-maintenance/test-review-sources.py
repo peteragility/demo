@@ -147,6 +147,36 @@ class SourceReviewTests(unittest.TestCase):
         self.assertNotIn("](/docs/pricing)", grounding[0])
         self.assertTrue(all(r.startswith("table: ") for r in records))
 
+    def test_aistudio_shell_html_tables_keep_the_tier_line_as_tab_title(self):
+        # Since 16 Dec 2026 the Gemini API pricing page embeds HTML tables where {% table %} bullet grids
+        # and tab titles sat; until 20 Dec the reader kept only the notices around them.
+        body = (
+            "> ## AI Agent Context\n> https://aistudio.google.com/llms.txt\n\n"
+            "# Gemini Developer API pricing\n\n## Gemini Helium {#gemini-helium}\n\n"
+            "*[`gemini-helium`](/docs/models/gemini-helium)*\n\nStandard\n\n"
+            "<table>\n<thead>\n<tr>\n<th>\n\nFeature\n\n</th>\n<th>\n\nFree Tier\n\n</th>\n<th>\n\nPaid Tier, per 1M tokens in USD\n\n</th>\n</tr>\n</thead>\n"
+            "<tbody>\n<tr>\n<th>\n\nInput price\n\n</th>\n<th>\n\nFree of charge\n\n</th>\n<th>\n\n$1.50\n\n</th>\n</tr>\n"
+            "<tr>\n<td>\n\nContext caching price\n\n</td>\n<td>\n\nFree of charge\n\n</td>\n"
+            "<td>\n\n$0.075   \nImplicit caching only (explicit caching is not supported).\n\n</td>\n</tr>\n</tbody>\n</table>\n\n"
+            "Batch\n\n<table>\n<tr><td>Input price</td><td>Not available</td><td>$0.75</td></tr></table>\n\n"
+            "## Pricing for tools {#pricing-for-tools}\n\nCode execution is billed at the standard token rates.\n\n"
+            "<table>\n<tr><td>Tool</td><td>Price</td></tr></table>\n")
+        page = '<html><body><app><pre>' + body.replace("&", "&amp;") + '</pre></app></body></html>'
+        records = review.html_records(page, "tables")
+        helium = "Gemini Developer API pricing / Gemini Helium / "
+        self.assertIn('table: ' + review.packed(dict(heading=helium + "Standard", cells=["Input price", "Free of charge", "$1.50"])), records)
+        self.assertIn('table: ' + review.packed(dict(heading=helium + "Standard",
+            cells=["Context caching price", "Free of charge", "$0.075 Implicit caching only (explicit caching is not supported)."])), records)
+        self.assertIn('table: ' + review.packed(dict(heading=helium + "Batch", cells=["Input price", "Not available", "$0.75"])), records)
+        # A paragraph above a table is not a tab title; the anchor id is not page text.
+        tools = [r for r in records if "Pricing for tools" in r]
+        self.assertEqual(tools, ['table: ' + review.packed(dict(heading="Gemini Developer API pricing / Pricing for tools", cells=["Tool", "Price"]))])
+        self.assertTrue(all(r.startswith("table: ") for r in records))
+        # Model pages (text kind) get rows instead of markup fragments as text records.
+        text = review.html_records(page, "text")
+        self.assertFalse(any("<td>" in r or "<table>" in r for r in text))
+        self.assertIn("text: Code execution is billed at the standard token rates.", text)
+
     def test_aistudio_shell_text_records_carry_badge_marks_and_notices(self):
         body = (
             "> ## AI Agent Context\n> https://aistudio.google.com/llms.txt\n\n"
