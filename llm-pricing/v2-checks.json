@@ -134,7 +134,170 @@
   "aws-card-amazon-ergo-1-0": "2026-12-20",
   "aws-card-glm-5-4": "2026-12-20"
  },
- "pending_general": [],
+ "pending_general": [
+  {
+   "source": "google-pricing",
+   "url": "https://ai.google.dev/gemini-api/docs/pricing",
+   "risk": "high",
+   "reason": "a price, rate, multiplier or context limit and a date changed",
+   "added": [
+    "table: {\"cells\":[\"Antigravity Agent\",\"All model inference is charged at standard Gemini list rates, including input, output, and intermediate input / reasoning tokens generated during agentic loops.\",\"Environment compute (CPU, memory, sandbox execution) is not billed during the preview period.\"],\"heading\":\"Gemini Developer API pricing / Pricing for agents\"}",
+    "table: {\"cells\":[\"Code execution\",\"Free of charge\",\"Code execution is billed at the standard token rates for the selected model. Costs are determined solely by tool usage; no charges accrue for session runtime. Generated code and execution results are billed as Output tokens when created, and as Input tokens when used by the model in its iterative reasoning process.\"],\"heading\":\"Gemini Developer API pricing / Pricing for tools\"}",
+    "table: {\"cells\":[\"Context caching price\",\"Free of charge\",\"$0.075 Implicit caching only (explicit caching is not supported).\"],\"heading\":\"Gemini Developer API pricing / Gemini Hydrogen / Standard\"}",
+    "table: {\"cells\":[\"Context caching price\",\"Free of charge\",\"$0.135 Implicit caching only (explicit caching is not supported).\"],\"heading\":\"Gemini Developer API pricing / Gemini Hydrogen / Priority\"}",
+    "table: {\"cells\":[\"Context caching price\",\"Not available\",\"$0.0375 Implicit caching only (explicit caching is not supported).\"],\"heading\":\"Gemini Developer API pricing / Gemini Hydrogen / Batch\"}",
+    "table: {\"cells\":[\"Context caching price\",\"Not available\",\"$0.0375 Implicit caching only (explicit caching is not supported).\"],\"heading\":\"Gemini Developer API pricing / Gemini Hydrogen / Flex\"}",
+    "table: {\"cells\":[\"Context caching price\",\"Not available\",\"$0.075 Implicit caching only (explicit caching is not supported).\"],\"heading\":\"Gemini Developer API pricing / Gemini Neon / Batch\"}",
+    "table: {\"cells\":[\"Context caching price\",\"Not available\",\"$0.075 Implicit caching only (explicit caching is not supported).\"],\"heading\":\"Gemini Developer API pricing / Gemini Neon / Contributor\"}",
+    "table: {\"cells\":[\"Context caching price\",\"Not available\",\"$0.075 Implicit caching only (explicit caching is not supported).\"],\"heading\":\"Gemini Developer API pricing / Gemini Neon / Flex\"}",
+    "table: {\"cells\":[\"Context caching price\",\"Not available\",\"$0.10 Implicit caching only (explicit caching is not supported).\"],\"heading\":\"Gemini Developer API pricing / Gemini Carbon / Batch\"}",
+    "table: {\"cells\":[\"Context caching price\",\"Not available\",\"$0.10 Implicit caching only (explicit caching is not supported).\"],\"heading\":\"Gemini Developer API pricing / Gemini Carbon / Contributor\"}",
+    "table: {\"cells\":[\"Context caching price\",\"Not available\",\"$0.10 Implicit caching only (explicit caching is not supported).\"],\"heading\":\"Gemini Developer API pricing / Gemini Carbon / Flex\"}"
+   ],
+   "removed": [
+    "notice: $0.0375 (text) $0.15 (audio) $0.05 (image/video) Implicit caching only (95% discount; explicit caching is not supported).",
+    "notice: $0.0375 Implicit caching only (explicit caching is not supported).",
+    "notice: $0.0375 through December 31, 2026. $0.075 starting January 1, 2027. $0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026. $1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.",
+    "notice: $0.05 through December 31, 2026. \\\\ $0.10 starting January 1, 2027. \\\\ $0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026. \\\\ $1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.",
+    "notice: $0.075 Implicit caching only (explicit caching is not supported).",
+    "notice: $0.075 per 1M tokens (implicit caching only, 95% discount)",
+    "notice: $0.075 through December 31, 2026. $0.15 starting January 1, 2027. $0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026. $1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.",
+    "notice: $0.10 Implicit caching only (explicit caching is not supported).",
+    "notice: $0.10 through December 31, 2026. \\\\ $0.20 starting January 1, 2027. \\\\ $0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026. \\\\ $1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.",
+    "notice: $0.135 Implicit caching only (explicit caching is not supported).",
+    "notice: $0.135 through December 31, 2026. $0.27 starting January 1, 2027. $0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026. $1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.",
+    "notice: $0.15 Implicit caching only (explicit caching is not supported)."
+   ],
+   "added_all": [
+    "table: {\"cells\":[\"Antigravity Agent\",\"All model inference is charged at standard Gemini list rates, including input, output, and intermediate input / reasoning tokens generated during agentic loops.\",\"Environment compute (CPU, memory, sandbox execution) is not billed during the preview period.\"],\"heading\":\"Gemini Developer API pricing / Pricing for agents\"}",
+    "table: {\"cells\":[\"Code execution\",\"Free of charge\",\"Code execution is billed at the standard token rates for the selected model. Costs are determined solely by tool usage; no charges accrue for session runtime. Generated code and execution results are billed as Output tokens when created, and as Input tokens when used by the model in its iterative reasoning process.\"],\"heading\":\"Gemini Developer API pricing / Pricing for tools\"}",
+    "table: {\"cells\":[\"Context caching price\",\"Free of charge\",\"$0.075 Implicit caching only (explicit caching is not supported).\"],\"heading\":\"Gemini Developer API pricing / Gemini Hydrogen / Standard\"}",
+    "table: {\"cells\":[\"Context caching price\",\"Free of charge\",\"$0.135 Implicit caching only (explicit caching is not supported).\"],\"heading\":\"Gemini Developer API pricing / Gemini Hydrogen / Priority\"}",
+    "table: {\"cells\":[\"Context caching price\",\"Not available\",\"$0.0375 Implicit caching only (explicit caching is not supported).\"],\"heading\":\"Gemini Developer API pricing / Gemini Hydrogen / Batch\"}",
+    "table: {\"cells\":[\"Context caching price\",\"Not available\",\"$0.0375 Implicit caching only (explicit caching is not supported).\"],\"heading\":\"Gemini Developer API pricing / Gemini Hydrogen / Flex\"}",
+    "table: {\"cells\":[\"Context caching price\",\"Not available\",\"$0.075 Implicit caching only (explicit caching is not supported).\"],\"heading\":\"Gemini Developer API pricing / Gemini Neon / Batch\"}",
+    "table: {\"cells\":[\"Context caching price\",\"Not available\",\"$0.075 Implicit caching only (explicit caching is not supported).\"],\"heading\":\"Gemini Developer API pricing / Gemini Neon / Contributor\"}",
+    "table: {\"cells\":[\"Context caching price\",\"Not available\",\"$0.075 Implicit caching only (explicit caching is not supported).\"],\"heading\":\"Gemini Developer API pricing / Gemini Neon / Flex\"}",
+    "table: {\"cells\":[\"Context caching price\",\"Not available\",\"$0.10 Implicit caching only (explicit caching is not supported).\"],\"heading\":\"Gemini Developer API pricing / Gemini Carbon / Batch\"}",
+    "table: {\"cells\":[\"Context caching price\",\"Not available\",\"$0.10 Implicit caching only (explicit caching is not supported).\"],\"heading\":\"Gemini Developer API pricing / Gemini Carbon / Contributor\"}",
+    "table: {\"cells\":[\"Context caching price\",\"Not available\",\"$0.10 Implicit caching only (explicit caching is not supported).\"],\"heading\":\"Gemini Developer API pricing / Gemini Carbon / Flex\"}",
+    "table: {\"cells\":[\"Context caching price\",\"Not available\",\"$0.15 Implicit caching only (explicit caching is not supported).\"],\"heading\":\"Gemini Developer API pricing / Gemini Neon / Standard\"}",
+    "table: {\"cells\":[\"Context caching price\",\"Not available\",\"$0.20 Implicit caching only (explicit caching is not supported).\"],\"heading\":\"Gemini Developer API pricing / Gemini Carbon / Standard\"}",
+    "table: {\"cells\":[\"Context caching price\",\"Not available\",\"$0.27 Implicit caching only (explicit caching is not supported).\"],\"heading\":\"Gemini Developer API pricing / Gemini Neon / Priority\"}",
+    "table: {\"cells\":[\"Context caching price\",\"Not available\",\"$0.36 Implicit caching only (explicit caching is not supported).\"],\"heading\":\"Gemini Developer API pricing / Gemini Carbon / Priority\"}",
+    "table: {\"cells\":[\"Context caching price\",\"Not available\",\"Not available\"],\"heading\":\"Gemini Developer API pricing / Genie 4 / Standard\"}",
+    "table: {\"cells\":[\"Feature\",\"Free Tier\",\"Paid Tier, per 1M tokens in USD\"],\"heading\":\"Gemini Developer API pricing / Gemini Carbon / Batch\"}",
+    "table: {\"cells\":[\"Feature\",\"Free Tier\",\"Paid Tier, per 1M tokens in USD\"],\"heading\":\"Gemini Developer API pricing / Gemini Carbon / Flex\"}",
+    "table: {\"cells\":[\"Feature\",\"Free Tier\",\"Paid Tier, per 1M tokens in USD\"],\"heading\":\"Gemini Developer API pricing / Gemini Carbon / Priority\"}",
+    "table: {\"cells\":[\"Feature\",\"Free Tier\",\"Paid Tier, per 1M tokens in USD\"],\"heading\":\"Gemini Developer API pricing / Gemini Carbon / Standard\"}",
+    "table: {\"cells\":[\"Feature\",\"Free Tier\",\"Paid Tier, per 1M tokens in USD\"],\"heading\":\"Gemini Developer API pricing / Gemini Embedding / Batch\"}",
+    "table: {\"cells\":[\"Feature\",\"Free Tier\",\"Paid Tier, per 1M tokens in USD\"],\"heading\":\"Gemini Developer API pricing / Gemini Embedding / Standard\"}",
+    "table: {\"cells\":[\"Feature\",\"Free Tier\",\"Paid Tier, per 1M tokens in USD\"],\"heading\":\"Gemini Developer API pricing / Gemini Hydrogen / Batch\"}",
+    "table: {\"cells\":[\"Feature\",\"Free Tier\",\"Paid Tier, per 1M tokens in USD\"],\"heading\":\"Gemini Developer API pricing / Gemini Hydrogen / Flex\"}",
+    "table: {\"cells\":[\"Feature\",\"Free Tier\",\"Paid Tier, per 1M tokens in USD\"],\"heading\":\"Gemini Developer API pricing / Gemini Hydrogen / Priority\"}",
+    "table: {\"cells\":[\"Feature\",\"Free Tier\",\"Paid Tier, per 1M tokens in USD\"],\"heading\":\"Gemini Developer API pricing / Gemini Hydrogen / Standard\"}",
+    "table: {\"cells\":[\"Feature\",\"Free Tier\",\"Paid Tier, per 1M tokens in USD\"],\"heading\":\"Gemini Developer API pricing / Gemini Neon / Batch\"}",
+    "table: {\"cells\":[\"Feature\",\"Free Tier\",\"Paid Tier, per 1M tokens in USD\"],\"heading\":\"Gemini Developer API pricing / Gemini Neon / Flex\"}",
+    "table: {\"cells\":[\"Feature\",\"Free Tier\",\"Paid Tier, per 1M tokens in USD\"],\"heading\":\"Gemini Developer API pricing / Gemini Neon / Priority\"}",
+    "table: {\"cells\":[\"Feature\",\"Free Tier\",\"Paid Tier, per 1M tokens in USD\"],\"heading\":\"Gemini Developer API pricing / Gemini Neon / Standard\"}",
+    "table: {\"cells\":[\"Feature\",\"Free Tier\",\"Paid Tier, per 1M tokens in USD\"],\"heading\":\"Gemini Developer API pricing / Genie 4 / Standard\"}",
+    "table: {\"cells\":[\"Feature\",\"Free Tier\",\"Paid Tier, per 1M tokens in USD\"],\"heading\":\"Gemini Developer API pricing / Pricing for tools\"}",
+    "table: {\"cells\":[\"Feature\",\"Free Tier\",\"Paid Tier, per 1M tokens in USD*\"],\"heading\":\"Gemini Developer API pricing / Gemini Carbon / Contributor\"}",
+    "table: {\"cells\":[\"Feature\",\"Free Tier\",\"Paid Tier, per 1M tokens in USD*\"],\"heading\":\"Gemini Developer API pricing / Gemini Neon / Contributor\"}",
+    "table: {\"cells\":[\"Feature\",\"Model\",\"Tools\"],\"heading\":\"Gemini Developer API pricing / Pricing for agents\"}",
+    "table: {\"cells\":[\"Gemini Deep Research agent\",\"All model inference is charged at standard Gemini list rates, including input, output, and intermediate input / reasoning tokens generated during agentic loops.\",\"Tool usage fees apply per existing pricing structure, maintaining standard distinctions for Search Grounding (retrieved tokens excluded) versus Url_context / File Search (retrieved tokens included in all other tools).\"],\"heading\":\"Gemini Developer API pricing / Pricing for agents\"}",
+    "table: {\"cells\":[\"Input price\",\"Free of charge\",\"$0.15\"],\"heading\":\"Gemini Developer API pricing / Gemini Embedding / Standard\"}",
+    "table: {\"cells\":[\"Input price\",\"Free of charge\",\"$1.50\"],\"heading\":\"Gemini Developer API pricing / Gemini Hydrogen / Standard\"}",
+    "table: {\"cells\":[\"Input price\",\"Free of charge\",\"$2.70\"],\"heading\":\"Gemini Developer API pricing / Gemini Hydrogen / Priority\"}",
+    "table: {\"cells\":[\"Input price\",\"Not available\",\"$0.075\"],\"heading\":\"Gemini Developer API pricing / Gemini Embedding / Batch\"}",
+    "table: {\"cells\":[\"Input price\",\"Not available\",\"$0.75\"],\"heading\":\"Gemini Developer API pricing / Gemini Hydrogen / Batch\"}",
+    "table: {\"cells\":[\"Input price\",\"Not available\",\"$0.75\"],\"heading\":\"Gemini Developer API pricing / Gemini Hydrogen / Flex\"}",
+    "table: {\"cells\":[\"Input price\",\"Not available\",\"$1.50 (text / reference image)\"],\"heading\":\"Gemini Developer API pricing / Genie 4 / Standard\"}",
+    "table: {\"cells\":[\"Input price\",\"Not available\",\"$1.50\"],\"heading\":\"Gemini Developer API pricing / Gemini Neon / Batch\"}",
+    "table: {\"cells\":[\"Input price\",\"Not available\",\"$1.50\"],\"heading\":\"Gemini Developer API pricing / Gemini Neon / Contributor\"}",
+    "table: {\"cells\":[\"Input price\",\"Not available\",\"$1.50\"],\"heading\":\"Gemini Developer API pricing / Gemini Neon / Flex\"}",
+    "table: {\"cells\":[\"Input price\",\"Not available\",\"$2.00\"],\"heading\":\"Gemini Developer API pricing / Gemini Carbon / Batch\"}",
+    "table: {\"cells\":[\"Input price\",\"Not available\",\"$2.00\"],\"heading\":\"Gemini Developer API pricing / Gemini Carbon / Contributor\"}",
+    "table: {\"cells\":[\"Input price\",\"Not available\",\"$2.00\"],\"heading\":\"Gemini Developer API pricing / Gemini Carbon / Flex\"}",
+    "table: {\"cells\":[\"Input price\",\"Not available\",\"$3.00\"],\"heading\":\"Gemini Developer API pricing / Gemini Neon / Standard\"}",
+    "table: {\"cells\":[\"Input price\",\"Not available\",\"$4.00\"],\"heading\":\"Gemini Developer API pricing / Gemini Carbon / Standard\"}",
+    "table: {\"cells\":[\"Input price\",\"Not available\",\"$5.40\"],\"heading\":\"Gemini Developer API pricing / Gemini Neon / Priority\"}",
+    "table: {\"cells\":[\"Input price\",\"Not available\",\"$7.20\"],\"heading\":\"Gemini Developer API pricing / Gemini Carbon / Priority\"}",
+    "table: {\"cells\":[\"Managed agents in Gemini API\",\"All model inference is charged at standard Gemini list rates, including input, output, and intermediate input / reasoning tokens generated during agentic loops.\",\"Environment compute (CPU, memory, sandbox execution) is not billed during the preview period.\"],\"heading\":\"Gemini Developer API pricing / Pricing for agents\"}",
+    "table: {\"cells\":[\"Output price (including thinking tokens)\",\"Free of charge\",\"$13.50\"],\"heading\":\"Gemini Developer API pricing / Gemini Hydrogen / Priority\"}",
+    "table: {\"cells\":[\"Output price (including thinking tokens)\",\"Free of charge\",\"$7.50\"],\"heading\":\"Gemini Developer API pricing / Gemini Hydrogen / Standard\"}",
+    "table: {\"cells\":[\"Output price (including thinking tokens)\",\"Not available\",\"$10.00\"],\"heading\":\"Gemini Developer API pricing / Gemini Carbon / Batch\"}",
+    "table: {\"cells\":[\"Output price (including thinking tokens)\",\"Not available\",\"$10.00\"],\"heading\":\"Gemini Developer API pricing / Gemini Carbon / Contributor\"}",
+    "table: {\"cells\":[\"Output price (including thinking tokens)\",\"Not available\",\"$10.00\"],\"heading\":\"Gemini Developer API pricing / Gemini Carbon / Flex\"}",
+    "table: {\"cells\":[\"Output price (including thinking tokens)\",\"Not available\",\"$15.00\"],\"heading\":\"Gemini Developer API pricing / Gemini Neon / Standard\"}",
+    "table: {\"cells\":[\"Output price (including thinking tokens)\",\"Not available\",\"$20.00\"],\"heading\":\"Gemini Developer API pricing / Gemini Carbon / Standard\"}",
+    "table: {\"cells\":[\"Output price (including thinking tokens)\",\"Not available\",\"$27.00\"],\"heading\":\"Gemini Developer API pricing / Gemini Neon / Priority\"}",
+    "table: {\"cells\":[\"Output price (including thinking tokens)\",\"Not available\",\"$3.75\"],\"heading\":\"Gemini Developer API pricing / Gemini Hydrogen / Batch\"}",
+    "table: {\"cells\":[\"Output price (including thinking tokens)\",\"Not available\",\"$3.75\"],\"heading\":\"Gemini Developer API pricing / Gemini Hydrogen / Flex\"}",
+    "table: {\"cells\":[\"Output price (including thinking tokens)\",\"Not available\",\"$36.00\"],\"heading\":\"Gemini Developer API pricing / Gemini Carbon / Priority\"}",
+    "table: {\"cells\":[\"Output price (including thinking tokens)\",\"Not available\",\"$7.50\"],\"heading\":\"Gemini Developer API pricing / Gemini Neon / Batch\"}",
+    "table: {\"cells\":[\"Output price (including thinking tokens)\",\"Not available\",\"$7.50\"],\"heading\":\"Gemini Developer API pricing / Gemini Neon / Contributor\"}",
+    "table: {\"cells\":[\"Output price (including thinking tokens)\",\"Not available\",\"$7.50\"],\"heading\":\"Gemini Developer API pricing / Gemini Neon / Flex\"}",
+    "table: {\"cells\":[\"Output price\",\"Not available\",\"$9.00 (text) $17.50 (video, audio included)*\"],\"heading\":\"Gemini Developer API pricing / Genie 4 / Standard\"}",
+    "table: {\"cells\":[\"Tool retrieval\",\"Free of charge\",\"No separate charge. The deferred tool list, the tool search instructions, and loaded tool schemas are charged as input tokens per model pricing. Each server-side tool search runs an extra model call whose prompt is reported as tool-use tokens and charged at the input token rate.\"],\"heading\":\"Gemini Developer API pricing / Pricing for tools\"}",
+    "table: {\"cells\":[\"URL context\",\"Free of charge\",\"Charged as input tokens per model pricing.\"],\"heading\":\"Gemini Developer API pricing / Pricing for tools\"}",
+    "table: {\"cells\":[\"Used to improve our products\",\"Not available\",\"No\"],\"heading\":\"Gemini Developer API pricing / Gemini Carbon / Batch\"}",
+    "table: {\"cells\":[\"Used to improve our products\",\"Not available\",\"No\"],\"heading\":\"Gemini Developer API pricing / Gemini Carbon / Flex\"}",
+    "table: {\"cells\":[\"Used to improve our products\",\"Not available\",\"No\"],\"heading\":\"Gemini Developer API pricing / Gemini Carbon / Priority\"}",
+    "table: {\"cells\":[\"Used to improve our products\",\"Not available\",\"No\"],\"heading\":\"Gemini Developer API pricing / Gemini Carbon / Standard\"}",
+    "table: {\"cells\":[\"Used to improve our products\",\"Not available\",\"No\"],\"heading\":\"Gemini Developer API pricing / Gemini Neon / Batch\"}",
+    "table: {\"cells\":[\"Used to improve our products\",\"Not available\",\"No\"],\"heading\":\"Gemini Developer API pricing / Gemini Neon / Flex\"}",
+    "table: {\"cells\":[\"Used to improve our products\",\"Not available\",\"No\"],\"heading\":\"Gemini Developer API pricing / Gemini Neon / Priority\"}",
+    "table: {\"cells\":[\"Used to improve our products\",\"Not available\",\"No\"],\"heading\":\"Gemini Developer API pricing / Gemini Neon / Standard\"}",
+    "table: {\"cells\":[\"Used to improve our products\",\"Not available\",\"No\"],\"heading\":\"Gemini Developer API pricing / Genie 4 / Standard\"}",
+    "table: {\"cells\":[\"Used to improve our products\",\"Not available\",\"Yes\"],\"heading\":\"Gemini Developer API pricing / Gemini Carbon / Contributor\"}",
+    "table: {\"cells\":[\"Used to improve our products\",\"Not available\",\"Yes\"],\"heading\":\"Gemini Developer API pricing / Gemini Neon / Contributor\"}",
+    "table: {\"cells\":[\"Used to improve our products\",\"Yes\",\"No\"],\"heading\":\"Gemini Developer API pricing / Gemini Embedding / Batch\"}",
+    "table: {\"cells\":[\"Used to improve our products\",\"Yes\",\"No\"],\"heading\":\"Gemini Developer API pricing / Gemini Embedding / Standard\"}",
+    "table: {\"cells\":[\"Used to improve our products\",\"Yes\",\"No\"],\"heading\":\"Gemini Developer API pricing / Gemini Hydrogen / Batch\"}",
+    "table: {\"cells\":[\"Used to improve our products\",\"Yes\",\"No\"],\"heading\":\"Gemini Developer API pricing / Gemini Hydrogen / Flex\"}",
+    "table: {\"cells\":[\"Used to improve our products\",\"Yes\",\"No\"],\"heading\":\"Gemini Developer API pricing / Gemini Hydrogen / Priority\"}",
+    "table: {\"cells\":[\"Used to improve our products\",\"Yes\",\"No\"],\"heading\":\"Gemini Developer API pricing / Gemini Hydrogen / Standard\"}"
+   ],
+   "removed_all": [
+    "notice: $0.0375 (text) $0.15 (audio) $0.05 (image/video) Implicit caching only (95% discount; explicit caching is not supported).",
+    "notice: $0.0375 Implicit caching only (explicit caching is not supported).",
+    "notice: $0.0375 through December 31, 2026. $0.075 starting January 1, 2027. $0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026. $1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.",
+    "notice: $0.05 through December 31, 2026. \\\\ $0.10 starting January 1, 2027. \\\\ $0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026. \\\\ $1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.",
+    "notice: $0.075 Implicit caching only (explicit caching is not supported).",
+    "notice: $0.075 per 1M tokens (implicit caching only, 95% discount)",
+    "notice: $0.075 through December 31, 2026. $0.15 starting January 1, 2027. $0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026. $1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.",
+    "notice: $0.10 Implicit caching only (explicit caching is not supported).",
+    "notice: $0.10 through December 31, 2026. \\\\ $0.20 starting January 1, 2027. \\\\ $0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026. \\\\ $1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.",
+    "notice: $0.135 Implicit caching only (explicit caching is not supported).",
+    "notice: $0.135 through December 31, 2026. $0.27 starting January 1, 2027. $0.50 / 1,000,000 tokens per hour (storage price) through December 31, 2026. $1.00 / 1,000,000 tokens per hour (storage price) starting January 1, 2027.",
+    "notice: $0.15 Implicit caching only (explicit caching is not supported).",
+    "notice: $0.20 Implicit caching only (explicit caching is not supported).",
+    "notice: $0.25 (text) through December 31, 2026. $0.50 (text) starting January 1, 2027.",
+    "notice: $0.27 Implicit caching only (explicit caching is not supported).",
+    "notice: $0.36 Implicit caching only (explicit caching is not supported).",
+    "notice: $0.375 through December 31, 2026. $0.75 starting January 1, 2027.",
+    "notice: $0.50 (text / image / video / audio) through December 31, 2026. \\\\ $1.00 (text / image / video / audio) starting January 1, 2027.",
+    "notice: $0.50 (text) through December 31, 2026. $1.00 (text) starting January 1, 2027.",
+    "notice: $0.75 through December 31, 2026. $1.50 starting January 1, 2027.",
+    "notice: $0.90 (text) through December 31, 2026. $1.80 (text) starting January 1, 2027.",
+    "notice: $1.00 (text / image / video / audio) through December 31, 2026. \\\\ $2.00 (text / image / video / audio) starting January 1, 2027.",
+    "notice: $1.35 through December 31, 2026. $2.70 starting January 1, 2027.",
+    "notice: $1.875 through December 31, 2026. $3.75 starting January 1, 2027.",
+    "notice: $10.80 (audio) through December 31, 2026. $21.60 (audio) starting January 1, 2027. Equivalent to $0.0027 per 10s audio through December 31, 2026. Equivalent to $0.0054 per 10s audio starting January 1, 2027.",
+    "notice: $16.20 (audio) through December 31, 2026. $32.40 (audio) starting January 1, 2027. Equivalent to $0.00405 per 10s audio through December 31, 2026. Equivalent to $0.0081 per 10s audio starting January 1, 2027.",
+    "notice: $2.50 through December 31, 2026. \\\\ $5.00 starting January 1, 2027.",
+    "notice: $3.00 (audio) through December 31, 2026. $6.00 (audio) starting January 1, 2027. Equivalent to $0.00075 per 10s audio through December 31, 2026. Equivalent to $0.0015 per 10s audio starting January 1, 2027.",
+    "notice: $3.75 through December 31, 2026. $7.50 starting January 1, 2027.",
+    "notice: $4.50 (audio) through December 31, 2026. $9.00 (audio) starting January 1, 2027. Equivalent to $0.001125 per 10s audio through December 31, 2026. Equivalent to $0.00225 per 10s audio starting January 1, 2027.",
+    "notice: $5.00 through December 31, 2026. \\\\ $10.00 starting January 1, 2027.",
+    "notice: $6.00 (audio) through December 31, 2026. $12.00 (audio) starting January 1, 2027. Equivalent to $0.0015 per 10s audio through December 31, 2026. Equivalent to $0.003 per 10s audio starting January 1, 2027.",
+    "notice: $6.75 through December 31, 2026. $13.50 starting January 1, 2027.",
+    "notice: $9.00 (audio) through December 31, 2026. $18.00 (audio) starting January 1, 2027. Equivalent to $0.00225 per 10s audio through December 31, 2026. Equivalent to $0.0045 per 10s audio starting January 1, 2027."
+   ],
+   "baseline_digest": "d9fda130a25a1917a69ad18e5f76868bc4b2154fbff57131679e376c17f55681"
+  }
+ ],
  "ranking": {
   "schema": 1,
   "checked_at": "2026-12-20",
@@ -147,6 +310,7 @@
  "launches": [],
  "review": [
   "DeepSeek V4.1 Flash · fireworks",
+  "Gemini 4 Argon · official",
   "GPT-6.1 Terra · azure_foundry"
  ],
  "issue_url": "https://github.com/peteragility/demo/issues?q=is%3Aopen+label%3Allm-pricing-review",
@@ -531,7 +695,15 @@
    "verified": "2026-12-20"
   },
   "google/gemini-3.1-flash-lite|official": {
-   "verified": "2026-12-20"
+   "verified": "2026-12-20",
+   "changed_at": "2026-12-20",
+   "sources": [
+    "google-pricing"
+   ],
+   "quiet": true,
+   "unchecked": [
+    "google-pricing"
+   ]
   },
   "google/gemini-3.1-pro|alicloud": {
    "verified": "2026-12-20"
@@ -552,7 +724,10 @@
    "verified": "2026-12-20"
   },
   "google/gemini-3.1-pro|official": {
-   "verified": "2026-12-20"
+   "verified": "2026-12-20",
+   "unchecked": [
+    "google-pricing"
+   ]
   },
   "google/gemini-3.5-flash-lite|alicloud": {
    "verified": "2026-12-20"
@@ -573,7 +748,15 @@
    "verified": "2026-12-20"
   },
   "google/gemini-3.5-flash-lite|official": {
-   "verified": "2026-12-20"
+   "verified": "2026-12-20",
+   "changed_at": "2026-12-20",
+   "sources": [
+    "google-pricing"
+   ],
+   "quiet": true,
+   "unchecked": [
+    "google-pricing"
+   ]
   },
   "google/gemini-3.6-flash|alicloud": {
    "verified": "2026-12-20"
@@ -594,7 +777,15 @@
    "verified": "2026-12-20"
   },
   "google/gemini-3.6-flash|official": {
-   "verified": "2026-12-20"
+   "verified": "2026-12-20",
+   "changed_at": "2026-12-20",
+   "sources": [
+    "google-pricing"
+   ],
+   "quiet": true,
+   "unchecked": [
+    "google-pricing"
+   ]
   },
   "google/gemini-3.7-flash|alicloud": {
    "verified": "2026-12-20"
@@ -615,7 +806,10 @@
    "verified": "2026-12-20"
   },
   "google/gemini-3.7-flash|official": {
-   "verified": "2026-12-20"
+   "verified": "2026-12-20",
+   "unchecked": [
+    "google-pricing"
+   ]
   },
   "google/gemini-3.8-flash|alicloud": {
    "verified": "2026-12-20"
@@ -636,7 +830,15 @@
    "verified": "2026-12-20"
   },
   "google/gemini-3.8-flash|official": {
-   "verified": "2026-12-20"
+   "verified": "2026-12-20",
+   "changed_at": "2026-12-20",
+   "sources": [
+    "google-pricing"
+   ],
+   "quiet": true,
+   "unchecked": [
+    "google-pricing"
+   ]
   },
   "google/gemini-4-argon|alicloud": {
    "verified": "2026-12-20"
@@ -657,7 +859,14 @@
    "verified": "2026-12-20"
   },
   "google/gemini-4-argon|official": {
-   "verified": "2026-12-20"
+   "verified": "2026-12-20",
+   "changed_at": "2026-12-20",
+   "sources": [
+    "api-google-gemini-4-argon"
+   ],
+   "unchecked": [
+    "google-pricing"
+   ]
   },
   "google/gemini-4-carbon|alicloud": {
    "verified": "2026-12-20"
@@ -678,7 +887,10 @@
    "verified": "2026-12-20"
   },
   "google/gemini-4-carbon|official": {
-   "verified": "2026-12-20"
+   "verified": "2026-12-20",
+   "unchecked": [
+    "google-pricing"
+   ]
   },
   "google/gemini-4-hydrogen|alicloud": {
    "verified": "2026-12-20"
@@ -699,7 +911,10 @@
    "verified": "2026-12-20"
   },
   "google/gemini-4-hydrogen|official": {
-   "verified": "2026-12-20"
+   "verified": "2026-12-20",
+   "unchecked": [
+    "google-pricing"
+   ]
   },
   "google/gemini-4-neon|alicloud": {
    "verified": "2026-12-20"
@@ -720,7 +935,39 @@
    "verified": "2026-12-20"
   },
   "google/gemini-4-neon|official": {
+   "verified": "2026-12-20",
+   "unchecked": [
+    "google-pricing"
+   ]
+  },
+  "google/gemini-helium|alicloud": {
    "verified": "2026-12-20"
+  },
+  "google/gemini-helium|azure_foundry": {
+   "verified": "2026-12-20"
+  },
+  "google/gemini-helium|bedrock": {
+   "verified": "2026-12-20"
+  },
+  "google/gemini-helium|databricks": {
+   "verified": "2026-12-20"
+  },
+  "google/gemini-helium|fireworks": {
+   "verified": "2026-12-20"
+  },
+  "google/gemini-helium|gcloud": {
+   "verified": "2026-12-20"
+  },
+  "google/gemini-helium|official": {
+   "verified": "2026-12-20",
+   "changed_at": "2026-12-20",
+   "sources": [
+    "google-pricing"
+   ],
+   "quiet": true,
+   "unchecked": [
+    "google-pricing"
+   ]
   },
   "google/gemma-3-12b|alicloud": {
    "verified": "2026-12-20"
