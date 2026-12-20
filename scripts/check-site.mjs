@@ -7,10 +7,12 @@ import {fileURLToPath} from 'node:url';
 const repo=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const root=process.argv[2] ? path.resolve(repo,process.argv[2]) : repo;
 const temp=mkdtempSync(path.join(os.tmpdir(),'site-check-'));
-const files=[];
-function visit(directory){for(const entry of readdirSync(directory,{withFileTypes:true})){if(entry.name.startsWith('.')||entry.name==='data'||entry.name==='logs'||(entry.name==='dist'&&root===repo))continue;const p=path.join(directory,entry.name);if(entry.isDirectory())visit(p);else if(entry.name.endsWith('.html'))files.push(p);}}
+const files=[],markdown=[];
+function visit(directory){for(const entry of readdirSync(directory,{withFileTypes:true})){if(entry.name.startsWith('.')||entry.name==='data'||entry.name==='logs'||(entry.name==='dist'&&root===repo))continue;const p=path.join(directory,entry.name);if(entry.isDirectory())visit(p);else if(entry.name.endsWith('.html'))files.push(p);else if(entry.name.endsWith('.md'))markdown.push(p);}}
 try{
  visit(root);let scripts=0,links=0;
+ // GitHub Pages runs every Markdown file through Liquid: a tag such as {% table %} fails the whole build.
+ for(const file of markdown)assert.ok(!readFileSync(file,'utf8').includes('{%'),file+' contains a Liquid tag that breaks the GitHub Pages build');
  const cardConfig=path.join(repo,'preview-cards.json');
  if(existsSync(cardConfig))for(const card of JSON.parse(readFileSync(cardConfig,'utf8'))){
   const png=readFileSync(path.join(root,'assets',card.name+'.png'));
