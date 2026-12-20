@@ -1573,6 +1573,12 @@
     "models": [
      "google/gemini-4-argon"
     ]
+   },
+   {
+    "text": "Gemini Helium joined on 18 Dec 2026 at Hydrogen's rates: $1.50 / $7.50 with $0.075 cached input on the Gemini API and Vertex (Priority $2.70 / $13.50, Batch $0.75 / $3.75). Databricks does not list it, so the row has no Databricks price comparison.",
+    "models": [
+     "google/gemini-helium"
+    ]
    }
   ],
   "other": [
@@ -1613,6 +1619,7 @@
   ]
  },
  "changes": [
+  "2026-12-20: Gemini Helium (arena #9) joins the page at its own published rates. The Gemini API lists gemini-helium (stable, latest update December 2026) at $1.50 / $7.50 with $0.075 cached input, Priority $2.70 / $13.50 ($0.135) and Batch and Flex at $0.75 / $3.75 ($0.0375); Vertex (GA, released 18 Dec 2026) lists the same Global rates with Priority and Batch tiers, and the US multi-region at +10% ($1.65 / $8.25). Databricks, Azure, Bedrock, Fireworks and Alibaba do not list it. Fireworks' US-only serverless page now lists DeepSeek V4.1 Flash 1214 with the router ID accounts/fireworks/routers/deepseek-v4p1-flash-1214-us, so its US-only 1214 rows carry that ID at unchanged rates.",
   "2026-12-19: Databricks' pay-per-token DBU tables now price two offers the page listed without a price. DeepSeek V4.1 Flash (1214): $0.25 / $1.00 / $0.005 Standard (3.571 / 14.286 / 0.071 DBU; no Priority row, no regional marker), with a new 1214 Fast endpoint (databricks-deepseek-v4-1-flash-1214-fast, in the supported-models catalog and in no region table yet) at $0.50 / $2.00 / $0.01; the AWS region table now lists the 1214 endpoint in the same regions as 1017 Fast. GPT-6.3 Astra: $8 / $40 / $0.40 / $10 Standard and $16 / $80 Priority, long context $16 / $60 and $32 / $120, regional processing ⌖ +10%, the rates of the 'GPT-6.2 Astra, 6.3 Astra' row. Azure's Retail Prices API added GPT-6.1 Terra Flex meters at eight times its Standard rate ($8 / $40 / $0.40 / $10 Global, Data Zone meters +10%; listed as Flex tiers with a note, since every other GPT-6 Flex tier is half Standard), Fireworks-hosted GLM 5.4 meters ($1.40 / $4.40 with $0.18 cached input, beside the Baseten-hosted $0.14) and a second Kimi K3.1 Pro 'USA DZ' meter set at the Global rates ($2.50 / $0.25 / $12.50 beside 'US DZ' at $3.00 / $0.30 / $15.00; recorded as a note, the Data Zone tier is unchanged). Two Azure meters the 19 Dec check reported as removed (GPT-5.6 Sol 'LongCo Cd Wr PP Gl', GPT-6.2 Sol 'ShCo Inp Flex Gl') are listed again at unchanged prices. Anthropic's pricing page rewords its prompt-caching and fast-mode notes, MiniMax regroups its Audio tables, Azure's partner page describes the Muse models and Google titles Gemini 4 Argon 'Gemini Argon' (model ID unchanged); no price, rate or region changed on those pages.",
   "2026-12-18: DeepSeek V4.1 Flash now follows the 1214 checkpoint that Arena ranks at #17 (the 1017 entry is #29). Fireworks compares its 1214 rows ($0.15 / $0.60 Standard, half the original and 1017 rates) and Alibaba the deepseek-v4.1-flash-1214 model ID at the same input and output rates as before; the original and 1017 rows stay listed as unconfirmed checkpoints. Databricks lists the 1214 endpoint (databricks-deepseek-v4-1-flash-1214, pay-per-token in us-west-2) but publishes no DBU rate for it, so its card shows availability without a price and the model leaves the summary figures until a rate is published; the 1017 endpoint's rates are kept in its notes. Azure and Google list no 1214 offer, so their prices are shown without a comparison. Alibaba's context-cache guide bills cached tokens for the three DeepSeek V4.1 Flash model IDs at a fixed $0.006 peak / $0.003 off-peak per million tokens in all regions; the card had shown 10% of input.",
   "2026-12-18: MiniMax's API lists US Hosting (by partners) for MiniMax M4: through api-us.minimax.io, pay-as-you-go only, MiniMax-M4 at $1.20 / $4.65 / $0.075 cached and MiniMax-M4-Highspeed at $2.40 / $9.30 / $0.15, added as US Hosting tiers. Databricks lists Kimi K3.1 Pro and Kimi K3.1 Pro Fast for pay-per-token in every AWS and GCP region it lists for the model (us-east-1 only before), and DeepSeek V4.1 Flash 1017 Fast in us-east-1 and us-west-2; rates are unchanged. Databricks' supported-models page no longer lists the original DeepSeek V4.1 Flash endpoint, which retired on 19 Nov 2026. Fireworks lists Spot for its DeepSeek V4.1 Flash 1214 rows and a 1214 Flex row with its own rates (Flex is otherwise 50% off Standard). The DeepSeek V4.1 Flash 1214 rows stay notes: Arena's board published on 15 Dec ranks the 1214 entry at #17 and the 1017 entry at #29, so the row now sits at the 1214 entry's rank while the prices compared on this page are still the 1017-based ones; that state is resolved by the next entry.",
@@ -6780,7 +6787,10 @@
        "service_tier": "standard",
        "pricing_checked_at": "2026-12-18",
        "endpoint": "US-only serverless 1214",
-       "model_match": "confirmed"
+       "model_match": "confirmed",
+       "model_id": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-us",
+       "url": "https://docs.fireworks.ai/serverless/us-only-serverless",
+       "availability_checked_at": "2026-12-20"
       },
       {
        "in": 0.234375,
@@ -6791,7 +6801,10 @@
        "service_tier": "priority",
        "pricing_checked_at": "2026-12-18",
        "endpoint": "US-only serverless 1214",
-       "model_match": "confirmed"
+       "model_match": "confirmed",
+       "model_id": "accounts/fireworks/routers/deepseek-v4p1-flash-1214-us",
+       "url": "https://docs.fireworks.ai/serverless/us-only-serverless",
+       "availability_checked_at": "2026-12-20"
       },
       {
        "in": 0.075,
@@ -6986,11 +6999,11 @@
      "comparison_scope": "global",
      "service_tier": "standard",
      "pricing_checked_at": "2026-12-18",
-     "availability_checked_at": "2026-12-18",
+     "availability_checked_at": "2026-12-20",
      "url": "https://docs.fireworks.ai/serverless/pricing",
      "endpoint": "Serverless 1214",
      "endpoints": {
-      "checked_at": "2026-12-18",
+      "checked_at": "2026-12-20",
       "src": [
        "fw_fw_batch",
        "fw_fw_pricing",
@@ -7057,12 +7070,17 @@
        [
         "Checkpoint review · 18 Dec 2026",
         "Fireworks' model page for accounts/fireworks/models/deepseek-v4p1-flash-1214 names deepseek-ai/DeepSeek-V4.1-Flash-1214, the checkpoint Arena's 15 Dec board ranks at #17 (above the 1017 entry at #29), so the 1214 rows are now the offers compared on this card: Standard $0.15 / $0.60 with cached input $0.003, Priority $0.1875 / $0.75 ($0.00375), US-only $0.1875 / $0.75 ($0.00375) and Priority $0.234375 / $0.9375 ($0.0046875), 1214 Ultra-fast (Preview) $0.375 / $1.50 ($0.0075) and 1214 Flex $0.075 / $0.60 (cached input $0.00). Until 18 Dec 2026 the card compared the original model ID's rows; they and the 1017 rows stay listed as unconfirmed checkpoints."
+       ],
+       [
+        "Checkpoint review · 20 Dec 2026",
+        "Fireworks' US-only serverless page now lists DeepSeek V4.1 Flash 1214 with the router ID accounts/fireworks/routers/deepseek-v4p1-flash-1214-us, so the US-only 1214 rows carry that ID. Their rates are unchanged since 18 Dec 2026: $0.1875 / $0.75 with cached input $0.00375, and Priority $0.234375 / $0.9375 ($0.0046875)."
        ]
       ],
       "ids": [
        "accounts/fireworks/models/deepseek-v4p1-flash-1214 (serverless 1214 checkpoint; the model page names deepseek-ai/DeepSeek-V4.1-Flash-1214)",
        "accounts/fireworks/routers/deepseek-v4p1-flash-1214-flex (1214 Flex)",
-       "US-only 1214 and 1214 Ultra-fast router IDs: not published on the pages checked on 18 Dec 2026",
+       "accounts/fireworks/routers/deepseek-v4p1-flash-1214-us (US-only 1214; published 20 Dec 2026)",
+       "1214 Ultra-fast router ID: not published on the pages checked on 18 Dec 2026",
        "accounts/fireworks/models/deepseek-v4p1-flash (original model ID; not compared)",
        "accounts/fireworks/routers/deepseek-v4p1-flash-us (US-only, original model ID; not compared)",
        "accounts/fireworks/models/deepseek-v4p1-flash-1017 (separate 1017 checkpoint; reviewed 2026-10-19)",
@@ -30002,6 +30020,300 @@
      "availability_checked_at": "2026-12-04",
      "model_id": null,
      "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
+    }
+   }
+  },
+  "google/gemini-helium": {
+   "name": "Gemini Helium",
+   "short": "Gemini Helium",
+   "maker": "Google",
+   "group": "google",
+   "oss": false,
+   "ctx": "1M unified",
+   "badges": [
+    "Added"
+   ],
+   "platforms": {
+    "official": {
+     "in": 1.5,
+     "out": 7.5,
+     "cache_read": 0.075,
+     "src": "google",
+     "tier": "Standard",
+     "model_id": "gemini-helium",
+     "regions": null,
+     "note": null,
+     "status": "priced",
+     "pricing_checked_at": "2026-12-20",
+     "availability_checked_at": "2026-12-20",
+     "comparison_scope": "global",
+     "service_tier": "standard",
+     "model_match": "confirmed",
+     "variants": [
+      {
+       "in": 2.7,
+       "out": 13.5,
+       "cache_read": 0.135,
+       "label": "Global · Priority",
+       "comparison_scope": "global",
+       "service_tier": "priority",
+       "pricing_checked_at": "2026-12-20",
+       "endpoint": "Global",
+       "id": "variant-0",
+       "model_match": "confirmed"
+      },
+      {
+       "in": 0.75,
+       "out": 3.75,
+       "cache_read": 0.0375,
+       "label": "Global · Batch",
+       "comparison_scope": "global",
+       "service_tier": "batch",
+       "pricing_checked_at": "2026-12-20",
+       "endpoint": "Global",
+       "id": "variant-1",
+       "model_match": "confirmed"
+      },
+      {
+       "in": 0.75,
+       "out": 3.75,
+       "cache_read": 0.0375,
+       "label": "Global · Flex",
+       "comparison_scope": "global",
+       "service_tier": "flex",
+       "pricing_checked_at": "2026-12-20",
+       "endpoint": "Global",
+       "id": "variant-2",
+       "model_match": "confirmed"
+      }
+     ],
+     "endpoints": {
+      "checked_at": "2026-12-20",
+      "src": [
+       "google"
+      ],
+      "regions": [
+       [
+        "Global",
+        "unknown",
+        "Global",
+        "Gemini API global endpoint"
+       ]
+      ],
+      "hk": [
+       "unknown",
+       "No verified processing residency"
+      ],
+      "tw": [
+       "unknown",
+       "No verified processing residency"
+      ],
+      "notes": [
+       [
+        "Context",
+        "Unified 1M-token context window (1,048,576), per the Gemini Helium model page; no separate long-context price band is listed."
+       ],
+       [
+        "Caching",
+        "Implicit caching only on the Gemini API (explicit cache writes are not supported); cache reads cost 5% of the tier's input price. From 12 Jan 2027, cache writes on Gemini 4 models cost 1.25x the tier's input rate (Gemini API pricing notice; its caching guide lists Helium beside them); no cache-write charge is published before then."
+       ],
+       [
+        "Version",
+        "gemini-helium (stable; latest update December 2026). No introductory or promotional pricing is published for Helium; the listed rates are list rates."
+       ],
+       [
+        "Tiers",
+        "Standard, Priority, Batch and Flex. Unlike Neon, Helium's Standard and Priority tables are listed on the Free tier; no Contributor tier is listed for it."
+       ]
+      ],
+      "ids": [
+       "gemini-helium"
+      ],
+      "cache_write": "input-rate"
+     },
+     "model_id_checked_at": "2026-12-20",
+     "url": "https://ai.google.dev/gemini-api/docs/pricing"
+    },
+    "gcloud": {
+     "in": 1.5,
+     "out": 7.5,
+     "cache_read": 0.075,
+     "src": "vertex",
+     "tier": "Standard",
+     "model_id": "gemini-helium",
+     "regions": null,
+     "note": null,
+     "status": "priced",
+     "pricing_checked_at": "2026-12-20",
+     "availability_checked_at": "2026-12-20",
+     "comparison_scope": "global",
+     "service_tier": "standard",
+     "model_match": "confirmed",
+     "variants": [
+      {
+       "label": "US multi-region · Standard",
+       "comparison_scope": "geographic",
+       "service_tier": "standard",
+       "pricing_checked_at": "2026-12-20",
+       "endpoint": "US multi-region",
+       "in": 1.65,
+       "out": 8.25,
+       "cache_read": 0.0825,
+       "model_match": "confirmed"
+      },
+      {
+       "label": "Global · Priority",
+       "comparison_scope": "global",
+       "service_tier": "priority",
+       "pricing_checked_at": "2026-12-20",
+       "endpoint": "Global",
+       "in": 2.7,
+       "out": 13.5,
+       "cache_read": 0.135,
+       "model_match": "confirmed"
+      },
+      {
+       "label": "US multi-region · Priority",
+       "comparison_scope": "geographic",
+       "service_tier": "priority",
+       "pricing_checked_at": "2026-12-20",
+       "endpoint": "US multi-region",
+       "in": 2.97,
+       "out": 14.85,
+       "cache_read": 0.1485,
+       "model_match": "confirmed"
+      },
+      {
+       "label": "Global · Batch",
+       "comparison_scope": "global",
+       "service_tier": "batch",
+       "pricing_checked_at": "2026-12-20",
+       "endpoint": "Global",
+       "in": 0.75,
+       "out": 3.75,
+       "cache_read": 0.0375,
+       "model_match": "confirmed"
+      },
+      {
+       "label": "US multi-region · Batch",
+       "comparison_scope": "geographic",
+       "service_tier": "batch",
+       "pricing_checked_at": "2026-12-20",
+       "endpoint": "US multi-region",
+       "in": 0.825,
+       "out": 4.125,
+       "cache_read": 0.04125,
+       "model_match": "confirmed"
+      }
+     ],
+     "endpoints": {
+      "checked_at": "2026-12-20",
+      "src": [
+       "vertex",
+       "gcp_locations"
+      ],
+      "regions": [
+       [
+        "Global",
+        "global",
+        "Global",
+        "Public Gemini Helium endpoint"
+       ],
+       [
+        "Americas",
+        "geo",
+        "US multi-region",
+        "US endpoint; processing stays in the US (+10%)"
+       ],
+       [
+        "Europe",
+        "none",
+        "None",
+        "No EU multi-region endpoint"
+       ]
+      ],
+      "hk": [
+       "none",
+       "No single-region Hong Kong endpoint"
+      ],
+      "tw": [
+       "none",
+       "No single-region Taiwan endpoint"
+      ],
+      "notes": [
+       [
+        "Context",
+        "Unified 1M-token context window (1,048,576), per the Vertex Gemini Helium model page; no separate long-context price band is listed."
+       ],
+       [
+        "Caching",
+        "Cache reads cost 5% of the tier's input price. Vertex lists cache-write prices at 1.25x the tier's input ($1.875 Global / $2.0625 non-global on Standard) effective 12 Jan 2027; no cache-write charge is published before that date, so the card shows none."
+       ],
+       [
+        "Version",
+        "gemini-helium (GA; released 18 Dec 2026). No introductory or promotional pricing is published for Helium; the listed rates are list rates."
+       ],
+       [
+        "Tiers",
+        "Standard, Priority and Batch in the Global and US multi-region locations; Flex is listed on the Gemini API only."
+       ],
+       [
+        "Locations",
+        "Vertex lists Helium for the global endpoint and the US multi-region only (model page: Standard PayGo, Priority PayGo, Batch inference, Provisioned Throughput and ML processing); the EU multi-region and every single region are not listed."
+       ]
+      ],
+      "ids": [
+       "gemini-helium"
+      ],
+      "cache_write": "not-listed"
+     },
+     "model_id_checked_at": "2026-12-20",
+     "url": "https://cloud.google.com/gemini-enterprise-agent-platform/generative-ai/pricing"
+    },
+    "bedrock": {
+     "status": "unavailable",
+     "src": "aws",
+     "note": "Bedrock does not offer Google Gemini models.",
+     "pricing_checked_at": null,
+     "availability_checked_at": "2026-12-20",
+     "model_id": null,
+     "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json"
+    },
+    "azure_foundry": {
+     "status": "unavailable",
+     "src": "azure",
+     "note": "Azure Foundry does not offer Google Gemini models.",
+     "pricing_checked_at": null,
+     "availability_checked_at": "2026-12-20",
+     "model_id": null,
+     "url": "https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20%27Foundry%20Models%27"
+    },
+    "fireworks": {
+     "status": "unavailable",
+     "src": "fireworks_nexus",
+     "note": "Fireworks sells open models only; no Google Gemini offer.",
+     "pricing_checked_at": null,
+     "availability_checked_at": "2026-12-20",
+     "model_id": null,
+     "url": "https://docs.fireworks.ai/nexus/provider-keys"
+    },
+    "alicloud": {
+     "status": "unavailable",
+     "src": "ali",
+     "note": "Alibaba Model Studio does not offer Google Gemini models.",
+     "pricing_checked_at": null,
+     "availability_checked_at": "2026-12-20",
+     "model_id": null,
+     "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
+    },
+    "databricks": {
+     "status": "unavailable",
+     "pricing_checked_at": null,
+     "availability_checked_at": "2026-12-20",
+     "model_id": null,
+     "src": "dbx_models",
+     "note": "Not in the Databricks supported-models catalog or its proprietary-model pricing table.",
+     "url": "https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models"
     }
    }
   },

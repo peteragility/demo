@@ -876,3 +876,40 @@ test('MiniMax M4 US Hosting, wider Kimi Fast-endpoint regions and the DeepSeek V
   close(aliVariants['Global 1017 · Standard'].cache_read, 0.006);
   close(aliVariants['Global 1017 · Off-peak'].cache_read, 0.003);
 });
+
+test('Gemini Helium uses its own Gemini API and Vertex rates; Fireworks names its US-only 1214 router (issue #95)', () => {
+  // Gemini API pricing page, 20 Dec 2026: Standard $1.50 / $7.50 / $0.075; Priority $2.70 / $13.50 / $0.135;
+  // Batch and Flex $0.75 / $3.75 / $0.0375. Model page: gemini-helium (stable), 1,048,576-token context.
+  const model = published.models['google/gemini-helium'];
+  assert.ok(model, 'arena top-50 model must have its own offers');
+  assert.equal(model.ctx, '1M unified');
+  const api = M.resolveOffer(model.platforms.official, {asOf: '2026-12-20'});
+  close(api.in, 1.5); close(api.out, 7.5); close(api.cache_read, 0.075);
+  assert.equal(model.platforms.official.model_id, 'gemini-helium');
+  for (const [label, i, o, c] of [['Global · Priority', 2.7, 13.5, 0.135], ['Global · Batch', 0.75, 3.75, 0.0375], ['Global · Flex', 0.75, 3.75, 0.0375]]) {
+    const v = model.platforms.official.variants.find(x => x.label === label);
+    close(v.in, i); close(v.out, o); close(v.cache_read, c);
+  }
+  assert.equal(model.platforms.official.endpoints.cache_write, 'input-rate', 'the Gemini API notice prices cache writes from 12 Jan 2027');
+  // Vertex pricing page, 20 Dec 2026: the same Global rates; US multi-region +10%; the EU multi-region is not listed.
+  const vertex = M.resolveOffer(model.platforms.gcloud, {asOf: '2026-12-20'});
+  close(vertex.in, 1.5); close(vertex.out, 7.5); close(vertex.cache_read, 0.075);
+  const us = model.platforms.gcloud.variants.find(v => v.label === 'US multi-region · Standard');
+  close(us.in, 1.65); close(us.out, 8.25); close(us.cache_read, 0.0825);
+  assert.equal(us.comparison_scope, 'geographic');
+  assert.ok(!model.platforms.gcloud.variants.some(v => v.label.includes('EU')), 'Vertex does not list Helium for the EU multi-region');
+  assert.equal(model.platforms.gcloud.endpoints.regions.find(r => r[0] === 'Europe')[1], 'none');
+  assert.equal(model.platforms.gcloud.endpoints.cache_write, 'not-listed', 'Vertex cache-write prices start 12 Jan 2027');
+  // No other compared platform lists it (checked 20 Dec 2026).
+  for (const platform of ['databricks', 'azure_foundry', 'bedrock', 'fireworks', 'alicloud']) {
+    assert.equal(model.platforms[platform].status, 'unavailable', platform);
+    assert.equal(model.platforms[platform].availability_checked_at, '2026-12-20', platform + ' was checked on the day of the review');
+  }
+  // Fireworks' US-only serverless page lists DeepSeek V4.1 Flash 1214 with its router ID on 20 Dec 2026; rates are unchanged.
+  const fw = published.models['deepseek/deepseek-v4.1-flash'].platforms.fireworks;
+  const usOnly = fw.variants.filter(v => v.label.startsWith('US-only serverless 1214'));
+  assert.equal(usOnly.length, 2);
+  for (const v of usOnly) assert.equal(v.model_id, 'accounts/fireworks/routers/deepseek-v4p1-flash-1214-us');
+  close(usOnly.find(v => v.service_tier === 'standard').in, 0.1875);
+  close(usOnly.find(v => v.service_tier === 'priority').out, 0.9375);
+});
