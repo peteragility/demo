@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/site-analytics.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>臺北 → 嘉義 → 高雄 家庭行程 2026 — 12/22–12/26</title>
+<link rel="canonical" href="https://peteragility.github.io/demo/taiwan-trip-2026/">
+<meta name="description" content="陳家四人臺灣行程：12/22 臺北（松菸、淡水）、12/23 阿里山一日遊、12/24 嘉義市聖誕、12/25 落高雄。逐小時時間表、交通、出口、天氣提醒同清單。">
+<meta property="og:title" content="臺北 → 嘉義 → 高雄 家庭行程 2026">
+<meta property="og:description" content="12/22–12/26 四人行程：松菸、淡水日落、阿里山、檜意森活村、故宮南院、高雄。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://peteragility.github.io/demo/taiwan-trip-2026/">
+<meta property="og:image" content="https://peteragility.github.io/demo/assets/demo-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<style>
+:root{--ink:#1b2a33;--body:#3d4f57;--muted:#6b7c85;--line:#e3e0da;--bg:#fff;--alt:#f7f6f3;--accent:#c8102e;--accent2:#1a7f5c;--warn:#a34f00;--link:#a52a1c;--radius:12px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,"PingFang HK","Noto Sans CJK TC","Segoe UI",Helvetica,Arial,sans-serif;color:var(--body);background:var(--bg);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
+h1,h2,h3{color:var(--ink);line-height:1.25}
+a{color:var(--link);text-underline-offset:3px}
+strong,b{color:var(--ink)}
+header{background:var(--ink);color:#fff;padding:26px 18px 22px;border-bottom:4px solid var(--accent)}
+header h1{color:#fff;font-size:clamp(24px,4vw,36px);font-weight:800;margin-bottom:6px}
+header p{color:#d5e0e5;max-width:720px}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#ff8a7a;font-weight:700;margin-bottom:8px}
+header a{color:#fff}
+.wrap{max-width:860px;margin:0 auto;padding:18px 16px 60px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
+.tabs button{border:1px solid var(--line);background:#fff;color:var(--body);padding:8px 14px;border-radius:999px;font-size:14px;cursor:pointer}
+.tabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.js .day[hidden]{display:none}
+.day{margin-top:18px}
+.day h2{font-size:22px;margin-bottom:4px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.day h2 .wx{font-size:13px;font-weight:600;color:var(--muted)}
+.day .hotel{font-size:14px;color:var(--muted);margin-bottom:12px}
+.tl{list-style:none;border-left:3px solid var(--line);margin-left:8px;padding-left:0}
+.tl li{position:relative;padding:10px 12px 10px 20px;border-bottom:1px solid var(--line)}
+.tl li:last-child{border-bottom:0}
+.tl li::before{content:"";position:absolute;left:-8px;top:18px;width:12px;height:12px;border-radius:50%;background:#fff;border:3px solid var(--accent2)}
+.tl li.move::before{border-color:var(--accent)}
+.tl li.meal::before{border-color:#e0a83a}
+.tl time{display:inline-block;min-width:52px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;margin-right:8px}
+.tl .tag{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:1px 7px;border-radius:4px;margin-right:6px;vertical-align:middle}
+.tag.move{background:#fdecea;color:var(--accent)}
+.tag.meal{background:#fff4dc;color:#8a5a00}
+.tag.see{background:#e8f5ee;color:var(--accent2)}
+.tag.note{background:#eef1f3;color:var(--muted)}
+.tl small{display:block;color:var(--muted);margin-top:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px;margin-top:18px}
+.card{background:var(--alt);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.card h3{font-size:16px;margin-bottom:6px}
+.card ul{padding-left:18px}
+.card li{margin:4px 0}
+.warn{background:#fff8ee;border:1px solid #f0c98a;border-radius:var(--radius);padding:12px 14px;margin-top:18px;color:#5a3b00}
+.warn b{color:#5a3b00}
+.checklist{list-style:none;padding-left:0}
+.checklist li{padding-left:28px;position:relative;margin:6px 0}
+.checklist li::before{content:"☐";position:absolute;left:0;color:var(--accent2);font-weight:700}
+footer{margin-top:36px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+@media (max-width:480px){.tl time{display:block;min-width:0}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap" style="padding-bottom:0">
+    <div class="kicker">陳家四人 · 22–26 Dec 2026</div>
+    <h1>臺北 → 嘉義 → 高雄 行程</h1>
+    <p>已去：101、西門町、板橋耶誕城、夜市。之後：淡水日落、阿里山巨木、嘉義聖誕、高雄。<a href="https://peteragility.github.io/demo/">Demo home</a></p>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="weather grid" style="margin-top:14px">
+  <div class="card"><h3>12/22（二）☀️</h3>北臺灣回暖放晴，23–25°C。成個禮拜最好天。</div>
+  <div class="card"><h3>12/23（三）🌧️</h3>東北季風返嚟，北部 20–23°C，山區下半日開始雨。</div>
+  <div class="card"><h3>12/24（四）🌧️🎄</h3>濕涼 16–21°C；3,500 米以上高山有機會落雪／結冰。</div>
+  <div class="card"><h3>12/25–26（五、六）</h3>嘉義→高雄；南部比北部暖 3–5°C，仍多雲。</div>
+</div>
+<p style="font-size:13px;color:var(--muted);margin-top:6px">天氣：中央氣象署 12/20 一週預報，出發前再查 <a href="https://www.cwa.gov.tw">cwa.gov.tw</a>。</p>
+
+<nav class="tabs" aria-label="日子">
+  <button type="button" data-day="d1" aria-pressed="true">12/22 臺北·淡水</button>
+  <button type="button" data-day="d2" aria-pressed="false">12/23 阿里山</button>
+  <button type="button" data-day="d3" aria-pressed="false">12/24 嘉義聖誕</button>
+  <button type="button" data-day="d4" aria-pressed="false">12/25 落高雄</button>
+  <button type="button" data-day="ck" aria-pressed="false">清單</button>
+</nav>
+
+<section class="day" id="d1">
+<h2>12/22（二）臺北 — 晴天日 <span class="wx">☀️ 23–25°C</span></h2>
+<p class="hotel">晚上：臺北酒店。重點：晴天放戶外，晏晝淡水睇日落。</p>
+<ol class="tl">
+<li class="move"><time>08:00</time><span class="tag move">交通</span>酒店出發 → 捷運忠孝敦化站（藍線）</li>
+<li class="meal"><time>08:15</time><span class="tag meal">食</span><strong>阜杭豆漿</strong>（8 點前到冇咁多人排）<small>燒餅油條、蛋餅、鹹豆漿</small></li>
+<li><time>09:00</time><span class="tag see">景點</span><strong>松山文創園區＋誠品松菸</strong>（國父紀念館站 5 號出口行 5 分鐘）<small>舊菸廠古蹟、大草坪、設計店；細佬有位跑</small></li>
+<li><time>11:00</time><span class="tag see">景點</span>行過<strong>大巨蛋</strong>外圍 → 松菸食晏 or 返酒店執嘢、check-out</li>
+<li class="move"><time>12:30</time><span class="tag move">交通</span>東門站紅線往淡水 → 13:00 淡水站（NT$25–30）</li>
+<li class="meal"><time>13:00</time><span class="tag meal">食</span><strong>淡水老街</strong>：阿給、魚酥、鐵蛋、麻糬</li>
+<li><time>14:30</time><span class="tag see">景點</span>河畔步道 → <strong>淡水禮拜堂＋滬尾偕醫館</strong></li>
+<li class="move"><time>16:00</time><span class="tag move">交通</span>紅 26 公車（NT$15）或渡輪 → <strong>漁人碼頭</strong></li>
+<li><time>17:10</time><span class="tag see">日落</span>情人橋＋木棧道睇日落 🌅</li>
+<li class="meal"><time>18:00</time><span class="tag meal">食</span>碼頭食晚飯</li>
+<li class="move"><time>19:00</time><span class="tag move">交通</span>紅 26 返淡水站 → 紅線返市區，19:30 到酒店；早瞓</li>
+</ol>
+</section>
+
+<section class="day" id="d2">
+<h2>12/23（三）嘉義 — 阿里山一日遊 <span class="wx">🌧️ 山區下半日雨</span></h2>
+<p class="hotel">晚上：<strong>嘉義福容 voco 酒店</strong>（西區世賢路一段 789 號，32 層；check-in 15:00）。重點：早上山、14:50 落山避雨。</p>
+<ol class="tl">
+<li class="move"><time>06:30</time><span class="tag move">交通</span>酒店出發 → 臺北車站 B1 高鐵</li>
+<li class="move"><time>07:30</time><span class="tag move">交通</span><strong>高鐵往左營</strong> → 08:45 到嘉義站（NT$1,080／人；車上食早餐）</li>
+<li><time>08:50</time><span class="tag note">注意</span>高鐵站寄存行李，或帶上巴士放車底</li>
+<li class="move"><time>09:10</time><span class="tag move">交通</span><strong>臺灣好行 7329</strong> 直達阿里山（約 2 小時，NT$251）<small>2 號公車月台；坐右邊景觀最靚；最後 30 公里之字彎——食暈車藥</small></li>
+<li class="meal"><time>11:10</time><span class="tag meal">食</span>到阿里山轉運站，簡單食晏</li>
+<li><time>12:00</time><span class="tag see">景點</span><strong>巨木群棧道</strong>（2–3 小時）＋ 阿里山小火車神木站來回 🌲</li>
+<li class="move"><time>14:50</time><span class="tag move">交通</span>落山巴士（7322 系）→ 嘉義火車站約 17:10<small>唔好等 16:10，山區開始落雨</small></li>
+<li class="move"><time>17:20</time><span class="tag move">交通</span>計程車 10 分鐘 → voco check-in</li>
+<li class="meal"><time>18:30</time><span class="tag meal">食</span><strong>文化路夜市</strong>：火雞肉飯、御香屋葡萄柚綠茶</li>
+</ol>
+<div class="warn"><b>後備</b>：7329 滿咗 → BRT 7211 去嘉義火車站轉 <strong>7322</strong>（06:00 起約每小時一班）。預約：<a href="https://cyhg.fontour.com/">cyhg.fontour.com</a>（額滿唔代表冇位，現場有隊）。</div>
+</section>
+
+<section class="day" id="d3">
+<h2>12/24（四）嘉義市 — 濕涼聖誕 <span class="wx">🌧️ 16–21°C</span></h2>
+<p class="hotel">晚上：voco 第二晚。重點：室內為主，唔好再上山。</p>
+<ol class="tl">
+<li class="meal"><time>09:00</time><span class="tag meal">食</span>酒店早餐慢慢食</li>
+<li class="move"><time>10:00</time><span class="tag move">交通</span>BRT／計程車 → 檜意森活村</li>
+<li><time>10:15</time><span class="tag see">景點</span><strong>檜意森活村</strong>（日式檜木宿舍、文創小店）⛩️</li>
+<li class="meal"><time>11:30</time><span class="tag meal">食</span><strong>文化路食晏</strong>：噴水火雞肉飯 or 劉裡長</li>
+<li class="move"><time>13:00</time><span class="tag move">交通</span>計程車 20 分鐘 → 故宮南院</li>
+<li><time>13:30</time><span class="tag see">景點</span><strong>故宮南院</strong>（室內；NT$150；約 2 小時）🏛️</li>
+<li class="move"><time>16:00</time><span class="tag move">交通</span>返 voco</li>
+<li><time>16:30</time><span class="tag note">悠閒</span>細佬去泳池；大人 Lobby Café 甜點</li>
+<li class="meal"><time>18:30</time><span class="tag meal">聖誕大餐</span>voco <strong>福粵樓</strong>港式飲茶，或 Join's Bistro 高樓層睇嘉義夜景</li>
+<li><time>20:00</time><span class="tag note">注意</span>執行李，聽日高雄</li>
+</ol>
+</section>
+
+<section class="day" id="d4">
+<h2>12/25（五）嘉義 → 高雄 <span class="wx">多雲，南部較暖</span></h2>
+<p class="hotel">voco 11:00 check-out。高雄住宿待定。</p>
+<ol class="tl">
+<li class="meal"><time>09:00</time><span class="tag meal">食</span>酒店早餐 → 執行李 check-out</li>
+<li class="move"><time>11:00</time><span class="tag move">交通</span>voco → 高鐵嘉義站（計程車／BRT 30 分鐘）</li>
+<li class="move"><time>12:00</time><span class="tag move">交通</span><strong>高鐵 → 左營</strong>（30 分鐘，NT$410）<small>或臺鐵自強號 1 小時 20 分（NT$225，市中心出發）</small></li>
+<li class="meal"><time>13:00</time><span class="tag meal">食</span>左營／巨蛋站一帶食晏</li>
+<li><time>14:00</time><span class="tag note">待定</span>高雄酒店 check-in；下午可去<strong>駁二藝術特區</strong>（鹽埕埔站）</li>
+</ol>
+</section>
+
+<section class="day" id="ck">
+<h2>出行清單 ✅</h2>
+<div class="grid">
+<div class="card"><h3>今晚要做</h3><ul class="checklist">
+<li>買 12/23 07:30 高鐵飛（臺灣高鐵 App）</li>
+<li>7329 網上預約（cyhg.fontour.com）</li>
+<li>確認 voco 高樓層房（望阿里山）</li></ul></div>
+<div class="card"><h3>阿里山用</h3><ul class="checklist">
+<li>暈車藥（最後 30 公里之字彎）</li>
+<li>羽絨＋防風褸（山上 5–10°C，落雨更低）</li>
+<li>摺遮、防水鞋</li>
+<li>悠遊卡四張（巴士可刷）</li></ul></div>
+<div class="card"><h3>日常</h3><ul class="checklist">
+<li>摺遮（12/23–24 雨）</li>
+<li>泳衣（voco 泳池）</li>
+<li>行動電源</li>
+<li>12/25 高雄酒店未訂</li></ul></div>
+</div>
+</section>
+
+<footer>個人家庭行程，非官方旅遊資訊。交通時間以臺灣高鐵、臺灣好行、臺北捷運官方為準；天氣以中央氣象署為準。製作：Yuki · 2026-12-21</footer>
+</main>
+<script>
+(()=>{document.documentElement.classList.add('js');const btns=[...document.querySelectorAll('.tabs button')];const days=['d1','d2','d3','d4','ck'];
+['d2','d3','d4','ck'].forEach(d=>{document.getElementById(d).hidden=true;});
+btns.forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.day;days.forEach(d=>{document.getElementById(d).hidden=d!==id;});btns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));window.scrollTo({top:0,behavior:'smooth'});}));
+})();
+</script>
+</body>
+</html>
