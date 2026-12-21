@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>臺北 → 嘉義 → 高雄 家庭行程 2026 — 12/22–12/28</title>
 <link rel="canonical" href="https://peteragility.github.io/demo/taiwan-trip-2026/">
-<meta name="description" content="陳家四人臺灣行程：12/22 臺北（松菸、淡水）、12/23 阿里山一日遊、12/24 阿里山、12/25–28 高雄。逐小時時間表、交通、出口、天氣提醒同清單。">
+<meta name="description" content="陳家四人臺灣行程：12/22 臺北（松菸、淡水）、12/23 嘉義進城、12/24 阿里山、12/25–28 高雄。逐小時時間表、交通、出口、天氣提醒同清單。">
 <meta property="og:title" content="臺北 → 嘉義 → 高雄 家庭行程 2026">
 <meta property="og:description" content="12/22–12/28 四人行程：松菸、淡水日落、阿里山、檜意森活村、故宮南院、高雄。">
 <meta property="og:type" content="website">
@@ -28,11 +28,11 @@ header p{color:#d5e0e5;max-width:720px}
 .kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#ff8a7a;font-weight:700;margin-bottom:8px}
 header a{color:#fff}
 .wrap{max-width:860px;margin:0 auto;padding:18px 16px 60px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 6px}
-.tabs button{border:1px solid var(--line);background:#fff;color:var(--body);padding:8px 14px;border-radius:999px;font-size:14px;cursor:pointer}
-.tabs button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
-.js .day[hidden]{display:none}
-.day{margin-top:18px}
+.tabs{position:sticky;top:0;z-index:10;display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin:6px 0 4px;background:rgba(255,255,255,.92);backdrop-filter:blur(6px);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--body);padding:8px 14px;border-radius:999px;font-size:14px;text-decoration:none;white-space:nowrap}
+.tabs a.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.day{margin-top:34px;scroll-margin-top:64px;border-top:1px solid var(--line);padding-top:10px}
 .day h2{font-size:22px;margin-bottom:4px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
 .day h2 .wx{font-size:13px;font-weight:600;color:var(--muted)}
 .day .hotel{font-size:14px;color:var(--muted);margin-bottom:12px}
@@ -73,26 +73,15 @@ footer{margin-top:36px;font-size:13px;color:var(--muted);border-top:1px solid va
 </header>
 <main class="wrap">
 
-<div class="weather grid" style="margin-top:14px">
-  <div class="card"><h3>12/22（二）☀️</h3>北臺灣回暖放晴，23–25°C。成個禮拜最好天。</div>
-  <div class="card"><h3>12/23（三）🌧️</h3>東北季風返嚟，北部 20–23°C，山區下半日開始雨。</div>
-  <div class="card"><h3>12/24（四）🌧️🎄</h3>濕涼 16–21°C；3,500 米以上高山有機會落雪／結冰。</div>
-  <div class="card"><h3>12/25（五）高雄</h3>嘉義→高雄。南部多雲 18–24°C，比北部暖。</div>
-  <div class="card"><h3>12/26–27（六、日）</h3>東北季風，高雄多雲到晴 17–23°C，沿海強陣風。</div>
-  <div class="card"><h3>12/28（一）返港</h3>高雄多雲到晴；UO133 14:55 起飛 → 16:35 到香港 🛬</div>
-  </div>
-</div>
-<p style="font-size:13px;color:var(--muted);margin-top:6px">天氣：中央氣象署 12/20 一週預報，出發前再查 <a href="https://www.cwa.gov.tw">cwa.gov.tw</a>。</p>
-
-<nav class="tabs" aria-label="日子">
-  <button type="button" data-day="d1" aria-pressed="true">12/22 臺北·淡水</button>
-  <button type="button" data-day="d2" aria-pressed="false">12/23 嘉義進城</button>
-  <button type="button" data-day="d3" aria-pressed="false">12/24 阿里山</button>
-  <button type="button" data-day="d4" aria-pressed="false">12/25 高雄</button>
-  <button type="button" data-day="d5" aria-pressed="false">12/26 旗津</button>
-  <button type="button" data-day="d6" aria-pressed="false">12/27 義大</button>
-  <button type="button" data-day="d7" aria-pressed="false">12/28 返港</button>
-  <button type="button" data-day="ck" aria-pressed="false">清單</button>
+<nav class="tabs" aria-label="日子快捷">
+  <a href="#d1">12/22 臺北·淡水</a>
+  <a href="#d2">12/23 嘉義</a>
+  <a href="#d3">12/24 阿里山</a>
+  <a href="#d4">12/25 高雄</a>
+  <a href="#d5">12/26 旗津</a>
+  <a href="#d6">12/27 義大</a>
+  <a href="#d7">12/28 返港</a>
+  <a href="#ck">清單</a>
 </nav>
 
 <section class="day" id="d1">
@@ -229,12 +218,13 @@ footer{margin-top:36px;font-size:13px;color:var(--muted);border-top:1px solid va
 </div>
 </section>
 
-<footer>個人家庭行程，非官方旅遊資訊。交通時間以臺灣高鐵、臺灣好行、臺北捷運官方為準；天氣以中央氣象署為準。製作：Yuki · 2026-12-21（12/25–28 高雄更新）</footer>
+<footer>個人家庭行程，非官方旅遊資訊。天氣為中央氣象署 12/20 一週預報，出發前再查。交通時間以臺灣高鐵、臺灣好行、臺北捷運官方為準；天氣以中央氣象署為準。製作：Yuki · 2026-12-21（12/25–28 高雄更新）</footer>
 </main>
 <script>
-(()=>{document.documentElement.classList.add('js');const btns=[...document.querySelectorAll('.tabs button')];const days=['d1','d2','d3','d4','d5','d6','d7','ck'];
-['d2','d3','d4','d5','d6','d7','ck'].forEach(d=>{document.getElementById(d).hidden=true;});
-btns.forEach(b=>b.addEventListener('click',()=>{const id=b.dataset.day;days.forEach(d=>{document.getElementById(d).hidden=d!==id;});btns.forEach(x=>x.setAttribute('aria-pressed',String(x===b)));window.scrollTo({top:0,behavior:'smooth'});}));
+(()=>{const links=[...document.querySelectorAll('.tabs a')];const days=links.map(a=>document.getElementById(a.getAttribute('href').slice(1))).filter(Boolean);
+const setActive=()=>{let cur=days[0];const y=window.scrollY+120;days.forEach(d=>{if(d.offsetTop<=y)cur=d;});links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+(cur?cur.id:'')));};
+window.addEventListener('scroll',setActive,{passive:true});window.addEventListener('resize',setActive);setActive();
+links.forEach(a=>a.addEventListener('click',()=>{links.forEach(x=>x.classList.remove('active'));a.classList.add('active');}));
 })();
 </script>
 </body>
