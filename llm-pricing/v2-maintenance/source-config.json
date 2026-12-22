@@ -785,6 +785,30 @@
     ]
   },
   {
+    "id": "aws-card-claude-opus-5-6",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-opus-5-6.html",
+    "kind": "text",
+    "cache_file": "aws_card_claude_opus_5_6.html",
+    "meta": [
+      "aws_card_claude_opus_5_6"
+    ],
+    "models": [
+      "anthropic/claude-opus-5.6"
+    ]
+  },
+  {
+    "id": "aws-card-claude-sonnet-5-6",
+    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-sonnet-5-6.html",
+    "kind": "text",
+    "cache_file": "aws_card_claude_sonnet_5_6.html",
+    "meta": [
+      "aws_card_claude_sonnet_5_6"
+    ],
+    "models": [
+      "anthropic/claude-sonnet-5.6"
+    ]
+  },
+  {
     "id": "aws-card-claude-opus-5-5",
     "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-opus-5-5.html",
     "kind": "text",
@@ -1137,6 +1161,30 @@
     ]
   },
   {
+    "id": "gcp-claude-opus-5-6",
+    "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/opus-5-6",
+    "kind": "text",
+    "cache_file": "gcp_claude_opus_5_6.html",
+    "meta": [
+      "gcp_claude_opus_5_6"
+    ],
+    "models": [
+      "anthropic/claude-opus-5.6"
+    ]
+  },
+  {
+    "id": "gcp-claude-sonnet-5-6",
+    "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/sonnet-5-6",
+    "kind": "text",
+    "cache_file": "gcp_claude_sonnet_5_6.html",
+    "meta": [
+      "gcp_claude_sonnet_5_6"
+    ],
+    "models": [
+      "anthropic/claude-sonnet-5.6"
+    ]
+  },
+  {
     "id": "gcp-claude-opus-5-5",
     "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/opus-5-5",
     "kind": "text",
@@ -1437,6 +1485,8 @@
       "meta/llama-4-maverick",
       "meta/llama-3.3-70b",
       "anthropic/claude-fable-5.1",
+      "anthropic/claude-opus-5.6",
+      "anthropic/claude-sonnet-5.6",
       "anthropic/claude-opus-5.5",
       "anthropic/claude-opus-5",
       "anthropic/claude-sonnet-5",

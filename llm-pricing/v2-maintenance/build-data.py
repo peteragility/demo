@@ -19,12 +19,14 @@ REVIEWED = "2026-10-09"
 RATE_FIELDS = ("in", "out", "cache_read", "cache_write", "cache_write_1h", "cache_storage", "cache_write_12h")
 PLATFORMS = ("databricks", "official", "bedrock", "azure_foundry", "fireworks", "gcloud", "alicloud")
 # Share of the same tier's input price that Anthropic charges for a cache hit:
-# 2.5% on Fable 5.1 / 5.2, 5% on Opus 5.5 and Sonnet 5.5, 10% on every other Claude model.
+# 2.5% on Fable 5.1 / 5.2, 5% on Opus 5.5 / 5.6 and Sonnet 5.5 / 5.6, 10% on every other Claude model.
 CACHE_HIT = {
     "anthropic/claude-fable-5.2": 0.025,
     "anthropic/claude-fable-5.1": 0.025,
     "anthropic/claude-opus-5.5": 0.05,
     "anthropic/claude-sonnet-5.5": 0.05,
+    "anthropic/claude-opus-5.6": 0.05,
+    "anthropic/claude-sonnet-5.6": 0.05,
 }
 FIELD_NAMES = {
     "in": "input",

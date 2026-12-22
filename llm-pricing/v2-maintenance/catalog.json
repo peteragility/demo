@@ -1325,6 +1325,26 @@
   "aws_gpt63": {
    "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-3-astra.html",
    "label": "Bedrock GPT-6.3 Astra model card and pricing"
+  },
+  "aws_card_claude_opus_5_6": {
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-opus-5-6.html",
+   "label": "Amazon Bedrock model card - Claude Opus 5.6",
+   "short": "model page"
+  },
+  "gcp_claude_opus_5_6": {
+   "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/opus-5-6",
+   "label": "Claude Opus 5.6 on Google Cloud model page",
+   "short": "model page"
+  },
+  "aws_card_claude_sonnet_5_6": {
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-anthropic-claude-sonnet-5-6.html",
+   "label": "Amazon Bedrock model card - Claude Sonnet 5.6",
+   "short": "model page"
+  },
+  "gcp_claude_sonnet_5_6": {
+   "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/sonnet-5-6",
+   "label": "Claude Sonnet 5.6 on Google Cloud model page",
+   "short": "model page"
   }
  },
  "platform_meta": {
@@ -1470,6 +1490,7 @@
    }
   ],
   "anthropic": [
+   "2026-12-22: Claude Opus 5.6 and Claude Sonnet 5.6 were released on 21 Dec 2026 and are not on the page until Arena ranks them. The Claude API, Bedrock and Vertex list the same rates as Opus 5.5 and Sonnet 5.5 ($4 / $20 / $0.20 and $2 / $10 / $0.10 cached input); Azure Foundry bills both at Anthropic list rates; Databricks, Fireworks and Alibaba did not list them on 22 Dec 2026.",
    "List-price parity on input and output: Databricks, Bedrock global, Vertex global and Microsoft Foundry all charge Anthropic's rates, including Sonnet 5.5 ($2 / $10). One difference: since 8 Oct 2026 Sonnet 5.5 cached input is $0.10 everywhere else but still $0.20 on Databricks.",
    "Of the compared platforms, only Databricks offers the 2026 Claude models in Hong Kong (Azure East Asia, cross-geo routing). Bedrock, Vertex and Azure have no Hong Kong endpoint, and Anthropic's API does not serve Hong Kong.",
    "Data residency costs +10% everywhere: Bedrock US / EU CRIS and in-region, Vertex US / EU multi-region, Azure US Data Zone, Databricks regional processing (⌖) and Anthropic's US-only inference.",
@@ -1619,6 +1640,7 @@
   ]
  },
  "changes": [
+  "2026-12-22: Claude Opus 5.6 and Claude Sonnet 5.6 (released 21 Dec 2026; not yet ranked by Arena) are added from their own sources. Anthropic's pricing page lists Opus 5.6 at $4 / $20 with $0.20 cache reads, $5 5-minute and $8 1-hour cache writes, Batch $2 / $10 and Fast mode $8 / $40, and Sonnet 5.6 at $2 / $10 with $0.10, $2.50, $4 and Batch $1 / $5; US-only inference adds 1.1x. AWS's AmazonBedrockFoundationModels price list (publication 20261221193148) lists the same Global CRIS rates with cross-region at $4.40 / $22 and $2.20 / $11, Batch $2 / $10 and $2.20 / $11 for Opus 5.6 and $1 / $5 and $1.10 / $5.50 for Sonnet 5.6. Vertex's partner pricing page lists the same Global, US multi-region and EU multi-region rates; its model pages give GA with a 21 Dec 2026 release date. Azure Foundry's partner page lists claude-opus-5-6 (version 1) and claude-sonnet-5-6 (versions 1 and 2, Data Zone Standard) at Anthropic list rates. Databricks' supported-models catalog, Fireworks and Alibaba Model Studio do not list them. Databricks' supported-models page also announces that Meta Llama 3.3 70B Instruct retires in its Europe and Asia Pacific regions on 31 January 2027 (batch inference in Asia Pacific too); recorded as a dated note.",
   "2026-12-20: Gemini Helium (arena #9) joins the page at its own published rates. The Gemini API lists gemini-helium (stable, latest update December 2026) at $1.50 / $7.50 with $0.075 cached input, Priority $2.70 / $13.50 ($0.135) and Batch and Flex at $0.75 / $3.75 ($0.0375); Vertex (GA, released 18 Dec 2026) lists the same Global rates with Priority and Batch tiers, and the US multi-region at +10% ($1.65 / $8.25). Databricks, Azure, Bedrock, Fireworks and Alibaba do not list it. Fireworks' US-only serverless page now lists DeepSeek V4.1 Flash 1214 with the router ID accounts/fireworks/routers/deepseek-v4p1-flash-1214-us, so its US-only 1214 rows carry that ID at unchanged rates.",
   "2026-12-19: Databricks' pay-per-token DBU tables now price two offers the page listed without a price. DeepSeek V4.1 Flash (1214): $0.25 / $1.00 / $0.005 Standard (3.571 / 14.286 / 0.071 DBU; no Priority row, no regional marker), with a new 1214 Fast endpoint (databricks-deepseek-v4-1-flash-1214-fast, in the supported-models catalog and in no region table yet) at $0.50 / $2.00 / $0.01; the AWS region table now lists the 1214 endpoint in the same regions as 1017 Fast. GPT-6.3 Astra: $8 / $40 / $0.40 / $10 Standard and $16 / $80 Priority, long context $16 / $60 and $32 / $120, regional processing ⌖ +10%, the rates of the 'GPT-6.2 Astra, 6.3 Astra' row. Azure's Retail Prices API added GPT-6.1 Terra Flex meters at eight times its Standard rate ($8 / $40 / $0.40 / $10 Global, Data Zone meters +10%; listed as Flex tiers with a note, since every other GPT-6 Flex tier is half Standard), Fireworks-hosted GLM 5.4 meters ($1.40 / $4.40 with $0.18 cached input, beside the Baseten-hosted $0.14) and a second Kimi K3.1 Pro 'USA DZ' meter set at the Global rates ($2.50 / $0.25 / $12.50 beside 'US DZ' at $3.00 / $0.30 / $15.00; recorded as a note, the Data Zone tier is unchanged). Two Azure meters the 19 Dec check reported as removed (GPT-5.6 Sol 'LongCo Cd Wr PP Gl', GPT-6.2 Sol 'ShCo Inp Flex Gl') are listed again at unchanged prices. Anthropic's pricing page rewords its prompt-caching and fast-mode notes, MiniMax regroups its Audio tables, Azure's partner page describes the Muse models and Google titles Gemini 4 Argon 'Gemini Argon' (model ID unchanged); no price, rate or region changed on those pages.",
   "2026-12-18: DeepSeek V4.1 Flash now follows the 1214 checkpoint that Arena ranks at #17 (the 1017 entry is #29). Fireworks compares its 1214 rows ($0.15 / $0.60 Standard, half the original and 1017 rates) and Alibaba the deepseek-v4.1-flash-1214 model ID at the same input and output rates as before; the original and 1017 rows stay listed as unconfirmed checkpoints. Databricks lists the 1214 endpoint (databricks-deepseek-v4-1-flash-1214, pay-per-token in us-west-2) but publishes no DBU rate for it, so its card shows availability without a price and the model leaves the summary figures until a rate is published; the 1017 endpoint's rates are kept in its notes. Azure and Google list no 1214 offer, so their prices are shown without a comparison. Alibaba's context-cache guide bills cached tokens for the three DeepSeek V4.1 Flash model IDs at a fixed $0.006 peak / $0.003 off-peak per million tokens in all regions; the card had shown 10% of input.",
@@ -9086,7 +9108,13 @@
      "model_id_checked_at": "2026-10-09",
      "dbu_rate_basis": 0.07,
      "url": "https://www.databricks.com/product/pricing/foundation-model-serving",
-     "endpoint": "Default"
+     "endpoint": "Default",
+     "curated_notes": [
+      [
+       "Retirement",
+       "Databricks' supported-models page and its AWS and GCP region pages (read 22 Dec 2026) schedule Meta Llama 3.3 70B Instruct for retirement in its Europe and Asia Pacific regions on 31 January 2027, with batch inference for the model in Asia Pacific retired the same day; the model remains available in its other regions."
+      ]
+     ]
     },
     "official": {
      "note": "Meta sells no paid API.",
@@ -31262,6 +31290,1009 @@
    "out": 0.35,
    "cache_read": 0.002,
    "cache_write": null
+  },
+  "anthropic/claude-opus-5.6": {
+   "name": "Claude Opus 5.6",
+   "short": "Opus 5.6",
+   "maker": "Anthropic",
+   "group": "anthropic",
+   "oss": false,
+   "ctx": "1M",
+   "about": null,
+   "badges": [
+    "Added"
+   ],
+   "note": "Released 21 Dec 2026 (Vertex release date); Arena has not ranked it yet. Same list rates as Opus 5.5, checked 22 Dec 2026.",
+   "in": 4.0,
+   "out": 20.0,
+   "cache_read": 0.2,
+   "cache_write": 5.0,
+   "unit": "USD/1M",
+   "platforms": {
+    "databricks": {
+     "status": "unavailable",
+     "pricing_checked_at": null,
+     "availability_checked_at": "2026-12-22",
+     "model_id": null,
+     "comparison_scope": "global",
+     "service_tier": "standard",
+     "model_match": "unverified",
+     "src": "dbx_models",
+     "note": "Not in the Databricks supported-models catalog or its proprietary-model pricing table (read 22 Dec 2026).",
+     "url": "https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models"
+    },
+    "official": {
+     "in": 4.0,
+     "out": 20.0,
+     "cache_read": 0.2,
+     "cache_write": 5.0,
+     "cache_write_1h": 8.0,
+     "tier": "Claude API",
+     "variants": [
+      {
+       "in": 2.0,
+       "out": 10.0,
+       "cache_read": 0.1,
+       "cache_write": 2.5,
+       "cache_write_1h": 4.0,
+       "label": "Claude API · global · Batch",
+       "comparison_scope": "global",
+       "service_tier": "batch",
+       "pricing_checked_at": "2026-12-22",
+       "endpoint": "Claude API · global",
+       "id": "variant-0",
+       "model_match": "confirmed"
+      },
+      {
+       "in": 8.0,
+       "out": 40.0,
+       "cache_read": 0.4,
+       "cache_write": 10.0,
+       "cache_write_1h": 16.0,
+       "label": "Claude API · global · Fast",
+       "comparison_scope": "global",
+       "service_tier": "priority",
+       "pricing_checked_at": "2026-12-22",
+       "endpoint": "Claude API · global",
+       "tier_label": "Fast",
+       "id": "variant-1",
+       "model_match": "confirmed"
+      },
+      {
+       "in": 4.4,
+       "out": 22.0,
+       "cache_read": 0.22,
+       "cache_write": 5.5,
+       "cache_write_1h": 8.8,
+       "label": "US-only inference · Standard",
+       "comparison_scope": "geographic",
+       "service_tier": "standard",
+       "pricing_checked_at": "2026-12-22",
+       "endpoint": "US-only inference",
+       "id": "variant-2",
+       "model_match": "confirmed"
+      },
+      {
+       "in": 2.2,
+       "out": 11.0,
+       "cache_read": 0.11,
+       "cache_write": 2.75,
+       "cache_write_1h": 4.4,
+       "label": "US-only inference · Batch",
+       "comparison_scope": "geographic",
+       "service_tier": "batch",
+       "pricing_checked_at": "2026-12-22",
+       "endpoint": "US-only inference",
+       "id": "variant-3",
+       "model_match": "confirmed"
+      },
+      {
+       "in": 8.8,
+       "out": 44.0,
+       "cache_read": 0.44,
+       "cache_write": 11.0,
+       "cache_write_1h": 17.6,
+       "label": "US-only inference · Fast",
+       "comparison_scope": "geographic",
+       "service_tier": "priority",
+       "pricing_checked_at": "2026-12-22",
+       "endpoint": "US-only inference",
+       "tier_label": "Fast",
+       "id": "variant-4",
+       "model_match": "confirmed"
+      }
+     ],
+     "src": "anthropic",
+     "status": "priced",
+     "model_id": "claude-opus-5-6",
+     "model_match": "confirmed",
+     "comparison_scope": "global",
+     "service_tier": "standard",
+     "pricing_checked_at": "2026-12-22",
+     "availability_checked_at": "2026-12-22",
+     "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "endpoint": "Claude API · global",
+     "endpoints": {
+      "checked_at": "2026-12-22",
+      "src": [
+       "api_west_anthropic_countries",
+       "api_west_anthropic_fast",
+       "api_west_anthropic_pricing",
+       "api_west_anthropic_residency"
+      ],
+      "regions": [
+       [
+        "Americas",
+        "geo",
+        "US-only inference",
+        "United States, 1.1× price"
+       ],
+       [
+        "Americas",
+        "global",
+        "Global (default)",
+        "Any geography; locations not published"
+       ],
+       [
+        "Europe",
+        "none",
+        "None",
+        "No EU inference geography"
+       ],
+       [
+        "APAC",
+        "none",
+        "None",
+        "No APAC inference geography"
+       ]
+      ],
+      "hk": [
+       "none",
+       "Not available: Hong Kong is not on Anthropic's supported-regions list"
+      ],
+      "tw": [
+       "none",
+       "Available in Taiwan (supported region); no Taiwan processing region"
+      ],
+      "notes": [
+       [
+        "Caching",
+        "Cache reads cost 0.05x base input ($0.20/MTok); 5-minute cache writes 1.25x and 1-hour writes 2x base input."
+       ],
+       [
+        "Tiers",
+        "Fast mode costs $8/$40 per million input/output tokens across the full context window; the Batch API is 50% off. Fast mode is not available with the Batch API."
+       ],
+       [
+        "Context",
+        "1M-token context at standard rates; 128K max output."
+       ]
+      ],
+      "ids": [
+       "claude-opus-5-6 (Claude API model ID; alias is the same)"
+      ],
+      "cache_write": "priced"
+     }
+    },
+    "bedrock": {
+     "in": 4.0,
+     "out": 20.0,
+     "cache_read": 0.2,
+     "cache_write": 5.0,
+     "cache_write_1h": 8.0,
+     "tier": "Global cross-region",
+     "src": "aws_fm",
+     "status": "priced",
+     "model_id": "anthropic.claude-opus-5-6",
+     "model_match": "confirmed",
+     "comparison_scope": "global",
+     "service_tier": "standard",
+     "pricing_checked_at": "2026-12-22",
+     "availability_checked_at": "2026-12-22",
+     "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json",
+     "endpoint": "Global CRIS",
+     "regions_from_card": true,
+     "variants": [
+      {
+       "label": "Geo CRIS · Standard",
+       "in": 4.4,
+       "out": 22.0,
+       "cache_read": 0.22,
+       "cache_write": 5.5,
+       "cache_write_1h": 8.8,
+       "comparison_scope": "geographic",
+       "service_tier": "standard",
+       "pricing_checked_at": "2026-12-22",
+       "endpoint": "Geo CRIS",
+       "model_match": "confirmed"
+      },
+      {
+       "label": "Global CRIS · Batch",
+       "in": 2.0,
+       "out": 10.0,
+       "cache_read": 0.1,
+       "cache_write": 2.5,
+       "cache_write_1h": 4.0,
+       "comparison_scope": "global",
+       "service_tier": "batch",
+       "pricing_checked_at": "2026-12-22",
+       "endpoint": "Global CRIS",
+       "model_match": "confirmed"
+      },
+      {
+       "label": "Geo CRIS · Batch",
+       "in": 2.2,
+       "out": 11.0,
+       "cache_read": 0.11,
+       "cache_write": 2.75,
+       "cache_write_1h": 4.4,
+       "comparison_scope": "geographic",
+       "service_tier": "batch",
+       "pricing_checked_at": "2026-12-22",
+       "endpoint": "Geo CRIS",
+       "model_match": "confirmed"
+      }
+     ],
+     "endpoints": {
+      "checked_at": "2026-12-22",
+      "src": [
+       "aws_card_claude_opus_5_6",
+       "aws_endpoint_regions",
+       "aws_fm_use1"
+      ],
+      "regions": [],
+      "hk": [
+       "none",
+       "No Bedrock endpoint in Hong Kong (ap-east-1)"
+      ],
+      "tw": [
+       "routed",
+       "Taipei (ap-east-2) through global cross-region inference only"
+      ],
+      "notes": [
+       [
+        "Residency",
+        "Geo profile: US only (source regions in the US and Canada); Europe and the other APAC regions are global-only."
+       ],
+       [
+        "In-region",
+        "No in-region inference: the model card lists N/A for the in-region endpoint URL in every region."
+       ],
+       [
+        "Batch",
+        "Batch inference is supported at $2 / $10 Global and $2.2 / $11 cross-region per million input / output tokens (price list read 22 Dec 2026)."
+       ]
+      ],
+      "ids": [
+       "anthropic.claude-opus-5-6 (model ID; bedrock-runtime)",
+       "us.anthropic.claude-opus-5-6 (US geo inference profile)",
+       "global.anthropic.claude-opus-5-6 (global inference profile)"
+      ],
+      "cache_write": "priced"
+     }
+    },
+    "azure_foundry": {
+     "in": 4.0,
+     "out": 20.0,
+     "cache_read": 0.2,
+     "cache_write": 5.0,
+     "cache_write_1h": 8.0,
+     "tier": "Global Standard · billed via Azure Marketplace",
+     "note": "Anthropic: Foundry is billed at standard API rates.",
+     "src": "azure_claude",
+     "status": "priced",
+     "model_id": "claude-opus-5-6",
+     "model_match": "confirmed",
+     "comparison_scope": "global",
+     "service_tier": "standard",
+     "pricing_checked_at": "2026-12-22",
+     "availability_checked_at": "2026-12-22",
+     "url": "https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/models-from-partners",
+     "endpoint": "Global Standard",
+     "variants": [],
+     "endpoints": {
+      "checked_at": "2026-12-22",
+      "src": [
+       "az_anthropic_countries",
+       "az_anthropic_pricing",
+       "az_learn_partners"
+      ],
+      "regions": [
+       [
+        "Americas",
+        "global",
+        "Global Standard",
+        "Central US, East US, East US 2, North Central US, South Central US, West Central US, West US, West US 3"
+       ],
+       [
+        "Europe",
+        "global",
+        "Global Standard",
+        "Sweden Central"
+       ]
+      ],
+      "hk": [
+       "none",
+       "No Hong Kong (East Asia) region; Anthropic's API country list also excludes Hong Kong"
+      ],
+      "tw": [
+       "none",
+       "No Azure region in Taiwan"
+      ],
+      "notes": [
+       [
+        "Billing",
+        "Billed via Azure Marketplace in Claude Consumption Units ($0.01 each) at Anthropic's standard per-model rates (pricing page read 22 Dec 2026)."
+       ],
+       [
+        "Residency",
+        "Only the Anthropic-hosted version is listed (read 22 Dec 2026): no Data Zone Standard deployment and no 1.1x US data-residency tier."
+       ],
+       [
+        "Context",
+        "1M-token context at standard rates; 128K max output."
+       ]
+      ],
+      "ids": [
+       "claude-opus-5-6 (Foundry deployment/model name)",
+       "version 1 = Hosted on Anthropic infrastructure; no version 2 (Hosted on Azure) deployment is listed"
+      ],
+      "cache_write": "priced"
+     }
+    },
+    "gcloud": {
+     "in": 4.0,
+     "out": 20.0,
+     "cache_read": 0.2,
+     "cache_write": 5.0,
+     "cache_write_1h": 8.0,
+     "tier": "Global endpoint",
+     "variants": [
+      {
+       "in": 4.4,
+       "out": 22.0,
+       "cache_read": 0.22,
+       "cache_write": 5.5,
+       "cache_write_1h": 8.8,
+       "label": "US multi-region · Standard",
+       "comparison_scope": "geographic",
+       "service_tier": "standard",
+       "pricing_checked_at": "2026-12-22",
+       "endpoint": "US multi-region",
+       "id": "variant-0",
+       "model_match": "confirmed"
+      },
+      {
+       "in": 4.4,
+       "out": 22.0,
+       "cache_read": 0.22,
+       "cache_write": 5.5,
+       "cache_write_1h": 8.8,
+       "label": "EU multi-region · Standard",
+       "comparison_scope": "geographic",
+       "service_tier": "standard",
+       "pricing_checked_at": "2026-12-22",
+       "endpoint": "EU multi-region",
+       "id": "variant-1",
+       "model_match": "confirmed"
+      },
+      {
+       "in": 2.2,
+       "out": 11.0,
+       "cache_read": 0.11,
+       "cache_write": 2.75,
+       "cache_write_1h": 4.4,
+       "label": "US multi-region · Batch",
+       "comparison_scope": "geographic",
+       "service_tier": "batch",
+       "pricing_checked_at": "2026-12-22",
+       "endpoint": "US multi-region",
+       "id": "variant-2",
+       "model_match": "confirmed"
+      },
+      {
+       "in": 2.2,
+       "out": 11.0,
+       "cache_read": 0.11,
+       "cache_write": 2.75,
+       "cache_write_1h": 4.4,
+       "label": "EU multi-region · Batch",
+       "comparison_scope": "geographic",
+       "service_tier": "batch",
+       "pricing_checked_at": "2026-12-22",
+       "endpoint": "EU multi-region",
+       "id": "variant-3",
+       "model_match": "confirmed"
+      }
+     ],
+     "src": "vertex_partner",
+     "status": "priced",
+     "model_id": "claude-opus-5-6",
+     "model_match": "confirmed",
+     "comparison_scope": "global",
+     "service_tier": "standard",
+     "pricing_checked_at": "2026-12-22",
+     "availability_checked_at": "2026-12-22",
+     "url": "https://cloud.google.com/model-garden/partner-models/pricing",
+     "endpoint": "Global",
+     "endpoints": {
+      "checked_at": "2026-12-22",
+      "src": [
+       "gcp_claude_opus_5_5",
+       "gcp_locations",
+       "vertex_partner"
+      ],
+      "regions": [
+       [
+        "Global",
+        "global",
+        "Global",
+        "Any Google Cloud region; no data residency"
+       ],
+       [
+        "Americas",
+        "geo",
+        "US multi-region",
+        "United States; processing stays in the US"
+       ],
+       [
+        "Europe",
+        "geo",
+        "EU multi-region",
+        "EU member states (not the UK or Switzerland); processing stays in the EU"
+       ]
+      ],
+      "hk": [
+       "none",
+       "No Hong Kong (asia-east2) endpoint"
+      ],
+      "tw": [
+       "none",
+       "No Taiwan (asia-east1) endpoint for this model"
+      ],
+      "notes": [
+       [
+        "Residency",
+        "No single-region online endpoint: the model page lists the global endpoint and the US and EU multi-regions for online predictions, and names Asia Pacific (asia-southeast1) for ML processing only; batch predictions use single-region endpoints (read 22 Dec 2026)."
+       ],
+       [
+        "Context",
+        "Rates above 200K input tokens equal the base rates (no long-context premium); limits are 1M input and 128K output tokens."
+       ],
+       [
+        "Fast mode",
+        "Supported on the global and multi-region endpoints at 2x the standard-speed token rates for every token type (model page, read 22 Dec 2026)."
+       ]
+      ],
+      "ids": [
+       "claude-opus-5-6 (Vertex model ID; publishers/anthropic/models/claude-opus-5-6; no @version suffix listed)"
+      ],
+      "cache_write": "priced"
+     }
+    },
+    "fireworks": {
+     "note": "Fireworks sells open models only. Its Nexus router can call Claude or OpenAI models with your own Anthropic, OpenAI or Bedrock key, billed by that provider.",
+     "src": "fireworks_nexus",
+     "status": "unavailable",
+     "model_id": null,
+     "model_match": "unverified",
+     "comparison_scope": "global",
+     "service_tier": "standard",
+     "pricing_checked_at": null,
+     "availability_checked_at": "2026-12-22",
+     "url": "https://docs.fireworks.ai/nexus/provider-keys"
+    },
+    "alicloud": {
+     "src": "ali",
+     "status": "unavailable",
+     "model_id": null,
+     "model_match": "unverified",
+     "comparison_scope": "global",
+     "service_tier": "standard",
+     "pricing_checked_at": null,
+     "availability_checked_at": "2026-12-22",
+     "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
+    }
+   }
+  },
+  "anthropic/claude-sonnet-5.6": {
+   "name": "Claude Sonnet 5.6",
+   "short": "Sonnet 5.6",
+   "maker": "Anthropic",
+   "group": "anthropic",
+   "oss": false,
+   "ctx": "1M",
+   "about": null,
+   "badges": [
+    "Added"
+   ],
+   "note": "Released 21 Dec 2026 (Vertex release date); Arena has not ranked it yet. Same list rates as Sonnet 5.5, checked 22 Dec 2026.",
+   "in": 2.0,
+   "out": 10.0,
+   "cache_read": 0.1,
+   "cache_write": 2.5,
+   "unit": "USD/1M",
+   "platforms": {
+    "databricks": {
+     "status": "unavailable",
+     "pricing_checked_at": null,
+     "availability_checked_at": "2026-12-22",
+     "model_id": null,
+     "comparison_scope": "global",
+     "service_tier": "standard",
+     "model_match": "unverified",
+     "src": "dbx_models",
+     "note": "Not in the Databricks supported-models catalog or its proprietary-model pricing table (read 22 Dec 2026).",
+     "url": "https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models"
+    },
+    "official": {
+     "in": 2.0,
+     "out": 10.0,
+     "cache_read": 0.1,
+     "cache_write": 2.5,
+     "cache_write_1h": 4.0,
+     "tier": "Claude API",
+     "variants": [
+      {
+       "in": 1.0,
+       "out": 5.0,
+       "cache_read": 0.05,
+       "cache_write": 1.25,
+       "cache_write_1h": 2.0,
+       "label": "Claude API · global · Batch",
+       "comparison_scope": "global",
+       "service_tier": "batch",
+       "pricing_checked_at": "2026-12-22",
+       "endpoint": "Claude API · global",
+       "id": "variant-0",
+       "model_match": "confirmed"
+      },
+      {
+       "in": 2.2,
+       "out": 11.0,
+       "cache_read": 0.11,
+       "cache_write": 2.75,
+       "cache_write_1h": 4.4,
+       "label": "US-only inference · Standard",
+       "comparison_scope": "geographic",
+       "service_tier": "standard",
+       "pricing_checked_at": "2026-12-22",
+       "endpoint": "US-only inference",
+       "id": "variant-1",
+       "model_match": "confirmed"
+      },
+      {
+       "in": 1.1,
+       "out": 5.5,
+       "cache_read": 0.055,
+       "cache_write": 1.375,
+       "cache_write_1h": 2.2,
+       "label": "US-only inference · Batch",
+       "comparison_scope": "geographic",
+       "service_tier": "batch",
+       "pricing_checked_at": "2026-12-22",
+       "endpoint": "US-only inference",
+       "id": "variant-2",
+       "model_match": "confirmed"
+      }
+     ],
+     "src": "anthropic",
+     "status": "priced",
+     "model_id": "claude-sonnet-5-6",
+     "model_match": "confirmed",
+     "comparison_scope": "global",
+     "service_tier": "standard",
+     "pricing_checked_at": "2026-12-22",
+     "availability_checked_at": "2026-12-22",
+     "model_id_source": "anthropic_models",
+     "model_id_checked_at": "2026-12-22",
+     "url": "https://platform.claude.com/docs/en/about-claude/pricing",
+     "endpoint": "Claude API · global",
+     "endpoints": {
+      "checked_at": "2026-12-22",
+      "src": [
+       "api_west_anthropic_countries",
+       "api_west_anthropic_pricing",
+       "api_west_anthropic_residency"
+      ],
+      "regions": [
+       [
+        "Americas",
+        "geo",
+        "US-only inference",
+        "United States, 1.1× price"
+       ],
+       [
+        "Americas",
+        "global",
+        "Global (default)",
+        "Any geography; locations not published"
+       ],
+       [
+        "Europe",
+        "none",
+        "None",
+        "No EU inference geography"
+       ],
+       [
+        "APAC",
+        "none",
+        "None",
+        "No APAC inference geography"
+       ]
+      ],
+      "hk": [
+       "none",
+       "Not available: Hong Kong is not on Anthropic's supported-regions list"
+      ],
+      "tw": [
+       "none",
+       "Available in Taiwan (supported region); no Taiwan processing region"
+      ],
+      "notes": [
+       [
+        "Caching",
+        "Cache reads cost 0.05x base input ($0.10/MTok); 5-minute cache writes 1.25x and 1-hour writes 2x base input."
+       ],
+       [
+        "Tiers",
+        "Batch API is 50% off ($1/$5); the pricing page lists no Fast mode row for Sonnet 5.6 (read 22 Dec 2026)."
+       ],
+       [
+        "Context",
+        "1M-token context at standard rates; 128K max output."
+       ]
+      ],
+      "ids": [
+       "claude-sonnet-5-6 (Claude API model ID; alias is the same)"
+      ],
+      "cache_write": "priced"
+     }
+    },
+    "bedrock": {
+     "in": 2.0,
+     "out": 10.0,
+     "cache_read": 0.1,
+     "cache_write": 2.5,
+     "cache_write_1h": 4.0,
+     "tier": "Global cross-region",
+     "src": "aws_fm",
+     "status": "priced",
+     "model_id": "anthropic.claude-sonnet-5-6",
+     "model_match": "confirmed",
+     "comparison_scope": "global",
+     "service_tier": "standard",
+     "pricing_checked_at": "2026-12-22",
+     "availability_checked_at": "2026-12-22",
+     "model_id_source": "anthropic_models",
+     "model_id_checked_at": "2026-12-22",
+     "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrockFoundationModels/current/us-east-1/index.json",
+     "endpoint": "Global CRIS",
+     "regions_from_card": true,
+     "variants": [
+      {
+       "label": "Geo CRIS · Standard",
+       "in": 2.2,
+       "out": 11.0,
+       "cache_read": 0.11,
+       "cache_write": 2.75,
+       "cache_write_1h": 4.4,
+       "comparison_scope": "geographic",
+       "service_tier": "standard",
+       "pricing_checked_at": "2026-12-22",
+       "endpoint": "Geo CRIS",
+       "model_match": "confirmed"
+      },
+      {
+       "label": "Global CRIS · Batch",
+       "in": 1.0,
+       "out": 5.0,
+       "cache_read": 0.05,
+       "cache_write": 1.25,
+       "cache_write_1h": 2.0,
+       "comparison_scope": "global",
+       "service_tier": "batch",
+       "pricing_checked_at": "2026-12-22",
+       "endpoint": "Global CRIS",
+       "model_match": "confirmed"
+      },
+      {
+       "label": "Geo CRIS · Batch",
+       "in": 1.1,
+       "out": 5.5,
+       "cache_read": 0.055,
+       "cache_write": 1.375,
+       "cache_write_1h": 2.2,
+       "comparison_scope": "geographic",
+       "service_tier": "batch",
+       "pricing_checked_at": "2026-12-22",
+       "endpoint": "Geo CRIS",
+       "model_match": "confirmed"
+      }
+     ],
+     "endpoints": {
+      "checked_at": "2026-12-22",
+      "src": [
+       "aws_card_claude_sonnet_5_6",
+       "aws_endpoint_regions",
+       "aws_fm_use1"
+      ],
+      "regions": [],
+      "hk": [
+       "none",
+       "No Bedrock endpoint in Hong Kong (ap-east-1)"
+      ],
+      "tw": [
+       "routed",
+       "Taipei (ap-east-2) through global cross-region inference only"
+      ],
+      "notes": [
+       [
+        "Residency",
+        "Geo profile: US (source regions in the US and Canada) and India (Mumbai and Hyderabad); Europe and the other APAC regions are global-only."
+       ],
+       [
+        "In-region",
+        "No in-region inference: the model card lists N/A for the in-region endpoint URL in every region."
+       ],
+       [
+        "Batch",
+        "Batch inference is supported at $1 / $5 Global and $1.1 / $5.5 cross-region per million input / output tokens (price list read 22 Dec 2026)."
+       ]
+      ],
+      "ids": [
+       "anthropic.claude-sonnet-5-6 (model ID; bedrock-runtime)",
+       "us.anthropic.claude-sonnet-5-6 (US geo inference profile)",
+       "in.anthropic.claude-sonnet-5-6 (India geo inference profile)",
+       "global.anthropic.claude-sonnet-5-6 (global inference profile)"
+      ],
+      "cache_write": "priced"
+     }
+    },
+    "azure_foundry": {
+     "in": 2.0,
+     "out": 10.0,
+     "cache_read": 0.1,
+     "cache_write": 2.5,
+     "cache_write_1h": 4.0,
+     "tier": "Global Standard · billed via Azure Marketplace",
+     "note": "Anthropic: Foundry is billed at standard API rates.",
+     "src": "azure_claude",
+     "status": "priced",
+     "model_id": "claude-sonnet-5-6",
+     "model_match": "confirmed",
+     "comparison_scope": "global",
+     "service_tier": "standard",
+     "pricing_checked_at": "2026-12-22",
+     "availability_checked_at": "2026-12-22",
+     "model_id_source": "anthropic_models",
+     "model_id_checked_at": "2026-12-22",
+     "url": "https://learn.microsoft.com/en-us/azure/ai-foundry/foundry-models/concepts/models-from-partners",
+     "endpoint": "Global Standard",
+     "variants": [
+      {
+       "in": 2.2,
+       "out": 11.0,
+       "cache_read": 0.11,
+       "cache_write": 2.75,
+       "cache_write_1h": 4.4,
+       "label": "Data Zone US · Standard",
+       "comparison_scope": "geographic",
+       "service_tier": "standard",
+       "pricing_checked_at": "2026-12-22",
+       "endpoint": "Data Zone US",
+       "id": "variant-0",
+       "model_match": "confirmed"
+      }
+     ],
+     "endpoints": {
+      "checked_at": "2026-12-22",
+      "src": [
+       "az_anthropic_countries",
+       "az_anthropic_pricing",
+       "az_learn_partners"
+      ],
+      "regions": [
+       [
+        "Americas",
+        [
+         "global",
+         "geo"
+        ],
+        [
+         "Global Standard",
+         "Data Zone US"
+        ],
+        "Central US, East US, East US 2, North Central US, South Central US, West Central US, West US, West US 3"
+       ],
+       [
+        "Europe",
+        "global",
+        "Global Standard",
+        "Sweden Central"
+       ]
+      ],
+      "hk": [
+       "none",
+       "No Hong Kong (East Asia) region; Anthropic's API country list also excludes Hong Kong"
+      ],
+      "tw": [
+       "none",
+       "No Azure region in Taiwan"
+      ],
+      "notes": [
+       [
+        "Billing",
+        "Billed via Azure Marketplace in Claude Consumption Units ($0.01 each) at Anthropic's standard per-model rates (pricing page read 22 Dec 2026)."
+       ],
+       [
+        "Residency",
+        "US Data Zone Standard (version 2, Hosted on Azure) adds 1.1x to all token rates."
+       ],
+       [
+        "Context",
+        "1M-token context at standard rates; 128K max output."
+       ]
+      ],
+      "ids": [
+       "claude-sonnet-5-6 (Foundry deployment/model name)",
+       "version 1 = Hosted on Anthropic infrastructure; version 2 = Hosted on Azure"
+      ],
+      "cache_write": "priced"
+     }
+    },
+    "gcloud": {
+     "in": 2.0,
+     "out": 10.0,
+     "cache_read": 0.1,
+     "cache_write": 2.5,
+     "cache_write_1h": 4.0,
+     "tier": "Global endpoint",
+     "variants": [
+      {
+       "in": 2.2,
+       "out": 11.0,
+       "cache_read": 0.11,
+       "cache_write": 2.75,
+       "cache_write_1h": 4.4,
+       "label": "US multi-region · Standard",
+       "comparison_scope": "geographic",
+       "service_tier": "standard",
+       "pricing_checked_at": "2026-12-22",
+       "endpoint": "US multi-region",
+       "id": "variant-0",
+       "model_match": "confirmed"
+      },
+      {
+       "in": 2.2,
+       "out": 11.0,
+       "cache_read": 0.11,
+       "cache_write": 2.75,
+       "cache_write_1h": 4.4,
+       "label": "EU multi-region · Standard",
+       "comparison_scope": "geographic",
+       "service_tier": "standard",
+       "pricing_checked_at": "2026-12-22",
+       "endpoint": "EU multi-region",
+       "id": "variant-1",
+       "model_match": "confirmed"
+      },
+      {
+       "in": 1.1,
+       "out": 5.5,
+       "cache_read": 0.055,
+       "cache_write": 1.375,
+       "cache_write_1h": 2.2,
+       "label": "US multi-region · Batch",
+       "comparison_scope": "geographic",
+       "service_tier": "batch",
+       "pricing_checked_at": "2026-12-22",
+       "endpoint": "US multi-region",
+       "id": "variant-2",
+       "model_match": "confirmed"
+      },
+      {
+       "in": 1.1,
+       "out": 5.5,
+       "cache_read": 0.055,
+       "cache_write": 1.375,
+       "cache_write_1h": 2.2,
+       "label": "EU multi-region · Batch",
+       "comparison_scope": "geographic",
+       "service_tier": "batch",
+       "pricing_checked_at": "2026-12-22",
+       "endpoint": "EU multi-region",
+       "id": "variant-3",
+       "model_match": "confirmed"
+      }
+     ],
+     "src": "vertex_partner",
+     "status": "priced",
+     "model_id": "claude-sonnet-5-6",
+     "model_match": "confirmed",
+     "comparison_scope": "global",
+     "service_tier": "standard",
+     "pricing_checked_at": "2026-12-22",
+     "availability_checked_at": "2026-12-22",
+     "model_id_source": "anthropic_models",
+     "model_id_checked_at": "2026-12-22",
+     "url": "https://cloud.google.com/model-garden/partner-models/pricing",
+     "endpoint": "Global",
+     "endpoints": {
+      "checked_at": "2026-12-22",
+      "src": [
+       "gcp_claude_sonnet_5_5",
+       "gcp_locations",
+       "vertex_partner"
+      ],
+      "regions": [
+       [
+        "Global",
+        "global",
+        "Global",
+        "Any Google Cloud region; no data residency"
+       ],
+       [
+        "Americas",
+        "geo",
+        "US multi-region",
+        "United States; processing stays in the US"
+       ],
+       [
+        "Europe",
+        "geo",
+        "EU multi-region",
+        "EU member states (not the UK or Switzerland); processing stays in the EU"
+       ]
+      ],
+      "hk": [
+       "none",
+       "No Hong Kong (asia-east2) endpoint"
+      ],
+      "tw": [
+       "none",
+       "No Taiwan (asia-east1) endpoint for this model"
+      ],
+      "notes": [
+       [
+        "Batch",
+        "Batch isn't offered on the global endpoint; the US and EU multi-region batch rows are $1.10/$5.50 with $0.11 cache hits (pricing page read 22 Dec 2026)."
+       ],
+       [
+        "Context",
+        "Rates above 200K input tokens equal the base rates (no long-context premium); limits are 1M input and 128K output tokens."
+       ]
+      ],
+      "ids": [
+       "claude-sonnet-5-6 (Vertex model ID; publishers/anthropic/models/claude-sonnet-5-6; no @version suffix listed)"
+      ],
+      "cache_write": "priced"
+     }
+    },
+    "fireworks": {
+     "note": "Fireworks sells open models only. Its Nexus router can call Claude or OpenAI models with your own Anthropic, OpenAI or Bedrock key, billed by that provider.",
+     "src": "fireworks_nexus",
+     "status": "unavailable",
+     "model_id": null,
+     "model_match": "unverified",
+     "comparison_scope": "global",
+     "service_tier": "standard",
+     "pricing_checked_at": null,
+     "availability_checked_at": "2026-12-22",
+     "url": "https://docs.fireworks.ai/nexus/provider-keys"
+    },
+    "alicloud": {
+     "src": "ali",
+     "status": "unavailable",
+     "model_id": null,
+     "model_match": "unverified",
+     "comparison_scope": "global",
+     "service_tier": "standard",
+     "pricing_checked_at": null,
+     "availability_checked_at": "2026-12-22",
+     "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
+    }
+   }
   }
  }
 }

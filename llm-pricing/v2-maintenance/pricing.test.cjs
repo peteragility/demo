@@ -913,3 +913,54 @@ test('Gemini Helium uses its own Gemini API and Vertex rates; Fireworks names it
   close(usOnly.find(v => v.service_tier === 'standard').in, 0.1875);
   close(usOnly.find(v => v.service_tier === 'priority').out, 0.9375);
 });
+
+test('Claude Opus 5.6 and Claude Sonnet 5.6 carry their own published rates before Arena ranks them (issue #95)', () => {
+  // Anthropic pricing page, 22 Dec 2026: Opus 5.6 $4 / $20 / $0.20 cache read / $5 5m write / $8 1h write,
+  // Batch $2 / $10, Fast mode $8 / $40; Sonnet 5.6 $2 / $10 / $0.10 / $2.50 / $4, Batch $1 / $5, no Fast mode row.
+  // US-only inference (inference_geo) adds 1.1x; cache multipliers stack with the Batch discount.
+  for (const [line, inp, out, cached, write5, write1] of [['opus', 4, 20, 0.2, 5, 8], ['sonnet', 2, 10, 0.1, 2.5, 4]]) {
+    const key = 'anthropic/claude-' + line + '-5.6';
+    const model = published.models[key];
+    assert.ok(model, key + ' has reviewed offers for the day Arena ranks it');
+    assert.equal(model.ctx, '1M');
+    const api = M.resolveOffer(model.platforms.official, {asOf: '2026-12-22'});
+    close(api.in, inp); close(api.out, out); close(api.cache_read, cached); close(api.cache_write, write5); close(api.cache_write_1h, write1);
+    assert.equal(model.platforms.official.model_id, 'claude-' + line + '-5-6');
+    const variant = (label) => model.platforms.official.variants.find(x => x.label === label);
+    close(variant('Claude API · global · Batch').in, inp / 2);
+    close(variant('US-only inference · Standard').in, inp * 1.1);
+    close(variant('US-only inference · Batch').out, out * 0.55);
+    assert.equal(Boolean(variant('Claude API · global · Fast')), line === 'opus', 'only Opus 5.6 has a Fast mode price');
+    // AWS AmazonBedrockFoundationModels price list 20261221193148: Global CRIS at Anthropic list rates, cross-region +10%, Batch rows for both models.
+    const bedrock = M.resolveOffer(model.platforms.bedrock, {asOf: '2026-12-22'});
+    close(bedrock.in, inp); close(bedrock.out, out); close(bedrock.cache_read, cached);
+    assert.equal(model.platforms.bedrock.model_id, 'anthropic.claude-' + line + '-5-6');
+    const geo = model.platforms.bedrock.variants.find(x => x.label === 'Geo CRIS · Standard');
+    close(geo.in, inp * 1.1); close(geo.out, out * 1.1);
+    const batch = model.platforms.bedrock.variants.find(x => x.label === 'Global CRIS · Batch');
+    assert.equal(batch.service_tier, 'batch'); close(batch.in, inp / 2); close(batch.out, out / 2);
+    const e = model.platforms.bedrock.endpoints;
+    assert.deepEqual(e.tw, ['routed', 'Taipei (ap-east-2) through global cross-region inference only']);
+    assert.equal(e.ids.some(id => id.startsWith('in.anthropic.claude-' + line + '-5-6')), line === 'sonnet', 'only Sonnet 5.6 has an India geo profile');
+    // Vertex partner pricing page and model pages, 22 Dec 2026: GA, released 21 Dec 2026; Global, US and EU multi-region.
+    const vertex = M.resolveOffer(model.platforms.gcloud, {asOf: '2026-12-22'});
+    close(vertex.in, inp); close(vertex.out, out); close(vertex.cache_read, cached);
+    assert.equal(model.platforms.gcloud.model_id, 'claude-' + line + '-5-6');
+    for (const label of ['US multi-region · Standard', 'EU multi-region · Standard', 'US multi-region · Batch', 'EU multi-region · Batch']) {
+      assert.ok(model.platforms.gcloud.variants.some(x => x.label === label), label);
+    }
+    // Azure Foundry bills both at Anthropic list rates. Only Sonnet 5.6 lists the Azure-hosted version with Data Zone Standard.
+    const foundry = model.platforms.azure_foundry;
+    close(foundry.in, inp); close(foundry.out, out);
+    assert.equal(Boolean(foundry.variants.length), line === 'sonnet', 'Data Zone US exists only where version 2 (Hosted on Azure) is listed');
+    assert.deepEqual(foundry.endpoints.regions[1], ['Europe', 'global', 'Global Standard', 'Sweden Central']);
+    // Databricks, Fireworks and Alibaba do not list them (checked 22 Dec 2026).
+    for (const platform of ['databricks', 'fireworks', 'alicloud']) {
+      assert.equal(model.platforms[platform].status, 'unavailable', platform);
+      assert.equal(model.platforms[platform].availability_checked_at, '2026-12-22', platform + ' was checked on the day of the review');
+    }
+  }
+  // Databricks' supported-models page, 22 Dec 2026: Llama 3.3 70B Instruct retires in Europe and Asia Pacific on 31 January 2027.
+  const llama = published.models['meta/llama-3.3-70b'].platforms.databricks.endpoints.notes.find(([kind]) => kind === 'Retirement');
+  assert.ok(llama && llama[1].includes('31 January 2027'), 'the regional retirement date is recorded as a dated note');
+});
