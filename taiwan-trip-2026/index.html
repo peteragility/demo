@@ -34,6 +34,7 @@ header a{color:#fff}
 .tabs a.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
 .day{margin-top:34px;scroll-margin-top:64px;border-top:1px solid var(--line);padding-top:10px}
 .day h2{font-size:22px;margin-bottom:4px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.day.done h2{opacity:.75}
 .day h2 .wx{font-size:13px;font-weight:600;color:var(--muted)}
 .day .hotel{font-size:14px;color:var(--muted);margin-bottom:12px}
 .tl{list-style:none;border-left:3px solid var(--line);margin-left:8px;padding-left:0}
@@ -74,7 +75,7 @@ footer{margin-top:36px;font-size:13px;color:var(--muted);border-top:1px solid va
 <main class="wrap">
 
 <nav class="tabs" aria-label="日子快捷">
-  <a href="#d1">12/22 臺北·淡水</a>
+  <a href="#d1">12/22 ✅</a>
   <a href="#d2">12/23 嘉義</a>
   <a href="#d3">12/24 阿里山</a>
   <a href="#d4">12/25 駁二·高流</a>
@@ -84,35 +85,34 @@ footer{margin-top:36px;font-size:13px;color:var(--muted);border-top:1px solid va
   <a href="#ck">清單</a>
 </nav>
 
-<section class="day" id="d1">
-<h2>12/22（二）臺北 — 晴天日 <span class="wx">☀️ 23–25°C</span></h2>
-<p class="hotel">晚上：臺北酒店。重點：晴天放戶外，晏晝淡水睇日落。唔使早起身。</p>
+<section class="day done" id="d1">
+<h2>12/22（二）臺北 — 華山 · 淡水日落 ✅ 已完成 <span class="wx">☀️ 23–25°C</span></h2>
+<p class="hotel">晚上：臺北酒店。實際行程：朝早華山 1914，晏晝淡水睇日落。</p>
 <ol class="tl">
-<li class="meal"><time>09:30</time><span class="tag meal">食</span>酒店附近食早餐／brunch（酒店有早餐就慢慢食）</li>
-<li class="move"><time>10:30</time><span class="tag move">交通</span>捷運 → 國父紀念館站 5 號出口</li>
-<li><time>10:45</time><span class="tag see">景點</span><strong>松山文創園區＋誠品松菸</strong><small>舊菸廠古蹟、大草坪、設計店；細佬有位跑；行 1.5 小時</small></li>
-<li><time>12:15</time><span class="tag see">景點</span>行過<strong>大巨蛋</strong>外圍影相 → 松菸／大巨蛋食晏</li>
-<li class="move"><time>13:30</time><span class="tag move">交通</span>捷運 → 東門站紅線往淡水 → 14:00 淡水站（NT$25–30）</li>
-<li class="meal"><time>14:00</time><span class="tag meal">食</span><strong>淡水老街</strong>：阿給、魚酥、鐵蛋、麻糬</li>
-<li><time>15:30</time><span class="tag see">景點</span>河畔步道 → <strong>淡水禮拜堂＋滬尾偕醫館</strong></li>
-<li class="move"><time>16:15</time><span class="tag move">交通</span>紅 26 公車（NT$15）或渡輪 → <strong>漁人碼頭</strong></li>
-<li><time>17:10</time><span class="tag see">日落</span>情人橋＋木棧道睇日落 🌅</li>
-<li class="meal"><time>18:00</time><span class="tag meal">食</span>碼頭食晚飯</li>
-<li class="move"><time>19:00</time><span class="tag move">交通</span>紅 26 返淡水站 → 紅線返市區，19:30 到酒店</li>
+<li class="meal"><time>09:30</time><span class="tag meal">食</span>酒店附近食早餐／brunch</li>
+<li><time>10:30</time><span class="tag see">景點</span><strong>華山 1914 文創園區</strong>：舊酒廠紅磚倉庫、小器生活、未來市、繪本之森、光點華山 🎨</li>
+<li class="meal"><time>12:30</time><span class="tag meal">食</span>華山園內／金山南路一帶食晏</li>
+<li class="move"><time>14:00</time><span class="tag move">交通</span>捷運 → 淡水站（紅線終站）</li>
+<li class="meal"><time>14:30</time><span class="tag meal">食</span><strong>淡水老街</strong>：阿給、魚丸湯、魚酥、鐵蛋、酸梅湯</li>
+<li><time>15:30</time><span class="tag see">景點</span>上<strong>真理街 → 淡江中學</strong>（周杰倫母校、《不能說的秘密》場景、淡江禮拜堂）🎹 → 紅毛城一帶</li>
+<li><time>17:00</time><span class="tag see">日落</span>海邊／漁人碼頭木棧道睇日落，遠望<strong>淡江大橋</strong> 🌅</li>
+<li class="meal"><time>18:30</time><span class="tag meal">食</span>淡水食晚飯</li>
+<li class="move"><time>19:30</time><span class="tag move">交通</span>紅線返市區，經<strong>臺北車站</strong>轉車返酒店</li>
 </ol>
 </section>
 
 <section class="day" id="d2">
 <h2>12/23（三）臺北 → 嘉義 — 輕鬆進城 <span class="wx">北部 20–23°C 多雲</span></h2>
-<p class="hotel">晚上：<strong>嘉義福容 voco 酒店</strong>（西區世賢路一段 789 號；check-in 15:00）。重點：唔去阿里山，唔趕，下晝浸酒店。</p>
+<p class="hotel">晚上：<strong>嘉義福容 voco 酒店</strong>（西區世賢路一段 789 號；check-in 15:00）。重點：朝早再去華山，下晝高鐵，唔趕。</p>
 <ol class="tl">
-<li class="meal"><time>09:00</time><span class="tag meal">食</span>酒店早餐，慢慢食，執行李</li>
-<li class="move"><time>10:30</time><span class="tag move">交通</span>捷運 → 臺北車站 B1 → <strong>高鐵 11:00 左右</strong>往左營 → 12:15 到嘉義站（NT$1,080／人；車上食嘢）</li>
-<li class="move"><time>12:30</time><span class="tag move">交通</span>高鐵站計程車 30 分鐘（NT$400）或 BRT 7211 → 世賢北港站行 8 分鐘 → voco 寄存行李</li>
-<li class="meal"><time>13:30</time><span class="tag meal">食</span>酒店附近 or 計程車入<strong>文化路</strong>食晏：噴水火雞肉飯 🍚</li>
-<li><time>14:30</time><span class="tag see">景點</span><strong>檜意森活村</strong>（日式檜木宿舍、文創小店，室內多，落雨都 ok）⛩️ → 行過<strong>北門驛</strong></li>
-<li class="move"><time>16:00</time><span class="tag move">交通</span>計程車返 voco → check-in（記得要高樓層望阿里山）</li>
-<li><time>16:30</time><span class="tag note">悠閒</span>細佬去<strong>泳池</strong>；大人 Lobby Café 甜點或 Join's Bistro 睇夜景</li>
+<li class="meal"><time>09:00</time><span class="tag meal">食</span>酒店早餐，慢慢食，執行李寄存酒店</li>
+<li><time>10:00</time><span class="tag see">景點</span><strong>華山 1914</strong>再行一次：尋日未睇嘅展覽（特展 NT$250–450）、書店、手作店 🎨</li>
+<li class="meal"><time>12:00</time><span class="tag meal">食</span>華山／忠孝新生一帶食晏</li>
+<li class="move"><time>13:00</time><span class="tag move">交通</span>返酒店攞行李 → 捷運／的士 → 臺北車站 B1</li>
+<li class="move"><time>14:30</time><span class="tag move">交通</span><strong>高鐵 14:30 左右</strong>往左營 → 15:45 到嘉義站（NT$1,080／人；車上食嘢）</li>
+<li class="move"><time>16:00</time><span class="tag move">交通</span>高鐵站計程車 30 分鐘（NT$400）→ voco，16:30 check-in（記得要高樓層望阿里山）</li>
+<li class="meal"><time>17:00</time><span class="tag meal">食</span>酒店附近 or 計程車入<strong>文化路</strong>食小食：噴水火雞肉飯 🍚</li>
+<li><time>17:30</time><span class="tag note">悠閒</span>細佬去<strong>泳池</strong>；大人 Lobby Café 甜點或 Join's Bistro 睇夜景</li>
 <li class="meal"><time>18:30</time><span class="tag meal">食</span><strong>文化路夜市</strong>：火雞肉飯、御香屋葡萄柚綠茶、林聰明沙鍋魚頭（要排）🍢</li>
 </ol>
 </section>
@@ -209,7 +209,7 @@ footer{margin-top:36px;font-size:13px;color:var(--muted);border-top:1px solid va
 <h2>出行清單 ✅</h2>
 <div class="grid">
 <div class="card"><h3>今晚要做</h3><ul class="checklist">
-<li>買 12/23 11:00 左右高鐵飛（臺灣高鐵 App）</li>
+<li>買 12/23 14:30 左右高鐵飛（臺灣高鐵 App）</li>
 <li>查 12/24 7322 嘉義火車站發車時間（cyhg.fontour.com）</li>
 <li>確認 voco 高樓層房（望阿里山）</li></ul></div>
 <div class="card"><h3>阿里山用</h3><ul class="checklist">
