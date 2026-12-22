@@ -1,7 +1,7 @@
 {
  "schema": 1,
  "checked_at": "2026-12-22",
- "sources_checked": 129,
+ "sources_checked": 133,
  "sources_failed": [],
  "sources_read": {
   "dbx-models": "2026-12-22",
@@ -74,6 +74,8 @@
   "aws-card-claude-opus-4-7": "2026-12-22",
   "aws-card-claude-opus-4-6": "2026-12-22",
   "aws-card-claude-opus-5": "2026-12-22",
+  "aws-card-claude-opus-5-6": "2026-12-22",
+  "aws-card-claude-sonnet-5-6": "2026-12-22",
   "aws-card-claude-opus-5-5": "2026-12-22",
   "aws-card-claude-sonnet-5": "2026-12-22",
   "aws-card-claude-sonnet-5-5": "2026-12-22",
@@ -106,6 +108,8 @@
   "gcp-claude-opus-4-7": "2026-12-22",
   "gcp-claude-opus-4-6": "2026-12-22",
   "gcp-claude-opus-5": "2026-12-22",
+  "gcp-claude-opus-5-6": "2026-12-22",
+  "gcp-claude-sonnet-5-6": "2026-12-22",
   "gcp-claude-opus-5-5": "2026-12-22",
   "gcp-claude-sonnet-5": "2026-12-22",
   "gcp-claude-sonnet-5-5": "2026-12-22",
@@ -346,16 +350,7 @@
   "published_at": "2026-12-18"
  },
  "databricks_coverage": [],
- "launches": [
-  {
-   "name": "Claude Opus 5.6",
-   "source": "aws-model-cards"
-  },
-  {
-   "name": "Claude Sonnet 5.6",
-   "source": "aws-model-cards"
-  }
- ],
+ "launches": [],
  "review": [
   "Amazon Ergo 1.0 · databricks",
   "Claude Fable 5.1 · databricks",
@@ -663,6 +658,44 @@
     "api-west-anthropic-pricing"
    ]
   },
+  "anthropic/claude-opus-5.6|alicloud": {
+   "verified": "2026-12-22"
+  },
+  "anthropic/claude-opus-5.6|azure_foundry": {
+   "verified": "2026-12-22",
+   "changed_at": "2026-12-22",
+   "sources": [
+    "anthropic-pricing"
+   ]
+  },
+  "anthropic/claude-opus-5.6|bedrock": {
+   "verified": "2026-12-22",
+   "changed_at": "2026-12-22",
+   "sources": [
+    "aws-model-cards"
+   ],
+   "quiet": true,
+   "unchecked": [
+    "aws-card-claude-opus-5-6"
+   ]
+  },
+  "anthropic/claude-opus-5.6|databricks": {
+   "verified": "2026-12-22"
+  },
+  "anthropic/claude-opus-5.6|fireworks": {
+   "verified": "2026-12-22"
+  },
+  "anthropic/claude-opus-5.6|gcloud": {
+   "verified": "2026-12-22"
+  },
+  "anthropic/claude-opus-5.6|official": {
+   "verified": "2026-12-22",
+   "changed_at": "2026-12-22",
+   "sources": [
+    "anthropic-pricing",
+    "api-west-anthropic-pricing"
+   ]
+  },
   "anthropic/claude-opus-5|alicloud": {
    "verified": "2026-12-22"
   },
@@ -750,6 +783,54 @@
   },
   "anthropic/claude-sonnet-5.5|official": {
    "verified": "2026-12-21",
+   "changed_at": "2026-12-22",
+   "sources": [
+    "anthropic-pricing",
+    "api-west-anthropic-pricing"
+   ],
+   "unchecked": [
+    "anthropic-models"
+   ]
+  },
+  "anthropic/claude-sonnet-5.6|alicloud": {
+   "verified": "2026-12-22"
+  },
+  "anthropic/claude-sonnet-5.6|azure_foundry": {
+   "verified": "2026-12-22",
+   "changed_at": "2026-12-22",
+   "sources": [
+    "anthropic-pricing"
+   ],
+   "unchecked": [
+    "anthropic-models"
+   ]
+  },
+  "anthropic/claude-sonnet-5.6|bedrock": {
+   "verified": "2026-12-22",
+   "changed_at": "2026-12-22",
+   "sources": [
+    "aws-model-cards"
+   ],
+   "quiet": true,
+   "unchecked": [
+    "anthropic-models",
+    "aws-card-claude-sonnet-5-6"
+   ]
+  },
+  "anthropic/claude-sonnet-5.6|databricks": {
+   "verified": "2026-12-22"
+  },
+  "anthropic/claude-sonnet-5.6|fireworks": {
+   "verified": "2026-12-22"
+  },
+  "anthropic/claude-sonnet-5.6|gcloud": {
+   "verified": "2026-12-22",
+   "unchecked": [
+    "anthropic-models"
+   ]
+  },
+  "anthropic/claude-sonnet-5.6|official": {
+   "verified": "2026-12-22",
    "changed_at": "2026-12-22",
    "sources": [
     "anthropic-pricing",
