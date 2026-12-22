@@ -58,7 +58,7 @@
     "table.analytics": {
       "value": "Synced PG copy + pipeline DBUs (GA) · PG→Delta CDF (Public Preview) · Lakehouse//RT over Lakebase (Beta) · UC for analytics; PG roles for direct access",
       "source": "https://docs.databricks.com/aws/en/oltp/projects/ltap-overview",
-      "checked": "2026-12-05"
+      "checked": "2026-12-22"
     },
     "table.pooling": {
       "value": "Built-in PgBouncer transaction mode · native password roles only; OAuth direct · 10K clients ≠ running transactions",
@@ -97,8 +97,8 @@
     },
     "status.ltap": {
       "value": "GA; LTAP Direct Writes GA (18 Nov 2026)",
-      "source": "https://docs.databricks.com/aws/en/oltp/projects/ltap-overview",
-      "checked": "2026-11-22"
+      "source": "https://docs.databricks.com/aws/en/release-notes/lakebase/",
+      "checked": "2026-12-22"
     },
     "status.logrep": {
       "value": "Supported on AWS and Azure since 15 Oct 2026; public networking only",
@@ -113,7 +113,7 @@
     "status.rt": {
       "value": "Beta; access and cloud/region eligibility must be confirmed",
       "source": "https://docs.databricks.com/aws/en/oltp/projects/ltap-overview",
-      "checked": "2026-12-05"
+      "checked": "2026-12-22"
     },
     "status.cdf": {
       "value": "Public Preview",
