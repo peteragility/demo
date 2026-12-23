@@ -1752,6 +1752,7 @@
    "Vertex has no Taiwan or Hong Kong endpoint for the 2026 Claude models: only global and US / EU multi-region. Azure deploys Claude from US regions and Sweden Central."
   ],
   "openai": [
+   "2026-12-23: Azure's Retail Prices API publishes GPT-6.3 Astra at $8 / $40 with $0.40 cached input (Data Zone +10%), the same list rates as OpenAI's API, Bedrock and Databricks; until today the Azure column showed no price for it. GPT-6.1 Terra shows no Azure Flex tier: the 16 meters added on 19 Dec 2026 under its SKU names name and price GPT-6.3 Astra Standard.",
    "List-price parity on Databricks, Azure Global Standard and Bedrock Global cross-region. Azure Data Zone is +10% in the US and +20% in the EU / APAC zones for GPT-6; Bedrock in-region / US CRIS is +10%.",
    "APAC: GPT-6 and GPT-5.6 on Databricks reach APAC (including Azure Hong Kong) through cross-geo routing. Azure serves them from Singapore, Japan, Korea, Australia and India (Global Standard); Bedrock from Tokyo, Seoul and Singapore via global CRIS (GPT-6 Sol / Luna and GPT-5.6 also Taipei).",
    "OpenAI's API does not serve Hong Kong (not a supported region); Taiwan is supported, through the global endpoint.",
@@ -6941,6 +6942,10 @@
        [
         "Separate model · 23 Oct 2026",
         "Alibaba lists glm-5.3-prime as a separate model ID in Singapore (International), with flat-rate input/output pricing of $2.80/$8.80 per million tokens in thinking and non-thinking modes. It is not treated as a GLM 5.3 service tier or compared with Databricks; checkpoint equivalence and cache rates are unverified."
+       ],
+       [
+        "Free quota · 24 Dec 2026",
+        "Alibaba's pricing table now shows 'No free quota' for glm-5.3 in Singapore (International); until 23 Dec 2026 the cell read '1 million tokens'. The rates are unchanged at $1.400 / $4.400, and free quotas are not part of the comparison."
        ]
       ],
       "ids": [
@@ -12454,6 +12459,10 @@
        [
         "Context",
         "Rates above 200K input tokens equal the base rates (no long-context premium); limits are 1M input and 128K output tokens."
+       ],
+       [
+        "Cache hit row · 23 Dec 2026",
+        "Vertex's partner pricing page lists a second 'Opus 5.5 · Cache Hit' row at $0.275 in its EU Multi-Region tab, beside the $0.22 row (first read 22 Dec 2026, still there 23 Dec 2026). The US Multi-Region tab does not have it, and it matches no published Opus 5.5 input price: Anthropic prices cache hits at 0.05x input and AWS's price list has $0.22 for cross-region cache reads. The card keeps $0.22."
        ]
       ],
       "ids": [
@@ -28440,96 +28449,59 @@
      }
     },
     "official": {
-     "in": 2,
-     "out": 10,
-     "cache_read": 0.1,
+     "in": 4,
+     "out": 20,
+     "cache_read": 0.2,
      "src": "google",
-     "tier": "Standard · introductory pricing",
+     "tier": "Standard",
      "model_id": "gemini-4-argon",
      "regions": null,
      "note": null,
      "status": "priced",
-     "pricing_checked_at": "2026-10-14",
+     "pricing_checked_at": "2026-12-16",
      "availability_checked_at": "2026-10-14",
      "comparison_scope": "global",
      "service_tier": "standard",
      "model_match": "confirmed",
-     "promotion": {
-      "ends_on": "2026-11-30",
-      "after": {
-       "in": 4,
-       "out": 20,
-       "cache_read": 0.2,
-       "tier": "Standard"
-      },
-      "label": "Introductory pricing"
-     },
      "variants": [
       {
-       "in": 3.6,
-       "out": 18,
-       "cache_read": 0.18,
+       "in": 7.2,
+       "out": 36,
+       "cache_read": 0.36,
        "label": "Global · Priority",
        "comparison_scope": "global",
        "service_tier": "priority",
-       "pricing_checked_at": "2026-10-14",
+       "pricing_checked_at": "2026-12-16",
        "endpoint": "Global",
-       "promotion": {
-        "ends_on": "2026-11-30",
-        "after": {
-         "in": 7.2,
-         "out": 36,
-         "cache_read": 0.36,
-         "tier": "Global · Priority"
-        },
-        "label": "Introductory pricing"
-       },
        "id": "variant-0",
-       "model_match": "confirmed"
+       "model_match": "confirmed",
+       "tier": "Global · Priority"
       },
       {
-       "in": 1,
-       "out": 5,
-       "cache_read": 0.05,
+       "in": 2,
+       "out": 10,
+       "cache_read": 0.1,
        "label": "Global · Batch",
        "comparison_scope": "global",
        "service_tier": "batch",
-       "pricing_checked_at": "2026-10-14",
+       "pricing_checked_at": "2026-12-16",
        "endpoint": "Global",
-       "promotion": {
-        "ends_on": "2026-11-30",
-        "after": {
-         "in": 2,
-         "out": 10,
-         "cache_read": 0.1,
-         "tier": "Global · Batch"
-        },
-        "label": "Introductory pricing"
-       },
        "id": "variant-1",
-       "model_match": "confirmed"
+       "model_match": "confirmed",
+       "tier": "Global · Batch"
       },
       {
-       "in": 1,
-       "out": 5,
-       "cache_read": 0.05,
+       "in": 2,
+       "out": 10,
+       "cache_read": 0.1,
        "label": "Global · Flex",
        "comparison_scope": "global",
        "service_tier": "flex",
-       "pricing_checked_at": "2026-10-14",
+       "pricing_checked_at": "2026-12-16",
        "endpoint": "Global",
-       "promotion": {
-        "ends_on": "2026-11-30",
-        "after": {
-         "in": 2,
-         "out": 10,
-         "cache_read": 0.1,
-         "tier": "Global · Flex"
-        },
-        "label": "Introductory pricing"
-       },
        "id": "variant-2",
-       "model_match": "confirmed"
+       "model_match": "confirmed",
+       "tier": "Global · Flex"
       }
      ],
      "model_id_source": "api_google_gemini_4_argon",
@@ -28566,8 +28538,8 @@
         "Implicit caching only; explicit cache writes and storage are not supported. From 12 Jan 2027, cache writes cost 1.25x the tier's input rate (Gemini API pricing notice); no cache-write charge is published before then."
        ],
        [
-        "Promotion",
-        "Introductory rates end 30 Nov 2026; published list rates apply from 1 Dec 2026."
+        "Rates · 23 Dec 2026",
+        "The card carries the list rates that applied from 1 Dec 2026, the last ones the Gemini API pricing page published for Argon (read 16 Dec 2026; the page no longer has an Argon section): Standard $4 / $20 with $0.20 cached input, Priority $7.20 / $36 ($0.36), Batch and Flex $2 / $10 ($0.10). Since 15 Dec 2026 Argon requests are served by Gemini 4 Carbon at Carbon's rates, which are the same (read 23 Dec 2026)."
        ],
        [
         "Version",
@@ -28622,140 +28594,85 @@
      "url": "https://docs.fireworks.ai/nexus/provider-keys"
     },
     "gcloud": {
-     "in": 2,
-     "out": 10,
-     "cache_read": 0.1,
+     "in": 4,
+     "out": 20,
+     "cache_read": 0.2,
      "src": "vertex",
-     "tier": "Standard · introductory pricing",
+     "tier": "Standard",
      "model_id": "gemini-4-argon",
      "regions": null,
      "note": null,
      "status": "priced",
-     "pricing_checked_at": "2026-10-14",
+     "pricing_checked_at": "2026-12-23",
      "availability_checked_at": "2026-10-21",
      "comparison_scope": "global",
      "service_tier": "standard",
      "model_match": "confirmed",
-     "promotion": {
-      "ends_on": "2026-11-30",
-      "after": {
-       "in": 4,
-       "out": 20,
-       "cache_read": 0.2,
-       "tier": "Standard"
-      },
-      "label": "50% credits back on net spend"
-     },
      "variants": [
       {
-       "in": 2.2,
-       "out": 11,
-       "cache_read": 0.11,
+       "in": 4.4,
+       "out": 22,
+       "cache_read": 0.22,
        "label": "US / EU multi-region · Standard",
        "comparison_scope": "geographic",
        "service_tier": "standard",
-       "pricing_checked_at": "2026-10-14",
+       "pricing_checked_at": "2026-12-23",
        "endpoint": "US / EU multi-region",
-       "promotion": {
-        "ends_on": "2026-11-30",
-        "after": {
-         "in": 4.4,
-         "out": 22,
-         "cache_read": 0.22,
-         "tier": "US / EU multi-region · Standard"
-        },
-        "label": "50% credits back on net spend"
-       },
        "id": "variant-0",
-       "model_match": "confirmed"
+       "model_match": "confirmed",
+       "tier": "US / EU multi-region · Standard"
       },
       {
-       "in": 3.6,
-       "out": 18,
-       "cache_read": 0.18,
+       "in": 7.2,
+       "out": 36,
+       "cache_read": 0.36,
        "label": "Global · Priority",
        "comparison_scope": "global",
        "service_tier": "priority",
-       "pricing_checked_at": "2026-10-14",
+       "pricing_checked_at": "2026-12-23",
        "endpoint": "Global",
-       "promotion": {
-        "ends_on": "2026-11-30",
-        "after": {
-         "in": 7.2,
-         "out": 36,
-         "cache_read": 0.36,
-         "tier": "Global · Priority"
-        },
-        "label": "Introductory pricing"
-       },
        "id": "variant-1",
-       "model_match": "confirmed"
+       "model_match": "confirmed",
+       "tier": "Global · Priority"
       },
       {
-       "in": 3.96,
-       "out": 19.8,
-       "cache_read": 0.198,
+       "in": 7.92,
+       "out": 39.6,
+       "cache_read": 0.396,
        "label": "US / EU multi-region · Priority",
        "comparison_scope": "geographic",
        "service_tier": "priority",
-       "pricing_checked_at": "2026-10-14",
+       "pricing_checked_at": "2026-12-23",
        "endpoint": "US / EU multi-region",
-       "promotion": {
-        "ends_on": "2026-11-30",
-        "after": {
-         "in": 7.92,
-         "out": 39.6,
-         "cache_read": 0.396,
-         "tier": "US / EU multi-region · Priority"
-        },
-        "label": "50% credits back on net spend"
-       },
        "id": "variant-2",
-       "model_match": "confirmed"
+       "model_match": "confirmed",
+       "tier": "US / EU multi-region · Priority"
       },
       {
-       "in": 1,
-       "out": 5,
-       "cache_read": 0.05,
+       "in": 2,
+       "out": 10,
+       "cache_read": 0.1,
        "label": "Global · Batch",
        "comparison_scope": "global",
        "service_tier": "batch",
-       "pricing_checked_at": "2026-10-14",
+       "pricing_checked_at": "2026-12-23",
        "endpoint": "Global",
-       "promotion": {
-        "ends_on": "2026-11-30",
-        "after": {
-         "in": 2,
-         "out": 10,
-         "cache_read": 0.1,
-         "tier": "Global · Batch"
-        },
-        "label": "Introductory pricing"
-       },
        "id": "variant-3",
-       "model_match": "confirmed"
+       "model_match": "confirmed",
+       "tier": "Global · Batch"
       },
       {
-       "in": 1.1,
-       "out": 5.5,
-       "cache_read": 0.055,
+       "in": 2.2,
+       "out": 11.0,
+       "cache_read": 0.11,
        "label": "US / EU multi-region · Batch",
        "comparison_scope": "geographic",
        "service_tier": "batch",
-       "pricing_checked_at": "2026-10-14",
+       "pricing_checked_at": "2026-12-23",
        "endpoint": "US / EU multi-region",
-       "promotion": {
-        "ends_on": "2026-11-30",
-        "after": {
-         "in": 2.2,
-         "out": 11.0,
-         "cache_read": 0.11,
-         "tier": "US / EU multi-region · Batch"
-        },
-        "label": "50% credits back on net spend"
-       },
        "id": "variant-4",
-       "model_match": "confirmed"
+       "model_match": "confirmed",
+       "tier": "US / EU multi-region · Batch"
       }
      ],
      "model_id_source": "gcp_gemini_4_argon",
@@ -28804,8 +28721,8 @@
         "Implicit caching only; explicit cache writes and storage are not supported."
        ],
        [
-        "Promotion",
-        "Introductory rates end 30 Nov 2026; published list rates apply from 1 Dec 2026."
+        "Rates · 23 Dec 2026",
+        "Introductory rates ended on 30 Nov 2026. The card carries the list rates in force since 1 Dec 2026 (Vertex pricing page, rows 'Gemini 4 Argon (Starting December 1, 2026)', read 23 Dec 2026): Global Standard $4 / $20 with $0.20 cached input, Priority $7.20 / $36 ($0.36), Batch $2 / $10 ($0.10); non-global +10% ($4.40 / $22 / $0.22, Priority $7.92 / $39.60 / $0.396, Batch $2.20 / $11 / $0.11). The page still prints the expired rows marked 'through November 30, 2026'."
        ],
        [
         "Version",
@@ -29376,44 +29293,6 @@
        },
        "id": "variant-1",
        "model_match": "confirmed"
-      },
-      {
-       "in": 8.0,
-       "out": 40.0,
-       "cache_read": 0.4,
-       "cache_write": 10.0,
-       "label": "Global · Flex",
-       "comparison_scope": "global",
-       "service_tier": "flex",
-       "pricing_checked_at": "2026-12-19",
-       "endpoint": "Global Standard",
-       "long_context": {
-        "in": 16.0,
-        "out": 60.0,
-        "cache_read": 0.8,
-        "cache_write": 20.0
-       },
-       "id": "variant-2",
-       "model_match": "confirmed"
-      },
-      {
-       "in": 8.8,
-       "out": 44.0,
-       "cache_read": 0.44,
-       "cache_write": 11.0,
-       "label": "Data Zone US · Flex",
-       "comparison_scope": "geographic",
-       "service_tier": "flex",
-       "pricing_checked_at": "2026-12-19",
-       "endpoint": "Data Zone US",
-       "long_context": {
-        "in": 17.6,
-        "out": 66.0,
-        "cache_read": 0.88,
-        "cache_write": 22.0
-       },
-       "id": "variant-3",
-       "model_match": "confirmed"
       }
      ],
      "endpoints": {
@@ -29470,14 +29349,13 @@
         "Cached input is 5% of input; 30m cache writes cost 1.25x input and 12h writes cost 2.5x input."
        ],
        [
-        "Flex · 19 Dec 2026",
-        "The Retail Prices API added Flex meters for GPT-6.1 Terra ('61 terra ShortCo|LongCo Inp|Cd Inp|Cd Wr|Opt Flex Gl' and '... Flex DZ') at eight times its Standard rate: Global $8.00 / $40.00 with $0.40 cached input and $10.00 cache writes, and Data Zone meters 10% higher. No 12-hour cache-write meter is published for Flex, and the region-availability page does not list GPT-6.1 Terra under a Flex deployment type. Azure's Flex tier for the other GPT-6 models, and OpenAI's own Flex tier for GPT-6.1 Terra, are half the Standard rate."
+        "Flex meters · 23 Dec 2026",
+        "The 16 meters the Retail Prices API added on 19 Dec 2026 with SKU names '61 terra … Flex' were shown here as Flex tiers at eight times the Standard rate. Their meter names name GPT-6.3 Astra Standard ('6.3 astra … Std Gl' / '… Std DZ') and their rates are that model's Standard rates. Azure's pricing page lists GPT-6.1 Terra at Standard rates only and its Flex processing table does not list the model (read 23 Dec 2026). The meters are shown on the GPT-6.3 Astra card; this card has no Flex tier."
        ]
       ],
       "ids": [
        "gpt-6.1-terra (model; version 2026-10-26)",
-       "Deployment SKUs: GlobalStandard, DataZoneStandard",
-       "Flex meters: '61 terra ShortCo|LongCo Inp|Cd Inp|Cd Wr|Opt Flex Gl|DZ' (added 19 Dec 2026)"
+       "Deployment SKUs: GlobalStandard, DataZoneStandard"
       ],
       "cache_write": "priced"
      },
@@ -30450,96 +30328,59 @@
      }
     },
     "official": {
-     "in": 2,
-     "out": 10,
-     "cache_read": 0.1,
+     "in": 4,
+     "out": 20,
+     "cache_read": 0.2,
      "src": "google",
-     "tier": "Standard · introductory pricing",
+     "tier": "Standard",
      "model_id": "gemini-4-carbon",
      "regions": null,
      "note": null,
      "status": "priced",
-     "pricing_checked_at": "2026-11-11",
+     "pricing_checked_at": "2026-12-23",
      "availability_checked_at": "2026-11-11",
      "comparison_scope": "global",
      "service_tier": "standard",
      "model_match": "confirmed",
-     "promotion": {
-      "ends_on": "2026-11-30",
-      "after": {
-       "in": 4,
-       "out": 20,
-       "cache_read": 0.2,
-       "tier": "Standard"
-      },
-      "label": "Introductory pricing"
-     },
      "variants": [
       {
-       "in": 3.6,
-       "out": 18,
-       "cache_read": 0.18,
+       "in": 7.2,
+       "out": 36,
+       "cache_read": 0.36,
        "label": "Global · Priority",
        "comparison_scope": "global",
        "service_tier": "priority",
-       "pricing_checked_at": "2026-11-11",
+       "pricing_checked_at": "2026-12-23",
        "endpoint": "Global",
-       "promotion": {
-        "ends_on": "2026-11-30",
-        "after": {
-         "in": 7.2,
-         "out": 36,
-         "cache_read": 0.36,
-         "tier": "Global · Priority"
-        },
-        "label": "Introductory pricing"
-       },
        "id": "variant-0",
-       "model_match": "confirmed"
+       "model_match": "confirmed",
+       "tier": "Global · Priority"
       },
       {
-       "in": 1,
-       "out": 5,
-       "cache_read": 0.05,
+       "in": 2,
+       "out": 10,
+       "cache_read": 0.1,
        "label": "Global · Batch",
        "comparison_scope": "global",
        "service_tier": "batch",
-       "pricing_checked_at": "2026-11-11",
+       "pricing_checked_at": "2026-12-23",
        "endpoint": "Global",
-       "promotion": {
-        "ends_on": "2026-11-30",
-        "after": {
-         "in": 2,
-         "out": 10,
-         "cache_read": 0.1,
-         "tier": "Global · Batch"
-        },
-        "label": "Introductory pricing"
-       },
        "id": "variant-1",
-       "model_match": "confirmed"
+       "model_match": "confirmed",
+       "tier": "Global · Batch"
       },
       {
-       "in": 1,
-       "out": 5,
-       "cache_read": 0.05,
+       "in": 2,
+       "out": 10,
+       "cache_read": 0.1,
        "label": "Global · Flex",
        "comparison_scope": "global",
        "service_tier": "flex",
-       "pricing_checked_at": "2026-11-11",
+       "pricing_checked_at": "2026-12-23",
        "endpoint": "Global",
-       "promotion": {
-        "ends_on": "2026-11-30",
-        "after": {
-         "in": 2,
-         "out": 10,
-         "cache_read": 0.1,
-         "tier": "Global · Flex"
-        },
-        "label": "Introductory pricing"
-       },
        "id": "variant-2",
-       "model_match": "confirmed"
+       "model_match": "confirmed",
+       "tier": "Global · Flex"
       }
      ],
      "endpoints": {
@@ -30573,8 +30414,8 @@
         "Implicit caching only (explicit cache writes and storage are not supported); cache reads cost 5% of the tier's input price. From 12 Jan 2027, cache writes cost 1.25x the tier's input rate (Gemini API pricing notice); no cache-write charge is published before then."
        ],
        [
-        "Promotion",
-        "Introductory rates end 30 Nov 2026; published list rates apply from 1 Dec 2026."
+        "Rates · 23 Dec 2026",
+        "Introductory rates ended on 30 Nov 2026. The card carries the list rates in force since 1 Dec 2026 (Gemini API pricing page, read 23 Dec 2026): Standard $4 / $20 with $0.20 cached input, Priority $7.20 / $36 ($0.36), Batch and Flex $2 / $10 ($0.10)."
        ],
        [
         "Version",
@@ -30621,140 +30462,85 @@
      "url": "https://docs.fireworks.ai/nexus/provider-keys"
     },
     "gcloud": {
-     "in": 2,
-     "out": 10,
-     "cache_read": 0.1,
+     "in": 4,
+     "out": 20,
+     "cache_read": 0.2,
      "src": "vertex",
-     "tier": "Standard · introductory pricing",
+     "tier": "Standard",
      "model_id": "gemini-4-carbon",
      "regions": null,
      "note": null,
      "status": "priced",
-     "pricing_checked_at": "2026-11-11",
+     "pricing_checked_at": "2026-12-23",
      "availability_checked_at": "2026-11-11",
      "comparison_scope": "global",
      "service_tier": "standard",
      "model_match": "confirmed",
-     "promotion": {
-      "ends_on": "2026-11-30",
-      "after": {
-       "in": 4,
-       "out": 20,
-       "cache_read": 0.2,
-       "tier": "Standard"
-      },
-      "label": "50% credits back on net spend"
-     },
      "variants": [
       {
-       "in": 2.2,
-       "out": 11,
-       "cache_read": 0.11,
+       "in": 4.4,
+       "out": 22,
+       "cache_read": 0.22,
        "label": "US / EU multi-region · Standard",
        "comparison_scope": "geographic",
        "service_tier": "standard",
-       "pricing_checked_at": "2026-11-11",
+       "pricing_checked_at": "2026-12-23",
        "endpoint": "US / EU multi-region",
-       "promotion": {
-        "ends_on": "2026-11-30",
-        "after": {
-         "in": 4.4,
-         "out": 22,
-         "cache_read": 0.22,
-         "tier": "US / EU multi-region · Standard"
-        },
-        "label": "50% credits back on net spend"
-       },
        "id": "variant-0",
-       "model_match": "confirmed"
+       "model_match": "confirmed",
+       "tier": "US / EU multi-region · Standard"
       },
       {
-       "in": 3.6,
-       "out": 18,
-       "cache_read": 0.18,
+       "in": 7.2,
+       "out": 36,
+       "cache_read": 0.36,
        "label": "Global · Priority",
        "comparison_scope": "global",
        "service_tier": "priority",
-       "pricing_checked_at": "2026-11-11",
+       "pricing_checked_at": "2026-12-23",
        "endpoint": "Global",
-       "promotion": {
-        "ends_on": "2026-11-30",
-        "after": {
-         "in": 7.2,
-         "out": 36,
-         "cache_read": 0.36,
-         "tier": "Global · Priority"
-        },
-        "label": "Introductory pricing"
-       },
        "id": "variant-1",
-       "model_match": "confirmed"
+       "model_match": "confirmed",
+       "tier": "Global · Priority"
       },
       {
-       "in": 3.96,
-       "out": 19.8,
-       "cache_read": 0.198,
+       "in": 7.92,
+       "out": 39.6,
+       "cache_read": 0.396,
        "label": "US / EU multi-region · Priority",
        "comparison_scope": "geographic",
        "service_tier": "priority",
-       "pricing_checked_at": "2026-11-11",
+       "pricing_checked_at": "2026-12-23",
        "endpoint": "US / EU multi-region",
-       "promotion": {
-        "ends_on": "2026-11-30",
-        "after": {
-         "in": 7.92,
-         "out": 39.6,
-         "cache_read": 0.396,
-         "tier": "US / EU multi-region · Priority"
-        },
-        "label": "50% credits back on net spend"
-       },
        "id": "variant-2",
-       "model_match": "confirmed"
+       "model_match": "confirmed",
+       "tier": "US / EU multi-region · Priority"
       },
       {
-       "in": 1,
-       "out": 5,
-       "cache_read": 0.05,
+       "in": 2,
+       "out": 10,
+       "cache_read": 0.1,
        "label": "Global · Batch",
        "comparison_scope": "global",
        "service_tier": "batch",
-       "pricing_checked_at": "2026-11-11",
+       "pricing_checked_at": "2026-12-23",
        "endpoint": "Global",
-       "promotion": {
-        "ends_on": "2026-11-30",
-        "after": {
-         "in": 2,
-         "out": 10,
-         "cache_read": 0.1,
-         "tier": "Global · Batch"
-        },
-        "label": "Introductory pricing"
-       },
        "id": "variant-3",
-       "model_match": "confirmed"
+       "model_match": "confirmed",
+       "tier": "Global · Batch"
       },
       {
-       "in": 1.1,
-       "out": 5.5,
-       "cache_read": 0.055,
+       "in": 2.2,
+       "out": 11.0,
+       "cache_read": 0.11,
        "label": "US / EU multi-region · Batch",
        "comparison_scope": "geographic",
        "service_tier": "batch",
-       "pricing_checked_at": "2026-11-11",
+       "pricing_checked_at": "2026-12-23",
        "endpoint": "US / EU multi-region",
-       "promotion": {
-        "ends_on": "2026-11-30",
-        "after": {
-         "in": 2.2,
-         "out": 11.0,
-         "cache_read": 0.11,
-         "tier": "US / EU multi-region · Batch"
-        },
-        "label": "50% credits back on net spend"
-       },
        "id": "variant-4",
-       "model_match": "confirmed"
+       "model_match": "confirmed",
+       "tier": "US / EU multi-region · Batch"
       }
      ],
      "endpoints": {
@@ -30801,8 +30587,8 @@
         "Implicit caching only (explicit cache writes and storage are not supported); cache reads cost 5% of the tier's input price."
        ],
        [
-        "Promotion",
-        "Introductory rates end 30 Nov 2026; published list rates apply from 1 Dec 2026."
+        "Rates · 23 Dec 2026",
+        "Introductory rates ended on 30 Nov 2026. The card carries the list rates in force since 1 Dec 2026 (Vertex pricing page, rows 'Gemini 4 Carbon (Starting December 1, 2026)', read 23 Dec 2026): Global Standard $4 / $20 with $0.20 cached input, Priority $7.20 / $36 ($0.36), Batch $2 / $10 ($0.10); non-global +10% ($4.40 / $22 / $0.22, Priority $7.92 / $39.60 / $0.396, Batch $2.20 / $11 / $0.11). The page still prints the expired rows marked 'through November 30, 2026'."
        ],
        [
         "Version",
@@ -33889,19 +33675,60 @@
      "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-3-astra.html"
     },
     "azure_foundry": {
-     "status": "unverified",
-     "available": true,
-     "src": "az_learn_regions",
-     "note": "Listed in Azure's Models Sold Directly region availability for Global Standard and Data Zone Standard (version 2026-12-11); the Retail Prices API publishes no meter for it.",
+     "in": 8.0,
+     "out": 40.0,
+     "cache_read": 0.4,
+     "cache_write": 10.0,
+     "cache_write_12h": 20.0,
+     "long_context": {
+      "in": 16.0,
+      "out": 60.0,
+      "cache_read": 0.8,
+      "cache_write": 20.0,
+      "cache_write_12h": 40.0
+     },
+     "context_threshold": 272000,
+     "context_threshold_inclusive": false,
+     "src": "az_retail",
+     "tier": "Global Standard",
      "model_id": "gpt-6.3-astra",
+     "note": null,
+     "status": "priced",
+     "pricing_checked_at": "2026-12-23",
+     "availability_checked_at": "2026-12-23",
+     "comparison_scope": "global",
+     "service_tier": "standard",
+     "model_match": "confirmed",
+     "url": "https://prices.azure.com/api/retail/prices?$filter=serviceName%20eq%20%27Foundry%20Models%27",
+     "endpoint": "Global Standard",
+     "variants": [
+      {
+       "in": 8.8,
+       "out": 44.0,
+       "cache_read": 0.44,
+       "cache_write": 11.0,
+       "cache_write_12h": 22.0,
+       "label": "Data Zone · Standard",
+       "comparison_scope": "geographic",
+       "service_tier": "standard",
+       "pricing_checked_at": "2026-12-23",
+       "endpoint": "Data Zone",
+       "model_match": "confirmed",
+       "long_context": {
+        "in": 17.6,
+        "out": 66.0,
+        "cache_read": 0.88,
+        "cache_write": 22.0
+       },
+       "id": "variant-0"
+      }
+     ],
      "model_id_source": "az_learn_regions",
      "model_id_checked_at": "2026-12-17",
-     "pricing_checked_at": null,
-     "availability_checked_at": "2026-12-17",
-     "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability",
      "endpoints": {
       "checked_at": "2026-12-17",
       "src": [
+       "az_retail",
        "az_learn_regions"
       ],
       "regions": [
@@ -33941,14 +33768,34 @@
       "notes": [
        [
         "Availability",
-        "Listed on 17 Dec 2026 for Global Standard and Data Zone Standard; no Provisioned Managed, Flex or Batch row. No price is published, so no Data Zone premium is shown."
+        "Listed on 17 Dec 2026 and again on 23 Dec 2026 for Global Standard and Data Zone Standard; no Provisioned Managed, Flex or Batch row."
+       ],
+       [
+        "Billing · 23 Dec 2026",
+        "Priced from Azure's Retail Prices API. Its meters for this model are named '6.3 astra … Std Gl' (Global) and '… Std DZ' (Data Zone); 16 of them still carry the SKU names '61 terra … Flex' of GPT-6.1 Terra. Those SKU names are read as a labelling error: the meter names name this model, the rates are this model's Standard rates, and Azure's pricing page lists GPT-6.1 Terra at Standard rates only. Until 23 Dec 2026 this card showed no price and the meters were on the GPT-6.1 Terra card as Flex tiers."
+       ],
+       [
+        "Residency",
+        "The feed publishes one Data Zone meter set at 10% above Global ($8.80 / $44 / $0.44 cached input, $11 cache writes, $22 12-hour writes; long context $17.6 / $66 / $0.88 / $22). It does not separate the US, EU and APAC zones, and it names no 12-hour long-context Data Zone meter for this model."
+       ],
+       [
+        "Context",
+        "The feed names 'ShortCo' and 'LongCo' meters without stating the boundary; the calculator applies the 272K boundary it uses for Azure's other GPT-6 offers."
+       ],
+       [
+        "Caching",
+        "Cached input is 5% of input; 30m cache writes cost 1.25x input and 12h writes cost 2.5x input."
+       ],
+       [
+        "Flex meters · 23 Dec 2026",
+        "The feed also lists ten Flex meters named '63astra … Fl Gl' (SKU names 'Next-B … Flex Gl'), effective 1 Dec 2026, at half the Standard rates: $4 / $20 with $0.20 cached input, $5 and $10 cache writes; long context $8 / $30 / $0.40 / $10 / $20. Azure's pricing page and region-availability page list no Flex deployment for GPT-6.3 Astra, so they are not shown as a tier."
        ]
       ],
       "ids": [
        "gpt-6.3-astra (model; version 2026-12-11)",
        "Deployment types: Global Standard, Data Zone Standard"
       ],
-      "cache_write": "not-listed"
+      "cache_write": "priced"
      }
     },
     "gcloud": {
@@ -37834,6 +37681,7 @@
  },
  "reviewed_at": "2026-10-28",
  "changes": [
+  "2026-12-23: Three review decisions on issue #95. (1) Azure's Retail Prices API names 16 meters '6.3 astra … Std Gl' / '… Std DZ' while their SKU names still read '61 terra … Flex': they are shown on the GPT-6.3 Astra card as Global Standard $8 / $40 / $0.40 with $10 30-minute and $20 12-hour cache writes (long context $16 / $60 / $0.80 / $20 / $40) and one Data Zone tier at +10%, and the GPT-6.1 Terra card no longer shows the Flex tiers they were listed as from 19 Dec 2026. Ten further Flex meters ('63astra … Fl Gl') at half the Standard rates and Azure's listing of no Flex deployment for the model are a dated note. (2) Gemini 4 Carbon and Argon: their introductory rates ended on 30 Nov 2026, so the Gemini API and Vertex cards carry the list rates in force since 1 Dec 2026 as their reviewed rates (Standard $4 / $20 / $0.20, Priority $7.20 / $36 / $0.36, Batch and Flex $2 / $10 / $0.10; Vertex non-global +10%); the page had already shown these rates through the expired promotion, and no shown price changes. (3) Vertex's extra 'Opus 5.5 · Cache Hit · $0.275' row in the EU Multi-Region tab is not shown; the card keeps $0.22, with a dated note.",
   "2026-12-23: Databricks lists Claude Opus 5.6, Claude Sonnet 5.6 and Gemini Helium. Its proprietary DBU table adds Opus 5.6 to the 'Claude Opus 5.5, 5.6 ⌖' row ($4 / $20 / $0.20, cache writes $5 and $8) and Sonnet 5.6 to the 'Claude Sonnet 5.5, 5.6 ⌖' row ($2 / $10 / $0.10, cache writes $2.50 and $4), both with regional processing ⌖ at +10% and no Priority row, hosted by Databricks through Amazon Bedrock and reached through Unity Gateway only. Gemini Helium joins Hydrogen's row ('Gemini 4 Hydrogen, 4 Helium* ⌖': $1.875 / $9.375 / $0.09375, Priority $3.375 / $16.875 / $0.16875 with $4.21875 cache writes, regional processing +10%), hosted by Databricks through Unity Gateway only; the row's Standard cache-write cell carries a footnote that names Hydrogen and Neon only, so the card shows no Standard cache-write charge for Helium. The table's 20% Gemini promotional footnote (ends 31 Jan 2027) now marks the Carbon, Hydrogen and Helium rows, and Carbon and Argon are separate rows at unchanged rates; each is a dated note and the cards keep the listed rates. Databricks' retirement table and region pages schedule DeepSeek V4.1 Flash (1017) for 19 Feb 2027 (pay-per-token and provisioned throughput; replacement 1214) and the 1017 Fast endpoint for 22 Jan 2027 (replacement 1214 Fast); recorded as a dated note. AWS's GLM 5.3 model card lists the model as Legacy since 16 Dec 2026 with end of life on 30 Jan 2027 and no reasoning summaries; recorded as a dated note on the Bedrock card. Anthropic's pricing rows for Opus 5.5 and Sonnet 5.5 only lost their taglines, Kimi's pricing page no longer repeats its K3 context-window notice as a separate line, and no other tracked rate changed.",
   "2026-12-22: Claude Opus 5.6 and Claude Sonnet 5.6 (released 21 Dec 2026; not yet ranked by Arena) are added from their own sources. Anthropic's pricing page lists Opus 5.6 at $4 / $20 with $0.20 cache reads, $5 5-minute and $8 1-hour cache writes, Batch $2 / $10 and Fast mode $8 / $40, and Sonnet 5.6 at $2 / $10 with $0.10, $2.50, $4 and Batch $1 / $5; US-only inference adds 1.1x. AWS's AmazonBedrockFoundationModels price list (publication 20261221193148) lists the same Global CRIS rates with cross-region at $4.40 / $22 and $2.20 / $11, Batch $2 / $10 and $2.20 / $11 for Opus 5.6 and $1 / $5 and $1.10 / $5.50 for Sonnet 5.6. Vertex's partner pricing page lists the same Global, US multi-region and EU multi-region rates; its model pages give GA with a 21 Dec 2026 release date. Azure Foundry's partner page lists claude-opus-5-6 (version 1) and claude-sonnet-5-6 (versions 1 and 2, Data Zone Standard) at Anthropic list rates. Databricks' supported-models catalog, Fireworks and Alibaba Model Studio do not list them. Databricks' supported-models page also announces that Meta Llama 3.3 70B Instruct retires in its Europe and Asia Pacific regions on 31 January 2027 (batch inference in Asia Pacific too); recorded as a dated note.",
   "2026-12-20: Gemini Helium (arena #9) joins the page at its own published rates. The Gemini API lists gemini-helium (stable, latest update December 2026) at $1.50 / $7.50 with $0.075 cached input, Priority $2.70 / $13.50 ($0.135) and Batch and Flex at $0.75 / $3.75 ($0.0375); Vertex (GA, released 18 Dec 2026) lists the same Global rates with Priority and Batch tiers, and the US multi-region at +10% ($1.65 / $8.25). Databricks, Azure, Bedrock, Fireworks and Alibaba do not list it. Fireworks' US-only serverless page now lists DeepSeek V4.1 Flash 1214 with the router ID accounts/fireworks/routers/deepseek-v4p1-flash-1214-us, so its US-only 1214 rows carry that ID at unchanged rates.",

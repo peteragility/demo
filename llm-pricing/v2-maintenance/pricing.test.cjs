@@ -489,19 +489,12 @@ test('GPT-6.1 Terra keeps exact platform tiers, context boundary and cache lifet
   assert.equal(azure.status, 'priced');
   close(azure.in, 1); close(azure.out, 5); close(azure.cache_read, 0.05); close(azure.cache_write, 1.25); close(azure.cache_write_12h, 2.5);
   close(azure.long_context.in, 2); close(azure.long_context.out, 7.5);
-  // Azure's Retail Prices API added GPT-6.1 Terra Flex meters on 19 Dec 2026 at eight times its Standard rate (Data Zone meters +10%).
-  const flex = azure.variants.filter(v => v.service_tier === 'flex');
-  assert.equal(flex.length, 2);
-  assert.deepEqual(flex.map(v => v.label), ['Global · Flex', 'Data Zone US · Flex']);
-  close(flex[0].in, 8); close(flex[0].out, 40); close(flex[0].cache_read, 0.4); close(flex[0].cache_write, 10);
-  close(flex[0].long_context.in, 16); close(flex[0].long_context.out, 60);
-  close(flex[1].in, 8.8); close(flex[1].out, 44); close(flex[1].cache_read, 0.44); close(flex[1].cache_write, 11);
-  close(flex[1].long_context.in, 17.6); close(flex[1].long_context.out, 66);
-  assert.ok(flex.every(v => !('cache_write_12h' in v)), 'no 12-hour cache-write meter is published for the Flex tier');
-  assert.equal(flex[0].comparison_scope, 'global'); assert.equal(flex[1].comparison_scope, 'geographic');
-  assert.match(azure.endpoints.notes.find(([kind]) => kind === 'Flex · 19 Dec 2026')[1], /eight times its Standard rate/);
-  // Flex is not compared: the Azure cell still shows Global Standard.
-  const compared = M.resolveOffer(azure, {asOf: '2026-12-19'});
+  // Azure's Retail Prices API added 16 meters on 19 Dec 2026 whose SKU names read '61 terra … Flex' at eight times this model's Standard
+  // rate; their meter names name GPT-6.3 Astra Standard ('6.3 astra … Std Gl' / '… Std DZ'), and Azure's pricing page lists GPT-6.1 Terra
+  // at Standard rates only. From 23 Dec 2026 the Terra card has no Flex tier and the meters sit on the GPT-6.3 Astra card.
+  assert.ok(!azure.variants.some(v => v.service_tier === 'flex'), 'the meters that looked like a Terra Flex tier are not shown here');
+  assert.match(azure.endpoints.notes.find(([kind]) => kind === 'Flex meters · 23 Dec 2026')[1], /shown on the GPT-6.3 Astra card/);
+  const compared = M.resolveOffer(azure, {asOf: '2026-12-23'});
   close(compared.in, 1); close(compared.out, 5);
 });
 
@@ -523,14 +516,55 @@ test('Bedrock GPT-5.6 Sol, GPT-6.3 Astra and the Gemini API Argon retirement fol
   close(astra.platforms.databricks.cache_read, 0.4); close(astra.platforms.databricks.cache_write, 10);
   close(astra.platforms.databricks.long_context.in, 16); close(astra.platforms.databricks.long_context.out, 60);
   assert.equal(astra.platforms.databricks.available, undefined, 'a priced offer needs no availability flag');
-  // Azure's sold-directly region table listed GPT-6.3 Astra for Global Standard and Data Zone Standard on 17 Dec 2026, with no price meter.
-  assert.equal(astra.platforms.azure_foundry.status, 'unverified');
-  assert.equal(astra.platforms.azure_foundry.available, true);
-  assert.equal(astra.platforms.azure_foundry.pricing_checked_at, null);
+  // Azure's sold-directly region table listed GPT-6.3 Astra for Global Standard and Data Zone Standard on 17 Dec 2026. Its Retail Prices
+  // API meters are named '6.3 astra ShortCo Inp Std Gl' etc. while 16 still carry the SKU names '61 terra … Flex' (reviewed 23 Dec 2026):
+  // Global Standard $8 / $40 / $0.40 with $10 30-minute and $20 12-hour cache writes, long context $16 / $60 / $0.80 / $20 / $40, and one
+  // Data Zone meter set at +10%. The ten '63astra … Fl Gl' Flex meters add no tier: Azure lists no Flex deployment for the model.
+  const azure = astra.platforms.azure_foundry;
+  assert.equal(azure.status, 'priced');
+  assert.equal(azure.model_id, 'gpt-6.3-astra');
+  const short = M.resolveOffer(azure, {asOf: '2026-12-23', promptTokens: 272000});
+  const long = M.resolveOffer(azure, {asOf: '2026-12-23', promptTokens: 272001});
+  close(short.in, 8); close(short.out, 40); close(short.cache_read, 0.4); close(short.cache_write, 10); close(short.cache_write_12h, 20);
+  close(long.in, 16); close(long.out, 60); close(long.cache_read, 0.8); close(long.cache_write, 20); close(long.cache_write_12h, 40);
+  assert.deepEqual(azure.variants.map(v => v.label), ['Data Zone · Standard']);
+  const dz = azure.variants[0];
+  close(dz.in, 8.8); close(dz.out, 44); close(dz.cache_read, 0.44); close(dz.cache_write, 11); close(dz.cache_write_12h, 22);
+  close(dz.long_context.in, 17.6); close(dz.long_context.out, 66);
+  assert.ok(!('cache_write_12h' in dz.long_context), 'no 12-hour long-context Data Zone meter is named for this model');
+  assert.equal(dz.comparison_scope, 'geographic');
+  assert.match(azure.endpoints.notes.find(([kind]) => kind === 'Flex meters · 23 Dec 2026')[1], /not shown as a tier/);
   const argon = published.models['google/gemini-4-argon'].platforms;
   assert.equal(M.status(argon.official, '2026-12-14'), 'priced');
   assert.equal(M.status(argon.official, '2026-12-15'), 'retired');
   assert.equal(M.status(argon.gcloud, '2026-12-15'), 'priced');
+});
+
+test('Gemini 4 Carbon and Argon carry the list rates in force since 1 Dec 2026; Vertex keeps Opus 5.5 cache hits at $0.22 (issue #95)', () => {
+  // The introductory rates ($2 / $10 Standard) ended on 30 Nov 2026. Gemini API pricing page and Vertex pricing page, read 23 Dec 2026:
+  // Standard $4 / $20 / $0.20, Priority $7.20 / $36 / $0.36, Batch and Flex $2 / $10 / $0.10; Vertex non-global +10%.
+  for (const key of ['google/gemini-4-carbon', 'google/gemini-4-argon']) {
+    for (const platform of ['official', 'gcloud']) {
+      const cell = published.models[key].platforms[platform];
+      const by = (label) => cell.variants.find(v => v.label === label);
+      const base = M.resolveOffer(cell, {asOf: '2026-12-23'});
+      close(base.in, 4); close(base.out, 20); close(base.cache_read, 0.2); assert.equal(base.tier, 'Standard');
+      close(by('Global · Priority').in, 7.2); close(by('Global · Priority').out, 36); close(by('Global · Priority').cache_read, 0.36);
+      close(by('Global · Batch').in, 2); close(by('Global · Batch').out, 10); close(by('Global · Batch').cache_read, 0.1);
+      // The reviewed data holds the list rates themselves: no expired promotion stands in for them.
+      assert.equal(cell.in, 4); assert.equal(cell.out, 20); assert.equal(cell.cache_read, 0.2);
+      assert.ok(!cell.promotion && cell.variants.every(v => !v.promotion), key + ' ' + platform + ' keeps no expired promotion');
+      assert.match(cell.endpoints.notes.find(([kind]) => kind === 'Rates · 23 Dec 2026')[1], /1 Dec 2026/);
+    }
+    const multi = published.models[key].platforms.gcloud.variants.find(v => v.label === 'US / EU multi-region · Standard');
+    close(multi.in, 4.4); close(multi.out, 22); close(multi.cache_read, 0.22);
+  }
+  assert.equal(published.models['google/gemini-4-argon'].platforms.official.variants.some(v => v.service_tier === 'flex'), true);
+  // Vertex's EU Multi-Region tab lists an extra 'Opus 5.5 · Cache Hit · $0.275' row that matches no published Opus 5.5 input price.
+  const opus = published.models['anthropic/claude-opus-5.5'].platforms.gcloud;
+  const eu = opus.variants.find(v => v.label === 'EU multi-region · Standard');
+  close(eu.in, 4.4); close(eu.cache_read, 0.22);
+  assert.match(opus.endpoints.notes.find(([kind]) => kind === 'Cache hit row · 23 Dec 2026')[1], /The card keeps \$0\.22/);
 });
 
 test('Databricks Gemini 4 Carbon / Hydrogen / Neon are priced and live', () => {
@@ -741,10 +775,11 @@ test('Kimi K3.1 Pro on Alibaba, Azure Baseten-hosted meters, the Azure rows for 
   close(byEndpoint('Chinese mainland (Beijing) · Fast').in, 3.674);
   assert.equal(ali.endpoints.cache_write, 'not-listed', 'no model-specific cache-write price is published');
   assert.ok(ali.variants.every(v => v.model_match === 'confirmed'));
-  // Azure's region table lists GPT-6.3 Astra for two deployment types and publishes no price for either.
+  // Azure's region table lists GPT-6.3 Astra for two deployment types; its Retail Prices API meters price both from 23 Dec 2026 (issue #95).
   const astra = published.models['openai/gpt-6.3-astra'].platforms.azure_foundry;
   assert.deepEqual(astra.endpoints.regions.map(r => r[2]).slice(1), ['Data Zone US', 'Data Zone EU', 'Data Zone APAC']);
-  assert.ok(astra.variants === undefined || astra.variants.length === 0, 'no Azure price is inferred for GPT-6.3 Astra');
+  assert.equal(astra.status, 'priced');
+  close(astra.in, 8); close(astra.out, 40);
   // Azure's Retail Prices API listed a Baseten-hosted Kimi K3.1 Pro meter at Moonshot's list price, beside the Fireworks-hosted rates.
   const azureKimi = published.models['moonshot/kimi-k3.1-pro'].platforms.azure_foundry;
   const baseten = azureKimi.variants.find(v => v.label === 'Global Standard · Baseten-hosted');
@@ -766,7 +801,9 @@ test('Kimi K3.1 Pro on Alibaba, Azure Baseten-hosted meters, the Azure rows for 
   // The Gemini API publishes no Argon price any more; its last list rates still retire on 15 Dec 2026.
   const argon = published.models['google/gemini-4-argon'].platforms.official;
   assert.match(argon.endpoints.notes.find(([kind]) => kind === 'Deprecation')[1], /new projects cannot call gemini-4-argon/);
-  assert.equal(argon.pricing_checked_at, '2026-10-14');
+  // The card's reviewed rates are the list rates in force from 1 Dec 2026, the last ones the page published for Argon (read 16 Dec 2026).
+  assert.equal(argon.pricing_checked_at, '2026-12-16');
+  assert.equal(argon.in, 4); assert.equal(argon.out, 20); assert.equal(argon.cache_read, 0.2);
   assert.equal(M.status(argon, '2026-12-17'), 'retired');
 });
 
