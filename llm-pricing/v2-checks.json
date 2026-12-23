@@ -368,11 +368,18 @@
     "table: {\"cells\":[\"World experience (720p)\",\"$0.042400/second\"],\"heading\":\"World Model / HappyOyster-World Exploration (Adventure) / China (Beijing)\"}",
     "table: {\"cells\":[\"World experience (720p)\",\"$0.042400/second\"],\"heading\":\"World Model / HappyOyster-World Exploration (Adventure) / United States (Virginia)\"}",
     "table: {\"cells\":[\"World experience (720p)\",\"$0.0462/second\"],\"heading\":\"World Model / HappyOyster-World Exploration (Adventure) / Singapore\"}",
+    "table: {\"cells\":[\"cosyvoice-v3-plus\",\"International\",\"$ 0.26\",\"No free quota\"],\"heading\":\"Speech Synthesis / CosyVoice / Singapore\"}",
+    "table: {\"cells\":[\"fun-asr\",\"International\",\"$0.000035/s\",\"No free quota\"],\"heading\":\"Speech recognition / Fun-ASR / Singapore\"}",
     "table: {\"cells\":[\"happyoyster-1.5-adventure\",\"Global\",\"World creation\",\"$0.007067/Times\"],\"heading\":\"World Model / HappyOyster-World Exploration (Adventure) / United States (Virginia)\"}",
     "table: {\"cells\":[\"happyoyster-1.5-adventure\",\"International\",\"World creation\",\"$0.0077/Times\"],\"heading\":\"World Model / HappyOyster-World Exploration (Adventure) / Singapore\"}",
     "table: {\"cells\":[\"happyoyster-1.5-adventure\",\"World creation\",\"$0.007067/Times\"],\"heading\":\"World Model / HappyOyster-World Exploration (Adventure) / China (Beijing)\"}"
    ],
-   "removed": [],
+   "removed": [
+    "table: {\"cells\":[\"cosyvoice-v3-plus\",\"International\",\"$ 0.26\",\"10,000 characters\"],\"heading\":\"Speech Synthesis / CosyVoice / Singapore\"}",
+    "table: {\"cells\":[\"fun-asr\",\"International\",\"$0.000035/s\",\"36,000 s (10 hours)\"],\"heading\":\"Speech recognition / Fun-ASR / Singapore\"}",
+    "table: {\"cells\":[\"text-embedding-v4\",\"International\",\"$0.07\",\"1 million tokens\"],\"heading\":\"Text Embedding / Singapore\"}",
+    "table: {\"cells\":[\"z-image-turbo\",\"International\",\"Prompt rewriting disabled (prompt_extend=false): $0.015/image Prompt rewriting enabled (prompt_extend=true): $0.03/image\",\"100 images\"],\"heading\":\"Image Generation / Qwen text-to-image Z-Image / Singapore\"}"
+   ],
    "added_all": [
     "table: {\"cells\":[\"Model ID\",\"Service Deployment Scope\",\"Output unit price\"],\"heading\":\"Image Generation / Wanx Image Generation and Editing / Japan (Tokyo)\"}",
     "table: {\"cells\":[\"World experience (480p)\",\"$0.028267/second\"],\"heading\":\"World Model / HappyOyster-World Exploration (Adventure) / China (Beijing)\"}",
@@ -381,11 +388,20 @@
     "table: {\"cells\":[\"World experience (720p)\",\"$0.042400/second\"],\"heading\":\"World Model / HappyOyster-World Exploration (Adventure) / China (Beijing)\"}",
     "table: {\"cells\":[\"World experience (720p)\",\"$0.042400/second\"],\"heading\":\"World Model / HappyOyster-World Exploration (Adventure) / United States (Virginia)\"}",
     "table: {\"cells\":[\"World experience (720p)\",\"$0.0462/second\"],\"heading\":\"World Model / HappyOyster-World Exploration (Adventure) / Singapore\"}",
+    "table: {\"cells\":[\"cosyvoice-v3-plus\",\"International\",\"$ 0.26\",\"No free quota\"],\"heading\":\"Speech Synthesis / CosyVoice / Singapore\"}",
+    "table: {\"cells\":[\"fun-asr\",\"International\",\"$0.000035/s\",\"No free quota\"],\"heading\":\"Speech recognition / Fun-ASR / Singapore\"}",
     "table: {\"cells\":[\"happyoyster-1.5-adventure\",\"Global\",\"World creation\",\"$0.007067/Times\"],\"heading\":\"World Model / HappyOyster-World Exploration (Adventure) / United States (Virginia)\"}",
     "table: {\"cells\":[\"happyoyster-1.5-adventure\",\"International\",\"World creation\",\"$0.0077/Times\"],\"heading\":\"World Model / HappyOyster-World Exploration (Adventure) / Singapore\"}",
-    "table: {\"cells\":[\"happyoyster-1.5-adventure\",\"World creation\",\"$0.007067/Times\"],\"heading\":\"World Model / HappyOyster-World Exploration (Adventure) / China (Beijing)\"}"
+    "table: {\"cells\":[\"happyoyster-1.5-adventure\",\"World creation\",\"$0.007067/Times\"],\"heading\":\"World Model / HappyOyster-World Exploration (Adventure) / China (Beijing)\"}",
+    "table: {\"cells\":[\"text-embedding-v4\",\"International\",\"$0.07\",\"No free quota\"],\"heading\":\"Text Embedding / Singapore\"}",
+    "table: {\"cells\":[\"z-image-turbo\",\"International\",\"Prompt rewriting disabled (prompt_extend=false): $0.015/image Prompt rewriting enabled (prompt_extend=true): $0.03/image\",\"No free quota\"],\"heading\":\"Image Generation / Qwen text-to-image Z-Image / Singapore\"}"
    ],
-   "removed_all": [],
+   "removed_all": [
+    "table: {\"cells\":[\"cosyvoice-v3-plus\",\"International\",\"$ 0.26\",\"10,000 characters\"],\"heading\":\"Speech Synthesis / CosyVoice / Singapore\"}",
+    "table: {\"cells\":[\"fun-asr\",\"International\",\"$0.000035/s\",\"36,000 s (10 hours)\"],\"heading\":\"Speech recognition / Fun-ASR / Singapore\"}",
+    "table: {\"cells\":[\"text-embedding-v4\",\"International\",\"$0.07\",\"1 million tokens\"],\"heading\":\"Text Embedding / Singapore\"}",
+    "table: {\"cells\":[\"z-image-turbo\",\"International\",\"Prompt rewriting disabled (prompt_extend=false): $0.015/image Prompt rewriting enabled (prompt_extend=true): $0.03/image\",\"100 images\"],\"heading\":\"Image Generation / Qwen text-to-image Z-Image / Singapore\"}"
+   ],
    "baseline_digest": "666d0bcc74e45650289455c9e718ba1ff12c4d823e571ec64a634b0c6a313de3"
   }
  ],
@@ -415,6 +431,7 @@
   "DeepSeek V4.1 Flash · databricks",
   "DeepSeek V4.1 Flash · fireworks",
   "Gemini 4 Argon · databricks",
+  "Gemini 4 Argon · gcloud",
   "Gemini 4 Argon · official",
   "Gemini 4 Carbon · databricks",
   "Gemini 4 Hydrogen · databricks",
@@ -430,6 +447,7 @@
   "GPT-6.2 Astra · databricks",
   "GPT-6.2 Sol · databricks",
   "GPT-6.3 Astra · databricks",
+  "GLM 5.3 · alicloud",
   "GLM 5.3 · bedrock",
   "GLM 5.3 · databricks",
   "GLM 5.4 · databricks"
@@ -453,9 +471,6 @@
    "changed_at": "2026-12-22",
    "sources": [
     "dbx-models"
-   ],
-   "unchecked": [
-    "dbx-proprietary"
    ]
   },
   "amazon/ergo-1.0|fireworks": {
@@ -630,9 +645,6 @@
    "changed_at": "2026-12-22",
    "sources": [
     "dbx-models"
-   ],
-   "unchecked": [
-    "dbx-proprietary"
    ]
   },
   "anthropic/claude-opus-4.6|fireworks": {
@@ -661,9 +673,6 @@
    "changed_at": "2026-12-22",
    "sources": [
     "dbx-models"
-   ],
-   "unchecked": [
-    "dbx-proprietary"
    ]
   },
   "anthropic/claude-opus-4.7|fireworks": {
@@ -692,9 +701,6 @@
    "changed_at": "2026-12-22",
    "sources": [
     "dbx-models"
-   ],
-   "unchecked": [
-    "dbx-proprietary"
    ]
   },
   "anthropic/claude-opus-4.8|fireworks": {
@@ -777,10 +783,7 @@
    "sources": [
     "dbx-models"
    ],
-   "quiet": true,
-   "unchecked": [
-    "dbx-proprietary"
-   ]
+   "quiet": true
   },
   "anthropic/claude-opus-5.6|fireworks": {
    "verified": "2026-12-23"
@@ -813,9 +816,6 @@
    "changed_at": "2026-12-22",
    "sources": [
     "dbx-models"
-   ],
-   "unchecked": [
-    "dbx-proprietary"
    ]
   },
   "anthropic/claude-opus-5|fireworks": {
@@ -844,9 +844,6 @@
    "changed_at": "2026-12-22",
    "sources": [
     "dbx-models"
-   ],
-   "unchecked": [
-    "dbx-proprietary"
    ]
   },
   "anthropic/claude-sonnet-4.6|fireworks": {
@@ -941,10 +938,7 @@
    "sources": [
     "dbx-models"
    ],
-   "quiet": true,
-   "unchecked": [
-    "dbx-proprietary"
-   ]
+   "quiet": true
   },
   "anthropic/claude-sonnet-5.6|fireworks": {
    "verified": "2026-12-23"
@@ -1012,8 +1006,7 @@
   "deepseek/deepseek-v4-flash|databricks": {
    "verified": "2026-12-21",
    "unchecked": [
-    "dbx-models",
-    "dbx-proprietary"
+    "dbx-models"
    ]
   },
   "deepseek/deepseek-v4-flash|fireworks": {
@@ -1040,8 +1033,7 @@
   "deepseek/deepseek-v4-pro|databricks": {
    "verified": "2026-12-21",
    "unchecked": [
-    "dbx-models",
-    "dbx-proprietary"
+    "dbx-models"
    ]
   },
   "deepseek/deepseek-v4-pro|fireworks": {
@@ -1070,15 +1062,13 @@
    "changed_at": "2026-12-22",
    "sources": [
     "dbx-models"
-   ],
-   "unchecked": [
-    "dbx-proprietary"
    ]
   },
   "deepseek/deepseek-v4.1-flash|fireworks": {
    "verified": "2026-12-19",
    "changed_at": "2026-12-20",
    "sources": [
+    "fireworks-pricing",
     "fireworks-us"
    ]
   },
@@ -1107,7 +1097,10 @@
    "verified": "2026-12-23"
   },
   "google/gemini-3.1-flash-lite|gcloud": {
-   "verified": "2026-12-23"
+   "verified": "2026-12-23",
+   "accepted": [
+    "vertex-pricing"
+   ]
   },
   "google/gemini-3.1-flash-lite|official": {
    "verified": "2026-12-20",
@@ -1143,7 +1136,10 @@
    "verified": "2026-12-23"
   },
   "google/gemini-3.1-pro|gcloud": {
-   "verified": "2026-12-23"
+   "verified": "2026-12-23",
+   "accepted": [
+    "vertex-pricing"
+   ]
   },
   "google/gemini-3.1-pro|official": {
    "verified": "2026-12-20",
@@ -1170,7 +1166,10 @@
    "verified": "2026-12-23"
   },
   "google/gemini-3.5-flash-lite|gcloud": {
-   "verified": "2026-12-23"
+   "verified": "2026-12-23",
+   "accepted": [
+    "vertex-pricing"
+   ]
   },
   "google/gemini-3.5-flash-lite|official": {
    "verified": "2026-12-20",
@@ -1198,15 +1197,17 @@
   "google/gemini-3.6-flash|databricks": {
    "verified": "2026-12-21",
    "unchecked": [
-    "dbx-models",
-    "dbx-proprietary"
+    "dbx-models"
    ]
   },
   "google/gemini-3.6-flash|fireworks": {
    "verified": "2026-12-23"
   },
   "google/gemini-3.6-flash|gcloud": {
-   "verified": "2026-12-23"
+   "verified": "2026-12-23",
+   "accepted": [
+    "vertex-pricing"
+   ]
   },
   "google/gemini-3.6-flash|official": {
    "verified": "2026-12-20",
@@ -1242,7 +1243,10 @@
    "verified": "2026-12-23"
   },
   "google/gemini-3.7-flash|gcloud": {
-   "verified": "2026-12-23"
+   "verified": "2026-12-23",
+   "accepted": [
+    "vertex-pricing"
+   ]
   },
   "google/gemini-3.7-flash|official": {
    "verified": "2026-12-20",
@@ -1273,7 +1277,10 @@
    "verified": "2026-12-23"
   },
   "google/gemini-3.8-flash|gcloud": {
-   "verified": "2026-12-23"
+   "verified": "2026-12-23",
+   "accepted": [
+    "vertex-pricing"
+   ]
   },
   "google/gemini-3.8-flash|official": {
    "verified": "2026-12-20",
@@ -1309,7 +1316,11 @@
    "verified": "2026-12-23"
   },
   "google/gemini-4-argon|gcloud": {
-   "verified": "2026-12-23"
+   "verified": "2026-12-23",
+   "changed_at": "2026-12-23",
+   "sources": [
+    "vertex-pricing"
+   ]
   },
   "google/gemini-4-argon|official": {
    "verified": "2026-12-20",
@@ -1432,10 +1443,7 @@
    "sources": [
     "dbx-models"
    ],
-   "quiet": true,
-   "unchecked": [
-    "dbx-proprietary"
-   ]
+   "quiet": true
   },
   "google/gemini-helium|fireworks": {
    "verified": "2026-12-23"
@@ -1471,9 +1479,6 @@
    "changed_at": "2026-12-02",
    "sources": [
     "dbx-models"
-   ],
-   "unchecked": [
-    "dbx-proprietary"
    ]
   },
   "meta/llama-3.1-8b|alicloud": {
@@ -1493,9 +1498,6 @@
    "changed_at": "2026-12-02",
    "sources": [
     "dbx-models"
-   ],
-   "unchecked": [
-    "dbx-proprietary"
    ]
   },
   "meta/llama-3.3-70b|alicloud": {
@@ -1515,9 +1517,6 @@
    "changed_at": "2026-12-02",
    "sources": [
     "dbx-models"
-   ],
-   "unchecked": [
-    "dbx-proprietary"
    ]
   },
   "meta/llama-3.3-70b|gcloud": {
@@ -1546,9 +1545,6 @@
    "changed_at": "2026-12-02",
    "sources": [
     "dbx-models"
-   ],
-   "unchecked": [
-    "dbx-proprietary"
    ]
   },
   "meta/llama-4-maverick|gcloud": {
@@ -1739,11 +1735,7 @@
    "verified": "2026-12-23"
   },
   "moonshot/kimi-k2.7|databricks": {
-   "verified": "2026-12-23",
-   "unchecked": [
-    "dbx-proprietary",
-    "dbx-retirement"
-   ]
+   "verified": "2026-12-23"
   },
   "moonshot/kimi-k2.7|fireworks": {
    "verified": "2026-12-23"
@@ -1771,9 +1763,6 @@
    "changed_at": "2026-12-22",
    "sources": [
     "dbx-models"
-   ],
-   "unchecked": [
-    "dbx-proprietary"
    ]
   },
   "moonshot/kimi-k3.1-pro|fireworks": {
@@ -1802,9 +1791,6 @@
    "changed_at": "2026-12-22",
    "sources": [
     "dbx-models"
-   ],
-   "unchecked": [
-    "dbx-proprietary"
    ]
   },
   "moonshot/kimi-k3|fireworks": {
@@ -2112,9 +2098,6 @@
    "changed_at": "2026-12-22",
    "sources": [
     "dbx-models"
-   ],
-   "unchecked": [
-    "dbx-proprietary"
    ]
   },
   "openai/gpt-6.2-sol|fireworks": {
@@ -2140,9 +2123,6 @@
    "changed_at": "2026-12-22",
    "sources": [
     "dbx-models"
-   ],
-   "unchecked": [
-    "dbx-proprietary"
    ]
   },
   "openai/gpt-6.3-astra|fireworks": {
@@ -2168,13 +2148,13 @@
    "changed_at": "2026-12-02",
    "sources": [
     "dbx-models"
-   ],
-   "unchecked": [
-    "dbx-proprietary"
    ]
   },
   "openai/gpt-oss-120b|fireworks": {
-   "verified": "2026-12-23"
+   "verified": "2026-12-23",
+   "unchecked": [
+    "fireworks-pricing"
+   ]
   },
   "openai/gpt-oss-120b|gcloud": {
    "verified": "2026-12-23"
@@ -2199,9 +2179,6 @@
    "changed_at": "2026-12-02",
    "sources": [
     "dbx-models"
-   ],
-   "unchecked": [
-    "dbx-proprietary"
    ]
   },
   "openai/gpt-oss-20b|gcloud": {
@@ -2227,9 +2204,6 @@
    "changed_at": "2026-12-02",
    "sources": [
     "dbx-models"
-   ],
-   "unchecked": [
-    "dbx-proprietary"
    ]
   },
   "qwen/qwen3-next-80b-instruct|gcloud": {
@@ -2258,9 +2232,6 @@
    "changed_at": "2026-12-22",
    "sources": [
     "dbx-models"
-   ],
-   "unchecked": [
-    "dbx-proprietary"
    ]
   },
   "qwen/qwen3.5-122b|official": {
@@ -2295,6 +2266,10 @@
   },
   "qwen/qwen3.7-plus|alicloud": {
    "verified": "2026-12-22",
+   "changed_at": "2026-12-23",
+   "sources": [
+    "alibaba-pricing"
+   ],
    "unchecked": [
     "alibaba-pricing"
    ]
@@ -2313,6 +2288,10 @@
   },
   "qwen/qwen3.7-plus|official": {
    "verified": "2026-12-22",
+   "changed_at": "2026-12-23",
+   "sources": [
+    "alibaba-pricing"
+   ],
    "unchecked": [
     "alibaba-pricing"
    ]
@@ -2333,7 +2312,12 @@
    "verified": "2026-12-23"
   },
   "qwen/qwen3.8-27b|fireworks": {
-   "verified": "2026-12-23"
+   "verified": "2026-12-23",
+   "changed_at": "2026-12-23",
+   "sources": [
+    "fireworks-pricing"
+   ],
+   "quiet": true
   },
   "qwen/qwen3.8-27b|official": {
    "verified": "2026-12-22",
@@ -2449,8 +2433,7 @@
   "tml/inkling|databricks": {
    "verified": "2026-12-21",
    "unchecked": [
-    "dbx-models",
-    "dbx-proprietary"
+    "dbx-models"
    ]
   },
   "tml/inkling|fireworks": {
@@ -2521,9 +2504,6 @@
    "changed_at": "2026-12-22",
    "sources": [
     "dbx-models"
-   ],
-   "unchecked": [
-    "dbx-proprietary"
    ]
   },
   "zai/glm-5.2|fireworks": {
@@ -2552,19 +2532,24 @@
    "changed_at": "2026-12-22",
    "sources": [
     "dbx-models"
-   ],
-   "unchecked": [
-    "dbx-proprietary"
    ]
   },
   "zai/glm-5.3-flash|fireworks": {
-   "verified": "2026-12-23"
+   "verified": "2026-12-23",
+   "changed_at": "2026-12-23",
+   "sources": [
+    "fireworks-pricing"
+   ]
   },
   "zai/glm-5.3-flash|official": {
    "verified": "2026-12-23"
   },
   "zai/glm-5.3|alicloud": {
    "verified": "2026-12-22",
+   "changed_at": "2026-12-23",
+   "sources": [
+    "alibaba-pricing"
+   ],
    "unchecked": [
     "alibaba-pricing"
    ]
@@ -2584,9 +2569,6 @@
    "changed_at": "2026-12-22",
    "sources": [
     "dbx-models"
-   ],
-   "unchecked": [
-    "dbx-proprietary"
    ]
   },
   "zai/glm-5.3|fireworks": {
@@ -2612,9 +2594,6 @@
    "changed_at": "2026-12-22",
    "sources": [
     "dbx-models"
-   ],
-   "unchecked": [
-    "dbx-proprietary"
    ]
   },
   "zai/glm-5.4|fireworks": {
