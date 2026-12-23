@@ -1,23 +1,42 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-23",
+  "checkedAt": "2026-12-24",
   "pages": {
     "databricks-sizing/": {
-      "checkedAt": "2026-12-23",
-      "lastSuccess": "2026-12-23",
+      "checkedAt": "2026-12-24",
+      "lastSuccess": "2026-12-24",
       "errors": 0,
       "review": 0,
       "sources": 4,
       "status": "ok"
     },
     "sandbox-compare/": {
-      "checkedAt": "2026-12-23",
-      "lastSuccess": "2026-12-23",
+      "checkedAt": "2026-12-24",
+      "lastSuccess": "2026-12-24",
       "errors": 0,
-      "review": 0,
+      "review": 1,
       "sources": 10,
-      "status": "ok"
+      "status": "review"
     }
   },
-  "findings": []
+  "findings": [
+    {
+      "id": "sandbox-strands",
+      "url": "https://raw.githubusercontent.com/strands-agents/box/main/docs/design/decisions.md",
+      "page": "sandbox-compare/",
+      "error": null,
+      "changes": [
+        "Removed record: df489dd2135e5d79b40961c80a97e655f9482abfff1858131cacebc90c1595ce",
+        "Added record: 08f24a2523c63b736621ce33285eac43408660b05ab9103017ff192a9b7d04e8: **Rejected.** Following a redirect and dropping the credential on the way: the HTTP client removes",
+        "Added record: 1af484a291e584a883a0d2612c13fad1986992c0038bccc256761b7bd03e968e: 308 that keeps all three, which `box run` also carries. A server with no credential keeps its",
+        "Added record: 23083abf14b8b51e27a7d571720a65f1664ea715e1f66a4e4d8831e2476ce044: only its own credential headers on a cross-host redirect, not a custom header such as `x-api-key`,",
+        "Added record: 42a6dd6eeab6a36b2f9318fc32c0c8ad2b76f69f2d2863c8970ce276132b6430: another scheme, host, or port that a redirect names. A request with a credential follows a 307 or",
+        "Added record: 714a500ea47fc7700c97088277ce17347c860a0a999a5467ec41ae6665f30c68",
+        "Added record: a9c2793cde8618347306e4f8b0ac65eac1ec9f9328c0597a4afe299e96f11c62",
+        "Added record: ac1ef5e82787bfdedb0d2a10328918ba37b2f4b59aa512afef94e8795d8ee7e2",
+        "Added record: da7ad42e6ac6fe6781939e62be01d17053383349078ff8a637a03af535b94879",
+        "Added record: e4817d982a45395672a96b493753ffc6ed06496d7f301c3f9360dcb5a02ac45a"
+      ]
+    }
+  ]
 }
