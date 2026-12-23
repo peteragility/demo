@@ -901,10 +901,23 @@ test('Gemini Helium uses its own Gemini API and Vertex rates; Fireworks names it
   assert.equal(model.platforms.gcloud.endpoints.regions.find(r => r[0] === 'Europe')[1], 'none');
   assert.equal(model.platforms.gcloud.endpoints.cache_write, 'not-listed', 'Vertex cache-write prices start 12 Jan 2027');
   // No other compared platform lists it (checked 20 Dec 2026).
-  for (const platform of ['databricks', 'azure_foundry', 'bedrock', 'fireworks', 'alicloud']) {
+  for (const platform of ['azure_foundry', 'bedrock', 'fireworks', 'alicloud']) {
     assert.equal(model.platforms[platform].status, 'unavailable', platform);
     assert.equal(model.platforms[platform].availability_checked_at, '2026-12-20', platform + ' was checked on the day of the review');
   }
+  // Databricks' supported-models catalog and proprietary DBU table list Helium from 23 Dec 2026 in Hydrogen's row
+  // ("Gemini 4 Hydrogen, 4 Helium* ⌖"): 26.786 / 133.929 / 1.339 DBU at $0.07, Priority 48.214 / 241.071 / 2.411 / 60.268, ⌖ +10%.
+  const dbx = model.platforms.databricks;
+  assert.equal(dbx.status, 'priced');
+  assert.equal(dbx.model_id, 'databricks-gemini-helium');
+  close(dbx.in, 1.875); close(dbx.out, 9.375); close(dbx.cache_read, 0.09375);
+  assert.equal(dbx.cache_write, undefined, "the Standard cache-write cell's footnote names Hydrogen and Neon only, so none is shown");
+  const priority = dbx.variants.find(v => v.label === 'Priority');
+  close(priority.in, 3.375); close(priority.out, 16.875); close(priority.cache_read, 0.16875); close(priority.cache_write, 4.21875);
+  const regional = dbx.variants.find(v => v.comparison_scope === 'regional');
+  close(regional.in, 2.0625); close(regional.out, 10.3125); close(regional.cache_read, 0.103125);
+  assert.equal(dbx.pricing_checked_at, '2026-12-23');
+  assert.ok(dbx.endpoints.ids.some(id => id.startsWith('system.ai.gemini-helium')), 'the Unity Gateway service name is shown');
   // Fireworks' US-only serverless page lists DeepSeek V4.1 Flash 1214 with its router ID on 20 Dec 2026; rates are unchanged.
   const fw = published.models['deepseek/deepseek-v4.1-flash'].platforms.fireworks;
   const usOnly = fw.variants.filter(v => v.label.startsWith('US-only serverless 1214'));
@@ -954,12 +967,35 @@ test('Claude Opus 5.6 and Claude Sonnet 5.6 carry their own published rates befo
     close(foundry.in, inp); close(foundry.out, out);
     assert.equal(Boolean(foundry.variants.length), line === 'sonnet', 'Data Zone US exists only where version 2 (Hosted on Azure) is listed');
     assert.deepEqual(foundry.endpoints.regions[1], ['Europe', 'global', 'Global Standard', 'Sweden Central']);
-    // Databricks, Fireworks and Alibaba do not list them (checked 22 Dec 2026).
-    for (const platform of ['databricks', 'fireworks', 'alicloud']) {
+    // Fireworks and Alibaba do not list them (checked 22 Dec 2026).
+    for (const platform of ['fireworks', 'alicloud']) {
       assert.equal(model.platforms[platform].status, 'unavailable', platform);
       assert.equal(model.platforms[platform].availability_checked_at, '2026-12-22', platform + ' was checked on the day of the review');
     }
+    // Databricks lists both from 23 Dec 2026, hosted through Amazon Bedrock and reached through Unity Gateway only. Its
+    // proprietary DBU table adds them to the Opus 5.5 and Sonnet 5.5 rows at the same rates, with ⌖ +10% and no Priority row.
+    const dbx = model.platforms.databricks;
+    assert.equal(dbx.status, 'priced');
+    assert.equal(dbx.model_id, 'databricks-claude-' + line + '-5-6');
+    close(dbx.in, inp); close(dbx.out, out); close(dbx.cache_read, cached); close(dbx.cache_write, write5); close(dbx.cache_write_1h, write1);
+    const regional = dbx.variants.find(v => v.comparison_scope === 'regional');
+    close(regional.in, inp * 1.1); close(regional.out, out * 1.1); close(regional.cache_write_1h, write1 * 1.1);
+    assert.ok(!dbx.variants.some(v => v.service_tier === 'priority'), 'the table lists no Priority row');
+    assert.equal(dbx.pricing_checked_at, '2026-12-23');
   }
+  // AWS's GLM 5.3 model card, 23 Dec 2026: Legacy since 16 Dec 2026, end of life 30 Jan 2027, no reasoning summaries.
+  const glm = published.models['zai/glm-5.3'].platforms.bedrock.endpoints.notes.find(([kind]) => kind.startsWith('Lifecycle'));
+  assert.ok(glm && glm[1].includes('30 Jan 2027') && glm[1].includes('16 Dec 2026'), 'the lifecycle dates are recorded as a dated note');
+  // Databricks' retirement table and region pages, 23 Dec 2026: the 1017 checkpoint retires on 19 Feb 2027, 1017 Fast on 22 Jan 2027.
+  const retired = published.models['deepseek/deepseek-v4.1-flash'].platforms.databricks.endpoints.notes.find(([kind]) => kind.startsWith('Retirement ·'));
+  assert.ok(retired && retired[1].includes('19 Feb 2027') && retired[1].includes('22 Jan 2027'), 'the 1017 retirement dates are recorded as a dated note');
+  // Databricks' DBU table marks the Carbon, Hydrogen and Helium rows with its 20% Gemini promotional footnote (ends 31 Jan 2027);
+  // the cards keep the listed rates.
+  for (const key of ['google/gemini-4-carbon', 'google/gemini-4-hydrogen', 'google/gemini-helium']) {
+    const note = published.models[key].platforms.databricks.endpoints.notes.find(([kind]) => kind.startsWith('Promotion ·'));
+    assert.ok(note && note[1].includes('20%') && note[1].includes('31 Jan 2027'), key + ' carries the dated promotion note');
+  }
+  close(published.models['google/gemini-4-carbon'].platforms.databricks.in, 5);
   // Databricks' supported-models page, 22 Dec 2026: Llama 3.3 70B Instruct retires in Europe and Asia Pacific on 31 January 2027.
   const llama = published.models['meta/llama-3.3-70b'].platforms.databricks.endpoints.notes.find(([kind]) => kind === 'Retirement');
   assert.ok(llama && llama[1].includes('31 January 2027'), 'the regional retirement date is recorded as a dated note');

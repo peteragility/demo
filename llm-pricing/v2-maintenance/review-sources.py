@@ -570,6 +570,8 @@ def close(a, b):
 DBX_TABLE_NAMES = {
     "qwen/qwen3-next-80b-instruct": "Qwen 3 80B Instruct",
     "deepseek/deepseek-v4.1-flash": "DeepSeek V4.1 Flash (1214)",
+    # From 23 Dec 2026 the table lists Helium in Hydrogen's row; the page calls the model "Gemini Helium".
+    "google/gemini-helium": "Gemini 4 Hydrogen, 4 Helium",
 }
 
 
