@@ -149,7 +149,14 @@
  },
  "databricks_coverage": [],
  "launches": [],
- "review": [],
+ "review": [
+  "DeepSeek V4.1 Flash · fireworks",
+  "Gemini 4 Argon · gcloud",
+  "GPT-6.2 Astra · azure_foundry",
+  "GPT-6.2 Sol · azure_foundry",
+  "GPT-6.3 Astra · azure_foundry",
+  "Inkling 2 Small · fireworks"
+ ],
  "issue_url": "https://github.com/peteragility/demo/issues?q=is%3Aopen+label%3Allm-pricing-review",
  "cells": {
   "amazon/ergo-1.0|alicloud": {
@@ -489,7 +496,10 @@
    "verified": "2026-12-24"
   },
   "deepseek/deepseek-v4-flash|azure_foundry": {
-   "verified": "2026-12-24"
+   "verified": "2026-12-24",
+   "unchecked": [
+    "azure-prices"
+   ]
   },
   "deepseek/deepseek-v4-flash|bedrock": {
    "verified": "2026-12-24"
@@ -507,7 +517,11 @@
    "verified": "2026-12-24"
   },
   "deepseek/deepseek-v4-pro|azure_foundry": {
-   "verified": "2026-12-24"
+   "verified": "2026-12-24",
+   "unchecked": [
+    "az-learn-regions",
+    "azure-prices"
+   ]
   },
   "deepseek/deepseek-v4-pro|bedrock": {
    "verified": "2026-12-24"
@@ -525,7 +539,10 @@
    "verified": "2026-12-24"
   },
   "deepseek/deepseek-v4.1-flash|azure_foundry": {
-   "verified": "2026-12-24"
+   "verified": "2026-12-24",
+   "unchecked": [
+    "azure-prices"
+   ]
   },
   "deepseek/deepseek-v4.1-flash|bedrock": {
    "verified": "2026-12-24"
@@ -534,7 +551,11 @@
    "verified": "2026-12-24"
   },
   "deepseek/deepseek-v4.1-flash|fireworks": {
-   "verified": "2026-12-24"
+   "verified": "2026-12-24",
+   "changed_at": "2026-12-24",
+   "sources": [
+    "fireworks-pricing"
+   ]
   },
   "deepseek/deepseek-v4.1-flash|gcloud": {
    "verified": "2026-12-24"
@@ -558,7 +579,11 @@
    "verified": "2026-12-24"
   },
   "google/gemini-3.1-flash-lite|gcloud": {
-   "verified": "2026-12-24"
+   "verified": "2026-12-24",
+   "changed_at": "2026-12-24",
+   "sources": [
+    "vertex-pricing"
+   ]
   },
   "google/gemini-3.1-flash-lite|official": {
    "verified": "2026-12-24"
@@ -579,7 +604,11 @@
    "verified": "2026-12-24"
   },
   "google/gemini-3.1-pro|gcloud": {
-   "verified": "2026-12-24"
+   "verified": "2026-12-24",
+   "changed_at": "2026-12-24",
+   "sources": [
+    "vertex-pricing"
+   ]
   },
   "google/gemini-3.1-pro|official": {
    "verified": "2026-12-24"
@@ -600,7 +629,11 @@
    "verified": "2026-12-24"
   },
   "google/gemini-3.5-flash-lite|gcloud": {
-   "verified": "2026-12-24"
+   "verified": "2026-12-24",
+   "changed_at": "2026-12-24",
+   "sources": [
+    "vertex-pricing"
+   ]
   },
   "google/gemini-3.5-flash-lite|official": {
    "verified": "2026-12-24"
@@ -621,7 +654,11 @@
    "verified": "2026-12-24"
   },
   "google/gemini-3.6-flash|gcloud": {
-   "verified": "2026-12-24"
+   "verified": "2026-12-24",
+   "changed_at": "2026-12-24",
+   "sources": [
+    "vertex-pricing"
+   ]
   },
   "google/gemini-3.6-flash|official": {
    "verified": "2026-12-24"
@@ -642,7 +679,11 @@
    "verified": "2026-12-24"
   },
   "google/gemini-3.7-flash|gcloud": {
-   "verified": "2026-12-24"
+   "verified": "2026-12-24",
+   "changed_at": "2026-12-24",
+   "sources": [
+    "vertex-pricing"
+   ]
   },
   "google/gemini-3.7-flash|official": {
    "verified": "2026-12-24"
@@ -663,7 +704,11 @@
    "verified": "2026-12-24"
   },
   "google/gemini-3.8-flash|gcloud": {
-   "verified": "2026-12-24"
+   "verified": "2026-12-24",
+   "changed_at": "2026-12-24",
+   "sources": [
+    "vertex-pricing"
+   ]
   },
   "google/gemini-3.8-flash|official": {
    "verified": "2026-12-24"
@@ -684,7 +729,11 @@
    "verified": "2026-12-24"
   },
   "google/gemini-4-argon|gcloud": {
-   "verified": "2026-12-24"
+   "verified": "2026-12-24",
+   "changed_at": "2026-12-24",
+   "sources": [
+    "vertex-pricing"
+   ]
   },
   "google/gemini-4-argon|official": {
    "verified": "2026-12-24"
@@ -831,10 +880,16 @@
    "verified": "2026-12-24"
   },
   "meta/llama-4-maverick|azure_foundry": {
-   "verified": "2026-12-24"
+   "verified": "2026-12-24",
+   "unchecked": [
+    "azure-prices"
+   ]
   },
   "meta/llama-4-maverick|bedrock": {
-   "verified": "2026-12-24"
+   "verified": "2026-12-24",
+   "unchecked": [
+    "aws-prices"
+   ]
   },
   "meta/llama-4-maverick|databricks": {
    "verified": "2026-12-01",
@@ -917,7 +972,10 @@
    "verified": "2026-12-24"
   },
   "minimax/minimax-m3|azure_foundry": {
-   "verified": "2026-12-24"
+   "verified": "2026-12-24",
+   "unchecked": [
+    "azure-prices"
+   ]
   },
   "minimax/minimax-m3|bedrock": {
    "verified": "2026-12-24"
@@ -953,7 +1011,10 @@
    "verified": "2026-12-24"
   },
   "mistral/mistral-large-4|azure_foundry": {
-   "verified": "2026-12-24"
+   "verified": "2026-12-24",
+   "unchecked": [
+    "azure-prices"
+   ]
   },
   "mistral/mistral-large-4|bedrock": {
    "verified": "2026-12-24"
@@ -968,7 +1029,10 @@
    "verified": "2026-12-24"
   },
   "mistral/mistral-medium-3.5|azure_foundry": {
-   "verified": "2026-12-24"
+   "verified": "2026-12-24",
+   "unchecked": [
+    "azure-prices"
+   ]
   },
   "mistral/mistral-medium-3.5|bedrock": {
    "verified": "2026-12-24"
@@ -1220,7 +1284,11 @@
    "verified": "2026-12-24"
   },
   "openai/gpt-6.2-astra|azure_foundry": {
-   "verified": "2026-12-24"
+   "verified": "2026-12-24",
+   "changed_at": "2026-12-24",
+   "sources": [
+    "az-learn-regions"
+   ]
   },
   "openai/gpt-6.2-astra|bedrock": {
    "verified": "2026-12-24"
@@ -1238,7 +1306,11 @@
    "verified": "2026-12-24"
   },
   "openai/gpt-6.2-sol|azure_foundry": {
-   "verified": "2026-12-24"
+   "verified": "2026-12-24",
+   "changed_at": "2026-12-24",
+   "sources": [
+    "az-learn-regions"
+   ]
   },
   "openai/gpt-6.2-sol|bedrock": {
    "verified": "2026-12-24"
@@ -1256,7 +1328,11 @@
    "verified": "2026-12-24"
   },
   "openai/gpt-6.3-astra|azure_foundry": {
-   "verified": "2026-12-24"
+   "verified": "2026-12-24",
+   "changed_at": "2026-12-24",
+   "sources": [
+    "az-learn-regions"
+   ]
   },
   "openai/gpt-6.3-astra|bedrock": {
    "verified": "2026-12-24"
@@ -1288,7 +1364,10 @@
    "quiet": true
   },
   "openai/gpt-oss-120b|fireworks": {
-   "verified": "2026-12-24"
+   "verified": "2026-12-24",
+   "unchecked": [
+    "fireworks-pricing"
+   ]
   },
   "openai/gpt-oss-120b|gcloud": {
    "verified": "2026-12-24"
@@ -1478,7 +1557,11 @@
    "verified": "2026-12-24"
   },
   "tml/inkling-2-small|fireworks": {
-   "verified": "2026-12-24"
+   "verified": "2026-12-24",
+   "changed_at": "2026-12-24",
+   "sources": [
+    "fireworks-pricing"
+   ]
   },
   "tml/inkling-2-small|official": {
    "verified": "2026-12-24"
@@ -1505,7 +1588,10 @@
    "verified": "2026-12-24"
   },
   "xai/grok-4.6|azure_foundry": {
-   "verified": "2026-12-24"
+   "verified": "2026-12-24",
+   "unchecked": [
+    "azure-prices"
+   ]
   },
   "xai/grok-4.6|bedrock": {
    "verified": "2026-12-24"
