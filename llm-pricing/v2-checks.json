@@ -397,53 +397,7 @@
   "board_id": "webdev",
   "published_at": "2026-12-21"
  },
- "databricks_coverage": [
-  {
-   "model": "anthropic/claude-opus-5.6",
-   "name": "Claude Opus 5.6",
-   "endpoints": [
-    "databricks-claude-opus-5-6"
-   ],
-   "reason": "official listing is missing from dataset availability",
-   "pricing": "not published in checked DBU tables",
-   "sources": [
-    {
-     "id": "dbx-models",
-     "url": "https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models"
-    }
-   ]
-  },
-  {
-   "model": "anthropic/claude-sonnet-5.6",
-   "name": "Claude Sonnet 5.6",
-   "endpoints": [
-    "databricks-claude-sonnet-5-6"
-   ],
-   "reason": "official listing is missing from dataset availability",
-   "pricing": "not published in checked DBU tables",
-   "sources": [
-    {
-     "id": "dbx-models",
-     "url": "https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models"
-    }
-   ]
-  },
-  {
-   "model": "google/gemini-helium",
-   "name": "Gemini Helium",
-   "endpoints": [
-    "databricks-gemini-helium"
-   ],
-   "reason": "official listing is missing from dataset availability",
-   "pricing": "not published in checked DBU tables",
-   "sources": [
-    {
-     "id": "dbx-models",
-     "url": "https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models"
-    }
-   ]
-  }
- ],
+ "databricks_coverage": [],
  "launches": [],
  "review": [
   "Amazon Ergo 1.0 · databricks",
@@ -499,6 +453,9 @@
    "changed_at": "2026-12-22",
    "sources": [
     "dbx-models"
+   ],
+   "unchecked": [
+    "dbx-proprietary"
    ]
   },
   "amazon/ergo-1.0|fireworks": {
@@ -673,6 +630,9 @@
    "changed_at": "2026-12-22",
    "sources": [
     "dbx-models"
+   ],
+   "unchecked": [
+    "dbx-proprietary"
    ]
   },
   "anthropic/claude-opus-4.6|fireworks": {
@@ -701,6 +661,9 @@
    "changed_at": "2026-12-22",
    "sources": [
     "dbx-models"
+   ],
+   "unchecked": [
+    "dbx-proprietary"
    ]
   },
   "anthropic/claude-opus-4.7|fireworks": {
@@ -729,6 +692,9 @@
    "changed_at": "2026-12-22",
    "sources": [
     "dbx-models"
+   ],
+   "unchecked": [
+    "dbx-proprietary"
    ]
   },
   "anthropic/claude-opus-4.8|fireworks": {
@@ -806,12 +772,15 @@
    ]
   },
   "anthropic/claude-opus-5.6|databricks": {
-   "verified": "2026-12-22",
+   "verified": "2026-12-23",
    "changed_at": "2026-12-23",
    "sources": [
     "dbx-models"
    ],
-   "quiet": true
+   "quiet": true,
+   "unchecked": [
+    "dbx-proprietary"
+   ]
   },
   "anthropic/claude-opus-5.6|fireworks": {
    "verified": "2026-12-23"
@@ -844,6 +813,9 @@
    "changed_at": "2026-12-22",
    "sources": [
     "dbx-models"
+   ],
+   "unchecked": [
+    "dbx-proprietary"
    ]
   },
   "anthropic/claude-opus-5|fireworks": {
@@ -872,6 +844,9 @@
    "changed_at": "2026-12-22",
    "sources": [
     "dbx-models"
+   ],
+   "unchecked": [
+    "dbx-proprietary"
    ]
   },
   "anthropic/claude-sonnet-4.6|fireworks": {
@@ -961,12 +936,15 @@
    ]
   },
   "anthropic/claude-sonnet-5.6|databricks": {
-   "verified": "2026-12-22",
+   "verified": "2026-12-23",
    "changed_at": "2026-12-23",
    "sources": [
     "dbx-models"
    ],
-   "quiet": true
+   "quiet": true,
+   "unchecked": [
+    "dbx-proprietary"
+   ]
   },
   "anthropic/claude-sonnet-5.6|fireworks": {
    "verified": "2026-12-23"
@@ -1034,7 +1012,8 @@
   "deepseek/deepseek-v4-flash|databricks": {
    "verified": "2026-12-21",
    "unchecked": [
-    "dbx-models"
+    "dbx-models",
+    "dbx-proprietary"
    ]
   },
   "deepseek/deepseek-v4-flash|fireworks": {
@@ -1061,7 +1040,8 @@
   "deepseek/deepseek-v4-pro|databricks": {
    "verified": "2026-12-21",
    "unchecked": [
-    "dbx-models"
+    "dbx-models",
+    "dbx-proprietary"
    ]
   },
   "deepseek/deepseek-v4-pro|fireworks": {
@@ -1090,6 +1070,9 @@
    "changed_at": "2026-12-22",
    "sources": [
     "dbx-models"
+   ],
+   "unchecked": [
+    "dbx-proprietary"
    ]
   },
   "deepseek/deepseek-v4.1-flash|fireworks": {
@@ -1215,7 +1198,8 @@
   "google/gemini-3.6-flash|databricks": {
    "verified": "2026-12-21",
    "unchecked": [
-    "dbx-models"
+    "dbx-models",
+    "dbx-proprietary"
    ]
   },
   "google/gemini-3.6-flash|fireworks": {
@@ -1443,12 +1427,15 @@
    "verified": "2026-12-23"
   },
   "google/gemini-helium|databricks": {
-   "verified": "2026-12-22",
+   "verified": "2026-12-23",
    "changed_at": "2026-12-23",
    "sources": [
     "dbx-models"
    ],
-   "quiet": true
+   "quiet": true,
+   "unchecked": [
+    "dbx-proprietary"
+   ]
   },
   "google/gemini-helium|fireworks": {
    "verified": "2026-12-23"
@@ -1484,6 +1471,9 @@
    "changed_at": "2026-12-02",
    "sources": [
     "dbx-models"
+   ],
+   "unchecked": [
+    "dbx-proprietary"
    ]
   },
   "meta/llama-3.1-8b|alicloud": {
@@ -1503,6 +1493,9 @@
    "changed_at": "2026-12-02",
    "sources": [
     "dbx-models"
+   ],
+   "unchecked": [
+    "dbx-proprietary"
    ]
   },
   "meta/llama-3.3-70b|alicloud": {
@@ -1522,6 +1515,9 @@
    "changed_at": "2026-12-02",
    "sources": [
     "dbx-models"
+   ],
+   "unchecked": [
+    "dbx-proprietary"
    ]
   },
   "meta/llama-3.3-70b|gcloud": {
@@ -1550,6 +1546,9 @@
    "changed_at": "2026-12-02",
    "sources": [
     "dbx-models"
+   ],
+   "unchecked": [
+    "dbx-proprietary"
    ]
   },
   "meta/llama-4-maverick|gcloud": {
@@ -1740,7 +1739,11 @@
    "verified": "2026-12-23"
   },
   "moonshot/kimi-k2.7|databricks": {
-   "verified": "2026-12-23"
+   "verified": "2026-12-23",
+   "unchecked": [
+    "dbx-proprietary",
+    "dbx-retirement"
+   ]
   },
   "moonshot/kimi-k2.7|fireworks": {
    "verified": "2026-12-23"
@@ -1761,16 +1764,16 @@
    "verified": "2026-12-23"
   },
   "moonshot/kimi-k3.1-pro|bedrock": {
-   "verified": "2026-12-23",
-   "accepted": [
-    "aws-card-kimi-k31-highspeed"
-   ]
+   "verified": "2026-12-23"
   },
   "moonshot/kimi-k3.1-pro|databricks": {
    "verified": "2026-12-21",
    "changed_at": "2026-12-22",
    "sources": [
     "dbx-models"
+   ],
+   "unchecked": [
+    "dbx-proprietary"
    ]
   },
   "moonshot/kimi-k3.1-pro|fireworks": {
@@ -1799,6 +1802,9 @@
    "changed_at": "2026-12-22",
    "sources": [
     "dbx-models"
+   ],
+   "unchecked": [
+    "dbx-proprietary"
    ]
   },
   "moonshot/kimi-k3|fireworks": {
@@ -1845,10 +1851,7 @@
    "verified": "2026-12-23"
   },
   "openai/gpt-5.5|bedrock": {
-   "verified": "2026-12-22",
-   "unchecked": [
-    "aws-openai-models"
-   ]
+   "verified": "2026-12-23"
   },
   "openai/gpt-5.5|databricks": {
    "verified": "2026-12-21",
@@ -1873,10 +1876,7 @@
    "verified": "2026-12-23"
   },
   "openai/gpt-5.6-luna|bedrock": {
-   "verified": "2026-12-22",
-   "unchecked": [
-    "aws-openai-models"
-   ]
+   "verified": "2026-12-23"
   },
   "openai/gpt-5.6-luna|databricks": {
    "verified": "2026-12-21",
@@ -1901,10 +1901,7 @@
    "verified": "2026-12-23"
   },
   "openai/gpt-5.6-sol|bedrock": {
-   "verified": "2026-12-22",
-   "unchecked": [
-    "aws-openai-models"
-   ]
+   "verified": "2026-12-23"
   },
   "openai/gpt-5.6-sol|databricks": {
    "verified": "2026-12-21",
@@ -1929,10 +1926,7 @@
    "verified": "2026-12-23"
   },
   "openai/gpt-5.6-terra|bedrock": {
-   "verified": "2026-12-22",
-   "unchecked": [
-    "aws-openai-models"
-   ]
+   "verified": "2026-12-23"
   },
   "openai/gpt-5.6-terra|databricks": {
    "verified": "2026-12-21",
@@ -2118,6 +2112,9 @@
    "changed_at": "2026-12-22",
    "sources": [
     "dbx-models"
+   ],
+   "unchecked": [
+    "dbx-proprietary"
    ]
   },
   "openai/gpt-6.2-sol|fireworks": {
@@ -2136,16 +2133,16 @@
    "verified": "2026-12-23"
   },
   "openai/gpt-6.3-astra|bedrock": {
-   "verified": "2026-12-23",
-   "accepted": [
-    "aws-card-gpt-6-3-astra"
-   ]
+   "verified": "2026-12-23"
   },
   "openai/gpt-6.3-astra|databricks": {
    "verified": "2026-12-21",
    "changed_at": "2026-12-22",
    "sources": [
     "dbx-models"
+   ],
+   "unchecked": [
+    "dbx-proprietary"
    ]
   },
   "openai/gpt-6.3-astra|fireworks": {
@@ -2171,6 +2168,9 @@
    "changed_at": "2026-12-02",
    "sources": [
     "dbx-models"
+   ],
+   "unchecked": [
+    "dbx-proprietary"
    ]
   },
   "openai/gpt-oss-120b|fireworks": {
@@ -2199,6 +2199,9 @@
    "changed_at": "2026-12-02",
    "sources": [
     "dbx-models"
+   ],
+   "unchecked": [
+    "dbx-proprietary"
    ]
   },
   "openai/gpt-oss-20b|gcloud": {
@@ -2224,6 +2227,9 @@
    "changed_at": "2026-12-02",
    "sources": [
     "dbx-models"
+   ],
+   "unchecked": [
+    "dbx-proprietary"
    ]
   },
   "qwen/qwen3-next-80b-instruct|gcloud": {
@@ -2252,6 +2258,9 @@
    "changed_at": "2026-12-22",
    "sources": [
     "dbx-models"
+   ],
+   "unchecked": [
+    "dbx-proprietary"
    ]
   },
   "qwen/qwen3.5-122b|official": {
@@ -2440,7 +2449,8 @@
   "tml/inkling|databricks": {
    "verified": "2026-12-21",
    "unchecked": [
-    "dbx-models"
+    "dbx-models",
+    "dbx-proprietary"
    ]
   },
   "tml/inkling|fireworks": {
@@ -2511,6 +2521,9 @@
    "changed_at": "2026-12-22",
    "sources": [
     "dbx-models"
+   ],
+   "unchecked": [
+    "dbx-proprietary"
    ]
   },
   "zai/glm-5.2|fireworks": {
@@ -2539,6 +2552,9 @@
    "changed_at": "2026-12-22",
    "sources": [
     "dbx-models"
+   ],
+   "unchecked": [
+    "dbx-proprietary"
    ]
   },
   "zai/glm-5.3-flash|fireworks": {
@@ -2568,6 +2584,9 @@
    "changed_at": "2026-12-22",
    "sources": [
     "dbx-models"
+   ],
+   "unchecked": [
+    "dbx-proprietary"
    ]
   },
   "zai/glm-5.3|fireworks": {
@@ -2586,16 +2605,16 @@
    "verified": "2026-12-23"
   },
   "zai/glm-5.4|bedrock": {
-   "verified": "2026-12-23",
-   "accepted": [
-    "aws-card-glm-5-4"
-   ]
+   "verified": "2026-12-23"
   },
   "zai/glm-5.4|databricks": {
    "verified": "2026-12-21",
    "changed_at": "2026-12-22",
    "sources": [
     "dbx-models"
+   ],
+   "unchecked": [
+    "dbx-proprietary"
    ]
   },
   "zai/glm-5.4|fireworks": {
