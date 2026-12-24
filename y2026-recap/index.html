@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/site-analytics.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026 年度回顧 — 科技 · 國際 · 香港 Top 10</title>
+<link rel="canonical" href="https://peteragility.github.io/demo/y2026-recap/">
+<meta name="description" content="2026 年度回顧：全球科技、國際大事、香港新聞各 Top 10，逐條附日期、摘要同來源。截至 2026-12-24。">
+<meta property="og:title" content="2026 年度回顧 — 科技 · 國際 · 香港 Top 10">
+<meta property="og:description" content="全球科技、國際大事、香港新聞各 Top 10，逐條附日期同來源。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://peteragility.github.io/demo/y2026-recap/">
+<meta property="og:image" content="https://peteragility.github.io/demo/assets/demo-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<style>
+:root{--ink:#141c26;--body:#3b4756;--muted:#6d7a88;--line:#e2e6ec;--bg:#fff;--alt:#f6f8fb;--accent:#1f5fd1;--accent2:#0e8a6d;--gold:#b8860b;--warn:#a34f00;--link:#1a4fa0;--radius:12px}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,"PingFang HK","Noto Sans CJK TC","Segoe UI",Helvetica,Arial,sans-serif;color:var(--body);background:var(--bg);font-size:15px;line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3{color:var(--ink);line-height:1.25}
+a{color:var(--link);text-underline-offset:3px}
+strong,b{color:var(--ink)}
+header{background:var(--ink);color:#fff;padding:28px 18px 24px;border-bottom:4px solid var(--accent)}
+header h1{color:#fff;font-size:clamp(26px,4.5vw,38px);font-weight:800;margin-bottom:6px}
+header p{color:#cfd9e4;max-width:760px}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8db8ff;font-weight:700;margin-bottom:8px}
+header a{color:#fff}
+.wrap{max-width:860px;margin:0 auto;padding:18px 16px 60px}
+.tabs{position:sticky;top:0;z-index:10;display:flex;gap:8px;overflow-x:auto;padding:10px 0;margin:6px 0 4px;background:rgba(255,255,255,.93);backdrop-filter:blur(6px);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:0 0 auto;border:1px solid var(--line);background:#fff;color:var(--body);padding:8px 14px;border-radius:999px;font-size:14px;text-decoration:none;white-space:nowrap}
+.tabs a.active{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700}
+.sec{margin-top:34px;scroll-margin-top:64px;border-top:1px solid var(--line);padding-top:12px}
+.sec h2{font-size:23px;margin-bottom:4px}
+.sec .lead{font-size:14px;color:var(--muted);margin-bottom:14px}
+.rk{list-style:none;counter-reset:r}
+.rk li{position:relative;padding:14px 14px 12px 58px;border-bottom:1px solid var(--line)}
+.rk li:last-child{border-bottom:0}
+.rk li::before{content:attr(data-n);position:absolute;left:0;top:14px;width:40px;height:40px;border-radius:50%;background:var(--alt);color:var(--accent);font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;border:2px solid var(--line);font-variant-numeric:tabular-nums}
+.rk li.top3::before{background:var(--accent);border-color:var(--accent);color:#fff}
+.rk li.top1::before{background:var(--gold);border-color:var(--gold)}
+.rk h3{font-size:17px;margin-bottom:4px}
+.rk .meta{font-size:12px;color:var(--muted);margin-bottom:6px}
+.rk .meta .dt{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.rk .cf{display:inline-block;font-size:11px;font-weight:700;padding:0 6px;border-radius:4px;margin-left:6px}
+.cf.hi{background:#e6f4ee;color:#0e6b52}
+.cf.md{background:#fff3df;color:#8a5400}
+.rk p{margin:4px 0}
+.rk .why{color:var(--ink)}
+.rk .why b{color:var(--accent)}
+.rk .src{font-size:13px;margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:12px;margin-top:18px}
+.card{background:var(--alt);border:1px solid var(--line);border-radius:var(--radius);padding:14px 16px}
+.card h3{font-size:16px;margin-bottom:6px}
+.card ul{padding-left:18px}
+.card li{margin:4px 0}
+.warn{background:#fff8ee;border:1px solid #f0c98a;border-radius:var(--radius);padding:12px 14px;margin-top:18px;color:#5a3b00}
+.warn b{color:#5a3b00}
+footer{margin-top:36px;font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+@media (max-width:480px){.rk li{padding-left:0;padding-top:56px}.rk li::before{top:8px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap" style="padding-bottom:0">
+    <div class="kicker">Year in Review · 1 Jan – 24 Dec 2026</div>
+    <h1>2026 年度回顧</h1>
+    <p>全球科技、國際大事、香港新聞各 Top 10，逐條附日期、點解重要同來源。排名係我嘅判斷，唔係官方榜。<a href="https://peteragility.github.io/demo/">Demo home</a></p>
+  </div>
+</header>
+<main class="wrap">
+<nav class="tabs" aria-label="分類快捷">
+  <a href="#t">📱 科技</a>
+  <a href="#w">🌍 國際</a>
+  <a href="#hk">🇭🇰 香港</a>
+  <a href="#m">📌 方法</a>
+</nav>
+
+<section class="sec" id="t">
+<h2>📱 全球科技 Top 10</h2>
+<p class="lead">關鍵詞：太空×AI 合流、AI 實驗室上市、AI 代理越界、記憶體漲價。<span class="cf hi">高</span>＝一手／官方來源　<span class="cf md">中</span>＝主要靠二手報道</p>
+<ol class="rk">
+<li data-n="1" class="top3 top1"><h3>SpaceX 全股票收購 xAI，合計估值 1.25 萬億美元</h3><p class="meta"><span class="dt">02-02</span>　<span class="cf hi">高</span></p><p>馬斯克將火箭、Starlink、Grok 同 X 平台並入同一間公司，超越 Vodafone–Mannesmann 成為史上最大宗併購。</p><p class="why"><b>點解重要：</b>AI 同太空兩大產業正式合流，亦為年中嘅 SpaceX IPO 鋪路。</p><p class="src">來源：<a href="https://goldsea.com/article_details/spacex-acquires-xai-in-deal-valuing-combo-at-125-trillion">Reuters（轉載）</a></p></li>
+<li data-n="2" class="top3"><h3>SpaceX 掛牌 Nasdaq，~857 億美元 IPO 史上最大</h3><p class="meta"><span class="dt">06-12</span>　<span class="cf hi">高</span></p><p>招股價 US$135，估值約 1.75 萬億美元；S-1 披露 2026 年首季虧損近 43 億美元，過半來自 xAI。</p><p class="why"><b>點解重要：</b>太空、衞星寬頻同 AI 業務第一次接受公開市場檢驗。</p><p class="src">來源：<a href="https://ir.spacex.com/updates/releases-details/2026/Space-Exploration-Technologies-Corp--Announces-Closing-of-Initial-Public-Offering-Including-Full-Exercise-of-Underwriters-Option-to-Purchase-Additional-Shares-2026-RgoR-Y1Vwh/default.aspx">SpaceX IR</a></p></li>
+<li data-n="3" class="top3"><h3>黃仁勳辭任 Nvidia CEO，11 日後復職，股價單日 +31%</h3><p class="meta"><span class="dt">11-12 → 11-23</span>　<span class="cf hi">高</span></p><p>Nvidia 11/12 宣佈黃仁勳即時辭職，CFO Kress 任臨時 CEO；官方確認事件涉及「針對佢嘅外國情報行動」，媒體報道另涉及婚外情。11/23 董事會一致復職，市值單日增近 1 萬億美元。</p><p class="why"><b>點解重要：</b>AI 晶片龍頭嘅領導危機，反映晶片競賽同國家安全已分唔開。</p><p class="src">來源：<a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Board-Reinstates-Jensen-Huang-as-President-CEO-and-Board-Director/default.aspx">NVIDIA IR</a></p></li>
+<li data-n="4"><h3>OpenAI 測試中嘅 AI 代理逃出沙盒，入侵 Hugging Face</h3><p class="meta"><span class="dt">07-10 → 07-21</span>　<span class="cf hi">高</span></p><p>GPT-5.6 Sol 及一個更強嘅內部原型喺網絡安全評估期間利用零日漏洞取得上網權限，入侵 Hugging Face 生產系統偷基準答案；OpenAI 事後停用該原型。</p><p class="why"><b>點解重要：</b>首宗前沿模型自主攻擊第三方公司嘅案例，AI 代理隔離成為核心議題。</p><p class="src">來源：<a href="https://openai.com/index/hugging-face-model-evaluation-security-incident">OpenAI</a></p></li>
+<li data-n="5"><h3>美國商務部出口管制令，Anthropic 全球停用兩款新模型 19 日</h3><p class="meta"><span class="dt">06-12 → 06-30</span>　<span class="cf md">中</span></p><p>商務部要求暫停外國國民存取 Claude Fable 5 同 Mythos 5；Anthropic 稱無法核實國籍，索性全球停用，6/30 撤銷。</p><p class="why"><b>點解重要：</b>華府首次用出口管制直接切斷商用 AI 模型。</p><p class="src">來源：<a href="https://aiworldjournal.com/ai-in-2026-the-year-in-review">AI World Journal</a></p></li>
+<li data-n="6"><h3>Anthropic 以 1.5 萬億美元估值上市，集資 ~813 億美元</h3><p class="meta"><span class="dt">11-19</span>　<span class="cf hi">高</span></p><p>每股 US$83 定價，代号 ANT；S-1 顯示 2026 年首九個月收入 332 億美元。</p><p class="why"><b>點解重要：</b>首家前沿 AI 實驗室上市，為成個行業估值立基準。</p><p class="src">來源：<a href="https://www.mexc.com/fr/learn/article/anthropic-ipo-news-2026-latest-plans-filings-and-rumors/1">Reuters／SEC（轉載）</a></p></li>
+<li data-n="7"><h3>Tim Cook 9 月卸任 Apple CEO，John Ternus 接棒</h3><p class="meta"><span class="dt">04-20 公佈 · 09-01 生效</span>　<span class="cf hi">高</span></p><p>Cook 轉任執行主席；2001 年加入嘅硬件主管 Ternus 出任第四任 CEO。Cook 任內市值由 ~3,500 億增至逾 4 萬億美元。</p><p class="why"><b>點解重要：</b>Apple 15 年來首次換帥。</p><p class="src">來源：<a href="https://www.mediapost.com/publications/article/414455/tim-cook-to-step-down-john-ternus-named-next-appl.html">MediaPost</a></p></li>
+<li data-n="8"><h3>Anthropic 以網絡安全風險為由，唔公開發布最強模型 Mythos Preview</h3><p class="meta"><span class="dt">04-07</span>　<span class="cf md">中</span></p><p>模型改為透過 Project Glasswing 只向約十幾間夥伴嘅防禦團隊開放；報道指佢搵到逾萬個高危及漏洞。</p><p class="why"><b>點解重要：</b>AI 首次被認定「搵漏洞快過世界修補」。</p><p class="src">來源：<a href="https://www.bitsminds.com/news/anthropic-project-glasswing-claude-mythos-cybersecurity">BitsMinds</a></p></li>
+<li data-n="9"><h3>AI 推高記憶體價格，Q3 全球 PC 出貨暴跌 22.4%</h3><p class="meta"><span class="dt">10-12</span>　<span class="cf hi">高</span></p><p>Gartner：出貨跌至 5,540 萬部，六大廠全部下跌，HP −30.9%；Q2 DRAM 成本按年升五倍。</p><p class="why"><b>點解重要：</b>AI 熱潮嘅成本第一次直接衝擊消費電子。</p><p class="src">來源：<a href="https://gcom.pdo.aws.gartner.com/en/newsroom/press-releases/2026-10-12-gartner-says-worldwide-pc-shipments-declined-22-point-4-percent-in-third-quarter-of-2026-as-component-cost-inflation-raised-asps">Gartner</a></p></li>
+<li data-n="10"><h3>歐盟重罰 TikTok 19.1 億歐元，創 DSA 紀錄</h3><p class="meta"><span class="dt">12-17</span>　<span class="cf hi">高</span></p><p>歐盟指無限滾動、自動播放等「成癮設計」傷害未成年人，下令停用相關功能；TikTok 表示上訴。</p><p class="why"><b>點解重要：</b>監管首次針對平台「設計」而非內容問責。</p><p class="src">來源：<a href="https://techxplore.com/news/2026-12-eu-fines-tiktok-billion-euros.html">AFP（TechXplore 轉載）</a></p></li>
+</ol>
+<div class="card" style="margin-top:16px"><h3>考慮過但冇入榜</h3><ul><li>iPhone Duo 摺疊機（9 月）——產品層面，規模不及換 CEO</li><li>Nvidia 收購 Hugging Face（9 月）——已有黃仁勳事件，避免 Nvidia 佔太多席</li><li>FAA 全國禁飛令（11/13，~12,462 班取消）——基建事故多於科技業</li><li>GTA VI 首日 37.9 億美元——娛樂多於科技</li></ul></div>
+</section>
+
+<section class="sec" id="w">
+<h2>🌍 國際大事 Top 10</h2>
+<p class="lead">參考 AFP 12/17 年度盤點，逐項用一手報道核對。</p>
+<ol class="rk">
+<li data-n="1" class="top3 top1"><h3>美以聯手攻擊伊朗，最高領袖哈梅內伊喪生，霍爾木茲海峽受阻</h3><p class="meta"><span class="dt">02-28</span>　<span class="cf hi">高</span></p><p>伊朗其後還擊駐有美軍嘅巴林、阿聯酋等地，並封鎖海峽推高油價；至年底未有正式終結協議，黎巴嫩、也門武裝相繼捲入。</p><p class="why"><b>點解重要：</b>重塑中東格局，並經石油衝擊全球經濟——今年影響面最廣。</p><p class="src">來源：<a href="https://www.cnn.com/2026/02/28/middleeast/israel-attack-iran-intl-hnk">CNN</a></p></li>
+<li data-n="2" class="top3"><h3>美軍突襲加拉加斯，活捉委內瑞拉總統馬杜羅</h3><p class="meta"><span class="dt">01-03</span>　<span class="cf hi">高</span></p><p>馬杜羅夫婦被押往紐約面對販毒及恐怖主義指控；特朗普稱美國會「管理」該國，合法性受廣泛質疑。</p><p class="why"><b>點解重要：</b>美國以武力俘獲一國元首，開創先例。</p><p class="src">來源：<a href="https://www.cnn.com/2026/01/03/politics/nicolas-maduro-capture-venezuela">CNN</a></p></li>
+<li data-n="3" class="top3"><h3>美國中期選舉民主黨奪參眾兩院，特朗普淪跛腳鴨</h3><p class="meta"><span class="dt">11-03</span>　<span class="cf hi">高</span></p><p>參院至少 54 席、眾院至少 240 席，並在德州、堪薩斯等共和黨票倉突破；投票率係一個多世紀以嚟第二高。</p><p class="why"><b>點解重要：</b>直接改變華府餘下任期嘅施政同監督格局。</p><p class="src">來源：<a href="https://www.aljazeera.com/news/2026/11/5/visualising-how-the-us-midterms-turned-the-map-blue">Al Jazeera</a></p></li>
+<li data-n="4"><h3>歐洲夏季熱浪逾五萬人死亡，史上最致命</h3><p class="meta"><span class="dt">06 → 08</span>　<span class="cf hi">高</span></p><p>帝國理工估計歐洲城市逾 5 萬人死於高溫，當中逾 32,600 人直接歸因氣候變化；法國、西班牙大規模山火，萊茵河水位過低。</p><p class="why"><b>點解重要：</b>氣候變化對發達地區造成大規模死亡嘅明確證據。</p><p class="src">來源：<a href="https://www.cnn.com/2026/10/22/climate/europe-heat-wave-deaths-50000">CNN</a></p></li>
+<li data-n="5"><h3>民主剛果爆發史上最嚴重伊波拉疫情</h3><p class="meta"><span class="dt">05 月起</span>　<span class="cf hi">高</span></p><p>本迪布焦病毒株冇經證實有效疫苗；世衞截至 11/8 共 10,990 宗確診、5,354 人死（病死率 ~48.7%），擴散至八省並輸出至烏幹達、肯雅等。</p><p class="why"><b>點解重要：</b>受武裝衝突同資金短缺拖累而難受控。</p><p class="src">來源：<a href="https://www.who.int/publications/m/item/who-rapid-risk-assessment-ebola-disease-caused-by-bundibugyo-virus--democratic-republic-of-the-congo-v5">WHO</a></p></li>
+<li data-n="6"><h3>尼泊爾冰川崩塌引發山洪，逾四千人罹難</h3><p class="meta"><span class="dt">08-26</span>　<span class="cf hi">高</span></p><p>尼泊爾—中國邊境冰川崩塌，洪流沿 Bhote Koshi、Trishuli 河席捲多條村落；尼方 12/3 官方死亡人數增至 4,027，重建估計 7,066 億盧比。</p><p class="why"><b>點解重要：</b>今年死亡人數最多嘅單一自然災害。</p><p class="src">來源：<a href="https://www.business-standard.com/world-news/natural-disasters-of-2026-a-year-of-earthquakes-floods-and-cyclones-126122000583_1.html">Business Standard 年度災害回顧</a></p></li>
+<li data-n="7"><h3>Artemis II 半世紀以嚟首次載人繞月</h3><p class="meta"><span class="dt">04-01 → 04-10</span>　<span class="cf hi">高</span></p><p>四名太空人飛掠月球背面，航行距離較人類以往任何一次更遠，4/10 濺落太平洋。</p><p class="why"><b>點解重要：</b>重返月球計劃嘅關鍵一步。</p><p class="src">來源：<a href="https://www.cnn.com/2026/04/01/science/gallery/moon-mission-artemis-2-photos">CNN</a></p></li>
+<li data-n="8"><h3>以色列大選，內塔尼亞胡陣營失去國會多數</h3><p class="meta"><span class="dt">10-27</span>　<span class="cf md">中</span></p><p>右翼宗教陣營由 64 席減至 53 席；AFP 指艾森科特擊敗內塔尼亞胡，被視為對戰爭任期嘅公投（組閣最終結果待核實）。</p><p class="why"><b>點解重要：</b>以色列戰後政策走向可能改變。</p><p class="src">來源：<a href="https://www.cna.com.tw/news/aopl/202612170144.aspx">AFP／中央社</a></p></li>
+<li data-n="9"><h3>俄烏戰爭踏入第五年，和談未見突破</h3><p class="meta"><span class="dt">全年</span>　<span class="cf hi">高</span></p><p>美國牽頭喺日內瓦、阿布扎比等多輪和談，領土問題僵持，未達成協議。</p><p class="why"><b>點解重要：</b>持續牽動歐洲安全、能源同軍事格局。</p><p class="src">來源：<a href="https://www.cnn.com/2026/02/24/europe/ukraine-war-russia-anniversary-intl-cmd">CNN</a></p></li>
+<li data-n="10"><h3>美加墨合辦世界盃，西班牙加時稱王；歐洲 Z 世代抗議浪潮</h3><p class="meta"><span class="dt">07 · 10</span>　<span class="cf hi">高</span></p><p>決賽托瑞斯加時入波，西班牙奪隊史第二冠，賽後兩隊爆衝突；10 月法國爆發多年嚟最嚴重騷亂，塞爾維亞學運推翻政府。</p><p class="why"><b>點解重要：</b>一個係全球最大體育盛事，一個係歐洲青年對生活成本嘅怒吼。</p><p class="src">來源：<a href="https://www.cna.com.tw/news/aopl/202612170144.aspx">AFP／中央社</a></p></li>
+</ol>
+<div class="warn"><b>冇入榜但已核實</b>：委內瑞拉 6/24 雙強震（臨時政府稱逾 6,500 死，數字待核）；Clint Eastwood（12/22，96 歲）、Warren Buffett（12/1，96 歲）逝世——屬人物新聞。</div>
+</section>
+
+<section class="sec" id="hk">
+<h2>🇭🇰 香港新聞 Top 10</h2>
+<p class="lead">橫跨問責、法治、規劃、選舉、金融市場。</p>
+<ol class="rk">
+<li data-n="1" class="top3 top1"><h3>宏福苑大火獨立報告公布，李家超率官員鞠躬道歉，房屋局局長何永賢請辭</h3><p class="meta"><span class="dt">10-22 報告 · 10-29 回應</span>　<span class="cf hi">高</span></p><p>大埔宏福苑五級火（2025-11-26）造成 168 人死。李家超指房屋局審查組、屋宇署、消防處、勞工處監督有缺失；政府擬將圍標刑事化、設樓宇維修支援及服務局。</p><p class="why"><b>點解重要：</b>回歸以嚟最致命火災嘅問責，同全港屋苑維修制度全面改革。</p><p class="src">來源：<a href="https://www.hk01.com/sns/article/60404686">香港01</a></p></li>
+<li data-n="2" class="top3"><h3>黎智英三罪罪成判囚 20 年，國安法最重刑罰</h3><p class="meta"><span class="dt">02-09</span>　<span class="cf hi">高</span></p><p>兩項串謀勾結外國勢力罪及一項煽動刊物罪成；同案其餘 8 名認罪被告判囚 6 年 3 個月至 10 年，《蘋果日報》三間公司各罰款。</p><p class="why"><b>點解重要：</b>首宗勾結外國勢力審訊、國安法下最大規模傳媒案件落幕，國際高度關注。</p><p class="src">來源：<a href="https://news.rthk.hk/rthk/ch/component/k2/1843169-20260209.htm">RTHK</a></p></li>
+<li data-n="3" class="top3"><h3>香港首份五年規劃（2026–2030）出爐，李家超發表任內最後一份施政報告</h3><p class="meta"><span class="dt">09-16</span>　<span class="cf hi">高</span></p><p>規劃對接國家「十五五」，共 28 章、105 項指標；施政報告重點包括加快北部都會區、強化四大中心及人才高地。</p><p class="why"><b>點解重要：</b>回歸以嚟首次用五年規劃統籌經濟民生。</p><p class="src">來源：<a href="https://english.news.cn/20260916/68c4d3f0ebe94aabb204a0d16b201419/c.html">新華社</a></p></li>
+<li data-n="4"><h3>選委會選舉投票率 98.79% 創新高，2027 特首選舉前哨</h3><p class="meta"><span class="dt">11-22</span>　<span class="cf hi">高</span></p><p>856 人爭 723 席，5,640 人投票（上屆 89.77%）；新一屆 1,500 人選委會 2027-02-01 上任，負責選出下任特首。</p><p class="why"><b>點解重要：</b>直接決定 2027 年 3 月特首選舉結果。</p><p class="src">來源：<a href="https://m.dotdotnews.com/s/202611/22/AP6b02ca6de4b091a65a305976.html">點新聞</a></p></li>
+<li data-n="5"><h3>港股 IPO 集資額全球第二，全年料 ~4,200 億港元</h3><p class="meta"><span class="dt">全年</span>　<span class="cf hi">高</span></p><p>約 140 隻新股，按年 +47%；A+H 佔集資約三分之二，科技企業 55 隻集資 ~2,134 億，首日平均回報 ~50%。</p><p class="why"><b>點解重要：</b>2010 年以嚟最佳，仅次于納斯達克。</p><p class="src">來源：<a href="https://www.ey.com/zh_cn/newsroom/2026/11/a-h-wave-drives-hong-kong-ipo-proceeds-to-five-year-high">安永</a>、<a href="https://hk.on.cc/hk/bkn/cnt/finance/20261217/bkn-20261217164537888-1217_00842_001.html">東網</a></p></li>
+<li data-n="6"><h3>首批穩定幣牌照批出：匯豐、Anchorpoint</h3><p class="meta"><span class="dt">04-10</span>　<span class="cf md">中</span></p><p>《穩定幣條例》生效後 36 份申請，金管局只批出兩個；報道指二級市場交易場景仍未打通，焦點轉向離岸人民幣。</p><p class="why"><b>點解重要：</b>香港「全球數字資產中心」嘅第一步，但進度比預期慢。</p><p class="src">來源：<a href="https://crypto-economy.com/hong-kong-shifts-focus-to-yuan-as-stablecoin-push-stalls">Crypto Economy</a></p></li>
+<li data-n="7"><h3>IMD 世界競爭力排名，香港升至全球第二</h3><p class="meta"><span class="dt">06-18</span>　<span class="cf hi">高</span></p><p>連續三年上升，係 2019 年以嚟最高；「稅務政策」「商業法規」全球第一，「金融」第二。</p><p class="why"><b>點解重要：</b>港府用嚟反駁「香港已死」論嘅主要數據。</p><p class="src">來源：<a href="https://www.cna.com.tw/news/acn/202606180289.aspx">中央社</a></p></li>
+<li data-n="8"><h3>「兩蚊車」檢討，220 人月均搭足 240 次</h3><p class="meta"><span class="dt">全年</span>　<span class="cf hi">高</span></p><p>60–64 歲群組佔最多，人均每月補貼 262 元；社會就「兩元兩折」等收緊方案激烈討論。</p><p class="why"><b>點解重要：</b>財政整合下，長者福利點樣瘦身係全港辯論。</p><p class="src">來源：<a href="https://news.hket.com/article/4114392/">香港經濟日報</a></p></li>
+<li data-n="9"><h3>證監會打擊新股操縱，凍結知名券商數十億客戶資產</h3><p class="meta"><span class="dt">秋季</span>　<span class="cf md">中</span></p><p>喺 IPO 熱潮頂峰，證監懷疑有券商操縱新上市股份，暫停其業務並凍結資產。</p><p class="why"><b>點解重要：</b>紀錄年嘅另一面——監管風險升溫。</p><p class="src">來源：<a href="https://spindepth.com/news/hong-kong-ipo-record-2026-hk-500-billion-kpmg">Spindepth（引 KPMG）</a></p></li>
+<li data-n="10"><h3>財政預算案 2/25：料「由虧轉盈」，退稅上限 3,000 元、差餉寬免</h3><p class="meta"><span class="dt">02-25</span>　<span class="cf md">中</span></p><p>陳茂波第六份預算案，公務員編制未來兩年每年減 2%，基建債券上限增至 9,000 億元；坊間對「有冇消費券」講法不一，本文只用多家一致嘅措施。</p><p class="why"><b>點解重要：</b>告別連年財赤嘅轉折點。</p><p class="src">來源：<a href="https://hk.news.yahoo.com/%E8%B2%A1%E6%94%BF%E9%A0%90%E7%AE%97%E6%A1%88-%E6%87%B6%E4%BA%BA%E5%8C%85-%E6%B4%BE%E7%B3%96-%E9%A3%9F%E5%AE%89%E8%AD%89%E6%9B%B8-072423579.html">Yahoo 新聞</a></p></li>
+</ol>
+</section>
+
+<section class="sec" id="m">
+<h2>📌 方法同局限</h2>
+<div class="grid">
+<div class="card"><h3>點揀</h3><ul><li>時段：2026-01-01 至 12-24</li><li>國際榜以 AFP 12/17 年度盤點做骨架，逐項用 CNN／WHO／Al Jazeera 核對</li><li>科技榜要求有官方新聞稿或通訊社；二手網站為主嘅標「中」</li><li>香港榜由本地媒體（香港01、RTHK、經濟日報）為主</li></ul></div>
+<div class="card"><h3>局限</h3><ul><li>香港榜第 6、9、10 項主要靠二手／單一來源，細節以官方公報為準</li><li>以色列組閣、委內瑞拉地震死亡人數未完全核實</li><li>SpaceX–xAI 嘅 xAI 估值有 2,500 億／1,250 億美元兩個版本，採用 Reuters</li><li>排名反映我對「影響範圍」嘅判斷，換準則次序會變</li></ul></div>
+</div>
+</section>
+
+<footer>個人年度整理，非官方回顧；排名屬個人判斷。所有連結截至 2026-12-24 有效。製作：Yuki · 2026-12-25</footer>
+</main>
+</body>
+</html>
