@@ -2518,8 +2518,14 @@
     ],
     [
      "Europe",
-     "global",
-     "Global CRIS",
+     [
+      "geo",
+      "global"
+     ],
+     [
+      "EU CRIS",
+      "Global CRIS"
+     ],
      "Frankfurt, Zurich, Stockholm, Milan, Spain, Ireland, London, Paris"
     ],
     [
@@ -2538,7 +2544,7 @@
     "Taipei (ap-east-2) through global cross-region inference only"
    ],
    "read_at": "2026-12-24",
-   "changed_at": "2026-11-13"
+   "changed_at": "2026-12-24"
   },
   "anthropic/claude-opus-4.8": {
    "regions": [

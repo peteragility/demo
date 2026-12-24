@@ -31681,7 +31681,7 @@
      "model_id_checked_at": "2026-11-13",
      "endpoint": "Global CRIS",
      "endpoints": {
-      "checked_at": "2026-11-13",
+      "checked_at": "2026-12-24",
       "src": [
        "aws_card_claude_fable_5_2",
        "aws_endpoint_regions",
@@ -31702,8 +31702,14 @@
        ],
        [
         "Europe",
-        "global",
-        "Global CRIS",
+        [
+         "geo",
+         "global"
+        ],
+        [
+         "EU CRIS",
+         "Global CRIS"
+        ],
         "Frankfurt, Zurich, Stockholm, Milan, Spain, Ireland, London, Paris"
        ],
        [
