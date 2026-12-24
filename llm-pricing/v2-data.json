@@ -31658,7 +31658,7 @@
      "note": null,
      "status": "priced",
      "pricing_checked_at": "2026-11-13",
-     "availability_checked_at": "2026-11-13",
+     "availability_checked_at": "2026-12-24",
      "comparison_scope": "global",
      "service_tier": "standard",
      "model_match": "confirmed",
@@ -31734,16 +31734,21 @@
        ],
        [
         "Residency",
-        "Geo option is US only (US and Canada); Europe and APAC sources reach it only through Global CRIS."
+        "Geo profiles: US (with Canada) and, since 24 Dec 2026, EU; APAC sources reach it only through Global CRIS."
        ],
        [
         "Endpoints",
         "bedrock-runtime and bedrock-mantle; no in-region endpoint. Adaptive thinking is always on."
+       ],
+       [
+        "EU cross-region · 24 Dec 2026",
+        "AWS's model card now lists the EU geo inference profile eu.anthropic.claude-fable-5-2 for Frankfurt, Zurich, Stockholm, Milan, Spain, Ireland, London and Paris; at the 13 Nov 2026 check Europe reached the model through Global cross-region inference only. The card's cross-region price and tiers are unchanged."
        ]
       ],
       "ids": [
        "anthropic.claude-fable-5-2 (model ID; bedrock-runtime + bedrock-mantle)",
        "us.anthropic.claude-fable-5-2 (US geo inference profile)",
+       "eu.anthropic.claude-fable-5-2 (EU geo inference profile)",
        "global.anthropic.claude-fable-5-2 (global inference profile; Anthropic's models page lists the global ID as the Bedrock ID)"
       ],
       "cache_write": "priced"
@@ -33054,7 +33059,7 @@
      "note": null,
      "status": "priced",
      "pricing_checked_at": "2026-12-04",
-     "availability_checked_at": "2026-12-04",
+     "availability_checked_at": "2026-12-24",
      "comparison_scope": "global",
      "service_tier": "standard",
      "model_match": "confirmed",
@@ -33185,6 +33190,10 @@
        [
         "Caching",
         "Cached input is 5% of input; 30m cache writes cost 1.25x input and 12h writes cost 2.5x input."
+       ],
+       [
+        "Provisioned Managed · 24 Dec 2026",
+        "The region-availability page now also lists Global Provisioned Managed for this model (version 2026-11-17); the row is new since the last recorded read on 23 Dec 2026. Provisioned Managed is a separate deployment type that the Retail Prices API prices only through model-agnostic hourly unit meters ('Provisioned Managed Global / Regional / Data Zone Unit'), not per token, so it is not shown as a tier."
        ]
       ],
       "ids": [
@@ -33701,7 +33710,7 @@
      "note": null,
      "status": "priced",
      "pricing_checked_at": "2026-12-23",
-     "availability_checked_at": "2026-12-23",
+     "availability_checked_at": "2026-12-24",
      "comparison_scope": "global",
      "service_tier": "standard",
      "model_match": "confirmed",
@@ -33774,7 +33783,7 @@
       "notes": [
        [
         "Availability",
-        "Listed on 17 Dec 2026 and again on 23 Dec 2026 for Global Standard and Data Zone Standard; no Provisioned Managed, Flex or Batch row."
+        "Listed on 17 Dec 2026 and again on 23 Dec 2026 for Global Standard and Data Zone Standard; no Flex or Batch row."
        ],
        [
         "Billing · 23 Dec 2026",
@@ -33795,11 +33804,15 @@
        [
         "Flex meters · 23 Dec 2026",
         "The feed also lists ten Flex meters named '63astra … Fl Gl' (SKU names 'Next-B … Flex Gl'), effective 1 Dec 2026, at half the Standard rates: $4 / $20 with $0.20 cached input, $5 and $10 cache writes; long context $8 / $30 / $0.40 / $10 / $20. Azure's pricing page and region-availability page list no Flex deployment for GPT-6.3 Astra, so they are not shown as a tier."
+       ],
+       [
+        "Provisioned Managed · 24 Dec 2026",
+        "The region-availability page now also lists Global Provisioned Managed and Data Zone Provisioned Managed for this model (version 2026-12-11). Provisioned Managed is a separate deployment type that the Retail Prices API prices only through model-agnostic hourly unit meters ('Provisioned Managed Global / Regional / Data Zone Unit'), not per token, so it is not shown as a tier."
        ]
       ],
       "ids": [
        "gpt-6.3-astra (model; version 2026-12-11)",
-       "Deployment types: Global Standard, Data Zone Standard"
+       "Deployment types: Global Standard, Data Zone Standard, Global Provisioned Managed and Data Zone Provisioned Managed"
       ],
       "cache_write": "priced"
      }
@@ -34373,7 +34386,7 @@
      "note": null,
      "status": "priced",
      "pricing_checked_at": "2026-12-04",
-     "availability_checked_at": "2026-12-04",
+     "availability_checked_at": "2026-12-24",
      "comparison_scope": "global",
      "service_tier": "standard",
      "model_match": "confirmed",
@@ -34504,6 +34517,10 @@
        [
         "Caching",
         "Cached input is 5% of input; 30m cache writes cost 1.25x input and 12h writes cost 2.5x input."
+       ],
+       [
+        "Provisioned Managed · 24 Dec 2026",
+        "The region-availability page now also lists Global Provisioned Managed for this model (version 2026-11-17); the row is new since the last recorded read on 23 Dec 2026. Provisioned Managed is a separate deployment type that the Retail Prices API prices only through model-agnostic hourly unit meters ('Provisioned Managed Global / Regional / Data Zone Unit'), not per token, so it is not shown as a tier."
        ]
       ],
       "ids": [
@@ -37687,6 +37704,8 @@
  },
  "reviewed_at": "2026-10-28",
  "changes": [
+  "2026-12-24: AWS's Claude Fable 5.2 model card now lists the EU geo inference profile (eu.anthropic.claude-fable-5-2) for eight European regions. The Bedrock card's residency note and IDs record it; its cross-region price and tiers are unchanged.",
+  "2026-12-24: Azure's region-availability page now lists Provisioned Managed availability for GPT-6.3 Astra (Global and Data Zone Provisioned Managed), GPT-6.2 Astra and GPT-6.2 Sol (Global Provisioned Managed). It is a separate deployment type that the feed prices only per hourly unit, not per token, so each Azure card records it as a dated note and adds no tier. No price changed. Fireworks also lists DeepSeek V4.1 Flash 1214 and Inkling 2 Small under Specialized Model Inference on Serverless at the same rates as the main table, and Vertex's promotional-credit footnote now names Helium Cyber Permissive: wording and layout only, no edit.",
   "2026-12-23: Three review decisions on issue #95. (1) Azure's Retail Prices API names 16 meters '6.3 astra … Std Gl' / '… Std DZ' while their SKU names still read '61 terra … Flex': they are shown on the GPT-6.3 Astra card as Global Standard $8 / $40 / $0.40 with $10 30-minute and $20 12-hour cache writes (long context $16 / $60 / $0.80 / $20 / $40) and one Data Zone tier at +10%, and the GPT-6.1 Terra card no longer shows the Flex tiers they were listed as from 19 Dec 2026. Ten further Flex meters ('63astra … Fl Gl') at half the Standard rates and Azure's listing of no Flex deployment for the model are a dated note. (2) Gemini 4 Carbon and Argon: their introductory rates ended on 30 Nov 2026, so the Gemini API and Vertex cards carry the list rates in force since 1 Dec 2026 as their reviewed rates (Standard $4 / $20 / $0.20, Priority $7.20 / $36 / $0.36, Batch and Flex $2 / $10 / $0.10; Vertex non-global +10%); the page had already shown these rates through the expired promotion, and no shown price changes. (3) Vertex's extra 'Opus 5.5 · Cache Hit · $0.275' row in the EU Multi-Region tab is not shown; the card keeps $0.22, with a dated note.",
   "2026-12-23: Databricks lists Claude Opus 5.6, Claude Sonnet 5.6 and Gemini Helium. Its proprietary DBU table adds Opus 5.6 to the 'Claude Opus 5.5, 5.6 ⌖' row ($4 / $20 / $0.20, cache writes $5 and $8) and Sonnet 5.6 to the 'Claude Sonnet 5.5, 5.6 ⌖' row ($2 / $10 / $0.10, cache writes $2.50 and $4), both with regional processing ⌖ at +10% and no Priority row, hosted by Databricks through Amazon Bedrock and reached through Unity Gateway only. Gemini Helium joins Hydrogen's row ('Gemini 4 Hydrogen, 4 Helium* ⌖': $1.875 / $9.375 / $0.09375, Priority $3.375 / $16.875 / $0.16875 with $4.21875 cache writes, regional processing +10%), hosted by Databricks through Unity Gateway only; the row's Standard cache-write cell carries a footnote that names Hydrogen and Neon only, so the card shows no Standard cache-write charge for Helium. The table's 20% Gemini promotional footnote (ends 31 Jan 2027) now marks the Carbon, Hydrogen and Helium rows, and Carbon and Argon are separate rows at unchanged rates; each is a dated note and the cards keep the listed rates. Databricks' retirement table and region pages schedule DeepSeek V4.1 Flash (1017) for 19 Feb 2027 (pay-per-token and provisioned throughput; replacement 1214) and the 1017 Fast endpoint for 22 Jan 2027 (replacement 1214 Fast); recorded as a dated note. AWS's GLM 5.3 model card lists the model as Legacy since 16 Dec 2026 with end of life on 30 Jan 2027 and no reasoning summaries; recorded as a dated note on the Bedrock card. Anthropic's pricing rows for Opus 5.5 and Sonnet 5.5 only lost their taglines, Kimi's pricing page no longer repeats its K3 context-window notice as a separate line, and no other tracked rate changed.",
   "2026-12-22: Claude Opus 5.6 and Claude Sonnet 5.6 (released 21 Dec 2026; not yet ranked by Arena) are added from their own sources. Anthropic's pricing page lists Opus 5.6 at $4 / $20 with $0.20 cache reads, $5 5-minute and $8 1-hour cache writes, Batch $2 / $10 and Fast mode $8 / $40, and Sonnet 5.6 at $2 / $10 with $0.10, $2.50, $4 and Batch $1 / $5; US-only inference adds 1.1x. AWS's AmazonBedrockFoundationModels price list (publication 20261221193148) lists the same Global CRIS rates with cross-region at $4.40 / $22 and $2.20 / $11, Batch $2 / $10 and $2.20 / $11 for Opus 5.6 and $1 / $5 and $1.10 / $5.50 for Sonnet 5.6. Vertex's partner pricing page lists the same Global, US multi-region and EU multi-region rates; its model pages give GA with a 21 Dec 2026 release date. Azure Foundry's partner page lists claude-opus-5-6 (version 1) and claude-sonnet-5-6 (versions 1 and 2, Data Zone Standard) at Anthropic list rates. Databricks' supported-models catalog, Fireworks and Alibaba Model Studio do not list them. Databricks' supported-models page also announces that Meta Llama 3.3 70B Instruct retires in its Europe and Asia Pacific regions on 31 January 2027 (batch inference in Asia Pacific too); recorded as a dated note.",
