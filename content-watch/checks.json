@@ -14,23 +14,10 @@
       "checkedAt": "2026-12-25",
       "lastSuccess": "2026-12-25",
       "errors": 0,
-      "review": 1,
+      "review": 0,
       "sources": 10,
-      "status": "review"
+      "status": "ok"
     }
   },
-  "findings": [
-    {
-      "id": "sandbox-strands",
-      "url": "https://raw.githubusercontent.com/strands-agents/box/main/docs/design/decisions.md",
-      "page": "sandbox-compare/",
-      "error": null,
-      "changes": [
-        "Removed record: fb227ccf7ad5d018bf1acee9b06445f1052b9ee4ea4c49d8b47eb393e70a7584",
-        "Added record: 0c49a60b17c31016e8bee79574c7a8202f42338f5609423159729f4d897babae: `credential_process` line names. The helper finds a bare name only in the folders of the operator's `PATH`",
-        "Added record: 31b1c72f058e03e0104babf4be24be2492568b2794be6c1ea797661d77c86f59: trusted process runs outside the sandbox at the next start, which is remote code execution",
-        "Added record: c9ce638a16f50cb0b3e4133a05c0118bbc2bfc77003a1978d56b10243d55d5fd: ([the fixed list](../user/config.md#box-refuses-a-fixed-list-of-credential-stores)). A read or write entry that names the store itself or"
-      ]
-    }
-  ]
+  "findings": []
 }
