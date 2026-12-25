@@ -231,6 +231,18 @@ class SourceReviewTests(unittest.TestCase):
         shared = 'notice: Batch discount 50% applies to all models'
         self.assertFalse(review.names_a_model(shared, []))
         self.assertEqual(review.compare([], [shared], None)[0], 'high')
+        # Alibaba's video tables keep the model ID on the first row only; a new
+        # resolution row under the table's "Video Generation" heading is not a shared rate.
+        for cells in (['4K HDR', '$0.31/s', '$0.59/s'], ['4K', '$0.31/s', '$0.51/s']):
+            row = 'table: ' + review.packed(dict(heading='Video Generation / HappyWan-Video Generation / United States (Virginia)', cells=cells))
+            self.assertTrue(review.names_a_model(row, []))
+            self.assertFalse(review.names_a_model(row.replace('Video Generation', 'Text Generation'), []))
+        source = dict(id='ali', url='https://example.test/pricing', kind='tables')
+        snapshot = dict(url=source['url'], records=[row])
+        baseline = {'sources': {'ali': {'records': []}}}
+        self.assertEqual(review.general_changes({'models': {}}, [source], baseline, {'ali': snapshot}, []), [])
+        snapshot['records'].append('table: ' + review.packed(dict(heading='Text Generation / GLM / Singapore', cells=['Batch', '50% off'])))
+        self.assertEqual(len(review.general_changes({'models': {}}, [source], baseline, {'ali': snapshot}, [])), 1)
         rx = review.model_regex(dict(name='GLM 5.3'))
         self.assertFalse(rx.search('glm-5.3-prime'))
         self.assertTrue(rx.search('glm-5.3-1017'))

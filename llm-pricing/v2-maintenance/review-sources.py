@@ -1070,6 +1070,8 @@ def names_a_model(record, rxs):
         # Guardrails text-unit charges are a separate product, not shared model
         # input/output token rates. Scope both old and new records consistently.
         if (video_section(row.get("heading", ""))
+                # Alibaba titles its video tables "Video Generation" (older pages: "Video").
+                or row.get("heading", "").split(" / ")[0].strip(" \u200b").lower() == "video generation"
                 or row.get("heading", "").strip(" \u200b") == "Decision models"
                 or row.get("heading", "").strip(" \u200b") == "Google models / Other Google models / Embedding costs"
                 or row.get("heading", "") == "Amazon Bedrock pricing / Amazon Bedrock Guardrails"):
