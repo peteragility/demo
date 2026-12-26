@@ -1,6 +1,6 @@
 {
  "schema": 1,
- "checked_at": "2026-12-25",
+ "checked_at": "2026-12-26",
  "acknowledged_lifecycle": [
   "deepseek/deepseek-v4-flash|databricks|retirement|2026-11-05",
   "deepseek/deepseek-v4-pro|databricks|retirement|2026-10-30",
@@ -405,7 +405,7 @@
   "alibaba-pricing": {
    "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
    "kind": "tables",
-   "digest": "8ce43f2f496eadb26c58186d12f0d02d0db2c0adc8c590fabb039e6d35d3325b",
+   "digest": "3fa3480d6e547883932bf3003240b7913bfcd71eafa95d96697b0a29316928d8",
    "records": [
     "notice: Context cache enjoys discounts",
     "notice: Context cache is offered at a discount",
@@ -1259,7 +1259,9 @@
     "table: {\"cells\":[\"mindlab/macaron-v1-tall\",\"International\",\"$0.45\",\"$2.60\",\"None\"],\"heading\":\"Text Generation-Third-Party Models / MindLab / Singapore\"}",
     "table: {\"cells\":[\"mindlab/macaron-v1.1-coding-venti\",\"International\",\"$1.19\",\"$3.74\",\"None\"],\"heading\":\"Text Generation-Third-Party Models / MindLab / Singapore\"}",
     "table: {\"cells\":[\"mindlab/macaron-v1.1-venti\",\"International\",\"$1.19\",\"$3.74\",\"None\"],\"heading\":\"Text Generation-Third-Party Models / MindLab / Singapore\"}",
+    "table: {\"cells\":[\"mindlab/macaron-v1.1-venti-max\",\"International\",\"$4\",\"$20\",\"None\"],\"heading\":\"Text Generation-Third-Party Models / MindLab / Singapore\"}",
     "table: {\"cells\":[\"mindlab/macaron-v1.1-venti-pro\",\"International\",\"$2\",\"$10\",\"None\"],\"heading\":\"Text Generation-Third-Party Models / MindLab / Singapore\"}",
+    "table: {\"cells\":[\"mindlab/macaron-v1.1-venti-ultra\",\"International\",\"$4\",\"$20\",\"None\"],\"heading\":\"Text Generation-Third-Party Models / MindLab / Singapore\"}",
     "table: {\"cells\":[\"multimodal-embedding-v1\",\"Free trial\",\"No token quota limit\"],\"heading\":\"Multimodal Embedding / China (Beijing)\"}",
     "table: {\"cells\":[\"paraformer-8k-v2\",\"$0.000012/s\"],\"heading\":\"Speech recognition / Paraformer / China (Beijing)\"}",
     "table: {\"cells\":[\"paraformer-realtime-8k-v2\",\"$0.000035/second\",\"None\"],\"heading\":\"Speech recognition / Paraformer / China (Beijing)\"}",
