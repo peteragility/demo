@@ -1,8 +1,8 @@
 {
  "schema": 1,
- "checked_at": "2026-12-29",
+ "checked_at": "2026-12-30",
  "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/webdev/latest-00000-of-00001.parquet",
- "published_at": "2026-12-23",
+ "published_at": "2026-12-28",
  "board_id": "webdev",
  "entries": [
   {
@@ -27,13 +27,13 @@
   },
   {
    "rank": 5,
-   "modelDisplayName": "Kimi K3.2 Flash (Max)",
-   "modelOrganization": "moonshot"
+   "modelDisplayName": "GPT-6.2 Astra (Max)",
+   "modelOrganization": "openai"
   },
   {
    "rank": 6,
-   "modelDisplayName": "GPT-6.2 Astra (Max)",
-   "modelOrganization": "openai"
+   "modelDisplayName": "Kimi K3.2 Flash (Max)",
+   "modelOrganization": "moonshot"
   },
   {
    "rank": 7,
@@ -57,13 +57,13 @@
   },
   {
    "rank": 11,
-   "modelDisplayName": "Gemini Helium (xHigh)",
-   "modelOrganization": "google"
+   "modelDisplayName": "GPT-6.2 Sol (Max)",
+   "modelOrganization": "openai"
   },
   {
    "rank": 12,
-   "modelDisplayName": "GPT-6.2 Sol (Max)",
-   "modelOrganization": "openai"
+   "modelDisplayName": "Gemini Helium (xHigh)",
+   "modelOrganization": "google"
   },
   {
    "rank": 13,
@@ -102,28 +102,28 @@
   },
   {
    "rank": 20,
-   "modelDisplayName": "DeepSeek-V4.1-Flash-20261214 (Max)",
-   "modelOrganization": "deepseek"
-  },
-  {
-   "rank": 21,
    "modelDisplayName": "Gemini 4 Hydrogen (xHigh)",
    "modelOrganization": "google"
   },
   {
+   "rank": 21,
+   "modelDisplayName": "DeepSeek-V4.1-Flash-20261214 (Max)",
+   "modelOrganization": "deepseek"
+  },
+  {
    "rank": 22,
+   "modelDisplayName": "GLM-5.4 (Max)",
+   "modelOrganization": "zai"
+  },
+  {
+   "rank": 23,
    "modelDisplayName": "GPT-6.1 Terra (Max)",
    "modelOrganization": "openai"
   },
   {
-   "rank": 23,
+   "rank": 24,
    "modelDisplayName": "Claude Opus 5 (Max)",
    "modelOrganization": "anthropic"
-  },
-  {
-   "rank": 24,
-   "modelDisplayName": "GLM-5.4 (Max)",
-   "modelOrganization": "zai"
   },
   {
    "rank": 25,
@@ -162,13 +162,13 @@
   },
   {
    "rank": 32,
-   "modelDisplayName": "DeepSeek-V4.1-Flash-20261017 (Max)",
-   "modelOrganization": "deepseek"
+   "modelDisplayName": "Mistral 5 Flash (max)",
+   "modelOrganization": "mistral"
   },
   {
    "rank": 33,
-   "modelDisplayName": "Mistral 5 Flash (max)",
-   "modelOrganization": "mistral"
+   "modelDisplayName": "DeepSeek-V4.1-Flash-20261017 (Max)",
+   "modelOrganization": "deepseek"
   },
   {
    "rank": 34,
@@ -182,13 +182,13 @@
   },
   {
    "rank": 36,
-   "modelDisplayName": "Hy4",
-   "modelOrganization": "tencent"
+   "modelDisplayName": "Muse Spark 1.3 (Max)",
+   "modelOrganization": "meta"
   },
   {
    "rank": 37,
-   "modelDisplayName": "Muse Spark 1.3 (Max)",
-   "modelOrganization": "meta"
+   "modelDisplayName": "Hy4",
+   "modelOrganization": "tencent"
   },
   {
    "rank": 38,
@@ -212,18 +212,18 @@
   },
   {
    "rank": 42,
-   "modelDisplayName": "Hy4 preview",
+   "modelDisplayName": "Hy4.1 Flash (High)",
    "modelOrganization": "tencent"
   },
   {
    "rank": 43,
-   "modelDisplayName": "Qwen3.8-Flash-Next",
-   "modelOrganization": "alibaba"
+   "modelDisplayName": "Hy4 preview",
+   "modelOrganization": "tencent"
   },
   {
    "rank": 44,
-   "modelDisplayName": "Claude Fable 5 (High)",
-   "modelOrganization": "anthropic"
+   "modelDisplayName": "Qwen3.8-Flash-Next",
+   "modelOrganization": "alibaba"
   },
   {
    "rank": 45,
@@ -232,28 +232,28 @@
   },
   {
    "rank": 46,
+   "modelDisplayName": "Claude Fable 5 (High)",
+   "modelOrganization": "anthropic"
+  },
+  {
+   "rank": 47,
    "modelDisplayName": "GLM-5.3 (Max)",
    "modelOrganization": "zai"
   },
   {
-   "rank": 47,
+   "rank": 48,
    "modelDisplayName": "Grok 4.6 (High)",
    "modelOrganization": "xai"
   },
   {
-   "rank": 48,
+   "rank": 49,
    "modelDisplayName": "Ernie 5.5 Flash Preview",
    "modelOrganization": "baidu"
   },
   {
-   "rank": 49,
+   "rank": 50,
    "modelDisplayName": "Muse Spark 1.3 (xHigh)",
    "modelOrganization": "meta"
-  },
-  {
-   "rank": 50,
-   "modelDisplayName": "GPT-5.6 Sol (xHigh, Codex Harness)",
-   "modelOrganization": "openai"
   }
  ]
 }
