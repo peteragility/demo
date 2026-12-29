@@ -1,23 +1,47 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-28",
+  "checkedAt": "2026-12-29",
   "pages": {
     "databricks-sizing/": {
-      "checkedAt": "2026-12-28",
-      "lastSuccess": "2026-12-28",
+      "checkedAt": "2026-12-29",
+      "lastSuccess": "2026-12-29",
       "errors": 0,
       "review": 0,
       "sources": 4,
       "status": "ok"
     },
     "sandbox-compare/": {
-      "checkedAt": "2026-12-28",
-      "lastSuccess": "2026-12-28",
+      "checkedAt": "2026-12-29",
+      "lastSuccess": "2026-12-29",
       "errors": 0,
-      "review": 0,
+      "review": 2,
       "sources": 10,
-      "status": "ok"
+      "status": "review"
     }
   },
-  "findings": []
+  "findings": [
+    {
+      "id": "sandbox-databricks-limits",
+      "url": "https://docs.databricks.com/aws/en/compute/serverless/sandbox",
+      "page": "sandbox-compare/",
+      "error": null,
+      "changes": [
+        "Removed record: 2a6b334d33f364a89135347a44035dd26aa49dfb4b27eca6b4d85357fb58d2f2",
+        "Added record: 55b390dfcc90131083091020b2f4276cc58de44093a6d921f03eec0f9ffc730f: You can create a sandbox from your own container image stored in Artifact Registry, so every sandbox starts with your packages, tools, and configurati"
+      ]
+    },
+    {
+      "id": "sandbox-databricks",
+      "url": "https://docs.databricks.com/aws/en/compute/serverless/sandbox-quickstart",
+      "page": "sandbox-compare/",
+      "error": null,
+      "changes": [
+        "Removed record: 00da3fae45343c4a225160586b2f86fabca6c9c04eba39139ef169ddfa681a1b",
+        "Removed record: ede416bbe95315b8c5d1f76cb3ee45ceb08ea3f24c98979c5322ba7007037813",
+        "Added record: 0f7ae802f9614064f48c1175384689e7e0733a1d3a5850c9391e814007c6e2b8: Manage sandboxes with the Databricks SDK for Python",
+        "Added record: ae76aab01efc9d378251bbac89216f0b35deeed651e094c8a64ab4ecc4a3f344: To use native ssh, scp, sftp, or rsync, or an IDE that connects over Remote SSH, run databricks sandbox ssh-setup <sandbox-id> --name <alias> --profil",
+        "Added record: f717f967f12732d9b02fd9c093bdb92d5c14cd484ee0c9d1945cb4da2cbc8d4f: To get, list, update, stop, and restart sandboxes, see Manage sandboxes with the Databricks SDK for Python."
+      ]
+    }
+  ]
 }
