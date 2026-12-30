@@ -1,23 +1,34 @@
 {
   "schema": 1,
-  "checkedAt": "2026-12-30",
+  "checkedAt": "2026-12-31",
   "pages": {
     "databricks-sizing/": {
-      "checkedAt": "2026-12-30",
-      "lastSuccess": "2026-12-30",
+      "checkedAt": "2026-12-31",
+      "lastSuccess": "2026-12-31",
       "errors": 0,
       "review": 0,
       "sources": 4,
       "status": "ok"
     },
     "sandbox-compare/": {
-      "checkedAt": "2026-12-30",
-      "lastSuccess": "2026-12-30",
+      "checkedAt": "2026-12-31",
+      "lastSuccess": "2026-12-31",
       "errors": 0,
-      "review": 0,
+      "review": 1,
       "sources": 10,
-      "status": "ok"
+      "status": "review"
     }
   },
-  "findings": []
+  "findings": [
+    {
+      "id": "sandbox-strands",
+      "url": "https://raw.githubusercontent.com/strands-agents/box/main/docs/design/decisions.md",
+      "page": "sandbox-compare/",
+      "error": null,
+      "changes": [
+        "Removed record: 8590d138fefce4153355ac024234f3063753f44fdb4f4d555db117ae1d8dc888",
+        "Added record: 0048187c81bd291220064333d826d26b068417192e29eeed0245d024b1ba4563: Kernel reach comes from three runtime sets plus the process's own `filesystem` lists, and from"
+      ]
+    }
+  ]
 }
