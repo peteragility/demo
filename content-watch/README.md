@@ -16,7 +16,20 @@ Read the report and linked sources, update the affected page/snapshot, and run i
 
 The workflow commits only the observed baseline, check report and compact homepage status. Full run reports are retained as GitHub artifacts. No model API calls, credentials or package installation are needed.
 
+## Source review, 30 December 2026 — issue #105
+
+The issue lists two findings, both Databricks Sandbox pages, and a fresh local read the same day shows the same two changed sources of 14, with no sizing rate or availability moving. The baseline stores fingerprints only. The nine removed paragraphs of the [Sandbox overview](https://docs.databricks.com/aws/en/compute/serverless/sandbox) (last updated 28 December) were recovered by fingerprint from earlier session transcripts, and both pages were read in full.
+
+- Usage costs: the overview no longer says Databricks does not currently charge for the feature or that it anticipates billing for runtime compute and persistent storage. It now says compute is billed in DBUs at Beta pricing while a sandbox is running, with rates on the Beta products pricing page. That page shows "Loading" without scripts and the Databricks pricing feeds carry no Sandbox entry, so the comparison states the billing model and shows no rate.
+- Egress control: a workspace's network policy now governs outbound connections from sandbox code in every region where Databricks Sandbox is available, where the docs had listed ap-southeast-2, us-east-1 and us-west-2 and left other regions unrestricted. Both places on the comparison are updated.
+- Agent Bricks sandbox tool: the [quickstart](https://docs.databricks.com/aws/en/compute/serverless/sandbox-quickstart) (last updated 29 December) runs the command as `agentbricks tools add sandbox` without a scope option, and neither the Agent Bricks CLI page nor the usage guide documents `--scope`. The comparison's 14 November instruction to configure `--scope` is replaced.
+- Limits: a workspace with the compliance security profile enabled can't create sandboxes with persistent storage; added to the comparison row.
+- Wording only: "2 vCPUs" becomes "2 CPU cores", a custom-image link is retitled, the quickstart shows a different sandbox ID example, and the overview gains a note on agent framework integrations from OpenAI, Cursor and LangChain. The quickstart now says a sandbox created with the SDK can be reached over SSH with `databricks sandbox ssh` from CLI 1.29.0; the comparison made no statement about SSH, so nothing changes there.
+
+Four removed quickstart fingerprints date from the first baseline of 25 October and no copy of their text could be found: the Wayback Machine holds no snapshot of that page, and the Microsoft Learn copy is already in sync. The current quickstart was read in full and every comparison claim that cites it was checked against that text, so the missing wording is accepted on that basis.
+
 ## Source review, 25 December 2026 — issue #102
+
 
 The issue's artifact lists four changed records in [Strands' decisions](https://raw.githubusercontent.com/strands-agents/box/main/docs/design/decisions.md), and one more upstream commit landed as that run published its report: a fresh local read the same day shows the same single changed source of 14, now with eight changed records, and no sizing rate or availability moving. Four upstream commits on 24 December, between 20:12 and 23:02 UTC, change five paragraphs; all four are reviewed here.
 
