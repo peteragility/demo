@@ -35673,7 +35673,7 @@
    "badges": [
     "Added"
    ],
-   "note": "Databricks, Bedrock and the Z.ai API list $1.40 / $4.40; Alibaba Model Studio is lower at $1.131 / $3.957 (Global scope).",
+   "note": "Databricks, Fireworks, Bedrock and the Z.ai API list $1.40 / $4.40; Alibaba Model Studio is lower at $1.131 / $3.957 (Global scope).",
    "in": 1.4,
    "out": 4.4,
    "cache_read": 0.26,
@@ -36041,13 +36041,74 @@
      ]
     },
     "fireworks": {
-     "status": "unavailable",
+     "in": 1.4,
+     "out": 4.4,
+     "cache_read": 0.26,
      "src": "fireworks",
-     "note": "Not on Fireworks serverless pricing.",
-     "pricing_checked_at": null,
-     "availability_checked_at": "2026-12-07",
-     "model_id": null,
-     "url": "https://docs.fireworks.ai/serverless/pricing"
+     "tier": "Serverless Standard",
+     "model_id": "accounts/fireworks/models/glm-5p4",
+     "note": null,
+     "status": "priced",
+     "pricing_checked_at": "2026-12-30",
+     "availability_checked_at": "2026-12-30",
+     "comparison_scope": "global",
+     "service_tier": "standard",
+     "model_match": "confirmed",
+     "model_id_checked_at": "2026-12-30",
+     "model_id_source": "fireworks_models",
+     "url": "https://docs.fireworks.ai/serverless/pricing",
+     "endpoint": "Serverless",
+     "variants": [
+      {
+       "in": 1.75,
+       "out": 5.5,
+       "cache_read": 0.325,
+       "label": "Serverless · Priority",
+       "comparison_scope": "unverified",
+       "service_tier": "priority",
+       "pricing_checked_at": "2026-12-30",
+       "endpoint": "Serverless",
+       "model_match": "confirmed",
+       "id": "variant-0"
+      }
+     ],
+     "endpoints": {
+      "checked_at": "2026-12-30",
+      "src": [
+       "fw_fw_pricing",
+       "fireworks_models"
+      ],
+      "regions": [
+       [
+        "Global",
+        "unknown",
+        "Serverless",
+        "Serverless endpoint; the processing location for this model is not documented"
+       ]
+      ],
+      "hk": [
+       "unknown",
+       "No Hong Kong deployment is documented for this model on Fireworks"
+      ],
+      "tw": [
+       "unknown",
+       "No Taiwan deployment is documented for this model on Fireworks"
+      ],
+      "notes": [
+       [
+        "Pricing",
+        "Priority costs +25% ($1.75 / $5.50, cached input $0.325). Best-effort Spot is listed at 50% of Standard ($0.70 / $2.20, cached input $0.13), with no availability guarantee. The pricing table lists no US-only or Flex row for GLM 5.4."
+       ],
+       [
+        "Model",
+        "Fireworks' model page lists serverless support, a 1040k-token context length, function calling and image input, and dates the model 16 Dec 2026."
+       ]
+      ],
+      "ids": [
+       "accounts/fireworks/models/glm-5p4 (serverless)"
+      ],
+      "cache_write": "input-rate"
+     }
     },
     "gcloud": {
      "status": "unavailable",
@@ -37704,6 +37765,7 @@
  },
  "reviewed_at": "2026-10-28",
  "changes": [
+  "2026-12-30: Fireworks' serverless pricing table lists GLM 5.4: Standard $1.40 / $4.40 with $0.26 cached input, Priority $1.75 / $5.50 / $0.325 and best-effort Spot $0.70 / $2.20 / $0.13; the model page names accounts/fireworks/models/glm-5p4 and dates it 16 Dec 2026. The Fireworks card moves from unavailable to priced at its own published rates. Two other lines were reviewed with no data change: Fireworks' Ultramarine 1.5 Flash row, a model outside the arena top 50 that no reviewed card covers, and Kimi's note that K3 series models support a 1,048,576-token context window, which the Kimi K3 and K3.1 Pro cards already record as 1M.",
   "2026-12-24: AWS's Claude Fable 5.2 model card now lists the EU geo inference profile (eu.anthropic.claude-fable-5-2) for eight European regions. The Bedrock card's residency note and IDs record it; its cross-region price and tiers are unchanged.",
   "2026-12-24: Azure's region-availability page now lists Provisioned Managed availability for GPT-6.3 Astra (Global and Data Zone Provisioned Managed), GPT-6.2 Astra and GPT-6.2 Sol (Global Provisioned Managed). It is a separate deployment type that the feed prices only per hourly unit, not per token, so each Azure card records it as a dated note and adds no tier. No price changed. Fireworks also lists DeepSeek V4.1 Flash 1214 and Inkling 2 Small under Specialized Model Inference on Serverless at the same rates as the main table, and Vertex's promotional-credit footnote now names Helium Cyber Permissive: wording and layout only, no edit.",
   "2026-12-23: Three review decisions on issue #95. (1) Azure's Retail Prices API names 16 meters '6.3 astra … Std Gl' / '… Std DZ' while their SKU names still read '61 terra … Flex': they are shown on the GPT-6.3 Astra card as Global Standard $8 / $40 / $0.40 with $10 30-minute and $20 12-hour cache writes (long context $16 / $60 / $0.80 / $20 / $40) and one Data Zone tier at +10%, and the GPT-6.1 Terra card no longer shows the Flex tiers they were listed as from 19 Dec 2026. Ten further Flex meters ('63astra … Fl Gl') at half the Standard rates and Azure's listing of no Flex deployment for the model are a dated note. (2) Gemini 4 Carbon and Argon: their introductory rates ended on 30 Nov 2026, so the Gemini API and Vertex cards carry the list rates in force since 1 Dec 2026 as their reviewed rates (Standard $4 / $20 / $0.20, Priority $7.20 / $36 / $0.36, Batch and Flex $2 / $10 / $0.10; Vertex non-global +10%); the page had already shown these rates through the expired promotion, and no shown price changes. (3) Vertex's extra 'Opus 5.5 · Cache Hit · $0.275' row in the EU Multi-Region tab is not shown; the card keeps $0.22, with a dated note.",

@@ -602,9 +602,15 @@ test('GLM 5.4 uses its own published Z.ai, Bedrock and Alibaba rates', () => {
   assert.equal(bedrock.variants.length, 4);
   assert.equal(bedrock.variants.some(v => v.service_tier === 'batch'), false);
   // Azure's Retail Prices API listed Baseten-hosted GLM 5.4 meters on 17 Dec 2026 at Z.ai's list price, Global Standard only.
-  for (const platform of ['fireworks', 'gcloud']) {
-    assert.equal(model.platforms[platform].status, 'unavailable', platform);
-  }
+  assert.equal(model.platforms.gcloud.status, 'unavailable', 'gcloud');
+  // Fireworks' serverless pricing table listed GLM 5.4 on 30 Dec 2026 at Z.ai's list price; its model page is dated 16 Dec 2026.
+  const fw = M.resolveOffer(model.platforms.fireworks, {asOf: '2026-12-30'});
+  assert.equal(model.platforms.fireworks.status, 'priced');
+  assert.equal(model.platforms.fireworks.model_id, 'accounts/fireworks/models/glm-5p4');
+  close(fw.in, 1.4); close(fw.out, 4.4); close(fw.cache_read, 0.26);
+  assert.deepEqual(model.platforms.fireworks.variants.map((v) => v.label), ['Serverless · Priority'], 'one published tier only');
+  const fwPriority = model.platforms.fireworks.variants[0];
+  close(fwPriority.in, 1.75); close(fwPriority.out, 5.5); close(fwPriority.cache_read, 0.325);
   const azure = model.platforms.azure_foundry;
   assert.equal(azure.status, 'priced');
   close(azure.in, 1.4); close(azure.out, 4.4); close(azure.cache_read, 0.14);
