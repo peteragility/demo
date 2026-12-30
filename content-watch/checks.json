@@ -14,52 +14,10 @@
       "checkedAt": "2026-12-30",
       "lastSuccess": "2026-12-30",
       "errors": 0,
-      "review": 2,
+      "review": 0,
       "sources": 10,
-      "status": "review"
+      "status": "ok"
     }
   },
-  "findings": [
-    {
-      "id": "sandbox-databricks-limits",
-      "url": "https://docs.databricks.com/aws/en/compute/serverless/sandbox",
-      "page": "sandbox-compare/",
-      "error": null,
-      "changes": [
-        "Removed record: 1ee2495828040c517103c3647f5b73678de389c501fe24b76b22f24fb62da0ff",
-        "Removed record: 2a6b334d33f364a89135347a44035dd26aa49dfb4b27eca6b4d85357fb58d2f2",
-        "Removed record: 2b0c97e0308ed9aab874e7ce138edebb3ba5c5ed1bf4af640ae5893cf79121d2",
-        "Removed record: 40e36fca01ee43cc2845425aa792db66aee84d48c7d7a2fdfaa860a81d628cf3",
-        "Removed record: 931519abffe5dd6d89a7940a4879900cd7ab91ef11d66f03cddc7dee16ce5ce7",
-        "Removed record: 955754413e388a17a3d617b935ee1f680164c393a9bd1616719a1612e7ec0a67",
-        "Removed record: cd49b2ab791b977a5e4c7871eb984d07d7a6b0579ce17ca911a9ca7732e8af86",
-        "Removed record: e437079b209521ba6ebd62276e44b70a662c151648231fdf217846e535d14239",
-        "Removed record: fd84ea1240a6b42737c83cf53157da372d37c2b2e14da3d080f8337a40ec694e",
-        "Added record: 456d2417047b07562fcd149110faa1e733508298de6bfd80f166dbfe94e43101: Databricks bills Databricks Sandbox compute in Databricks units (DBUs) at Beta pricing while a sandbox is running. For rates and the current Beta disc",
-        "Added record: 5402362d5c456541eb0f07b951c24af5d199f4a28b865904792c79d8fd577e5c: Agents from OpenAI, Cursor, and LangChain can run their tool calls in a sandbox. See Agent framework integrations for Databricks Sandbox.",
-        "Added record: 55b390dfcc90131083091020b2f4276cc58de44093a6d921f03eec0f9ffc730f: You can create a sandbox from your own container image stored in Artifact Registry, so every sandbox starts with your packages, tools, and configurati",
-        "Added record: 6f7a66b26069cdd8acabd47f30ef952d8d543f2be93c8a7186f528febcd0886d: Sandboxes default to 2 CPU cores and 8 GiB of memory. Configure the size when creating a sandbox. For supported configurations, see Compute size.",
-        "Added record: b614e81fe2e22efd5226ade109bc0320614c4071c92899d29a3dd5c750604130",
-        "Added record: f4fe837cd9f1c9f889879d00e4e78c45490872aa99d1a0ee59d08a1a9b628361"
-      ]
-    },
-    {
-      "id": "sandbox-databricks",
-      "url": "https://docs.databricks.com/aws/en/compute/serverless/sandbox-quickstart",
-      "page": "sandbox-compare/",
-      "error": null,
-      "changes": [
-        "Removed record: 00da3fae45343c4a225160586b2f86fabca6c9c04eba39139ef169ddfa681a1b",
-        "Removed record: 0e013c6f1cdc0d9c69ea2504548c07a1d4eaf58a060b25551b58527ed7084c2a",
-        "Removed record: 43dcb03f354601dbf4c99a551f882e3a9460efcbeebbd0e8af1a22495ad1a6fa",
-        "Removed record: ede416bbe95315b8c5d1f76cb3ee45ceb08ea3f24c98979c5322ba7007037813",
-        "Added record: 0f7ae802f9614064f48c1175384689e7e0733a1d3a5850c9391e814007c6e2b8: Manage sandboxes with the Databricks SDK for Python",
-        "Added record: 43c1aeadf6dfc95c2afe1e39eaaaf6c75e6d2ffa4c84b671922a0fe7d80895d2: To create a sandbox, connect to it, and delete it when you're done, run:",
-        "Added record: 85b5dc30b756506192c865f27b668d64b18c8a938d78435c27a55bc0c9bb6616: databricks sandbox create prints the sandbox ID, such as grand-seal-6519. Commands that act on one sandbox, such as delete, take this ID.",
-        "Added record: 9621f46d6062da39bd6980dff0199d3e4de2e3bf9ed34d2175a23776bf423ea4: To work in a sandbox that you created with the Databricks SDK from a terminal or IDE, connect to it over SSH with databricks sandbox ssh my-sandbox, u",
-        "Added record: ae76aab01efc9d378251bbac89216f0b35deeed651e094c8a64ab4ecc4a3f344",
-        "Added record: f717f967f12732d9b02fd9c093bdb92d5c14cd484ee0c9d1945cb4da2cbc8d4f"
-      ]
-    }
-  ]
+  "findings": []
 }
