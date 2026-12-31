@@ -16,6 +16,15 @@ Read the report and linked sources, update the affected page/snapshot, and run i
 
 The workflow commits only the observed baseline, check report and compact homepage status. Full run reports are retained as GitHub artifacts. No model API calls, credentials or package installation are needed.
 
+## Source review, 31 December 2026 — issue #107
+
+The issue lists one finding, and a fresh local read the same day shows the same single changed source of 14, with no sizing rate or availability moving. [Strands' decisions](https://raw.githubusercontent.com/strands-agents/box/main/docs/design/decisions.md) change two paragraphs (upstream commits `b3348a00e39b` #930 and `19d9c1ce7dd0` #1040, 30 December):
+
+- Runtime sets: the kernel reach every process starts with is now three sets instead of two. The new third set holds the three files the C library reads to resolve a host name on Linux (`/etc/resolv.conf`, `/etc/hosts`, `/etc/nsswitch.conf`), and only a tool or local MCP server with `contain_egress = false` takes it. The agent still takes the smallest set and a tool the first two; no set grants an exec cell, states a denial or writes anything but the null device.
+- Egress failures: a plain `http://` request that the gateway could not complete is now always marked as a failure, with one category word as its body, so it never reads as a successful response; a script still tells a refusal from a failure by exit status.
+
+Both changes tighten Box or state its limits more precisely; neither withdraws a claim the comparison relies on. Its Strands row claims only OS isolation with trusted-process interpreters outside the sandbox, the per-credential phantom-token swap with in-gateway `aws://` signing, the box as the credential boundary, Dogwood temporal policy and platform support. The comparison makes no statement about runtime file sets, name resolution or how a failed request is reported, so no page text changes.
+
 ## Source review, 30 December 2026 — issue #105
 
 The issue lists two findings, both Databricks Sandbox pages, and a fresh local read the same day shows the same two changed sources of 14, with no sizing rate or availability moving. The baseline stores fingerprints only. The nine removed paragraphs of the [Sandbox overview](https://docs.databricks.com/aws/en/compute/serverless/sandbox) (last updated 28 December) were recovered by fingerprint from earlier session transcripts, and both pages were read in full.
