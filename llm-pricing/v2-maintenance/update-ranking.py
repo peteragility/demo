@@ -72,6 +72,11 @@ def build_entries(config, entries, today, previous=None):
     models, unmatched = rank_models(entries, config["models"])
     if not models:
         raise ValueError("No priced model is ranked; refusing to empty the page.")
+    # The day each model joined the list (the page tags it New for two weeks). Kept while it stays listed;
+    # a model that drops out and returns joins again.
+    old = (previous or {}).get("models", {})
+    for key, m in models.items():
+        m["since"] = old.get(key, {}).get("since") or today
     ranking = dict(schema=1, source=config["source"], board=config["board"], board_url=config["board_url"],
                    ranked_at=today, top=config.get("top"), entries=len(entries), models=dict(sorted(models.items(), key=lambda kv: kv[1]["rank"])))
     # Keep the previous date when nothing the page uses has changed.
@@ -261,6 +266,12 @@ def check(config):
         dt.date.fromisoformat(ranking.get("ranked_at", ""))
     except ValueError:
         problems.append("Invalid ranked_at date.")
+    for key, m in ranking.get("models", {}).items():
+        try:
+            if dt.date.fromisoformat(m.get("since", "")) > dt.date.today() + dt.timedelta(days=1):
+                problems.append(key + ": since date is in the future.")
+        except ValueError:
+            problems.append(key + ": missing or invalid since date.")
     return problems
 
 

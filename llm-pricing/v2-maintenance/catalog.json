@@ -1437,7 +1437,7 @@
      "zai/glm-5.3"
     ]
    },
-   "Vertex lists GLM 5.2, DeepSeek V3.2 and Kimi K2.x; not GLM 5.3, DeepSeek V4 or Kimi K3. Bedrock does not list DeepSeek V4.",
+   "Vertex lists GLM 5.2, DeepSeek V3.2, DeepSeek V4.1 Flash and Kimi K2.x; not GLM 5.3 or 5.4, or Kimi K3, K3.1 Pro or K3.2 Flash. Bedrock does not list DeepSeek V4 or V4.1.",
    {
     "text": "DeepSeek V4 Flash (0731): $0.14 / $0.28 on Databricks vs $0.44 / $1.32 on Azure and $0.424 / $1.27 on Alibaba. Fireworks now sells it on dedicated GPUs only.",
     "models": [
@@ -1480,7 +1480,7 @@
     ]
    },
    {
-    "text": "DeepSeek V4.1 Flash follows Arena's 1214 checkpoint (#17). Fireworks and Alibaba list it; Databricks lists its 1214 endpoint in us-west-2 with no DBU price published, so the row has no Databricks price comparison.",
+    "text": "DeepSeek V4.1 Flash follows Arena's 1214 checkpoint. Fireworks and Alibaba list it; Databricks lists its 1214 endpoint in us-west-2 with no DBU price published, so the row has no Databricks price comparison.",
     "from": "2026-12-18",
     "models": [
      "deepseek/deepseek-v4.1-flash"
@@ -1488,7 +1488,7 @@
     "until": "2026-12-18"
    },
    {
-    "text": "DeepSeek V4.1 Flash follows Arena's 1214 checkpoint (#17). Fireworks lists it at $0.15 / $0.60 Standard and Alibaba at the 1017 rates; Databricks published its 1214 rates on 19 Dec 2026: $0.25 / $1.00 Standard.",
+    "text": "DeepSeek V4.1 Flash follows Arena's 1214 checkpoint. Fireworks lists it at $0.15 / $0.60 Standard and Alibaba at the 1017 rates; Databricks published its 1214 rates on 19 Dec 2026: $0.25 / $1.00 Standard.",
     "from": "2026-12-19",
     "models": [
      "deepseek/deepseek-v4.1-flash"
@@ -1496,7 +1496,13 @@
    }
   ],
   "anthropic": [
-   "2026-12-22: Claude Opus 5.6 and Claude Sonnet 5.6 were released on 21 Dec 2026 and are not on the page until Arena ranks them. The Claude API, Bedrock and Vertex list the same rates as Opus 5.5 and Sonnet 5.5 ($4 / $20 / $0.20 and $2 / $10 / $0.10 cached input); Azure Foundry bills both at Anthropic list rates; Databricks listed both through Unity Gateway on 23 Dec 2026 at the same rates ($4 / $20 / $0.20 and $2 / $10 / $0.10 cached input); Fireworks and Alibaba did not list them on 22 Dec 2026.",
+   {
+    "text": "Claude Opus 5.6 (released 21 Dec 2026) lists at Opus 5.5's rates on every platform that sells it: $4 / $20 with $0.20 cached input on the Claude API, Databricks (Unity Gateway, since 23 Dec 2026), Bedrock, Vertex and Azure Foundry. Sonnet 5.6 is priced like Sonnet 5.5 ($2 / $10 / $0.10) and joins the page once Arena's WebDev top 50 ranks it. Fireworks and Alibaba sell neither.",
+    "models": [
+     "anthropic/claude-opus-5.6",
+     "anthropic/claude-sonnet-5.6"
+    ]
+   },
    "List-price parity on input and output: Databricks, Bedrock global, Vertex global and Microsoft Foundry all charge Anthropic's rates, including Sonnet 5.5 ($2 / $10). One difference: since 8 Oct 2026 Sonnet 5.5 cached input is $0.10 everywhere else but still $0.20 on Databricks.",
    "Of the compared platforms, only Databricks offers the 2026 Claude models in Hong Kong (Azure East Asia, cross-geo routing). Bedrock, Vertex and Azure have no Hong Kong endpoint, and Anthropic's API does not serve Hong Kong.",
    "Data residency costs +10% everywhere: Bedrock US / EU CRIS and in-region, Vertex US / EU multi-region, Azure US Data Zone, Databricks regional processing (⌖) and Anthropic's US-only inference.",
@@ -1512,7 +1518,13 @@
    "Vertex has no Taiwan or Hong Kong endpoint for the 2026 Claude models: only global and US / EU multi-region. Azure deploys Claude from US regions and Sweden Central."
   ],
   "openai": [
-   "2026-12-23: Azure's Retail Prices API publishes GPT-6.3 Astra at $8 / $40 with $0.40 cached input (Data Zone +10%), the same list rates as OpenAI's API, Bedrock and Databricks; until today the Azure column showed no price for it. GPT-6.1 Terra shows no Azure Flex tier: the 16 meters added on 19 Dec 2026 under its SKU names name and price GPT-6.3 Astra Standard.",
+   {
+    "text": "GPT-6.3 Astra is $8 / $40 with $0.40 cached input on OpenAI's API, Databricks, Bedrock Global and Azure Global Standard; Azure's Retail Prices API added it on 23 Dec 2026 (Data Zone +10%). GPT-6.1 Terra has no Azure Flex tier: the 16 meters Azure added on 19 Dec 2026 under Terra's SKU names are named and priced as GPT-6.3 Astra Standard.",
+    "models": [
+     "openai/gpt-6.3-astra",
+     "openai/gpt-6.1-terra"
+    ]
+   },
    "List-price parity on Databricks, Azure Global Standard and Bedrock Global cross-region. Azure Data Zone is +10% in the US and +20% in the EU / APAC zones for GPT-6; Bedrock in-region / US CRIS is +10%.",
    "APAC: GPT-6 and GPT-5.6 on Databricks reach APAC (including Azure Hong Kong) through cross-geo routing. Azure serves them from Singapore, Japan, Korea, Australia and India (Global Standard); Bedrock from Tokyo, Seoul and Singapore via global CRIS (GPT-6 Sol / Luna and GPT-5.6 also Taipei).",
    "OpenAI's API does not serve Hong Kong (not a supported region); Taiwan is supported, through the global endpoint.",
@@ -1526,26 +1538,41 @@
    "GPT-6.1 Sol: $2 / $10 with $0.10 cached input on Databricks, OpenAI, Bedrock Global and Azure Global Standard; long context (>272K) is $4 / $15.",
    {
     "text": "GPT-5.6 Sol promo: OpenAI's promotional rates run until 30 Nov 2026; Databricks' table applies them through 21 Nov, then $5 / $30.",
-    "until": "2026-11-21"
+    "until": "2026-11-21",
+    "models": [
+     "openai/gpt-5.6-sol"
+    ]
    },
    {
     "text": "Databricks lists GPT-5.6 Sol at $5 / $30 since its promotion ended 21 Nov 2026; OpenAI's promotional rates run until 30 Nov.",
     "from": "2026-11-22",
-    "until": "2026-11-30"
+    "until": "2026-11-30",
+    "models": [
+     "openai/gpt-5.6-sol"
+    ]
    },
    {
     "text": "GPT-5.6 Sol is $5 / $30 on Databricks, OpenAI and Bedrock Global since their promotions ended. Azure Global Standard still charges $4 / $20.",
-    "from": "2026-12-01"
+    "from": "2026-12-01",
+    "models": [
+     "openai/gpt-5.6-sol"
+    ]
    }
   ],
   "google": [
    {
     "text": "Gemini 3.1 Pro: a 20% Databricks promotion matches Google's price through 31 Jan 2027; then Databricks lists $2.50 / $15.00 (+25%).",
-    "until": "2027-01-31"
+    "until": "2027-01-31",
+    "models": [
+     "google/gemini-3.1-pro"
+    ]
    },
    {
     "text": "Gemini 3.1 Pro on Databricks lists at $2.50 / $15.00 since its promotion ended 31 Jan 2027: 25% above the Gemini API and Vertex.",
-    "from": "2027-02-01"
+    "from": "2027-02-01",
+    "models": [
+     "google/gemini-3.1-pro"
+    ]
    },
    {
     "text": "The same 20% Databricks promotion covers Gemini 3.5 and 3.1 Flash-Lite to 31 Jan 2027, then $0.375 / $3.125 and $0.3125 / $1.875 (+25%).",
@@ -1557,11 +1584,20 @@
    },
    {
     "text": "Flash intro pricing (50% off) ends 31 Dec 2026 everywhere, then $1.50 / $7.50.",
-    "until": "2026-12-31"
+    "until": "2026-12-31",
+    "models": [
+     "google/gemini-3.8-flash",
+     "google/gemini-3.7-flash",
+     "google/gemini-3.6-flash"
+    ]
    },
    {
     "text": "Gemini 3.8 / 3.7 Flash list at $1.50 / $7.50 everywhere since intro pricing ended 31 Dec 2026.",
-    "from": "2027-01-01"
+    "from": "2027-01-01",
+    "models": [
+     "google/gemini-3.8-flash",
+     "google/gemini-3.7-flash"
+    ]
    },
    "Only Databricks, Vertex and the Gemini API sell Gemini; Bedrock, Azure and Alibaba do not.",
    {
@@ -1634,7 +1670,12 @@
    "Model Studio's Global scope is below its International (Singapore) list; Qwen3.7 Plus also has limited-time daytime / night discounts."
   ],
   "xai": [
-   "Grok 4.7: xAI, Bedrock Global, Vertex and Databricks list $2 / $6, with $0.50 cached input.",
+   {
+    "text": "Grok 4.7: xAI, Bedrock Global and Vertex list $2 / $6, with $0.50 cached input.",
+    "models": [
+     "xai/grok-4.7"
+    ]
+   },
    {
     "text": "Grok 4.7 and 4.6 have Databricks promotional parity at $2 / $6 through 31 Jan 2027, then $2.50 / $7.50.",
     "until": "2027-01-31"
@@ -1699,9 +1740,7 @@
    "oss": false,
    "ctx": "1M",
    "about": null,
-   "badges": [
-    "Added"
-   ],
+   "badges": [],
    "note": "Current Sonnet generation; verified on all five priced platforms.",
    "in": 2.0,
    "out": 10.0,
@@ -2202,9 +2241,7 @@
    "oss": false,
    "ctx": "1M",
    "about": null,
-   "badges": [
-    "Added"
-   ],
+   "badges": [],
    "note": "High-volume, latency-sensitive tier: one tenth of Haiku 4.5. Prompts over 100K tokens are billed at 5x every rate ($0.50 / $2.50).",
    "in": 1.0,
    "out": 5.0,
@@ -2466,9 +2503,7 @@
    "group": "openai",
    "oss": false,
    "ctx": "1.05M",
-   "badges": [
-    "Added"
-   ],
+   "badges": [],
    "about": "Agentic coding and reasoning",
    "note": "Databricks lists the endpoint; its price page still names GPT-6 Sol. No predecessor price is assumed.",
    "platforms": {
@@ -3187,9 +3222,7 @@
    "maker": "Google",
    "group": "google",
    "oss": false,
-   "badges": [
-    "Added"
-   ],
+   "badges": [],
    "ctx": null,
    "about": "Text-token comparison; audio / generated images excluded",
    "platforms": {
@@ -3429,9 +3462,7 @@
    "maker": "Google",
    "group": "google",
    "oss": false,
-   "badges": [
-    "Added"
-   ],
+   "badges": [],
    "ctx": null,
    "about": "Text-token comparison; audio / generated images excluded",
    "platforms": {
@@ -3672,9 +3703,7 @@
    "group": "xai",
    "oss": false,
    "ctx": "500K",
-   "badges": [
-    "Added"
-   ],
+   "badges": [],
    "platforms": {
     "databricks": {
      "in": 2,
@@ -4176,9 +4205,7 @@
    "group": "xai",
    "oss": false,
    "ctx": "500K",
-   "badges": [
-    "Added"
-   ],
+   "badges": [],
    "platforms": {
     "databricks": {
      "in": 2,
@@ -6531,7 +6558,7 @@
       ],
       [
        "1017 checkpoint",
-       "Databricks also sells the 1017 checkpoint, which Arena ranks as a separate entry (#29): databricks-deepseek-v4-1-flash-1017 at $0.30 / $1.20 / $0.007 Standard and $0.525 / $2.10 / $0.01225 Priority per million tokens, with regional processing ⌖ at +10%, and its Fast endpoint (AWS us-east-1 and us-west-2 on 18 Dec 2026; the same AWS regions as the 1017 endpoint on 19 Dec 2026) at $0.60 / $2.40 / $0.014. Those are the 1017 checkpoint's rates and are not compared on this card."
+       "Databricks also sells the 1017 checkpoint, which Arena ranks as a separate entry: databricks-deepseek-v4-1-flash-1017 at $0.30 / $1.20 / $0.007 Standard and $0.525 / $2.10 / $0.01225 Priority per million tokens, with regional processing ⌖ at +10%, and its Fast endpoint (AWS us-east-1 and us-west-2 on 18 Dec 2026; the same AWS regions as the 1017 endpoint on 19 Dec 2026) at $0.60 / $2.40 / $0.014. Those are the 1017 checkpoint's rates and are not compared on this card."
       ]
      ],
      "post_notes": [
@@ -18196,9 +18223,7 @@
    "maker": "Anthropic",
    "group": "anthropic",
    "oss": false,
-   "badges": [
-    "Added"
-   ],
+   "badges": [],
    "ctx": null,
    "platforms": {
     "databricks": {
@@ -18671,9 +18696,7 @@
    "maker": "Anthropic",
    "group": "anthropic",
    "oss": false,
-   "badges": [
-    "Added"
-   ],
+   "badges": [],
    "ctx": null,
    "platforms": {
     "databricks": {
@@ -19181,9 +19204,7 @@
    "maker": "Anthropic",
    "group": "anthropic",
    "oss": false,
-   "badges": [
-    "Added"
-   ],
+   "badges": [],
    "ctx": null,
    "platforms": {
     "databricks": {
@@ -19652,9 +19673,7 @@
    "maker": "Anthropic",
    "group": "anthropic",
    "oss": false,
-   "badges": [
-    "Added"
-   ],
+   "badges": [],
    "ctx": null,
    "platforms": {
     "databricks": {
@@ -20126,9 +20145,7 @@
    "maker": "OpenAI",
    "group": "openai",
    "oss": false,
-   "badges": [
-    "Added"
-   ],
+   "badges": [],
    "ctx": null,
    "platforms": {
     "databricks": {
@@ -20727,9 +20744,7 @@
    "maker": "Google",
    "group": "google",
    "oss": false,
-   "badges": [
-    "Added"
-   ],
+   "badges": [],
    "ctx": null,
    "platforms": {
     "databricks": {
@@ -21220,9 +21235,7 @@
    "maker": "Z.ai",
    "group": "oss",
    "oss": true,
-   "badges": [
-    "Added"
-   ],
+   "badges": [],
    "ctx": null,
    "platforms": {
     "databricks": {
@@ -21666,9 +21679,7 @@
    "maker": "Alibaba Qwen",
    "group": "other",
    "oss": false,
-   "badges": [
-    "Added"
-   ],
+   "badges": [],
    "ctx": null,
    "platforms": {
     "databricks": {
@@ -22079,9 +22090,7 @@
    "maker": "Alibaba Qwen",
    "group": "oss",
    "oss": true,
-   "badges": [
-    "Added"
-   ],
+   "badges": [],
    "ctx": null,
    "platforms": {
     "databricks": {
@@ -22485,9 +22494,7 @@
    "maker": "Alibaba Qwen",
    "group": "other",
    "oss": false,
-   "badges": [
-    "Added"
-   ],
+   "badges": [],
    "ctx": null,
    "platforms": {
     "databricks": {
@@ -22829,9 +22836,7 @@
    "maker": "Alibaba Qwen",
    "group": "other",
    "oss": false,
-   "badges": [
-    "Added"
-   ],
+   "badges": [],
    "ctx": null,
    "platforms": {
     "databricks": {
@@ -23265,9 +23270,7 @@
    "maker": "Alibaba Qwen",
    "group": "oss",
    "oss": true,
-   "badges": [
-    "Added"
-   ],
+   "badges": [],
    "ctx": null,
    "platforms": {
     "databricks": {
@@ -23481,9 +23484,7 @@
    "maker": "MiniMax",
    "group": "oss",
    "oss": true,
-   "badges": [
-    "Added"
-   ],
+   "badges": [],
    "ctx": null,
    "platforms": {
     "databricks": {
@@ -23776,9 +23777,7 @@
    "maker": "MiniMax",
    "group": "oss",
    "oss": true,
-   "badges": [
-    "Added"
-   ],
+   "badges": [],
    "ctx": "1M",
    "about": "2.74T MoE · 66B active · multimodal",
    "platforms": {
@@ -24001,9 +24000,7 @@
    "maker": "Mistral",
    "group": "oss",
    "oss": true,
-   "badges": [
-    "Added"
-   ],
+   "badges": [],
    "ctx": "256K",
    "about": "Open weights (Modified MIT)",
    "platforms": {
@@ -24251,9 +24248,7 @@
    "group": "google",
    "oss": false,
    "ctx": "1M unified",
-   "badges": [
-    "Added"
-   ],
+   "badges": [],
    "platforms": {
     "databricks": {
      "in": 2.5,
@@ -24657,9 +24652,7 @@
    "group": "openai",
    "oss": false,
    "ctx": "1.05M",
-   "badges": [
-    "Added"
-   ],
+   "badges": [],
    "about": "Visual reasoning, computer use and writing",
    "platforms": {
     "official": {
@@ -25160,9 +25153,7 @@
    "maker": "Moonshot",
    "group": "oss",
    "oss": false,
-   "badges": [
-    "Added"
-   ],
+   "badges": [],
    "ctx": "1M",
    "about": "Kimi's first Flash model · image and video input",
    "platforms": {
@@ -25344,9 +25335,7 @@
    "group": "oss",
    "oss": true,
    "ctx": "1M",
-   "badges": [
-    "Added"
-   ],
+   "badges": [],
    "about": "2.8T MoE · 104B active · vision",
    "platforms": {
     "official": {
@@ -26028,9 +26017,7 @@
    "group": "google",
    "oss": false,
    "ctx": "1M unified",
-   "badges": [
-    "Added"
-   ],
+   "badges": [],
    "platforms": {
     "databricks": {
      "in": 5,
@@ -26387,14 +26374,12 @@
   },
   "google/gemini-4-hydrogen": {
    "name": "Gemini 4 Hydrogen",
-   "short": "Gemini 4 H",
+   "short": "Gemini 4 Hydrogen",
    "maker": "Google",
    "group": "google",
    "oss": false,
    "ctx": "1M unified",
-   "badges": [
-    "Added"
-   ],
+   "badges": [],
    "platforms": {
     "databricks": {
      "in": 1.875,
@@ -26739,9 +26724,7 @@
    "maker": "Meta",
    "group": "other",
    "oss": false,
-   "badges": [
-    "Added"
-   ],
+   "badges": [],
    "platforms": {
     "gcloud": {
      "in": 1.25,
@@ -26854,9 +26837,7 @@
    "maker": "Meta",
    "group": "other",
    "oss": false,
-   "badges": [
-    "Added"
-   ],
+   "badges": [],
    "platforms": {
     "gcloud": {
      "in": 4.0,
@@ -26969,9 +26950,7 @@
    "maker": "Meta",
    "group": "other",
    "oss": false,
-   "badges": [
-    "Added"
-   ],
+   "badges": [],
    "platforms": {
     "gcloud": {
      "in": 0.1,
@@ -27091,9 +27070,7 @@
    "group": "anthropic",
    "oss": false,
    "ctx": "1M",
-   "badges": [
-    "Added"
-   ],
+   "badges": [],
    "note": "Cache reads $0.20 (2.5% of input); Fast mode $16 / $80.",
    "platforms": {
     "databricks": {
@@ -27597,9 +27574,7 @@
    "group": "oss",
    "oss": false,
    "ctx": "1M",
-   "badges": [
-    "Added"
-   ],
+   "badges": [],
    "about": "MoE · 52B active / 1.05T total · vision",
    "platforms": {
     "official": {
@@ -27763,9 +27738,7 @@
    "group": "other",
    "oss": false,
    "ctx": null,
-   "badges": [
-    "Added"
-   ],
+   "badges": [],
    "platforms": {
     "databricks": {
      "status": "unavailable",
@@ -28132,14 +28105,12 @@
   },
   "openai/gpt-6.2-astra": {
    "name": "GPT-6.2 Astra",
-   "short": "gpt-6.2-astra",
+   "short": "GPT-6.2 Astra",
    "maker": "OpenAI",
    "group": "openai",
    "oss": false,
    "ctx": "1.05M",
-   "badges": [
-    "Added"
-   ],
+   "badges": [],
    "about": "Frontier model for complex, multistep projects",
    "platforms": {
     "official": {
@@ -28727,14 +28698,12 @@
   },
   "openai/gpt-6.3-astra": {
    "name": "GPT-6.3 Astra",
-   "short": "gpt-6.3-astra",
+   "short": "GPT-6.3 Astra",
    "maker": "OpenAI",
    "group": "openai",
    "oss": false,
    "ctx": "1.05M",
-   "badges": [
-    "Added"
-   ],
+   "badges": [],
    "about": "OpenAI flagship for professional work, coding and computer use",
    "platforms": {
     "official": {
@@ -29206,14 +29175,12 @@
   },
   "openai/gpt-6.2-sol": {
    "name": "GPT-6.2 Sol",
-   "short": "gpt-6.2-sol",
+   "short": "GPT-6.2 Sol",
    "maker": "OpenAI",
    "group": "openai",
    "oss": false,
    "ctx": "1.05M",
-   "badges": [
-    "Added"
-   ],
+   "badges": [],
    "about": "Fast, versatile model for everyday coding",
    "platforms": {
     "official": {
@@ -29801,14 +29768,12 @@
   },
   "google/gemini-4-neon": {
    "name": "Gemini 4 Neon",
-   "short": "Gemini 4 N",
+   "short": "Gemini 4 Neon",
    "maker": "Google",
    "group": "google",
    "oss": false,
    "ctx": "1M unified",
-   "badges": [
-    "Added"
-   ],
+   "badges": [],
    "platforms": {
     "databricks": {
      "in": 3.75,
@@ -30151,9 +30116,7 @@
    "group": "google",
    "oss": false,
    "ctx": "1M unified",
-   "badges": [
-    "Added"
-   ],
+   "badges": [],
    "platforms": {
     "official": {
      "in": 1.5,
@@ -30507,9 +30470,7 @@
    "group": "oss",
    "oss": true,
    "ctx": "1M",
-   "badges": [
-    "Added"
-   ],
+   "badges": [],
    "about": "Open-weight MoE · 55B active / 1.1T total",
    "platforms": {
     "bedrock": {
@@ -30709,9 +30670,7 @@
    "oss": true,
    "ctx": "1M",
    "about": "750B · text + image · reasoning always on",
-   "badges": [
-    "Added"
-   ],
+   "badges": [],
    "note": "Databricks, Fireworks, Bedrock and the Z.ai API list $1.40 / $4.40; Alibaba Model Studio is lower at $1.131 / $3.957 (Global scope).",
    "in": 1.4,
    "out": 4.4,
@@ -31186,9 +31145,7 @@
    "oss": true,
    "ctx": "1M",
    "about": "594B · 17B active · text + image",
-   "badges": [
-    "Added"
-   ],
+   "badges": [],
    "note": "Fireworks serverless and Tinker publish the same rates; no Databricks price, so no Δ.",
    "in": 0.3,
    "out": 1.0,
@@ -31379,9 +31336,7 @@
    "maker": "Meta",
    "group": "other",
    "oss": false,
-   "badges": [
-    "Added"
-   ],
+   "badges": [],
    "platforms": {
     "gcloud": {
      "in": 0,
@@ -31514,9 +31469,7 @@
    "oss": false,
    "ctx": "1M",
    "about": null,
-   "badges": [
-    "Added"
-   ],
+   "badges": [],
    "note": "Released 21 Dec 2026 (Vertex release date); Arena has not ranked it yet. Same list rates as Opus 5.5, checked 22 Dec 2026.",
    "in": 4.0,
    "out": 20.0,
@@ -32053,9 +32006,7 @@
    "oss": false,
    "ctx": "1M",
    "about": null,
-   "badges": [
-    "Added"
-   ],
+   "badges": [],
    "note": "Released 21 Dec 2026 (Vertex release date); Arena has not ranked it yet. Same list rates as Sonnet 5.5, checked 22 Dec 2026.",
    "in": 2.0,
    "out": 10.0,

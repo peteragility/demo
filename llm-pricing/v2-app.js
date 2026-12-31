@@ -93,6 +93,11 @@
   // The arena.ai ranking named in v2-ranking.json decides which models appear and their default order. A model
   // is listed only while a compared platform sells it; the maker's own API alone does not count.
   const rankOf = k => RANKING && RANKING.models[k] ? RANKING.models[k].rank : null;
+  // New for two weeks from the day the model joined the ranked list (since, kept by update-ranking.py).
+  const NEW_DAYS = 14;
+  const sinceOf = k => RANKING && RANKING.models[k] ? RANKING.models[k].since : null;
+  const isNew = k => { const s = sinceOf(k); return Boolean(s) && s <= AS_OF && AS_OF <= shift(s, NEW_DAYS - 1); };
+  const longDay = day => new Date(day + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
   const boardName = () => 'arena.ai ' + String(RANKING ? RANKING.board : '').split(/ (?=\()/)[0];
   const offered = c => Boolean(c) && (c.status === 'priced' || c.status === 'dedicated' || (c.status === 'unverified' && c.available));
   const hosted = k => PL.some(pl => pl !== 'official' && offered(RESOLVED.models[k][pl]));
@@ -160,7 +165,8 @@
 
   function rowHtml(r) {
     const m = r.m, open = S.open.has(r.k), warn = notices(m).join(' · ');
-    const badges = (m.badges || []).map(b => `<span class="bdg">${esc(b)}</span>`).join('') + (warn ? `<span class="bdg warn" title="${esc(warn)}">!</span>` : '');
+    const fresh = isNew(r.k) ? `<span class="bdg new" title="${esc('On the page since ' + longDay(sinceOf(r.k)))}">New</span>` : '';
+    const badges = fresh + (m.badges || []).map(b => `<span class="bdg">${esc(b)}</span>`).join('') + (warn ? `<span class="bdg warn" title="${esc(warn)}">!</span>` : '');
     const meta = [m.maker, m.ctx && (m.ctx + ' ctx')].filter(Boolean).join(' · ');
     const rank = rankOf(r.k);
     return `<tr class="row${open ? ' open' : ''}" data-k="${esc(r.k)}"><th scope="row" class="m"><button type="button" class="mb" aria-label="${esc((open ? 'Close' : 'Show') + ' pricing details for ' + m.name)}" aria-expanded="${open}"${open ? ` aria-controls="d-${slug(r.k)}"` : ''}><span class="nm">${rank != null ? `<span class="rk" title="${esc(boardName())} rank">${rank}</span>` : ''}<span class="f">${esc(m.name)}</span><span class="s">${esc(m.short || m.name)}</span>${badges}<span class="row-action" aria-hidden="true"><span class="action-label">${open ? 'Close' : 'Details'}</span><span class="action-icon">${open ? '−' : '+'}</span></span></span><span class="mk">${esc(meta)}</span></button></th>${PL.map(pl => cellHtml(r, pl)).join('')}</tr>`;

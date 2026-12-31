@@ -11,7 +11,9 @@ and sources. This script applies only deterministic derived layers on top of it:
 import argparse
 import copy
 import datetime as dt
+import hashlib
 import json
+import re
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
@@ -346,18 +348,39 @@ def build():
     return data
 
 
+ASSETS = ("v2.css", "v2-math.js", "v2-app.js")
+
+
+def asset_versions(html):
+    """index.html with each asset's ?v= set to the first 12 hex digits of its SHA-256, so a changed script or
+    stylesheet is never served from a visitor's cache under the old URL."""
+    for name in ASSETS:
+        digest = hashlib.sha256((HERE.parent / name).read_bytes()).hexdigest()[:12]
+        html = re.sub(re.escape(name) + r"\?v=[0-9a-f]+", f"{name}?v={digest}", html)
+    return html
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="Exit nonzero if v2-data.json differs from the built dataset.")
+    parser.add_argument("--check", action="store_true", help="Exit nonzero if v2-data.json or the asset versions in index.html are out of date.")
     args = parser.parse_args()
     out = HERE.parent / "v2-data.json"
+    page = HERE.parent / "index.html"
     built = json.dumps(build(), ensure_ascii=False, indent=1) + "\n"
+    # A bare copy of v2-maintenance (the source-review tests build one) has no page to version.
+    has_page = page.exists() and all((HERE.parent / name).exists() for name in ASSETS)
+    html = page.read_text() if has_page else ""
     if args.check:
         if not out.exists() or out.read_text() != built:
             raise SystemExit("v2-data.json is out of date; run python v2-maintenance/build-data.py")
+        if has_page and asset_versions(html) != html:
+            raise SystemExit("index.html asset versions are out of date; run python v2-maintenance/build-data.py")
         print("v2-data.json matches the reviewed source.")
         return
     out.write_text(built)
+    if has_page and asset_versions(html) != html:
+        page.write_text(asset_versions(html))
+        print("Updated asset versions in index.html.")
     models = json.loads(built)["models"]
     priced = sum(c["status"] == "priced" for m in models.values() for c in m["platforms"].values())
     print(f"Wrote {out.name}: {len(models)} models, {priced} priced offers.")

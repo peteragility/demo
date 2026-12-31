@@ -3,6 +3,7 @@
 import datetime as dt
 import json
 import math
+import re
 from pathlib import Path
 import sys
 
@@ -64,8 +65,19 @@ def validate(data):
     for group, lines in data.get("insights", {}).items():
         check(group in data["groups"], "Talk track for unknown family " + group + ".")
         dated(lines, "Talk track " + group)
+        for entry in lines if isinstance(lines, list) else [lines]:
+            text = entry if isinstance(entry, str) else (entry or {}).get("text", "")
+            # The row already shows the live Arena rank; a rank written into the text goes stale within days.
+            check(not re.search(r"\(#\d+\)", text), "Talk track " + group + ": drop the Arena rank from the text: " + text[:60])
+            # A news line ("2026-12-22: ...") must stop showing once it is no longer news.
+            if re.match(r"\d{4}-\d{2}-\d{2}:", text):
+                check(isinstance(entry, dict) and date(entry.get("until")), "Talk track " + group + ": a dated news line needs an until date: " + text[:60])
     for key, model in data.get("models", {}).items():
         check(model.get("name") and model.get("group") in data["groups"], key + ": missing name or family.")
+        short, words = model.get("short") or "", (model.get("name") or "").lower().split()
+        # The short name is the phone label and the alias the source checks match on.
+        check(short == model.get("name") or not re.fullmatch(r"[a-z0-9.]+(?:-[a-z0-9.]+)+", short), key + ": short name looks like a model ID: " + short)
+        check(not any(len(w) == 1 and w not in words and any(n.startswith(w) for n in words) for w in short.lower().split()), key + ": short name cuts a word to one letter: " + short)
         check(set(model.get("platforms", {})) == PLATFORMS, key + ": missing provider state.")
         check("warn" not in model, key + ": undated warning; use dated notices.")
         if "notices" in model:

@@ -263,6 +263,16 @@ class RankingTests(unittest.TestCase):
         later, _ = ranking.build(CONFIG, page(moved), "2026-10-05", first)
         self.assertEqual((later["ranked_at"], later["models"]["moonshot/kimi-k3"]["rank"]), ("2026-10-05", 26))
 
+    def test_a_model_keeps_its_join_date_and_a_newcomer_gets_today(self):
+        entries = [dict(rank=i, modelDisplayName=f"Unpriced model {i}", modelOrganization="x") for i in range(1, 51)]
+        entries[0] = dict(rank=1, modelDisplayName="Claude Opus 5.5 (Max)", modelOrganization="anthropic")
+        first, _ = ranking.build_entries(CONFIG, entries, "2026-12-01")
+        self.assertEqual(first["models"]["anthropic/claude-opus-5.5"]["since"], "2026-12-01")
+        entries[1] = dict(rank=2, modelDisplayName="Claude Fable 5.2 (xHigh)", modelOrganization="anthropic")
+        second, _ = ranking.build_entries(CONFIG, entries, "2026-12-20", first)
+        self.assertEqual(second["models"]["anthropic/claude-opus-5.5"]["since"], "2026-12-01", "A listed model keeps the day it joined")
+        self.assertEqual(second["models"]["anthropic/claude-fable-5.2"]["since"], "2026-12-20", "A newcomer joins today")
+
     def test_partial_or_duplicate_top50_is_rejected(self):
         full = [entry(n, "Kimi K3" if n == 30 else f"Unpriced model {n}") for n in range(1, 51)]
         for entries in (full[:-1], full[:8] + full[9:], full[:-1] + [full[0]]):

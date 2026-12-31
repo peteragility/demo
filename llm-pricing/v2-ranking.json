@@ -9,143 +9,178 @@
  "models": {
   "openai/gpt-6.3-astra": {
    "rank": 1,
-   "arena": "GPT-6.3 Astra (Max)"
+   "arena": "GPT-6.3 Astra (Max)",
+   "since": "2026-12-14"
   },
   "anthropic/claude-opus-5.6": {
    "rank": 2,
-   "arena": "Claude Opus 5.6 (Max)"
+   "arena": "Claude Opus 5.6 (Max)",
+   "since": "2026-12-25"
   },
   "anthropic/claude-opus-5.5": {
    "rank": 4,
-   "arena": "Claude Opus 5.5 (Max)"
+   "arena": "Claude Opus 5.5 (Max)",
+   "since": "2026-10-03"
   },
   "anthropic/claude-fable-5.2": {
    "rank": 5,
-   "arena": "Claude Fable 5.2 (xHigh)"
+   "arena": "Claude Fable 5.2 (xHigh)",
+   "since": "2026-11-13"
   },
   "openai/gpt-6.2-astra": {
    "rank": 6,
-   "arena": "GPT-6.2 Astra (Max)"
+   "arena": "GPT-6.2 Astra (Max)",
+   "since": "2026-11-20"
   },
   "moonshot/kimi-k3.2-flash": {
    "rank": 7,
-   "arena": "Kimi K3.2 Flash (Max)"
+   "arena": "Kimi K3.2 Flash (Max)",
+   "since": "2026-12-31"
   },
   "anthropic/claude-sonnet-5.5": {
    "rank": 8,
-   "arena": "Claude Sonnet 5.5 (xHigh)"
+   "arena": "Claude Sonnet 5.5 (xHigh)",
+   "since": "2026-10-03"
   },
   "openai/gpt-6-astra": {
    "rank": 9,
-   "arena": "GPT-6 Astra (Max)"
+   "arena": "GPT-6 Astra (Max)",
+   "since": "2026-10-03"
   },
   "google/gemini-4-neon": {
    "rank": 10,
-   "arena": "Gemini 4 Neon (xHigh)"
+   "arena": "Gemini 4 Neon (xHigh)",
+   "since": "2026-11-20"
   },
   "google/gemini-4-carbon": {
    "rank": 11,
-   "arena": "Gemini 4 Carbon (High)"
+   "arena": "Gemini 4 Carbon (High)",
+   "since": "2026-11-11"
   },
   "openai/gpt-6.2-sol": {
    "rank": 12,
-   "arena": "GPT-6.2 Sol (Max)"
+   "arena": "GPT-6.2 Sol (Max)",
+   "since": "2026-11-20"
   },
   "google/gemini-helium": {
    "rank": 13,
-   "arena": "Gemini Helium (xHigh)"
+   "arena": "Gemini Helium (xHigh)",
+   "since": "2026-12-20"
   },
   "openai/gpt-6.1-sol": {
    "rank": 14,
-   "arena": "GPT-6.1 Sol (Max)"
+   "arena": "GPT-6.1 Sol (Max)",
+   "since": "2026-10-03"
   },
   "anthropic/claude-fable-5.1": {
    "rank": 16,
-   "arena": "Claude Fable 5.1 (Max)"
+   "arena": "Claude Fable 5.1 (Max)",
+   "since": "2026-10-03"
   },
   "minimax/minimax-m4": {
    "rank": 17,
-   "arena": "MiniMax-M4"
+   "arena": "MiniMax-M4",
+   "since": "2026-12-17"
   },
   "qwen/qwen4-max": {
    "rank": 18,
-   "arena": "Qwen4-Max (xHigh)"
+   "arena": "Qwen4-Max (xHigh)",
+   "since": "2026-11-18"
   },
   "google/gemini-4-hydrogen": {
    "rank": 21,
-   "arena": "Gemini 4 Hydrogen (xHigh)"
+   "arena": "Gemini 4 Hydrogen (xHigh)",
+   "since": "2026-11-14"
   },
   "deepseek/deepseek-v4.1-flash": {
    "rank": 22,
-   "arena": "DeepSeek-V4.1-Flash-20261214 (Max)"
+   "arena": "DeepSeek-V4.1-Flash-20261214 (Max)",
+   "since": "2026-10-03"
   },
   "openai/gpt-6.1-terra": {
    "rank": 23,
-   "arena": "GPT-6.1 Terra (Max)"
+   "arena": "GPT-6.1 Terra (Max)",
+   "since": "2026-10-29"
   },
   "zai/glm-5.4": {
    "rank": 24,
-   "arena": "GLM-5.4 (Max)"
+   "arena": "GLM-5.4 (Max)",
+   "since": "2026-12-07"
   },
   "anthropic/claude-opus-5": {
    "rank": 25,
-   "arena": "Claude Opus 5 (Max)"
+   "arena": "Claude Opus 5 (Max)",
+   "since": "2026-10-03"
   },
   "google/gemini-4-argon": {
    "rank": 26,
-   "arena": "Gemini 4 Argon (High)"
+   "arena": "Gemini 4 Argon (High)",
+   "since": "2026-10-14"
   },
   "moonshot/kimi-k3.1-pro": {
    "rank": 27,
-   "arena": "Kimi K3.1 Pro (Max)"
+   "arena": "Kimi K3.1 Pro (Max)",
+   "since": "2026-11-05"
   },
   "openai/gpt-6-sol": {
    "rank": 28,
-   "arena": "GPT-6 Sol (Max)"
+   "arena": "GPT-6 Sol (Max)",
+   "since": "2026-10-03"
   },
   "qwen/qwen3.8-max": {
    "rank": 30,
-   "arena": "Qwen3.8-Max"
+   "arena": "Qwen3.8-Max",
+   "since": "2026-10-03"
   },
   "moonshot/kimi-k3": {
    "rank": 32,
-   "arena": "Kimi K3 (Max)"
+   "arena": "Kimi K3 (Max)",
+   "since": "2026-10-03"
   },
   "meta/muse-ember-1.1": {
    "rank": 36,
-   "arena": "Muse Ember 1.1 (Max)"
+   "arena": "Muse Ember 1.1 (Max)",
+   "since": "2026-12-11"
   },
   "meta/muse-spark-1.3": {
    "rank": 37,
-   "arena": "Muse Spark 1.3 (Max)"
+   "arena": "Muse Spark 1.3 (Max)",
+   "since": "2026-11-11"
   },
   "meta/muse-wonder": {
    "rank": 39,
-   "arena": "Muse Wonder (Max)"
+   "arena": "Muse Wonder (Max)",
+   "since": "2026-11-11"
   },
   "xai/grok-4.7": {
    "rank": 40,
-   "arena": "Grok 4.7 (xHigh)"
+   "arena": "Grok 4.7 (xHigh)",
+   "since": "2026-10-03"
   },
   "tml/inkling-2-small": {
    "rank": 41,
-   "arena": "Inkling 2 Small"
+   "arena": "Inkling 2 Small",
+   "since": "2026-12-11"
   },
   "qwen/qwen3.8-flash": {
    "rank": 45,
-   "arena": "Qwen3.8-Flash-Next"
+   "arena": "Qwen3.8-Flash-Next",
+   "since": "2026-10-09"
   },
   "anthropic/claude-fable-5": {
    "rank": 47,
-   "arena": "Claude Fable 5 (High)"
+   "arena": "Claude Fable 5 (High)",
+   "since": "2026-10-03"
   },
   "zai/glm-5.3": {
    "rank": 48,
-   "arena": "GLM-5.3 (Max)"
+   "arena": "GLM-5.3 (Max)",
+   "since": "2026-10-03"
   },
   "xai/grok-4.6": {
    "rank": 49,
-   "arena": "Grok 4.6 (High)"
+   "arena": "Grok 4.6 (High)",
+   "since": "2026-10-03"
   }
  }
 }
