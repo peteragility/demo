@@ -874,7 +874,7 @@ test('MiniMax M4 US Hosting, wider Kimi Fast-endpoint regions and the DeepSeek V
   close(dbxNow.in, 0.25); close(dbxNow.out, 1); close(dbxNow.cache_read, 0.005);
   assert.equal(dbx.cache_write, undefined, 'the table publishes no cache-write rate for 1214');
   assert.equal(dbx.endpoints.cache_write, 'input-rate');
-  assert.equal((dbx.variants || []).filter(v => v.label === 'Priority').length, 0, 'no Priority row is published for 1214');
+  assert.equal((dbx.variants || []).filter(v => v.label === 'Priority').length, 1, 'the Priority row was absent through 30 Dec 2026 and added on 31 Dec 2026 (issue #106)');
   assert.ok(!JSON.stringify(dbx.variants || []).includes('Regional processing'), 'the 1214 row has no regional-processing marker');
   // Its Fast endpoint (databricks-deepseek-v4-1-flash-1214-fast) has its own DBU row: 7.143 / 28.571 / 0.143.
   const fast1214 = dbx.variants.find(v => v.tier_label === 'Fast');
@@ -1042,4 +1042,44 @@ test('Claude Opus 5.6 and Claude Sonnet 5.6 carry their own published rates befo
   // Databricks' supported-models page, 22 Dec 2026: Llama 3.3 70B Instruct retires in Europe and Asia Pacific on 31 January 2027.
   const llama = published.models['meta/llama-3.3-70b'].platforms.databricks.endpoints.notes.find(([kind]) => kind === 'Retirement');
   assert.ok(llama && llama[1].includes('31 January 2027'), 'the regional retirement date is recorded as a dated note');
+});
+
+test('Kimi K3.2 Flash uses its own published Kimi API and Fireworks rates (issue #106)', () => {
+  // Kimi API pricing page and quickstart, 31 Dec 2026: $0.30 / $1.20 / $0.006 cached; cache writes $0.30 (5 min) and $0.60 (1 h).
+  // Fireworks serverless pricing and model page, 31 Dec 2026: the same Standard rates; Priority $0.45 / $1.80 / $0.009; no Spot or batch price.
+  const model = published.models['moonshot/kimi-k3.2-flash'];
+  assert.ok(model, 'arena top-50 model must have its own offers');
+  assert.equal(model.ctx, '1M');
+  const maker = M.resolveOffer(model.platforms.official, {asOf: '2026-12-31'});
+  close(maker.in, 0.3); close(maker.out, 1.2); close(maker.cache_read, 0.006);
+  close(maker.cache_write, 0.3); close(maker.cache_write_1h, 0.6);
+  assert.equal(model.platforms.official.model_id, 'kimi-k3.2-flash');
+  assert.equal(model.platforms.official.endpoints.cache_write, 'priced');
+  assert.equal((model.platforms.official.variants || []).length, 0, 'the Kimi API lists no other tier for kimi-k3.2-flash');
+  const fw = M.resolveOffer(model.platforms.fireworks, {asOf: '2026-12-31'});
+  close(fw.in, 0.3); close(fw.out, 1.2); close(fw.cache_read, 0.006);
+  assert.equal(model.platforms.fireworks.model_id, 'accounts/fireworks/models/kimi-k3p2-flash');
+  const priority = model.platforms.fireworks.variants.find(v => v.label === 'Serverless · Priority');
+  close(priority.in, 0.45); close(priority.out, 1.8); close(priority.cache_read, 0.009);
+  assert.equal(model.platforms.fireworks.variants.length, 1, 'Fireworks lists no Spot, batch or US-only price for Kimi K3.2 Flash');
+  for (const platform of ['databricks', 'azure_foundry', 'bedrock', 'gcloud', 'alicloud']) {
+    assert.equal(model.platforms[platform].status, 'unavailable', platform);
+    assert.equal(model.platforms[platform].availability_checked_at, '2026-12-31', platform + ' was checked on the day of the review');
+  }
+});
+
+test('Databricks added a Priority row for DeepSeek V4.1 Flash (1214) and named Gemini Helium in its cache-write footnote (issue #106)', () => {
+  // Databricks' OSS DBU table, 31 Dec 2026: Priority Pay Per Token 6.250 / 25.000 / 0.125 DBU for the 1214 checkpoint.
+  const dbx = published.models['deepseek/deepseek-v4.1-flash'].platforms.databricks;
+  close(dbx.in, 0.25); close(dbx.out, 1); close(dbx.cache_read, 0.005);
+  const priority = dbx.variants.find(v => v.label === 'Priority');
+  assert.ok(priority, 'the Priority tier is priced from the table');
+  close(priority.in, 0.4375); close(priority.out, 1.75); close(priority.cache_read, 0.00875);
+  assert.equal(priority.service_tier, 'priority');
+  assert.equal(priority.pricing_checked_at, '2026-12-31');
+  // Databricks' proprietary DBU table, 31 Dec 2026: the *** footnote names Gemini 4 Hydrogen, Gemini 4 Helium and Gemini 4 Neon; effective 12 Jan 2027.
+  const helium = published.models['google/gemini-helium'].platforms.databricks;
+  assert.equal(helium.cache_write, undefined, 'Standard cache write is not charged before 12 Jan 2027');
+  const note = helium.endpoints.notes.find(([kind]) => kind.startsWith('Cache write ·'));
+  assert.ok(note && note[1].includes('12 Jan 2027') && note[1].includes('$2.34375'), 'the cache-write date is recorded as a dated note');
 });

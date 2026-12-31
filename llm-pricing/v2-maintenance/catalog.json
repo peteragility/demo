@@ -1462,6 +1462,12 @@
     ]
    },
    {
+    "text": "Kimi K3.2 Flash is not on Databricks, Bedrock, Azure, Vertex or Alibaba: the Kimi API and Fireworks serverless list $0.30 / $1.20 with $0.006 cached input; Priority on Fireworks costs $0.45 / $1.80.",
+    "models": [
+     "moonshot/kimi-k3.2-flash"
+    ]
+   },
+   {
     "text": "MiniMax M4 is not on Databricks: the MiniMax API and Fireworks serverless list $0.80 / $3.10 with $0.05 cached input; Highspeed and Priority cost $1.60 / $6.20 and $1.20 / $4.65.",
     "models": [
      "minimax/minimax-m4"
@@ -1641,6 +1647,7 @@
   ]
  },
  "changes": [
+  "2026-12-31: Kimi K3.2 Flash (arena #7) added from its own sources: the Kimi API lists kimi-k3.2-flash at $0.30 / $1.20 with $0.006 cached input and cache writes of $0.30 (5 minutes) / $0.60 (1 hour); Fireworks serverless lists the same Standard rates with Priority at $0.45 / $1.80 / $0.009 and no Spot or batch price. Databricks, Azure, Bedrock, Vertex and Alibaba do not list it. The same review adds DeepSeek V4.1 Flash (1214) on Databricks as a Priority tier at $0.4375 / $1.75 / $0.00875 (6.250 / 25.000 / 0.125 DBU), a row the table added on 31 Dec; records that Databricks' Gemini *** cache-write footnote now names Gemini Helium (effective 12 Jan 2027, $2.34375 Standard); and accepts wording-only changes on Google's grounding row, Databricks' Gemini and OpenAI tables and Alibaba's Qwen Image 2K rows (issue #106).",
   "2026-12-30: Fireworks' serverless pricing table lists GLM 5.4: Standard $1.40 / $4.40 with $0.26 cached input, Priority $1.75 / $5.50 / $0.325 and best-effort Spot $0.70 / $2.20 / $0.13; the model page names accounts/fireworks/models/glm-5p4 and dates it 16 Dec 2026. The Fireworks card moves from unavailable to priced at its own published rates. Two other lines were reviewed with no data change: Fireworks' Ultramarine 1.5 Flash row, a model outside the arena top 50 that no reviewed card covers, and Kimi's note that K3 series models support a 1,048,576-token context window, which the Kimi K3 and K3.1 Pro cards already record as 1M.",
   "2026-12-24: AWS's Claude Fable 5.2 model card now lists the EU geo inference profile (eu.anthropic.claude-fable-5-2) for eight European regions. The Bedrock card's residency note and IDs record it; its cross-region price and tiers are unchanged.",
   "2026-12-24: Azure's region-availability page now lists Provisioned Managed availability for GPT-6.3 Astra (Global and Data Zone Provisioned Managed), GPT-6.2 Astra and GPT-6.2 Sol (Global Provisioned Managed). It is a separate deployment type that the feed prices only per hourly unit, not per token, so each Azure card records it as a dated note and adds no tier. No price changed. Fireworks also lists DeepSeek V4.1 Flash 1214 and Inkling 2 Small under Specialized Model Inference on Serverless at the same rates as the main table, and Vertex's promotional-credit footnote now names Helium Cyber Permissive: wording and layout only, no edit.",
@@ -6487,6 +6494,17 @@
        "endpoint": "Fast endpoint (1214 checkpoint)",
        "pricing_checked_at": "2026-12-19",
        "model_match": "confirmed"
+      },
+      {
+       "in": 0.4375,
+       "out": 1.75,
+       "cache_read": 0.00875,
+       "label": "Priority",
+       "comparison_scope": "global",
+       "service_tier": "priority",
+       "pricing_checked_at": "2026-12-31",
+       "endpoint": "Default",
+       "model_match": "confirmed"
       }
      ],
      "endpoint": "Default",
@@ -6497,7 +6515,11 @@
       ],
       [
        "Billing · 19 Dec 2026",
-       "Databricks' pay-per-token DBU table added DeepSeek V4.1 Flash (1214) on 19 Dec 2026: 3.571 / 14.286 / 0.071 DBU per million input / output / cached-read tokens, i.e. $0.25 / $1.00 / $0.005 at $0.07 per DBU. The table lists no Priority row and no ⌖ regional-processing marker for 1214. Until 18 Dec 2026 the card showed this endpoint without a price."
+       "Databricks' pay-per-token DBU table added DeepSeek V4.1 Flash (1214) on 19 Dec 2026: 3.571 / 14.286 / 0.071 DBU per million input / output / cached-read tokens, i.e. $0.25 / $1.00 / $0.005 at $0.07 per DBU. Through 30 Dec 2026 the table listed no Priority row for 1214, and it lists no ⌖ regional-processing marker. Until 18 Dec 2026 the card showed this endpoint without a price."
+      ],
+      [
+       "Priority · 31 Dec 2026",
+       "Databricks' pay-per-token DBU table lists a Priority row for DeepSeek V4.1 Flash (1214) on 31 Dec 2026 (absent through 30 Dec): 6.250 / 25.000 / 0.125 DBU per million input / output / cached-read tokens, i.e. $0.4375 / $1.75 / $0.00875 at $0.07 per DBU, 1.75x the Standard rate. The Fast endpoint costs $0.50 / $2.00 / $0.01."
       ],
       [
        "Retirement · 23 Dec 2026",
@@ -25132,6 +25154,189 @@
     }
    }
   },
+  "moonshot/kimi-k3.2-flash": {
+   "name": "Kimi K3.2 Flash",
+   "short": "K3.2 Flash",
+   "maker": "Moonshot",
+   "group": "oss",
+   "oss": false,
+   "badges": [
+    "Added"
+   ],
+   "ctx": "1M",
+   "about": "Kimi's first Flash model · image and video input",
+   "platforms": {
+    "official": {
+     "in": 0.3,
+     "out": 1.2,
+     "cache_read": 0.006,
+     "cache_write": 0.3,
+     "cache_write_1h": 0.6,
+     "src": "moonshot",
+     "tier": "Moonshot API",
+     "model_id": "kimi-k3.2-flash",
+     "note": "Automatic context caching: 5-minute write $0.30, 1-hour write $0.60.",
+     "status": "priced",
+     "pricing_checked_at": "2026-12-31",
+     "availability_checked_at": "2026-12-31",
+     "comparison_scope": "global",
+     "service_tier": "standard",
+     "model_match": "confirmed",
+     "model_id_checked_at": "2026-12-31",
+     "endpoint": "Kimi API",
+     "endpoints": {
+      "checked_at": "2026-12-31",
+      "src": [
+       "api_other_moonshot_pricing"
+      ],
+      "regions": [
+       [
+        "Global",
+        "unknown",
+        "Kimi API",
+        "Processing location for kimi-k3.2-flash is not published in the pages reviewed"
+       ]
+      ],
+      "hk": [
+       "unknown",
+       "Processing location for kimi-k3.2-flash is not published in the pages reviewed"
+      ],
+      "tw": [
+       "unknown",
+       "Processing location for kimi-k3.2-flash is not published in the pages reviewed"
+      ],
+      "notes": [
+       [
+        "Pricing",
+        "Published rates are $0.30 / $1.20 / $0.006 per million input / output / cached-input tokens, flat across the full 1,048,576-token context. Cache writes are billed by TTL: $0.30 for 5 minutes and $0.60 for 1 hour; cached input is billed at the cache-hit price only."
+       ],
+       [
+        "Model",
+        "Moonshot's quickstart describes K3.2 Flash as Kimi's first Flash model, for high-volume and latency-sensitive work, with image and video input; thinking is always on and reasoning effort is set with reasoning_effort (default max)."
+       ]
+      ],
+      "ids": [
+       "kimi-k3.2-flash (model ID)"
+      ],
+      "cache_write": "priced"
+     },
+     "url": "https://platform.kimi.ai/docs/pricing/chat"
+    },
+    "fireworks": {
+     "in": 0.3,
+     "out": 1.2,
+     "cache_read": 0.006,
+     "src": "fireworks",
+     "tier": "Serverless Standard",
+     "model_id": "accounts/fireworks/models/kimi-k3p2-flash",
+     "note": null,
+     "status": "priced",
+     "pricing_checked_at": "2026-12-31",
+     "availability_checked_at": "2026-12-31",
+     "comparison_scope": "global",
+     "service_tier": "standard",
+     "model_match": "confirmed",
+     "variants": [
+      {
+       "in": 0.45,
+       "out": 1.8,
+       "cache_read": 0.009,
+       "label": "Serverless · Priority",
+       "comparison_scope": "unverified",
+       "service_tier": "priority",
+       "pricing_checked_at": "2026-12-31",
+       "endpoint": "Serverless",
+       "model_match": "confirmed"
+      }
+     ],
+     "model_id_checked_at": "2026-12-31",
+     "endpoint": "Serverless",
+     "endpoints": {
+      "checked_at": "2026-12-31",
+      "src": [
+       "fw_fw_pricing",
+       "fireworks_models"
+      ],
+      "regions": [
+       [
+        "Global",
+        "unknown",
+        "Serverless",
+        "Serverless endpoint; the processing location for this model is not documented"
+       ]
+      ],
+      "hk": [
+       "unknown",
+       "No Hong Kong deployment is documented for this model on Fireworks"
+      ],
+      "tw": [
+       "unknown",
+       "No Taiwan deployment is documented for this model on Fireworks"
+      ],
+      "notes": [
+       [
+        "Pricing",
+        "Priority costs +50% ($0.45 / $1.80, cached input $0.009). The table's Spot column is not offered for Kimi K3.2 Flash and no batch price is listed."
+       ],
+       [
+        "Model",
+        "Fireworks' model page lists serverless and on-demand deployment, text and image input, function calling and a 1-million-token context window, and dates the model 22 Dec 2026 (state Ready)."
+       ]
+      ],
+      "ids": [
+       "accounts/fireworks/models/kimi-k3p2-flash (serverless)"
+      ],
+      "cache_write": "not-listed"
+     },
+     "url": "https://docs.fireworks.ai/serverless/pricing"
+    },
+    "databricks": {
+     "status": "unavailable",
+     "pricing_checked_at": null,
+     "availability_checked_at": "2026-12-31",
+     "model_id": null,
+     "src": "dbx_models",
+     "note": "Not in the Databricks supported-models catalog or pay-per-token DBU table.",
+     "url": "https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models"
+    },
+    "bedrock": {
+     "status": "unavailable",
+     "pricing_checked_at": null,
+     "availability_checked_at": "2026-12-31",
+     "model_id": null,
+     "src": "aws",
+     "note": "Bedrock's price feed lists Kimi K2 Thinking, K2.5 and K3, not K3.2 Flash.",
+     "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json"
+    },
+    "azure_foundry": {
+     "status": "unavailable",
+     "pricing_checked_at": null,
+     "availability_checked_at": "2026-12-31",
+     "model_id": null,
+     "src": "az_learn_fireworks",
+     "note": "Not in Azure's sold-directly model list, the Fireworks on Foundry model catalog or the retail price meters.",
+     "url": "https://learn.microsoft.com/en-us/azure/foundry/foundry-models/concepts/models-sold-directly-by-azure-region-availability"
+    },
+    "gcloud": {
+     "status": "unavailable",
+     "pricing_checked_at": null,
+     "availability_checked_at": "2026-12-31",
+     "model_id": null,
+     "src": "vertex",
+     "note": "Vertex MaaS lists Kimi K2 Thinking; no K3.2 Flash.",
+     "url": "https://cloud.google.com/model-garden/partner-models/pricing"
+    },
+    "alicloud": {
+     "status": "unavailable",
+     "pricing_checked_at": null,
+     "availability_checked_at": "2026-12-31",
+     "model_id": null,
+     "src": "ali",
+     "note": "Model Studio lists Kimi K2.5 through K3.1 Pro, not K3.2 Flash.",
+     "url": "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
+    }
+   }
+  },
   "moonshot/kimi-k3.1-pro": {
    "name": "Kimi K3.1 Pro",
    "short": "K3.1 Pro",
@@ -30279,7 +30484,11 @@
       ],
       [
        "Caching",
-       "The row's Standard cache-write cell (33.482 DBU, $2.34375) carries the table's *** footnote, 'Cache write pricing for Gemini 4 Hydrogen and Gemini 4 Neon is effective as of January 12, 2027'. The footnote does not name Helium, so the card shows no Standard cache-write charge; the Priority row lists 60.268 DBU ($4.21875)."
+       "The row's Standard cache-write cell (33.482 DBU, $2.34375) carries the table's *** footnote, which reads 'Cache write pricing for Gemini 4 Hydrogen, Gemini 4 Helium and Gemini 4 Neon is effective as of January 12, 2027'. The card shows no Standard cache-write charge before that date; the Priority row lists 60.268 DBU ($4.21875)."
+      ],
+      [
+       "Cache write · 31 Dec 2026",
+       "Databricks' *** footnote named only Gemini 4 Hydrogen and Gemini 4 Neon when Helium's row first appeared on 23 Dec 2026; on 31 Dec 2026 it names Helium as well. Standard cache-write pricing of $2.34375 (33.482 DBU) therefore takes effect on 12 Jan 2027. No rate changes."
       ],
       [
        "Promotion · 23 Dec 2026",
