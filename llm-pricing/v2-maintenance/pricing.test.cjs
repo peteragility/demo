@@ -1061,10 +1061,86 @@ test('Kimi K3.2 Flash uses its own published Kimi API and Fireworks rates (issue
   assert.equal(model.platforms.fireworks.model_id, 'accounts/fireworks/models/kimi-k3p2-flash');
   const priority = model.platforms.fireworks.variants.find(v => v.label === 'Serverless · Priority');
   close(priority.in, 0.45); close(priority.out, 1.8); close(priority.cache_read, 0.009);
-  assert.equal(model.platforms.fireworks.variants.length, 1, 'Fireworks lists no Spot, batch or US-only price for Kimi K3.2 Flash');
-  for (const platform of ['databricks', 'azure_foundry', 'bedrock', 'gcloud', 'alicloud']) {
+  // Since 1 Jan 2027 the table lists a Flex row and a Spot price for Kimi K3.2 Flash (issue #108); no batch or US-only price.
+  assert.equal(model.platforms.fireworks.variants.length, 2, 'Fireworks lists no batch or US-only price for Kimi K3.2 Flash');
+  for (const platform of ['databricks', 'azure_foundry', 'gcloud', 'alicloud']) {
     assert.equal(model.platforms[platform].status, 'unavailable', platform);
     assert.equal(model.platforms[platform].availability_checked_at, '2026-12-31', platform + ' was checked on the day of the review');
+  }
+});
+
+test('Bedrock lists Kimi K3.2 Flash and Fireworks lists Flex rows for both Kimi models (issue #108)', () => {
+  // Bedrock model card, 1 Jan 2027 (model launch date 30 Dec 2026): Global CRIS $0.36 / $1.44 / $0.0072 / $0.54 (30-min cache write),
+  // US CRIS $0.396 / $1.584 / $0.00792 / $0.594; Priority 1.75x and Flex 0.5x of the applicable Standard rate.
+  const model = published.models['moonshot/kimi-k3.2-flash'];
+  const bedrock = M.resolveOffer(model.platforms.bedrock, {asOf: '2027-01-01'});
+  assert.equal(bedrock.status, 'priced');
+  close(bedrock.in, 0.36); close(bedrock.out, 1.44); close(bedrock.cache_read, 0.0072); close(bedrock.cache_write, 0.54);
+  assert.equal(model.platforms.bedrock.model_id, 'moonshotai.kimi-k3.2-flash');
+  assert.equal(model.platforms.bedrock.endpoint, 'Global CRIS');
+  assert.equal(model.platforms.bedrock.model_match, 'confirmed');
+  const byLabel = Object.fromEntries(model.platforms.bedrock.variants.map(v => [v.label, v]));
+  for (const [label, rates] of [
+    ['US CRIS · Standard', [0.396, 1.584, 0.00792, 0.594]],
+    ['Global CRIS · Priority', [0.63, 2.52, 0.0126, 0.945]],
+    ['US CRIS · Priority', [0.693, 2.772, 0.01386, 1.0395]],
+    ['Global CRIS · Flex', [0.18, 0.72, 0.0036, 0.27]],
+    ['US CRIS · Flex', [0.198, 0.792, 0.00396, 0.297]],
+  ]) {
+    const v = byLabel[label]; assert.ok(v, label);
+    close(v.in, rates[0]); close(v.out, rates[1]); close(v.cache_read, rates[2]); close(v.cache_write, rates[3]);
+  }
+  assert.match(model.platforms.bedrock.endpoints.notes.find(([kind]) => kind === 'Tiers')[1], /price feed did not list the model on 1 Jan 2027/);
+  assert.equal(model.platforms.bedrock.endpoints.hk[0], 'none');
+  assert.equal(model.platforms.bedrock.endpoints.tw[0], 'routed');
+
+  // Fireworks serverless pricing, 1 Jan 2027: Kimi K3.2 Flash Flex $0.15 / $0.00 / $0.60, cached input free through 31 Jan 2027 then $0.003.
+  const flex = model.platforms.fireworks.variants.find(v => v.label === 'Serverless · Flex');
+  assert.equal(flex.model_id, 'accounts/fireworks/routers/kimi-k3p2-flash-flex');
+  const flexNow = M.resolveOffer(model.platforms.fireworks, {asOf: '2027-01-15', variantId: flex.id});
+  close(flexNow.in, 0.15); close(flexNow.out, 0.6); close(flexNow.cache_read, 0);
+  assert.equal(flexNow.status, 'priced');
+  const flexAfter = M.resolveOffer(model.platforms.fireworks, {asOf: '2027-02-01', variantId: flex.id});
+  assert.equal(flexAfter.status, 'priced');
+  close(flexAfter.in, 0.15); close(flexAfter.out, 0.6); close(flexAfter.cache_read, 0.003);
+  assert.match(model.platforms.fireworks.endpoints.notes.find(([kind]) => kind === 'Spot & Flex · 1 Jan 2027')[1], /Spot costs 50% of Standard \(\$0\.15 \/ \$0\.60, cached input \$0\.003\)/);
+
+  // Kimi K3.1 Pro Flex $1.00 / $0.10 / $5.00; its Spot cell stays "—".
+  const pro = published.models['moonshot/kimi-k3.1-pro'].platforms.fireworks;
+  const proFlex = pro.variants.find(v => v.label === 'Serverless · Flex');
+  close(proFlex.in, 1); close(proFlex.out, 5); close(proFlex.cache_read, 0.1);
+  assert.equal(proFlex.model_id, 'accounts/fireworks/routers/kimi-k3p1-pro-flex');
+  assert.ok(!pro.variants.some(v => v.service_tier === 'batch' && v.label.includes('Spot')));
+  assert.match(pro.endpoints.notes.find(([kind]) => kind === 'Spot & Flex · 1 Jan 2027')[1], /Spot column is not offered for Kimi K3\.1 Pro/);
+});
+
+test("Azure's GPT-5.6 Sol promotional rates end on 31 Dec 2026 (issue #108)", () => {
+  // Azure Retail Prices API, 1 Jan 2027: rows effective 1 Sep-31 Dec 2026 at $4 / $20 / $0.40 (long context $8 / $30) and rows
+  // from 1 Jan 2027 at $5 / $30 / $0.50 / $6.25 cache write (long context $10 / $45 / $1.00 / $12.50), the OpenAI list price.
+  const azure = published.models['openai/gpt-5.6-sol'].platforms.azure_foundry;
+  const during = M.resolveOffer(azure, {asOf: '2026-12-15'});
+  close(during.in, 4); close(during.out, 20); close(during.cache_read, 0.4);
+  close(during.long_context.in, 8); close(during.long_context.out, 30);
+  const after = M.resolveOffer(azure, {asOf: '2027-01-01'});
+  assert.equal(after.status, 'priced');
+  close(after.in, 5); close(after.out, 30); close(after.cache_read, 0.5); close(after.cache_write, 6.25);
+  close(after.long_context.in, 10); close(after.long_context.out, 45); close(after.long_context.cache_read, 1); close(after.long_context.cache_write, 12.5);
+  const official = M.resolveOffer(published.models['openai/gpt-5.6-sol'].platforms.official, {asOf: '2027-01-01'});
+  close(official.in, after.in); close(official.out, after.out); close(official.cache_read, after.cache_read);
+  const byLabel = Object.fromEntries(azure.variants.map(v => [v.label, v]));
+  for (const [label, i, o, cache, write, li, lo] of [
+    ['Data Zone US / EU · Standard', 5.5, 33, 0.55, 6.875, 11, 49.5],
+    ['Global Standard · Priority', 10, 60, 1.0, 12.5, null, null],
+    ['Data Zone US · Priority', 11, 66, 1.1, 13.75, null, null],
+    ['Global Standard · Flex', 2.5, 15, 0.25, 3.125, 5, 22.5],
+  ]) {
+    const v = byLabel[label]; assert.ok(v, label);
+    assert.equal(v.promotion.ends_on, '2026-12-31', label);
+    const r = M.resolveOffer(azure, {asOf: '2027-01-01', variantId: v.id});
+    assert.equal(r.status, 'priced', label);
+    close(r.in, i); close(r.out, o); close(r.cache_read, cache); close(r.cache_write, write);
+    if (li !== null) { close(r.long_context.in, li); close(r.long_context.out, lo); }
+    else assert.equal(r.long_context, undefined, label + ' stays short context only');
   }
 });
 

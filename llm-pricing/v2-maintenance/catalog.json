@@ -1345,6 +1345,11 @@
    "url": "https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/partner-models/claude/sonnet-5-6",
    "label": "Claude Sonnet 5.6 on Google Cloud model page",
    "short": "model page"
+  },
+  "aws_card_kimi_k32": {
+   "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-2-flash.html",
+   "label": "Amazon Bedrock model card - Kimi K3.2 Flash",
+   "short": "model page"
   }
  },
  "platform_meta": {
@@ -1462,7 +1467,7 @@
     ]
    },
    {
-    "text": "Kimi K3.2 Flash is not on Databricks, Bedrock, Azure, Vertex or Alibaba: the Kimi API and Fireworks serverless list $0.30 / $1.20 with $0.006 cached input; Priority on Fireworks costs $0.45 / $1.80.",
+    "text": "Kimi K3.2 Flash is on Bedrock since 30 Dec 2026 at $0.36 / $1.44 Global cross-region, +20% over the Kimi API and Fireworks serverless ($0.30 / $1.20, cached input $0.006); it is not on Databricks, Azure, Vertex or Alibaba.",
     "models": [
      "moonshot/kimi-k3.2-flash"
     ]
@@ -1554,6 +1559,14 @@
    {
     "text": "GPT-5.6 Sol is $5 / $30 on Databricks, OpenAI and Bedrock Global since their promotions ended. Azure Global Standard still charges $4 / $20.",
     "from": "2026-12-01",
+    "models": [
+     "openai/gpt-5.6-sol"
+    ],
+    "until": "2026-12-31"
+   },
+   {
+    "text": "GPT-5.6 Sol is $5 / $30 on OpenAI, Databricks, Bedrock Global and Azure Global Standard since their promotions ended (Azure's on 31 Dec 2026).",
+    "from": "2027-01-01",
     "models": [
      "openai/gpt-5.6-sol"
     ]
@@ -1688,6 +1701,8 @@
   ]
  },
  "changes": [
+  "2027-01-01: Azure's Retail Prices API lists GPT-5.6 Sol from 1 Jan 2027 at $5 / $30 with $0.50 cached input and $6.25 cache writes, the OpenAI list price (long context $10 / $45 / $1.00 / $12.50; Data Zone +10%: $5.50 / $33, long context $11 / $49.50; Priority $10 / $60, Data Zone $11 / $66; Flex $2.50 / $15, long context $5 / $22.50). The feed's rows effective 1 Sep to 31 Dec 2026 stay at $4 / $20 with $0.40 cached input (long context $8 / $30), so the Azure card records them as a promotion that ended 31 Dec 2026: input +25% and output +50% afterward, as on OpenAI, Databricks and Bedrock. Found in a local read after the daily check; the check's own read did not include the new rows (issue #108).",
+  "2027-01-01: Bedrock lists Kimi K3.2 Flash (model launch date 30 Dec 2026): its model card publishes Global cross-region $0.36 / $1.44 with $0.0072 cached input and $0.54 cache write (30 min), US cross-region $0.396 / $1.584 / $0.00792 / $0.594, and Priority 1.75x and Flex 0.5x of those rates; the Amazon Bedrock pricing page and price feed do not list the model yet. The card moves from unavailable to priced at those rates. Fireworks' serverless pricing table adds Flex rows: Kimi K3.2 Flash Flex $0.15 / $0.60 with cached input free through 31 Jan 2027 ($0.003 after) and best-effort Spot at $0.15 / $0.60 / $0.003; Kimi K3.1 Pro Flex at $1.00 / $0.10 / $5.00, and the Specialized Model Inference table lists the base model at its Standard and Priority rates. Alibaba's Text Embedding header rows changed wording only (case c) (issue #108).",
   "2026-12-31: Kimi K3.2 Flash (arena #7) added from its own sources: the Kimi API lists kimi-k3.2-flash at $0.30 / $1.20 with $0.006 cached input and cache writes of $0.30 (5 minutes) / $0.60 (1 hour); Fireworks serverless lists the same Standard rates with Priority at $0.45 / $1.80 / $0.009 and no Spot or batch price. Databricks, Azure, Bedrock, Vertex and Alibaba do not list it. The same review adds DeepSeek V4.1 Flash (1214) on Databricks as a Priority tier at $0.4375 / $1.75 / $0.00875 (6.250 / 25.000 / 0.125 DBU), a row the table added on 31 Dec; records that Databricks' Gemini *** cache-write footnote now names Gemini Helium (effective 12 Jan 2027, $2.34375 Standard); and accepts wording-only changes on Google's grounding row, Databricks' Gemini and OpenAI tables and Alibaba's Qwen Image 2K rows (issue #106).",
   "2026-12-30: Fireworks' serverless pricing table lists GLM 5.4: Standard $1.40 / $4.40 with $0.26 cached input, Priority $1.75 / $5.50 / $0.325 and best-effort Spot $0.70 / $2.20 / $0.13; the model page names accounts/fireworks/models/glm-5p4 and dates it 16 Dec 2026. The Fireworks card moves from unavailable to priced at its own published rates. Two other lines were reviewed with no data change: Fireworks' Ultramarine 1.5 Flash row, a model outside the arena top 50 that no reviewed card covers, and Kimi's note that K3 series models support a 1,048,576-token context window, which the Kimi K3 and K3.1 Pro cards already record as 1M.",
   "2026-12-24: AWS's Claude Fable 5.2 model card now lists the EU geo inference profile (eu.anthropic.claude-fable-5-2) for eight European regions. The Bedrock card's residency note and IDs record it; its cross-region price and tiers are unchanged.",
@@ -14754,7 +14769,24 @@
         "cache_write": 11.0
        },
        "id": "variant-0",
-       "model_match": "confirmed"
+       "model_match": "confirmed",
+       "promotion": {
+        "ends_on": "2026-12-31",
+        "after": {
+         "in": 5.5,
+         "out": 33.0,
+         "cache_read": 0.55,
+         "cache_write": 6.875,
+         "long_context": {
+          "in": 11.0,
+          "out": 49.5,
+          "cache_read": 1.1,
+          "cache_write": 13.75
+         },
+         "tier": "Data Zone US / EU · Standard"
+        },
+        "label": "Azure GPT-5.6 Sol promotional rates"
+       }
       },
       {
        "in": 8.0,
@@ -14767,7 +14799,18 @@
        "pricing_checked_at": "2026-10-04",
        "endpoint": "Global Standard",
        "id": "variant-1",
-       "model_match": "confirmed"
+       "model_match": "confirmed",
+       "promotion": {
+        "ends_on": "2026-12-31",
+        "after": {
+         "in": 10.0,
+         "out": 60.0,
+         "cache_read": 1.0,
+         "cache_write": 12.5,
+         "tier": "Global Standard · Priority"
+        },
+        "label": "Azure GPT-5.6 Sol promotional rates"
+       }
       },
       {
        "in": 8.8,
@@ -14780,7 +14823,18 @@
        "pricing_checked_at": "2026-10-04",
        "endpoint": "Data Zone US",
        "id": "variant-2",
-       "model_match": "confirmed"
+       "model_match": "confirmed",
+       "promotion": {
+        "ends_on": "2026-12-31",
+        "after": {
+         "in": 11.0,
+         "out": 66.0,
+         "cache_read": 1.1,
+         "cache_write": 13.75,
+         "tier": "Data Zone US · Priority"
+        },
+        "label": "Azure GPT-5.6 Sol promotional rates"
+       }
       },
       {
        "in": 2.0,
@@ -14799,7 +14853,24 @@
         "cache_write": 5.0
        },
        "id": "variant-3",
-       "model_match": "confirmed"
+       "model_match": "confirmed",
+       "promotion": {
+        "ends_on": "2026-12-31",
+        "after": {
+         "in": 2.5,
+         "out": 15.0,
+         "cache_read": 0.25,
+         "cache_write": 3.125,
+         "long_context": {
+          "in": 5.0,
+          "out": 22.5,
+          "cache_read": 0.5,
+          "cache_write": 6.25
+         },
+         "tier": "Global Standard · Flex"
+        },
+        "label": "Azure GPT-5.6 Sol promotional rates"
+       }
       }
      ],
      "src": "azure",
@@ -14884,6 +14955,10 @@
        [
         "Caching",
         "GPT-5.6+ bill cache writes (1.25× input); cached prefixes kept at least 30 minutes; 1,024-token minimum prefix."
+       ],
+       [
+        "Rates · 1 Jan 2027",
+        "Azure's price feed lists GPT-5.6 Sol from 1 Jan 2027 at $5 / $30 with $0.50 cached input and $6.25 cache writes (long context $10 / $45, cached input $1.00), the OpenAI list price. Its rows for 1 Sep to 31 Dec 2026 were $4 / $20 with $0.40 cached input (long context $8 / $30): input +25% and output +50% afterward, as on OpenAI, Databricks and Bedrock. Priority stays short context only; Flex stays 50% of Standard."
        ]
       ],
       "ids": [
@@ -14893,6 +14968,23 @@
        "Flex: request service_tier='flex'"
       ],
       "cache_write": "priced"
+     },
+     "promotion": {
+      "ends_on": "2026-12-31",
+      "after": {
+       "in": 5.0,
+       "out": 30.0,
+       "cache_read": 0.5,
+       "cache_write": 6.25,
+       "tier": "Global Standard · short context",
+       "long_context": {
+        "in": 10.0,
+        "out": 45.0,
+        "cache_read": 1.0,
+        "cache_write": 12.5
+       }
+      },
+      "label": "Azure GPT-5.6 Sol promotional rates"
      }
     },
     "gcloud": {
@@ -25222,8 +25314,8 @@
      "model_id": "accounts/fireworks/models/kimi-k3p2-flash",
      "note": null,
      "status": "priced",
-     "pricing_checked_at": "2026-12-31",
-     "availability_checked_at": "2026-12-31",
+     "pricing_checked_at": "2027-01-01",
+     "availability_checked_at": "2027-01-01",
      "comparison_scope": "global",
      "service_tier": "standard",
      "model_match": "confirmed",
@@ -25238,12 +25330,35 @@
        "pricing_checked_at": "2026-12-31",
        "endpoint": "Serverless",
        "model_match": "confirmed"
+      },
+      {
+       "in": 0.15,
+       "out": 0.6,
+       "cache_read": 0.0,
+       "label": "Serverless · Flex",
+       "comparison_scope": "unverified",
+       "service_tier": "flex",
+       "pricing_checked_at": "2027-01-01",
+       "endpoint": "Serverless",
+       "model_match": "confirmed",
+       "model_id": "accounts/fireworks/routers/kimi-k3p2-flash-flex",
+       "url": "https://docs.fireworks.ai/serverless/serverless-modes",
+       "promotion": {
+        "ends_on": "2027-01-31",
+        "after": {
+         "in": 0.15,
+         "out": 0.6,
+         "cache_read": 0.003,
+         "tier": "Serverless · Flex"
+        },
+        "label": "Flex cached input free"
+       }
       }
      ],
-     "model_id_checked_at": "2026-12-31",
+     "model_id_checked_at": "2027-01-01",
      "endpoint": "Serverless",
      "endpoints": {
-      "checked_at": "2026-12-31",
+      "checked_at": "2027-01-01",
       "src": [
        "fw_fw_pricing",
        "fireworks_models"
@@ -25267,15 +25382,20 @@
       "notes": [
        [
         "Pricing",
-        "Priority costs +50% ($0.45 / $1.80, cached input $0.009). The table's Spot column is not offered for Kimi K3.2 Flash and no batch price is listed."
+        "Priority costs +50% ($0.45 / $1.80, cached input $0.009). Since 1 Jan 2027 the table lists best-effort Spot at 50% of Standard ($0.15 / $0.60, cached input $0.003), with no availability guarantee. No batch or US-only price is listed."
        ],
        [
         "Model",
         "Fireworks' model page lists serverless and on-demand deployment, text and image input, function calling and a 1-million-token context window, and dates the model 22 Dec 2026 (state Ready)."
+       ],
+       [
+        "Spot & Flex · 1 Jan 2027",
+        "Flex is a slower, lower-cost mode: $0.15 / $0.60 through accounts/fireworks/routers/kimi-k3p2-flash-flex, with cached input free ($0.00 per million tokens) through 31 Jan 2027 and $0.003 from 1 Feb 2027. Spot costs 50% of Standard ($0.15 / $0.60, cached input $0.003), is best-effort with no availability guarantee, and is open to Tier 3+ and Enterprise accounts. Flex follows the same Zero Data Retention policy as Standard Serverless."
        ]
       ],
       "ids": [
-       "accounts/fireworks/models/kimi-k3p2-flash (serverless)"
+       "accounts/fireworks/models/kimi-k3p2-flash (serverless)",
+       "accounts/fireworks/routers/kimi-k3p2-flash-flex (Flex)"
       ],
       "cache_write": "not-listed"
      },
@@ -25291,13 +25411,142 @@
      "url": "https://docs.databricks.com/aws/en/machine-learning/foundation-model-apis/supported-models"
     },
     "bedrock": {
-     "status": "unavailable",
-     "pricing_checked_at": null,
-     "availability_checked_at": "2026-12-31",
-     "model_id": null,
-     "src": "aws",
-     "note": "Bedrock's price feed lists Kimi K2 Thinking, K2.5 and K3, not K3.2 Flash.",
-     "url": "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonBedrock/current/us-east-1/index.json"
+     "in": 0.36,
+     "out": 1.44,
+     "cache_read": 0.0072,
+     "cache_write": 0.54,
+     "src": "aws_card_kimi_k32",
+     "tier": "Global CRIS · Standard",
+     "model_id": "moonshotai.kimi-k3.2-flash",
+     "note": null,
+     "status": "priced",
+     "pricing_checked_at": "2027-01-01",
+     "availability_checked_at": "2027-01-01",
+     "comparison_scope": "global",
+     "service_tier": "standard",
+     "model_match": "confirmed",
+     "variants": [
+      {
+       "label": "US CRIS · Standard",
+       "comparison_scope": "geographic",
+       "service_tier": "standard",
+       "endpoint": "US CRIS",
+       "pricing_checked_at": "2027-01-01",
+       "model_match": "confirmed",
+       "in": 0.396,
+       "out": 1.584,
+       "cache_read": 0.00792,
+       "cache_write": 0.594
+      },
+      {
+       "label": "Global CRIS · Priority",
+       "comparison_scope": "global",
+       "service_tier": "priority",
+       "endpoint": "Global CRIS",
+       "pricing_checked_at": "2027-01-01",
+       "model_match": "confirmed",
+       "in": 0.63,
+       "out": 2.52,
+       "cache_read": 0.0126,
+       "cache_write": 0.945,
+       "derived": "Model card rule: Priority is 1.75x the Standard rate"
+      },
+      {
+       "label": "US CRIS · Priority",
+       "comparison_scope": "geographic",
+       "service_tier": "priority",
+       "endpoint": "US CRIS",
+       "pricing_checked_at": "2027-01-01",
+       "model_match": "confirmed",
+       "in": 0.693,
+       "out": 2.772,
+       "cache_read": 0.01386,
+       "cache_write": 1.0395,
+       "derived": "Model card rule: Priority is 1.75x the Standard rate"
+      },
+      {
+       "label": "Global CRIS · Flex",
+       "comparison_scope": "global",
+       "service_tier": "flex",
+       "endpoint": "Global CRIS",
+       "pricing_checked_at": "2027-01-01",
+       "model_match": "confirmed",
+       "in": 0.18,
+       "out": 0.72,
+       "cache_read": 0.0036,
+       "cache_write": 0.27,
+       "derived": "Model card rule: Priority is 0.5x the Standard rate"
+      },
+      {
+       "label": "US CRIS · Flex",
+       "comparison_scope": "geographic",
+       "service_tier": "flex",
+       "endpoint": "US CRIS",
+       "pricing_checked_at": "2027-01-01",
+       "model_match": "confirmed",
+       "in": 0.198,
+       "out": 0.792,
+       "cache_read": 0.00396,
+       "cache_write": 0.297,
+       "derived": "Model card rule: Priority is 0.5x the Standard rate"
+      }
+     ],
+     "model_id_checked_at": "2027-01-01",
+     "endpoint": "Global CRIS",
+     "endpoints": {
+      "checked_at": "2027-01-01",
+      "src": [
+       "aws_card_kimi_k32"
+      ],
+      "regions": [
+       [
+        "Global",
+        "unknown",
+        "Global CRIS",
+        "Global cross-Region inference routes to any supported commercial AWS Region"
+       ],
+       [
+        "Americas",
+        "geo",
+        "US CRIS",
+        "N. Virginia, Ohio, N. California, Oregon, Canada and Calgary; requests are routed only among US Regions"
+       ]
+      ],
+      "hk": [
+       "none",
+       "No Bedrock endpoint in Hong Kong (ap-east-1)"
+      ],
+      "tw": [
+       "routed",
+       "Taipei (ap-east-2) through global cross-region inference only"
+      ],
+      "notes": [
+       [
+        "Tiers",
+        "Standard pay-per-token. Priority (1.75x) and Flex (0.5x) multiply whichever Standard rate applies, Global or US CRIS, on the Responses, Chat Completions, Converse and InvokeModel APIs (Converse takes serviceTier as an object). Reserved is not offered. The model card publishes these rates; the Amazon Bedrock pricing page and price feed did not list the model on 1 Jan 2027."
+       ],
+       [
+        "Caching",
+        "Implicit prompt caching by default; explicit caching on Responses, Chat Completions and InvokeModel, not Converse. A 30-minute cache write costs 1.5x and a cache read 0.02x the input rate."
+       ],
+       [
+        "Endpoints",
+        "bedrock-runtime only (no bedrock-mantle) and no in-region calls: the US geo profile is called from N. Virginia, Ohio, N. California, Oregon, Canada and Calgary, the global profile from every other listed commercial Region. AWS recommends the Chat Completions API. The model always reasons and does not accept video input."
+       ],
+       [
+        "Launch",
+        "Model launch date 30 Dec 2026 on the model card; lifecycle Active."
+       ]
+      ],
+      "ids": [
+       "moonshotai.kimi-k3.2-flash (model ID; bedrock-runtime)",
+       "us.moonshotai.kimi-k3.2-flash (US geo inference profile)",
+       "global.moonshotai.kimi-k3.2-flash (global inference profile)"
+      ],
+      "cache_write": "priced"
+     },
+     "url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-moonshot-ai-kimi-k3-2-flash.html",
+     "regions_from_card": true
     },
     "azure_foundry": {
      "status": "unavailable",
@@ -25432,8 +25681,8 @@
      "model_id": "accounts/fireworks/models/kimi-k3p1-pro",
      "note": null,
      "status": "priced",
-     "pricing_checked_at": "2026-11-05",
-     "availability_checked_at": "2026-11-05",
+     "pricing_checked_at": "2027-01-01",
+     "availability_checked_at": "2027-01-01",
      "comparison_scope": "global",
      "service_tier": "standard",
      "model_match": "confirmed",
@@ -25490,12 +25739,25 @@
        "tier_label": "Ultra-fast (Preview)",
        "id": "variant-3",
        "model_match": "confirmed"
+      },
+      {
+       "in": 1.0,
+       "out": 5.0,
+       "cache_read": 0.1,
+       "label": "Serverless · Flex",
+       "comparison_scope": "unverified",
+       "service_tier": "flex",
+       "pricing_checked_at": "2027-01-01",
+       "endpoint": "Serverless",
+       "model_match": "confirmed",
+       "model_id": "accounts/fireworks/routers/kimi-k3p1-pro-flex",
+       "url": "https://docs.fireworks.ai/serverless/serverless-modes"
       }
      ],
-     "model_id_checked_at": "2026-11-05",
+     "model_id_checked_at": "2027-01-01",
      "endpoint": "Serverless",
      "endpoints": {
-      "checked_at": "2026-12-05",
+      "checked_at": "2027-01-01",
       "src": [
        "fw_fw_pricing",
        "fw_fw_us_only"
@@ -25530,11 +25792,16 @@
        [
         "US-only · 22 Nov 2026",
         "Fireworks lists a US-only Kimi K3.1 Pro router at +25% (Standard $2.50 / $0.25 cached / $12.50; Priority $3.75 / $0.375 / $18.75 per million tokens), served exclusively from the United States through accounts/fireworks/routers/kimi-k3p1-pro-us on us.api.fireworks.ai."
+       ],
+       [
+        "Spot & Flex · 1 Jan 2027",
+        "Flex is a slower, lower-cost mode at 50% of Standard ($1.00 / $0.10 / $5.00) through accounts/fireworks/routers/kimi-k3p1-pro-flex, first listed on the pricing page when it was checked on 1 Jan 2027. The table's Spot column is not offered for Kimi K3.1 Pro. LoRA adapters served with Specialized Model Inference are billed per token at the base model's price (Standard $2.00 / $0.20 / $10.00, Priority $3.00 / $0.30 / $15.00); the page's Specialized Model Inference table lists the model at those rates."
        ]
       ],
       "ids": [
        "accounts/fireworks/models/kimi-k3p1-pro (serverless)",
-       "accounts/fireworks/routers/kimi-k3p1-pro-us (US-only; reviewed 2026-11-22)"
+       "accounts/fireworks/routers/kimi-k3p1-pro-us (US-only; reviewed 2026-11-22)",
+       "accounts/fireworks/routers/kimi-k3p1-pro-flex (Flex)"
       ],
       "cache_write": "input-rate"
      },
