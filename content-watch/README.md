@@ -16,6 +16,15 @@ Read the report and linked sources, update the affected page/snapshot, and run i
 
 The workflow commits only the observed baseline, check report and compact homepage status. Full run reports are retained as GitHub artifacts. No model API calls, credentials or package installation are needed.
 
+## Source review, 1 January 2027 — issue #109
+
+The issue lists two findings, both Databricks Sandbox pages, and a fresh local read the same day shows the same two changed sources of 14, with no sizing rate or availability moving. The baseline stores fingerprints only. Two of the three removed paragraphs were recovered by fingerprint from an earlier session transcript and the third by hashing the current paragraph without its added sentence; both pages were read in full.
+
+- [Sandbox quickstart](https://docs.databricks.com/aws/en/compute/serverless/sandbox-quickstart): the CLI paragraph "databricks sandbox create prints the sandbox ID, such as grand-seal-6519. Commands that act on one sandbox, such as delete, take this ID." now also explains the default sandbox: a new sandbox becomes the default when there is none or the default was deleted, `databricks sandbox ssh` connects to it, and `databricks sandbox ssh <sandbox-id>` selects another. The SSH paragraph changed its lead-in from "To work in a sandbox that you created with the Databricks SDK from a terminal or IDE, …" to "Before you delete the sandbox, you can also work in it from a terminal or IDE. …"; its content is unchanged (CLI version 1.29.0 or above), and it now sits ahead of the code block, which merges it into the code paragraph's record. Troubleshooting adds one entry: `databricks sandbox delete` asks for confirmation, so scripts, CI and agents pass `--auto-approve`.
+- [Sandbox overview](https://docs.databricks.com/aws/en/compute/serverless/sandbox): under "Databricks credentials", a new paragraph states that audit logs record sandbox lifecycle, SSH key, command, file, port-forwarding and resource-usage activity, and links to the list of Databricks Sandbox events.
+
+Neither page changes a claim the comparison makes. Its Databricks Sandbox row says "Downscoped UC creds + lineage/audit inherited"; the new sentence supports it and names which sandbox actions are logged. The page says nothing about the default sandbox, SSH access or delete confirmation, and the quickstart still marks the feature Beta, so no page text changes.
+
 ## Source review, 31 December 2026 — issue #107
 
 The issue lists one finding, and a fresh local read the same day shows the same single changed source of 14, with no sizing rate or availability moving. [Strands' decisions](https://raw.githubusercontent.com/strands-agents/box/main/docs/design/decisions.md) change two paragraphs (upstream commits `b3348a00e39b` #930 and `19d9c1ce7dd0` #1040, 30 December):
