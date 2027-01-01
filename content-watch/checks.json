@@ -14,35 +14,10 @@
       "checkedAt": "2027-01-01",
       "lastSuccess": "2027-01-01",
       "errors": 0,
-      "review": 2,
+      "review": 0,
       "sources": 10,
-      "status": "review"
+      "status": "ok"
     }
   },
-  "findings": [
-    {
-      "id": "sandbox-databricks-limits",
-      "url": "https://docs.databricks.com/aws/en/compute/serverless/sandbox",
-      "page": "sandbox-compare/",
-      "error": null,
-      "changes": [
-        "Added record: 26cecc920c5a35e5d3e9b7fe5293296a390645ed78a4628992dac9a75bcfecd3: Audit logs record sandbox lifecycle, SSH key, command, file, port forwarding, and resource usage activity. See Databricks Sandbox events."
-      ]
-    },
-    {
-      "id": "sandbox-databricks",
-      "url": "https://docs.databricks.com/aws/en/compute/serverless/sandbox-quickstart",
-      "page": "sandbox-compare/",
-      "error": null,
-      "changes": [
-        "Removed record: 173e1f0ceb4d4f394f54fe90b7a1f7579a092864f461f0c6a245f6ae4fe0530f",
-        "Removed record: 85b5dc30b756506192c865f27b668d64b18c8a938d78435c27a55bc0c9bb6616",
-        "Removed record: 9621f46d6062da39bd6980dff0199d3e4de2e3bf9ed34d2175a23776bf423ea4",
-        "Added record: 0cd23c6bcb0a9ac5f81c4cbdd0368d4f76a5d2f5284df39d974f24957e0dce5a: databricks sandbox delete fails with pass --auto-approve to confirm in non-interactive contexts. sandbox delete asks for confirmation. In scripts, CI,",
-        "Added record: 4f897115a85b3c797fdc650cb9d48620ce45a7b328572be8ca66771587165c3d: databricks sandbox create prints the sandbox ID, such as grand-seal-6519. If you don't have a default sandbox, or your default sandbox was deleted, th",
-        "Added record: 500cc95556c5a16aded00f1ae52f28d5640d65c47893d5f106d61f10ff61777b: Run a command in the sandbox. The command runs directly, without a shell, so to run a shell command, call /bin/bash -c: Python from google. protobuf. ",
-        "Added record: 98057e6cfba5087bb063696b4c55f4e5a6ab881d91a52fb7b27fe0515119c3f8: Before you delete the sandbox, you can also work in it from a terminal or IDE. Connect to it over SSH with databricks sandbox ssh my-sandbox, using Da"
-      ]
-    }
-  ]
+  "findings": []
 }
