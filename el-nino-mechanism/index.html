@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="../assets/site-analytics.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>聖嬰現象（El Niño）機制互動解說</title>
+<link rel="canonical" href="https://peteragility.github.io/demo/el-nino-mechanism/">
+<meta name="description" content="聖嬰現象（El Niño）六步機制互動剖面圖：信風、暖水庫、凱爾文波、正回饋到反聖嬰鐘擺，一步步動畫拆解。">
+<meta property="og:title" content="聖嬰現象（El Niño）機制互動解說">
+<meta property="og:description" content="赤道太平洋六步互動剖面：信風、暖水庫、凱爾文波、正回饋、全球效應與反聖嬰鐘擺。">
+<meta property="og:image" content="https://peteragility.github.io/demo/assets/demo-preview.png">
+<style>
+  :root{
+    --bg:#0b1220; --panel:#111a2e; --ink:#e8eef7; --muted:#93a3bb; --line:#22314e;
+    --warm:#ff8a3d; --hot:#ff5d47; --cold:#4fa8ff; --deep:#12325e; --accent:#ffd166;
+    --ok:#57d98f;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;line-height:1.6}
+  header{max-width:980px;margin:0 auto;padding:40px 24px 12px}
+  header h1{font-size:clamp(24px,4vw,38px);letter-spacing:.5px}
+  header p{color:var(--muted);margin-top:8px;max-width:70ch}
+  .stage-wrap{max-width:980px;margin:20px auto;padding:0 24px}
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+  svg{display:block;width:100%;height:auto}
+  /* timeline controls */
+  .steps{display:flex;flex-wrap:wrap;gap:8px;padding:14px 16px;border-top:1px solid var(--line)}
+  .steps button{flex:1 1 auto;min-width:120px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);
+    background:#0e1729;color:var(--muted);font-size:14px;cursor:pointer;transition:.2s}
+  .steps button:hover{border-color:var(--accent);color:var(--ink)}
+  .steps button.active{background:var(--accent);color:#1a1400;border-color:var(--accent);font-weight:700}
+  .playbar{display:flex;align-items:center;gap:12px;padding:0 16px 14px}
+  .playbar button{padding:8px 18px;border-radius:999px;border:none;background:var(--warm);color:#1a1400;font-weight:700;cursor:pointer}
+  .progress{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+  .progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .4s}
+  /* narration */
+  .story{max-width:980px;margin:16px auto 0;padding:0 24px 40px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:22px 24px}
+  .card h2{font-size:20px;margin-bottom:10px}
+  .card h2 .tag{display:inline-block;font-size:12px;background:#1c2a47;color:var(--accent);border-radius:6px;padding:2px 10px;margin-right:10px;vertical-align:middle}
+  .card ul{padding-left:20px;color:var(--ink)}
+  .card li{margin:6px 0}
+  .card .note{margin-top:12px;color:var(--muted);font-size:14px;border-top:1px dashed var(--line);padding-top:10px}
+  .klabel{font-weight:700}
+  footer{max-width:980px;margin:0 auto;padding:0 24px 48px;color:var(--muted);font-size:13px}
+  @media (prefers-reduced-motion: reduce){ *{animation:none!important;transition:none!important} }
+</style>
+</head>
+<body>
+<header>
+  <p><a href="../" style="color:var(--accent)">← Demo home</a></p>
+  <h1>聖嬰現象（El Niño）係點煨成 🌊</h1>
+  <p>一個赤道太平洋嘅互動剖面圖：撳「自動播放」或者逐個步驟行，睇暖水點樣喺水底偷渡、風點樣投降、天氣點樣全球亂籠。</p>
+</header>
+
+<div class="stage-wrap">
+  <div class="panel">
+    <svg id="scene" viewBox="0 0 960 440" role="img" aria-label="太平洋剖面動畫">
+      <defs>
+        <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#101d38"/><stop offset="1" stop-color="#0b1220"/>
+        </linearGradient>
+        <linearGradient id="warmG" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#ff8a3d"/><stop offset="1" stop-color="#ffce7a"/>
+        </linearGradient>
+        <linearGradient id="coldG" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#12325e"/><stop offset="1" stop-color="#4fa8ff"/>
+        </linearGradient>
+        <marker id="arrow" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L6,3 L0,6 z" fill="#ffd166"/>
+        </marker>
+        <marker id="arrowW" markerWidth="10" markerHeight="10" refX="6" refY="3" orient="auto">
+          <path d="M0,0 L6,3 L0,6 z" fill="#7fc3ff"/>
+        </marker>
+      </defs>
+
+      <rect x="0" y="0" width="960" height="440" fill="url(#skyG)"/>
+      <text x="60" y="70" fill="#e8eef7" font-size="17" font-weight="700">亞洲／印尼（西）</text>
+      <text x="760" y="70" fill="#e8eef7" font-size="17" font-weight="700">南美（東）</text>
+      <text x="60" y="90" fill="#93a3bb" font-size="12">雨林、對流、上升氣流</text>
+      <text x="756" y="90" fill="#93a3bb" font-size="12">漁場（靠冷水上翻）</text>
+
+      <!-- sea surface -->
+      <rect id="sea" x="0" y="150" width="960" height="240" fill="url(#coldG)" opacity="0.25"/>
+
+      <!-- thermocline: an animated path, rebuilt per step -->
+      <path id="thermo" d="" fill="none" stroke="#ffce7a" stroke-width="3" stroke-dasharray="7 6"/>
+
+      <!-- warm water blob (west pool) -->
+      <path id="warmPool" d="" fill="url(#warmG)" opacity="0.85"/>
+      <!-- kelvin wave blob -->
+      <ellipse id="kelvin" cx="480" cy="290" rx="90" ry="26" fill="url(#warmG)" opacity="0"/>
+
+      <!-- wind arrows -->
+      <g id="winds"></g>
+
+      <!-- upwelling arrows east -->
+      <g id="upwell"></g>
+
+      <!-- convection cloud west -->
+      <g id="cloud"></g>
+
+      <!-- captions on canvas -->
+      <text id="capMain" x="480" y="128" text-anchor="middle" fill="#ffd166" font-size="18" font-weight="700"></text>
+      <text id="capSub"  x="480" y="415" text-anchor="middle" fill="#93a3bb" font-size="13"></text>
+    </svg>
+
+    <div class="playbar">
+      <button id="playBtn">▶ 自動播放</button>
+      <div class="progress"><i id="bar"></i></div>
+      <span id="stepNum" style="color:var(--muted);font-size:13px;min-width:64px;text-align:right">0 / 6</span>
+    </div>
+    <div class="steps" id="stepsNav"></div>
+  </div>
+</div>
+
+<div class="story"><div class="card">
+  <h2><span class="tag" id="tag">第 0 步</span><span id="title">開場：太平嘅太平洋</span></h2>
+  <div id="body">
+    <ul>
+      <li>赤道太平洋其實長期係「一邊高溫一邊低溫」——信風將暖水掃去西邊（印尼）。</li>
+      <li>南美沿岸翻上嚟嘅深層冷水，養起全世界最旺嘅漁場。</li>
+      <li>撳下面嘅步驟按鈕，或者「自動播放」，睇聖嬰點樣一步步煨成。</li>
+    </ul>
+  </div>
+  <div class="note">示意圖非按真實比例；溫躍層＝冷熱水分界線。資料參考：PanSci《慢科學》EP15、NOAA TAO 陣列。</div>
+</div></div>
+
+<footer>聖嬰機制互動解說 · 單一 HTML 檔 · 動畫尊重 prefers-reduced-motion</footer>
+
+<script>
+(function(){
+  const S = [
+    {
+      cap:'正常狀態：信風打工', sub:'暖水堆西邊，冷水翻上東邊，魚糧豐富',
+      thermo:[[0,300],[960,230]],
+      warm:[[0,150],[0,300],[700,265],[960,232],[960,150]],
+      wind:'strong', up:1, cloud:'west',
+      title:'第一步：正常狀態（「打工」模式）',
+      html:`<ul>
+        <li><span class="klabel">信風</span>（穩定東風）日日將表面暖水由南美掃去亞洲 → 暖水堆喺西太平洋，海面高半米。</li>
+        <li>南美沿岸暖水走咗 → 底層<span class="klabel">凍水翻上嚟</span>（湧升流）→ 帶營養 → 秘魯漁場世界級。</li>
+        <li>印尼上空對流活躍：暖海→濕氣上升→大雨。</li>
+      </ul>`
+    },
+    {
+      cap:'引爆點：信風唞氣', sub:'西太平洋一陣西風爆發，平衡開始鬆',
+      thermo:[[0,298],[960,232]],
+      warm:[[0,150],[0,298],[700,262],[960,231],[960,150]],
+      wind:'weak', up:1, cloud:'west',
+      title:'第二步：引爆點——信風「唞氣」',
+      html:`<ul>
+        <li>多數由西太平洋一陣<span class="klabel">西風爆發</span>開始，信風突然弱落嚟。</li>
+        <li>原本唔平衡嘅「大水箱」即刻反彈——呢下就好似浴缸嘅水盪一盪。</li>
+        <li>問題係：反彈唔喺水面發生，而係喺<b>水底</b>。</li>
+      </ul>`
+    },
+    {
+      cap:'隱形蛇過海：凱爾文波東渡', sub:'水底 100–200 米，兩三個月行成個太平洋',
+      thermo:[[0,296],[960,234]],
+      warm:[[0,150],[0,296],[700,258],[960,233],[960,150]],
+      wind:'weak', up:0, cloud:'west', kelvin:true,
+      title:'第三步：隱形蛇過海（凱爾文波）',
+      html:`<ul>
+        <li>堆高嘅暖水化成<span class="klabel">水底波浪（凱爾文波）</span>，喺水面下 100–200 米向東遊。</li>
+        <li>水面睇落<b>完全正常</b>——1982 年全世界就係咁走漏眼。</li>
+        <li>呢條「隱形蛇」兩三個月行完成個太平洋。</li>
+      </ul>`
+    },
+    {
+      cap:'正回饋：暖→風弱→更暖', sub:'東邊溫躍層被壓深，冷水翻唔上嚟',
+      thermo:[[0,290],[500,262],[960,238]],
+      warm:[[0,150],[0,290],[500,262],[960,238],[960,150]],
+      wind:'weak', up:0, cloud:'mid', kelvin:false,
+      title:'第四步：正回饋——越燒越旺',
+      html:`<ul>
+        <li>暖波到達南美 → 溫躍層（冷熱水分界）被<span class="klabel">壓深</span> → 凍水翻唔上嚟。</li>
+        <li>海面變暖 → 對流轉移 → 風<span class="klabel">更加弱</span> → 暖水繼續東堆。</li>
+        <li>呢個圈圈（暖→風弱→更暖）令聖嬰一旦啟動就自己放大。</li>
+      </ul>`
+    },
+    {
+      cap:'聖嬰高峰：全球天氣亂籠', sub:'對流搬家：秘魯暴雨、印尼澳洲旱、季風弱',
+      thermo:[[0,285],[500,255],[960,225]],
+      warm:[[0,150],[0,285],[500,255],[960,225],[960,150]],
+      wind:'reverse', up:0, cloud:'east',
+      title:'第五步：高峰——全球天氣亂籠',
+      html:`<ul>
+        <li>大氣跟住海水行：對流由印尼搬去太平洋中部／南美。</li>
+        <li><span class="klabel">秘魯／厄瓜多暴雨</span>、<span class="klabel">印尼澳洲旱災山火</span>、印度季風弱。</li>
+        <li>秘魯鯷魚死 → 魚粉貴 → 全球飼料價格跟住貴；全球均溫標新高。</li>
+      </ul>`
+    },
+    {
+      cap:'鐘擺回程：反聖嬰', sub:'水庫清倉後信風反彈，東邊過度上翻冷水',
+      thermo:[[0,302],[500,270],[960,245]],
+      warm:[[0,150],[0,302],[500,270],[960,245],[960,150]],
+      wind:'strong', up:2, cloud:'west',
+      title:'第六步：點解會完——鐘擺原理',
+      html:`<ul>
+        <li>暖水派曬去東邊，西邊水庫「清倉」；信風回復甚至<span class="klabel">過猛</span>。</li>
+        <li>東邊過度翻上凍水 → <span class="klabel">反聖嬰（La Niña）</span>，天氣同聖嬰大致相反。</li>
+        <li>之後再積暖水——成個系統好似鐘擺，<b>2–7 年</b>擺一次。</li>
+      </ul>`
+    }
+  ];
+
+  const pts = a => a.map((p,i)=>(i?'L':'M')+p[0]+','+p[1]).join(' ');
+  function curve(a){ // smooth-ish polyline
+    let d = `M${a[0][0]},${a[0][1]}`;
+    for(let i=1;i<a.length-1;i++){
+      const xc=(a[i][0]+a[i+1][0])/2, yc=(a[i][1]+a[i+1][1])/2;
+      d += ` Q${a[i][0]},${a[i][1]} ${xc},${yc}`;
+    }
+    d += ` L${a[a.length-1][0]},${a[a.length-1][1]}`;
+    return d;
+  }
+  function closedPath(a){
+    return pts(a)+` L960,150 L0,150 Z`;
+  }
+
+  function renderWinds(mode){
+    const g=document.getElementById('winds'); g.innerHTML='';
+    const mk=(x,y,len,color,label,dir)=>{
+      const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+      const d = dir<0? `M${x},${y} L${x+len},${y}` : `M${x+len},${y} L${x},${y}`;
+      p.setAttribute('d',d); p.setAttribute('stroke',color); p.setAttribute('stroke-width',4);
+      p.setAttribute('marker-end', dir<0?'url(#arrow)':'url(#arrowW)'); p.setAttribute('fill','none');
+      if(mode==='weak'||mode==='reverse') p.setAttribute('opacity','.55');
+      if(mode==='reverse') p.setAttribute('stroke-dasharray','6 5');
+      g.appendChild(p);
+      const t=document.createElementNS('http://www.w3.org/2000/svg','text');
+      t.setAttribute('x',x+len/2); t.setAttribute('y',y-10); t.setAttribute('text-anchor','middle');
+      t.setAttribute('fill',color); t.setAttribute('font-size','12'); t.textContent=label; g.appendChild(t);
+    };
+    if(mode==='reverse'){
+      mk(240,205,200,'#7fc3ff','西風爆發',-1);
+    } else if(mode==='weak'){
+      mk(240,205,200,'#ffd166','信風減弱…',1);
+    } else {
+      mk(240,205,200,'#ffd166','信風（東風）',1);
+      mk(560,205,180,'#ffd166','信風（東風）',1);
+    }
+  }
+
+  function renderUpwell(level){
+    const g=document.getElementById('upwell'); g.innerHTML='';
+    const mk=(x,y1,y2,op)=>{
+      const p=document.createElementNS('http://www.w3.org/2000/svg','path');
+      p.setAttribute('d',`M${x},${y1} L${x},${y2}`); p.setAttribute('stroke','#7fc3ff');
+      p.setAttribute('stroke-width',3); p.setAttribute('opacity',op);
+      p.setAttribute('marker-end','url(#arrowW)'); g.appendChild(p);
+      const t=document.createElementNS('http://www.w3.org/2000/svg','text');
+      t.setAttribute('x',x+10); t.setAttribute('y',(y1+y2)/2); t.setAttribute('fill','#7fc3ff');
+      t.setAttribute('font-size','12'); t.setAttribute('opacity',op); t.textContent='冷水翻上嚟';
+      g.appendChild(t);
+    };
+    if(level===1){ mk(880,340,240,.9); }
+    if(level===2){ mk(880,340,235,1); mk(800,350,240,.8); }
+  }
+
+  function renderCloud(mode){
+    const g=document.getElementById('cloud'); g.innerHTML='';
+    const mk=(x,label,hot)=>{
+      const c=document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+      c.setAttribute('cx',x); c.setAttribute('cy',115); c.setAttribute('rx',70); c.setAttribute('ry',24);
+      c.setAttribute('fill',hot?'rgba(255,138,61,.35)':'rgba(147,163,187,.25)');
+      g.appendChild(c);
+      const a=document.createElementNS('http://www.w3.org/2000/svg','path');
+      a.setAttribute('d',`M${x},139 L${x},168`); a.setAttribute('stroke',hot?'#ff8a3d':'#93a3bb');
+      a.setAttribute('stroke-width',2); a.setAttribute('stroke-dasharray','4 4'); g.appendChild(a);
+      const t=document.createElementNS('http://www.w3.org/2000/svg','text');
+      t.setAttribute('x',x); t.setAttribute('y',112); t.setAttribute('text-anchor','middle');
+      t.setAttribute('fill',hot?'#ffce7a':'#93a3bb'); t.setAttribute('font-size','12'); t.textContent=label;
+      g.appendChild(t);
+    };
+    if(mode==='west') mk(150,'大雨・對流',false);
+    if(mode==='mid'){ mk(300,'對流東移…',true); }
+    if(mode==='east') mk(700,'暴雨搬咗嚟呢邊',true);
+  }
+
+  function apply(i){
+    const s=S[i];
+    document.getElementById('thermo').setAttribute('d',curve(s.thermo));
+    document.getElementById('warmPool').setAttribute('d',closedPath(s.warm));
+    const k=document.getElementById('kelvin');
+    k.setAttribute('opacity', s.kelvin? .95 : 0);
+    if(s.kelvin){
+      k.innerHTML=''; // animate position via SMIL restart
+      const anim=document.createElementNS('http://www.w3.org/2000/svg','animate');
+      anim.setAttribute('attributeName','cx'); anim.setAttribute('from','250'); anim.setAttribute('to','830');
+      anim.setAttribute('dur','3.2s'); anim.setAttribute('repeatCount','indefinite');
+      k.appendChild(anim);
+    } else { k.innerHTML=''; }
+    renderWinds(s.wind); renderUpwell(s.up); renderCloud(s.cloud);
+    document.getElementById('capMain').textContent=s.cap;
+    document.getElementById('capSub').textContent=s.sub;
+    document.getElementById('tag').textContent='第 '+i+' 步';
+    document.getElementById('title').textContent=s.title;
+    document.getElementById('body').innerHTML=s.html;
+    document.getElementById('stepNum').textContent=(i)+' / '+(S.length-1);
+    document.getElementById('bar').style.width=(i/(S.length-1)*100)+'%';
+    document.querySelectorAll('#stepsNav button').forEach((b,j)=>b.classList.toggle('active',j===i));
+  }
+
+  const nav=document.getElementById('stepsNav');
+  const labels=['正常','風唞氣','凱爾文波','正回饋','高峰','鐘擺回程'];
+  labels.forEach((lb,i)=>{
+    const b=document.createElement('button'); b.textContent=(i)+'. '+lb;
+    b.onclick=()=>{ stop(); apply(i); };
+    nav.appendChild(b);
+  });
+
+  let timer=null, cur=0;
+  function play(){
+    stop();
+    apply(0); cur=0;
+    timer=setInterval(()=>{ cur++; if(cur>=S.length){ stop(); return; } apply(cur); },3400);
+    document.getElementById('playBtn').textContent='⏸ 停';
+  }
+  function stop(){ if(timer){clearInterval(timer); timer=null;} document.getElementById('playBtn').textContent='▶ 自動播放'; }
+  document.getElementById('playBtn').onclick=()=>{ timer? stop() : play(); };
+
+  apply(0);
+})();
+</script>
+</body>
+</html>
